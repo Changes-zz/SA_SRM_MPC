@@ -1,0 +1,9 @@
+# Declared before running the comparisons. No search/tuning of these choices.
+integration_config: integration_config.yaml
+scenarios: [crossing, moving_ahead]
+variants: [full, lambda_zero, fixed_theta]
+fixed_theta: 2.5 # midpoint of the existing [0,5] range; not fitted to outcomes
+# All other parameters, seeds, observations and constraints come from the
+# existing integration_config.yaml. One original seed pair; no extra scenarios.
+comparison_tolerance: 0.000000000001
+active_constraint_tolerance: 0.0001 # offline diagnostic only, never a solver input

@@ -1,0 +1,61 @@
+{
+  "model": {
+    "dt": 0.1,
+    "horizon": 20
+  },
+  "limits": {
+    "speed": [
+      0.0,
+      1.0
+    ],
+    "acceleration": [
+      -1.0,
+      1.0
+    ],
+    "yaw_rate": [
+      -1.5,
+      1.5
+    ]
+  },
+  "cost": {
+    "goal_weight": 1.0,
+    "control_diagonal": [
+      0.1,
+      0.1
+    ],
+    "change_diagonal": [
+      0.2,
+      0.2
+    ]
+  },
+  "solver": {
+    "max_iterations": 100,
+    "ftol": 1e-06,
+    "constraint_tolerance": 1e-07,
+    "seed_heading_tolerance": 0.3
+  },
+  "simulation": {
+    "initial_state": [
+      0,
+      0,
+      0,
+      0.5
+    ],
+    "goal": [
+      0,
+      0
+    ],
+    "previous_control": [
+      0.0,
+      0.0
+    ],
+    "position_tolerance": 0.1,
+    "speed_tolerance": 0.05,
+    "max_steps": 400
+  },
+  "visualization": {
+    "arrow_length": 0.35,
+    "animation_stride": 2,
+    "dpi": 110
+  }
+}

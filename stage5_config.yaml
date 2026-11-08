@@ -1,0 +1,27 @@
+# Stage 5 settings are new; all Stage 1–4 source/config files remain fixed.
+stage4_results: results/stage4_validation
+integration_config: integration_config.yaml
+preservation_manifest: stage45_work/preservation_manifest.json
+stage4_frozen_manifest: stage45_work/stage4_frozen_sources.json
+cases:
+  crossing_repeat:
+    scene: crossing
+    measurement_seed: 20261031
+    sampling_seed: 20261032
+  crossing_seed17:
+    scene: crossing
+    measurement_seed: 17
+    sampling_seed: 18
+  crossing_seed42:
+    scene: crossing
+    measurement_seed: 42
+    sampling_seed: 43
+  moving_ahead_seed17:
+    scene: moving_ahead
+    measurement_seed: 17
+    sampling_seed: 18
+  moving_ahead_seed42:
+    scene: moving_ahead
+    measurement_seed: 42
+    sampling_seed: 43
+# Gate thresholds are inherited unchanged from integration_config.yaml.

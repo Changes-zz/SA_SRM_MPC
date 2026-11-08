@@ -1,0 +1,274 @@
+{
+  "default": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      3.0
+    ],
+    "final_state": [
+      5.034760891740667,
+      3.020950104294261,
+      0.542412614997073,
+      0.04133706018202295
+    ],
+    "steps": 72,
+    "simulation_seconds": 7.2,
+    "final_distance": 0.04058603780300322,
+    "final_speed": 0.04133706018202295,
+    "path_length": 5.873000376467369,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.01788052129167757,
+    "solve_p95_seconds": 0.051099270999930016,
+    "solve_max_seconds": 0.06353264800009129,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 3
+  },
+  "north": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      1.5707963267948966,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      3.0
+    ],
+    "final_state": [
+      5.034292465634916,
+      3.019950174746835,
+      0.5269033838774367,
+      0.045719359345238395
+    ],
+    "steps": 72,
+    "simulation_seconds": 7.2,
+    "final_distance": 0.03967345046439944,
+    "final_speed": 0.045719359345238395,
+    "path_length": 5.890893077203075,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.018681533999992124,
+    "solve_p95_seconds": 0.05111662039989824,
+    "solve_max_seconds": 0.07770945399988705,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 3
+  },
+  "south": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      -1.5707963267948966,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      3.0
+    ],
+    "final_state": [
+      5.0346061811872875,
+      3.025969771114243,
+      0.6434527526655595,
+      0.02807233485944587
+    ],
+    "steps": 76,
+    "simulation_seconds": 7.6000000000000005,
+    "final_distance": 0.043266809312607575,
+    "final_speed": 0.02807233485944587,
+    "path_length": 6.215886491202076,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.01950808806578595,
+    "solve_p95_seconds": 0.0516608562500096,
+    "solve_max_seconds": 0.0882928680000532,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 7
+  },
+  "opposite": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      3.141592653589793,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      0.0
+    ],
+    "final_state": [
+      5.04017232276177,
+      -0.005152879682564603,
+      -0.1307173903073385,
+      0.041755441212751536
+    ],
+    "steps": 74,
+    "simulation_seconds": 7.4,
+    "final_distance": 0.04050145287639488,
+    "final_speed": 0.041755441212751536,
+    "path_length": 5.404941686937697,
+    "solver_failures": 0,
+    "cold_restarts": 6,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.028293951999991216,
+    "solve_p95_seconds": 0.07543133679992024,
+    "solve_max_seconds": 0.13149444399982713,
+    "cycles_exceeding_dt": 2,
+    "distance_increase_steps": 7
+  },
+  "moving_away": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      3.141592653589793,
+      0.7
+    ],
+    "goal": [
+      5.0,
+      0.0
+    ],
+    "final_state": [
+      5.0415546667873965,
+      -0.005967298446696489,
+      -0.15182923641863058,
+      0.03429613443715859
+    ],
+    "steps": 77,
+    "simulation_seconds": 7.7,
+    "final_distance": 0.041980935941966564,
+    "final_speed": 0.03429613443715859,
+    "path_length": 5.969496224636155,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.03153086498700346,
+    "solve_p95_seconds": 0.05440843900000802,
+    "solve_max_seconds": 0.11421094100001028,
+    "cycles_exceeding_dt": 2,
+    "distance_increase_steps": 15
+  },
+  "near_goal_moving": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      0.0,
+      0.5
+    ],
+    "goal": [
+      0.0,
+      0.0
+    ],
+    "final_state": [
+      0.002837651050636987,
+      0.014117928543819814,
+      4.014011391468652,
+      0.04812932732594732
+    ],
+    "steps": 36,
+    "simulation_seconds": 3.6,
+    "final_distance": 0.014400283672677544,
+    "final_speed": 0.04812932732594732,
+    "path_length": 0.3673337412167466,
+    "solver_failures": 0,
+    "cold_restarts": 5,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.06728748163886974,
+    "solve_p95_seconds": 0.20411594200004402,
+    "solve_max_seconds": 0.37115232799988007,
+    "cycles_exceeding_dt": 6,
+    "distance_increase_steps": 10
+  },
+  "offset_goal": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      2.0,
+      -1.0,
+      -1.5707963267948966,
+      0.0
+    ],
+    "goal": [
+      -1.0,
+      2.0
+    ],
+    "final_state": [
+      -1.0230636264147868,
+      2.031360852417811,
+      -4.08199910997197,
+      0.048523973974675894
+    ],
+    "steps": 61,
+    "simulation_seconds": 6.1000000000000005,
+    "final_distance": 0.03892857469485059,
+    "final_speed": 0.048523973974675894,
+    "path_length": 4.642246128827557,
+    "solver_failures": 0,
+    "cold_restarts": 1,
+    "max_constraint_violation": 7.703719777548943e-34,
+    "solve_mean_seconds": 0.025135433836041676,
+    "solve_p95_seconds": 0.05128251799987993,
+    "solve_max_seconds": 0.08725822799988237,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 7
+  },
+  "already_reached": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      5.0,
+      3.0,
+      1.0,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      3.0
+    ],
+    "final_state": [
+      5.0,
+      3.0,
+      1.0,
+      0.0
+    ],
+    "steps": 0,
+    "simulation_seconds": 0.0,
+    "final_distance": 0.0,
+    "final_speed": 0.0,
+    "path_length": 0.0,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.0,
+    "solve_p95_seconds": 0.0,
+    "solve_max_seconds": 0.0,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 0
+  }
+}

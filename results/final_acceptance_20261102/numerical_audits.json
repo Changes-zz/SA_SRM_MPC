@@ -1,0 +1,122 @@
+{
+  "crossing/full": {
+    "passed": true,
+    "cycles": 73,
+    "maximum_absolute_errors": {
+      "plant": 2.6645352591003757e-15,
+      "kf_mean": 4.440892098500626e-16,
+      "kf_covariance": 5.551115123125783e-17,
+      "forecast_mean": 4.440892098500626e-15,
+      "forecast_covariance": 2.6645352591003757e-15,
+      "risk": 6.661338147750939e-16,
+      "objective": 5.684341886080802e-14,
+      "sigma": 0.0,
+      "theta": 0.0,
+      "weights": 1.5543122344752192e-15
+    },
+    "minimum_constraint_residual": -4.440892098500626e-16,
+    "maximum_covariance_asymmetry": 0.0,
+    "minimum_covariance_eigenvalue": 0.00010244939117157238,
+    "scope": "numerical correctness; no criterion that the full algorithm must beat a control arm"
+  },
+  "crossing/lambda_zero": {
+    "passed": true,
+    "cycles": 74,
+    "maximum_absolute_errors": {
+      "plant": 2.6645352591003757e-15,
+      "kf_mean": 4.440892098500626e-16,
+      "kf_covariance": 5.551115123125783e-17,
+      "forecast_mean": 4.440892098500626e-15,
+      "forecast_covariance": 2.6645352591003757e-15,
+      "risk": 6.661338147750939e-16,
+      "objective": 5.329070518200751e-15,
+      "sigma": 0.0,
+      "theta": 0.0,
+      "weights": 1.5543122344752192e-15
+    },
+    "minimum_constraint_residual": -4.440892098500626e-16,
+    "maximum_covariance_asymmetry": 0.0,
+    "minimum_covariance_eigenvalue": 0.00010244937657458574,
+    "scope": "numerical correctness; no criterion that the full algorithm must beat a control arm"
+  },
+  "crossing/fixed_theta": {
+    "passed": true,
+    "cycles": 73,
+    "maximum_absolute_errors": {
+      "plant": 2.6645352591003757e-15,
+      "kf_mean": 4.440892098500626e-16,
+      "kf_covariance": 5.551115123125783e-17,
+      "forecast_mean": 4.440892098500626e-15,
+      "forecast_covariance": 2.6645352591003757e-15,
+      "risk": 2.220446049250313e-16,
+      "objective": 3.552713678800501e-15,
+      "sigma": 0.0,
+      "theta": 0.0,
+      "weights": 1.5959455978986625e-16
+    },
+    "minimum_constraint_residual": -4.440892098500626e-16,
+    "maximum_covariance_asymmetry": 0.0,
+    "minimum_covariance_eigenvalue": 0.00010244939117157238,
+    "scope": "numerical correctness; no criterion that the full algorithm must beat a control arm"
+  },
+  "moving_ahead/full": {
+    "passed": true,
+    "cycles": 133,
+    "maximum_absolute_errors": {
+      "plant": 4.440892098500626e-15,
+      "kf_mean": 4.440892098500626e-16,
+      "kf_covariance": 5.551115123125783e-17,
+      "forecast_mean": 8.881784197001252e-15,
+      "forecast_covariance": 2.6645352591003757e-15,
+      "risk": 6.661338147750939e-16,
+      "objective": 2.842170943040401e-14,
+      "sigma": 0.0,
+      "theta": 0.0,
+      "weights": 1.7139067942650854e-15
+    },
+    "minimum_constraint_residual": -4.440892098500626e-16,
+    "maximum_covariance_asymmetry": 0.0,
+    "minimum_covariance_eigenvalue": 0.00010244182377149639,
+    "scope": "numerical correctness; no criterion that the full algorithm must beat a control arm"
+  },
+  "moving_ahead/lambda_zero": {
+    "passed": true,
+    "cycles": 110,
+    "maximum_absolute_errors": {
+      "plant": 3.552713678800501e-15,
+      "kf_mean": 4.440892098500626e-16,
+      "kf_covariance": 5.551115123125783e-17,
+      "forecast_mean": 8.881784197001252e-15,
+      "forecast_covariance": 2.6645352591003757e-15,
+      "risk": 7.771561172376096e-16,
+      "objective": 7.105427357601002e-15,
+      "sigma": 0.0,
+      "theta": 0.0,
+      "weights": 1.6341095143701523e-15
+    },
+    "minimum_constraint_residual": -4.440892098500626e-16,
+    "maximum_covariance_asymmetry": 0.0,
+    "minimum_covariance_eigenvalue": 0.00010244184227390049,
+    "scope": "numerical correctness; no criterion that the full algorithm must beat a control arm"
+  },
+  "moving_ahead/fixed_theta": {
+    "passed": true,
+    "cycles": 134,
+    "maximum_absolute_errors": {
+      "plant": 4.440892098500626e-15,
+      "kf_mean": 4.440892098500626e-16,
+      "kf_covariance": 5.551115123125783e-17,
+      "forecast_mean": 8.881784197001252e-15,
+      "forecast_covariance": 2.6645352591003757e-15,
+      "risk": 2.220446049250313e-16,
+      "objective": 5.684341886080802e-14,
+      "sigma": 0.0,
+      "theta": 0.0,
+      "weights": 1.5959455978986625e-16
+    },
+    "minimum_constraint_residual": -4.440892098500626e-16,
+    "maximum_covariance_asymmetry": 0.0,
+    "minimum_covariance_eigenvalue": 0.00010244182311211722,
+    "scope": "numerical correctness; no criterion that the full algorithm must beat a control arm"
+  }
+}

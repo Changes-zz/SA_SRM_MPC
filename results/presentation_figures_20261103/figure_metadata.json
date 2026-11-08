@@ -1,0 +1,346 @@
+{
+  "date": "2026-11-03",
+  "purpose": "seven presentation figures; exact formulas and archived measurements",
+  "figures": [
+    {
+      "file": "01_goal_oriented_mpc",
+      "png_pixels": [
+        3840,
+        2160
+      ],
+      "text_inside_canvas": true,
+      "sources": [
+        "results/stage1_validated/default/trajectory.npz",
+        "results/stage1_validated/default/summary.json"
+      ],
+      "representative_times_s": [
+        1.0,
+        3.0,
+        5.0
+      ],
+      "metrics": {
+        "stage": 1,
+        "reached": true,
+        "termination": "goal_reached",
+        "initial_state": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "goal": [
+          5.0,
+          3.0
+        ],
+        "final_state": [
+          5.034760891740667,
+          3.020950104294261,
+          0.542412614997073,
+          0.04133706018202295
+        ],
+        "steps": 72,
+        "simulation_seconds": 7.2,
+        "final_distance": 0.04058603780300322,
+        "final_speed": 0.04133706018202295,
+        "path_length": 5.873000376467369,
+        "solver_failures": 0,
+        "cold_restarts": 0,
+        "max_constraint_violation": 0.0,
+        "solve_mean_seconds": 0.01788052129167757,
+        "solve_p95_seconds": 0.051099270999930016,
+        "solve_max_seconds": 0.06353264800009129,
+        "cycles_exceeding_dt": 0,
+        "distance_increase_steps": 3
+      }
+    },
+    {
+      "file": "02_kalman_prediction",
+      "png_pixels": [
+        3840,
+        2160
+      ],
+      "text_inside_canvas": true,
+      "sources": [
+        "results/stage2_validated/default/prediction_data.npz",
+        "results/stage2_validated/default/summary.json"
+      ],
+      "snapshot_time_s": 10.0,
+      "position_ellipse_probability": 0.95,
+      "ellipses": [
+        {
+          "probability": 0.95,
+          "center": [
+            5.086195038181799,
+            -0.9945552968046107
+          ],
+          "semiaxes_m": [
+            0.10713140790958683,
+            0.10713140790958683
+          ],
+          "angle_degrees": 90.0
+        },
+        {
+          "probability": 0.95,
+          "center": [
+            5.327566566812028,
+            -1.07013662428202
+          ],
+          "semiaxes_m": [
+            0.125932129092152,
+            0.125932129092152
+          ],
+          "angle_degrees": 90.0
+        },
+        {
+          "probability": 0.95,
+          "center": [
+            5.629280977599813,
+            -1.1646132836287817
+          ],
+          "semiaxes_m": [
+            0.15269628026778226,
+            0.15269628026778226
+          ],
+          "angle_degrees": 90.0
+        },
+        {
+          "probability": 0.95,
+          "center": [
+            5.930995388387599,
+            -1.2590899429755433
+          ],
+          "semiaxes_m": [
+            0.18254578642452737,
+            0.18254578642452737
+          ],
+          "angle_degrees": 90.0
+        },
+        {
+          "probability": 0.95,
+          "center": [
+            6.232709799175384,
+            -1.353566602322305
+          ],
+          "semiaxes_m": [
+            0.215066961835315,
+            0.215066961835315
+          ],
+          "angle_degrees": 90.0
+        }
+      ]
+    },
+    {
+      "file": "03_random_loss",
+      "png_pixels": [
+        3840,
+        2160
+      ],
+      "text_inside_canvas": true,
+      "sources": [
+        "risk/random_loss.py",
+        "results/stage3_validated/config_snapshot.json"
+      ],
+      "closing_speeds_m_s": [
+        0.0,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "loss_parameters": {
+        "robot_radius": 0.3,
+        "obstacle_radius": 0.3,
+        "d_safe": 0.5,
+        "h": 0.2,
+        "kappa": 1.0,
+        "v_ref": 1.0,
+        "direction_epsilon": 1e-09
+      },
+      "numerical_checks": {
+        "distance_decreases_loss": true,
+        "closing_speed_increases_loss": true,
+        "bounded": true
+      }
+    },
+    {
+      "file": "04_adaptive_theta",
+      "png_pixels": [
+        3840,
+        2160
+      ],
+      "text_inside_canvas": true,
+      "sources": [
+        "risk/adaptive_theta.py",
+        "results/stage3_validated/config_snapshot.json"
+      ],
+      "parameters": {
+        "theta_min": 0.0,
+        "theta_max": 5.0,
+        "sigma_ref": 0.5
+      },
+      "example_sigma_m": 0.2,
+      "example_theta": 2.0
+    },
+    {
+      "file": "05_spectral_risk",
+      "png_pixels": [
+        3840,
+        2160
+      ],
+      "text_inside_canvas": true,
+      "sources": [
+        "risk/spectral_risk.py",
+        "results/stage3_validated/risk_data.npz"
+      ],
+      "rho_theta0": 0.35,
+      "rho_theta5": 0.7859737171362242,
+      "tail_quartile_weight_theta5_M64": 0.7183353083752138
+    },
+    {
+      "file": "06_sa_srm_mpc_navigation",
+      "png_pixels": [
+        3840,
+        2160
+      ],
+      "text_inside_canvas": true,
+      "sources": [
+        "results/final_acceptance_20261102/comparisons/crossing/full/closed_loop.npz",
+        "results/final_acceptance_20261102/comparisons/crossing/full/summary.json",
+        "results/final_acceptance_20261102/comparisons/crossing/full/config_snapshot.json"
+      ],
+      "snapshot_time_s": 3.0,
+      "position_ellipse_probability": 0.9,
+      "ellipses": [
+        {
+          "probability": 0.9,
+          "center": [
+            2.52599850631755,
+            0.05368527352489048
+          ],
+          "semiaxes_m": [
+            0.04355774126737811,
+            0.04355774126737811
+          ],
+          "angle_degrees": 90.0
+        },
+        {
+          "probability": 0.9,
+          "center": [
+            2.528485113932148,
+            0.2900044177531321
+          ],
+          "semiaxes_m": [
+            0.05706239992535266,
+            0.05706239992535266
+          ],
+          "angle_degrees": 90.0
+        },
+        {
+          "probability": 0.9,
+          "center": [
+            2.5315933734503955,
+            0.5854033480384343
+          ],
+          "semiaxes_m": [
+            0.07723114259018676,
+            0.07723114259018676
+          ],
+          "angle_degrees": 90.0
+        },
+        {
+          "probability": 0.9,
+          "center": [
+            2.534701632968643,
+            0.8808022783237365
+          ],
+          "semiaxes_m": [
+            0.10031957639270457,
+            0.10031957639270457
+          ],
+          "angle_degrees": 90.0
+        },
+        {
+          "probability": 0.9,
+          "center": [
+            2.5378098924868904,
+            1.1762012086090385
+          ],
+          "semiaxes_m": [
+            0.12586518457199722,
+            0.12586518457199722
+          ],
+          "angle_degrees": 90.0
+        }
+      ],
+      "metrics": {
+        "stage": 4,
+        "reached": true,
+        "collision": false,
+        "termination": "goal_reached",
+        "steps": 73,
+        "simulation_seconds": 7.300000000000001,
+        "final_distance": 0.04205337820392209,
+        "final_speed": 0.034365635328308136,
+        "minimum_realized_surface_gap": 0.16849680450122306,
+        "solver_failures": 2,
+        "failure_fraction": 0.0273972602739726,
+        "max_constraint_violation": 0.0,
+        "max_first_step_slack": 0.0031405438522547646,
+        "max_slack": 1.8335239359906046,
+        "solve_mean_seconds": 0.036850531945201014,
+        "solve_p95_seconds": 0.09680451979997984,
+        "solve_max_seconds": 0.1411438810000618,
+        "cycles_exceeding_dt": 4,
+        "acceleration_sign_reversal_fraction": 0.0,
+        "yaw_sign_reversal_fraction": 0.08333333333333333,
+        "warm_started_cycles": 70,
+        "risk_evaluation_calls": 2128,
+        "context_preparations": 73
+      }
+    },
+    {
+      "file": "07_solver_time_stability",
+      "png_pixels": [
+        3840,
+        2160
+      ],
+      "text_inside_canvas": true,
+      "sources": [
+        "results/stage5_validation/crossing_repeat/records.json",
+        "results/stage5_validation/crossing_seed17/records.json",
+        "results/stage5_validation/crossing_seed42/records.json",
+        "results/stage5_validation/moving_ahead_seed17/records.json",
+        "results/stage5_validation/moving_ahead_seed42/records.json"
+      ],
+      "cycles": 487,
+      "pooled_mean_ms": 33.563693712523516,
+      "pooled_p95_ms": 88.94494349999604,
+      "maximum_ms": 139.5192729999053,
+      "over_100ms": 11,
+      "raw_solver_failures": 8,
+      "guard_rejections": 1,
+      "fallback_count": 9
+    }
+  ],
+  "input_sha256": {
+    "results/final_acceptance_20261102/comparisons/crossing/full/closed_loop.npz": "956f1b51c4c1f88453093198f7df09ba235976e6f4abb8225b66e9c65742efed",
+    "results/final_acceptance_20261102/comparisons/crossing/full/config_snapshot.json": "d39fc16b98dc4e9317ffc377362e010486755f970decdd0bf90cc8b51efc4db2",
+    "results/final_acceptance_20261102/comparisons/crossing/full/summary.json": "b22076d5da7136cb0f9222df85eae0e7dd7771cfebe7b4947bb3be9b1aff833d",
+    "results/stage1_validated/default/summary.json": "13001ff4f8d0cda3d67309e0c6abea86e97a36d2f19df1c4087cf1ad34711b88",
+    "results/stage1_validated/default/trajectory.npz": "f187dc83d2afab950c2b00e13fd6006dcbf737ab8bb1f561238c41e69064ba4f",
+    "results/stage2_validated/default/prediction_data.npz": "0263f01b0169db31c4c1d936427e20f0d8214e04f7700e19a7ad01b9e2463aa7",
+    "results/stage2_validated/default/summary.json": "104dc91b2458a67af3cf7ee04597b7406d663fd8f3023675bd98ec61d9ae7cac",
+    "results/stage3_validated/config_snapshot.json": "4a25ee70a0e95d44e75e19bc9b44a31bf23883c6496630f4aa8d6c04f3c88636",
+    "results/stage3_validated/risk_data.npz": "759233c9dff783623e1a4ebcf1af2d0e5780b4991d8041836fd676470d48182d",
+    "results/stage5_validation/crossing_repeat/records.json": "6a96a83fe851d1b3e7aee4c082a16ce27dae4c78b0e81ef7dee80d5aebaeb59b",
+    "results/stage5_validation/crossing_seed17/records.json": "a3dd44b69d72d0ead39d5ce3acadd2bd1c9263b37334be0ee13c1f712f024c39",
+    "results/stage5_validation/crossing_seed42/records.json": "7bc6ad3ebf4e8289669c5d73994275310a74b809316aa53fde6e306ed72ded7e",
+    "results/stage5_validation/moving_ahead_seed17/records.json": "ca1ea81a92d40e3566addeabff2644859eb56485888e4cc75d06eb47989c37d4",
+    "results/stage5_validation/moving_ahead_seed42/records.json": "05b6f172e770f5b9592b8d14f7d98f19cc1bf93d8023775da66459b79afcd57b",
+    "risk/adaptive_theta.py": "94ffb2ab337270ca770300bff850fbe38384bd0033344ad3291a3cbc6cba22af",
+    "risk/random_loss.py": "85013387da43fcb3c1eae79371aa003612142c28163a3f814c2558121dc6fc9b",
+    "risk/spectral_risk.py": "d13e0aa792bcd74950a0e616e71f8817efc107599722d74fee3d92f594e68a6d"
+  },
+  "script_sha256": "386341e2294e25623a2d0e8b5968bc5cf21c1bd9da268d01d3c150147c4d3736",
+  "font_file": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+  "note": "no new simulations, timing runs, optimization or parameter tuning"
+}

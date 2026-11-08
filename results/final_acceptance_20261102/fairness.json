@@ -1,0 +1,104 @@
+{
+  "crossing/lambda_zero": {
+    "passed": true,
+    "common_cycles": 73,
+    "common_seconds": 7.300000000000001,
+    "config_changed_paths": [
+      "risk.weight"
+    ],
+    "adapter_changed_fields": [],
+    "exogenous_max_absolute_errors": {
+      "measurements": 0.0,
+      "estimates": 0.0,
+      "estimate_covariances": 0.0,
+      "obstacle_means": 0.0,
+      "obstacle_covariances": 0.0,
+      "samples": 0.0,
+      "sigma": 0.0,
+      "obstacle_truth": 0.0,
+      "theta": 0.0,
+      "weights": 0.0
+    },
+    "maximum_time_aligned_position_difference_m": 0.08557086510110468,
+    "rms_time_aligned_position_difference_m": 0.05769714966210015,
+    "maximum_acceleration_difference": 0.13061443925690996,
+    "maximum_yaw_rate_difference": 1.1906127257353774,
+    "scope": "exact common prefix; each controller terminates independently on arrival/collision/max_steps"
+  },
+  "crossing/fixed_theta": {
+    "passed": true,
+    "common_cycles": 73,
+    "common_seconds": 7.300000000000001,
+    "config_changed_paths": [],
+    "adapter_changed_fields": [
+      "theta",
+      "weights"
+    ],
+    "exogenous_max_absolute_errors": {
+      "measurements": 0.0,
+      "estimates": 0.0,
+      "estimate_covariances": 0.0,
+      "obstacle_means": 0.0,
+      "obstacle_covariances": 0.0,
+      "samples": 0.0,
+      "sigma": 0.0,
+      "obstacle_truth": 0.0
+    },
+    "maximum_time_aligned_position_difference_m": 0.0017569975322875892,
+    "rms_time_aligned_position_difference_m": 0.0010202423318586178,
+    "maximum_acceleration_difference": 0.0017997899780176074,
+    "maximum_yaw_rate_difference": 0.06519695840946038,
+    "scope": "exact common prefix; each controller terminates independently on arrival/collision/max_steps"
+  },
+  "moving_ahead/lambda_zero": {
+    "passed": true,
+    "common_cycles": 110,
+    "common_seconds": 11.0,
+    "config_changed_paths": [
+      "risk.weight"
+    ],
+    "adapter_changed_fields": [],
+    "exogenous_max_absolute_errors": {
+      "measurements": 0.0,
+      "estimates": 0.0,
+      "estimate_covariances": 0.0,
+      "obstacle_means": 0.0,
+      "obstacle_covariances": 0.0,
+      "samples": 0.0,
+      "sigma": 0.0,
+      "obstacle_truth": 0.0,
+      "theta": 0.0,
+      "weights": 0.0
+    },
+    "maximum_time_aligned_position_difference_m": 0.6652245667311156,
+    "rms_time_aligned_position_difference_m": 0.3444151753568887,
+    "maximum_acceleration_difference": 0.7037211592670611,
+    "maximum_yaw_rate_difference": 1.9041458805495268,
+    "scope": "exact common prefix; each controller terminates independently on arrival/collision/max_steps"
+  },
+  "moving_ahead/fixed_theta": {
+    "passed": true,
+    "common_cycles": 133,
+    "common_seconds": 13.3,
+    "config_changed_paths": [],
+    "adapter_changed_fields": [
+      "theta",
+      "weights"
+    ],
+    "exogenous_max_absolute_errors": {
+      "measurements": 0.0,
+      "estimates": 0.0,
+      "estimate_covariances": 0.0,
+      "obstacle_means": 0.0,
+      "obstacle_covariances": 0.0,
+      "samples": 0.0,
+      "sigma": 0.0,
+      "obstacle_truth": 0.0
+    },
+    "maximum_time_aligned_position_difference_m": 0.019639098999919773,
+    "rms_time_aligned_position_difference_m": 0.009841324540490439,
+    "maximum_acceleration_difference": 0.02248749248546769,
+    "maximum_yaw_rate_difference": 0.19660398802668644,
+    "scope": "exact common prefix; each controller terminates independently on arrival/collision/max_steps"
+  }
+}

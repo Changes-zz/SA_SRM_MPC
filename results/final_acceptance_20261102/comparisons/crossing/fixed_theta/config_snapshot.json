@@ -1,0 +1,263 @@
+{
+  "base_mpc": "config.yaml",
+  "model": {
+    "dt": 0.1,
+    "horizon": 20,
+    "sample_count": 64
+  },
+  "risk": {
+    "theta_min": 0.0,
+    "theta_max": 5.0,
+    "sigma_ref": 0.5,
+    "weight": 2.0
+  },
+  "loss": {
+    "robot_radius": 0.3,
+    "obstacle_radius": 0.3,
+    "d_safe": 0.5,
+    "h": 0.2,
+    "kappa": 1.0,
+    "v_ref": 1.0,
+    "direction_epsilon": 1e-09
+  },
+  "safety": {
+    "d_min": 0.1,
+    "delta": 0.1,
+    "slack_weight": 5000.0,
+    "first_step_slack_limit": 0.02,
+    "first_step_min_surface_gap": 0.02
+  },
+  "filter": {
+    "initial_mean": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "initial_covariance_diagonal": [
+      0.25,
+      0.25,
+      1.0,
+      1.0
+    ],
+    "acceleration_std": 0.05,
+    "measurement_std": 0.05
+  },
+  "solver": {
+    "max_iterations": 100,
+    "ftol": 1e-06,
+    "constraint_tolerance": 1e-06
+  },
+  "simulation": {
+    "measurement_seed": 20261031,
+    "sampling_seed": 20261032,
+    "max_steps": 250,
+    "position_tolerance": 0.1,
+    "speed_tolerance": 0.05
+  },
+  "scenarios": {
+    "crossing": {
+      "initial_state": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        5.0,
+        0.0
+      ],
+      "obstacles": [
+        [
+          2.5,
+          -1.8,
+          0.0,
+          0.6
+        ]
+      ]
+    },
+    "moving_ahead": {
+      "initial_state": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        5.0,
+        0.0
+      ],
+      "obstacles": [
+        [
+          1.8,
+          0.0,
+          0.4,
+          0.0
+        ]
+      ]
+    }
+  },
+  "validation": {
+    "max_failure_fraction": 0.05,
+    "minimum_realized_surface_gap": 0.0,
+    "algebra_tolerance": 1e-06,
+    "gradient_atol": 2e-05,
+    "gradient_rtol": 0.0001,
+    "oscillation_deadband": 0.05,
+    "max_sign_reversal_fraction": 0.35,
+    "solve_mean_limit_seconds": 0.1,
+    "solve_p95_limit_seconds": 0.25
+  },
+  "visualization": {
+    "dpi": 110,
+    "animation_stride": 2
+  },
+  "base": {
+    "model": {
+      "dt": 0.1,
+      "horizon": 20
+    },
+    "limits": {
+      "speed": [
+        0.0,
+        1.0
+      ],
+      "acceleration": [
+        -1.0,
+        1.0
+      ],
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ]
+    },
+    "cost": {
+      "goal_weight": 1.0,
+      "control_diagonal": [
+        0.1,
+        0.001
+      ],
+      "change_diagonal": [
+        0.2,
+        0.002
+      ]
+    },
+    "solver": {
+      "max_iterations": 100,
+      "ftol": 1e-06,
+      "constraint_tolerance": 1e-06,
+      "seed_heading_tolerance": 1.2,
+      "restart_acceleration_threshold": 0.0001
+    },
+    "simulation": {
+      "initial_state": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        5.0,
+        3.0
+      ],
+      "previous_control": [
+        0.0,
+        0.0
+      ],
+      "position_tolerance": 0.1,
+      "speed_tolerance": 0.05,
+      "max_steps": 250,
+      "validation_scenarios": {
+        "north": {
+          "initial_state": [
+            0.0,
+            0.0,
+            1.5707963267948966,
+            0.0
+          ],
+          "goal": [
+            5.0,
+            3.0
+          ]
+        },
+        "south": {
+          "initial_state": [
+            0.0,
+            0.0,
+            -1.5707963267948966,
+            0.0
+          ],
+          "goal": [
+            5.0,
+            3.0
+          ]
+        },
+        "opposite": {
+          "initial_state": [
+            0.0,
+            0.0,
+            3.141592653589793,
+            0.0
+          ],
+          "goal": [
+            5.0,
+            0.0
+          ]
+        },
+        "moving_away": {
+          "initial_state": [
+            0.0,
+            0.0,
+            3.141592653589793,
+            0.7
+          ],
+          "goal": [
+            5.0,
+            0.0
+          ]
+        },
+        "near_goal_moving": {
+          "initial_state": [
+            0.0,
+            0.0,
+            0.0,
+            0.5
+          ],
+          "goal": [
+            0.0,
+            0.0
+          ]
+        },
+        "offset_goal": {
+          "initial_state": [
+            2.0,
+            -1.0,
+            -1.5707963267948966,
+            0.0
+          ],
+          "goal": [
+            -1.0,
+            2.0
+          ]
+        },
+        "already_reached": {
+          "initial_state": [
+            5.0,
+            3.0,
+            1.0,
+            0.0
+          ],
+          "goal": [
+            5.0,
+            3.0
+          ]
+        }
+      }
+    },
+    "visualization": {
+      "arrow_length": 0.35,
+      "animation_stride": 2,
+      "dpi": 110
+    }
+  }
+}

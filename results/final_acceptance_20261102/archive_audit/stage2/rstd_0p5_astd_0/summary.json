@@ -1,0 +1,41 @@
+{
+  "stage": 2,
+  "sample_count": 201,
+  "burn_in_samples": 30,
+  "dt": 0.1,
+  "horizon": 20,
+  "measurement_std": 0.5,
+  "filter_acceleration_std": 0.0,
+  "truth_process_noise": "zero; strictly constant velocity",
+  "measurement_position_rmse": 0.7181985395985893,
+  "estimated_position_rmse": 0.16113627874038072,
+  "estimated_velocity_rmse": 0.042848713262919745,
+  "full_run_position_rmse": 0.17741662202910846,
+  "full_run_velocity_rmse": 0.1468637813153265,
+  "last_step_horizon_position_rmse": 0.23634221825529939,
+  "final_estimate": [
+    11.058128746523218,
+    -2.9739871340017747,
+    0.6011828490834968,
+    -0.1993153158216487
+  ],
+  "final_true_state": [
+    11.000000000000002,
+    -3.000000000000003,
+    0.6,
+    -0.2
+  ],
+  "numerics": {
+    "passed": true,
+    "max_horizon_covariance_error": 1.7763568394002505e-15,
+    "max_horizon_mean_error": 1.7763568394002505e-14,
+    "max_filter_state_diagnostic_error": 0.0,
+    "max_filter_covariance_error": 2.7755575615628914e-17,
+    "max_covariance_asymmetry": 0.0,
+    "minimum_covariance_eigenvalue": 6.9628899989574515e-06,
+    "minimum_forecast_position_variance_increment": 7.494730492600167e-05,
+    "position_variance_nondecreasing": true
+  },
+  "position_rmse_improved": true,
+  "passed": true
+}
