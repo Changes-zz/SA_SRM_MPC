@@ -1,0 +1,75 @@
+{
+  "delivery_complete": true,
+  "optimization_retained": false,
+  "optimization_numerical_gate_passed": false,
+  "rollback_complete": true,
+  "original_noncache_files_unchanged": 937,
+  "changed_original_files": [],
+  "historical_results_files_unchanged": 834,
+  "protected_ros_source_resource_files_unchanged": 134,
+  "changed_ros_files": [],
+  "runtime_algorithm_files_changed_at_delivery": [],
+  "configuration_files_changed_at_delivery": [],
+  "new_source_and_report_files": [
+    "tools/validate_performance_optimization.py",
+    "tools/summarize_performance_attempt.py",
+    "PERFORMANCE_OPTIMIZATION_REPORT_20261113.md",
+    "ROS2_GAZEBO_INTEGRATION_DESIGN_20261113.md"
+  ],
+  "new_files_sha256": {
+    "tools/validate_performance_optimization.py": "4bd2fbc02d65095981c70ab5d73a190e63db5dca750e35b24ae7e484913d849d",
+    "tools/summarize_performance_attempt.py": "3491d347c21be0d21dbfc90a048e4a7d50bd3b8e38acafc346b9e4c702897e66",
+    "PERFORMANCE_OPTIMIZATION_REPORT_20261113.md": "364b0284cb1d5242be6ffc56e6644fa959a7f7a7a5ed9821057a6e49d9a32749",
+    "ROS2_GAZEBO_INTEGRATION_DESIGN_20261113.md": "a9b5298f61d4aa29637a666273332331ffdb99a0611380199fb519c27d78966c"
+  },
+  "tests": {
+    "baseline_tests": {
+      "tests": 167,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "candidate_targeted_tests": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "restored_tests": {
+      "tests": 167,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "candidate_fixed_point_checks": {
+    "passed": true,
+    "points": 50,
+    "bitwise_equal": true,
+    "maximum_errors": {
+      "objective": 0,
+      "gradient": 0,
+      "goal_cost": 0,
+      "control_cost": 0,
+      "risk_cost": 0,
+      "slack_cost": 0,
+      "states": 0,
+      "controls": 0,
+      "slack": 0,
+      "losses": 0,
+      "risks": 0,
+      "constraint": 0,
+      "constraint_jac": 0
+    }
+  },
+  "candidate_closed_loop_pairs_completed": 1,
+  "planned_pairs": 6,
+  "remaining_pairs_stopped_on_first_failure": true,
+  "baseline_full_scenes": 2,
+  "separate_profile_full_scenes": 2,
+  "total_closed_loop_cycles_including_profile": 558,
+  "comparison_figure_visually_inspected": true,
+  "gazebo_started": false,
+  "ros_workspace_modified": false,
+  "next_optimization_or_integration_started": false
+}

@@ -1,0 +1,235 @@
+{
+  "topics": {
+    "/clock": [
+      "rosgraph_msgs/msg/Clock"
+    ],
+    "/gazebo/link_states": [
+      "gazebo_msgs/msg/LinkStates"
+    ],
+    "/gazebo/model_states": [
+      "gazebo_msgs/msg/ModelStates"
+    ],
+    "/ground_truth/odom": [
+      "nav_msgs/msg/Odometry"
+    ],
+    "/jackal/cmd_vel": [
+      "geometry_msgs/msg/Twist"
+    ],
+    "/jackal/odom": [
+      "nav_msgs/msg/Odometry"
+    ],
+    "/jackal/velodyne/scan": [
+      "sensor_msgs/msg/LaserScan"
+    ],
+    "/joint_states": [
+      "sensor_msgs/msg/JointState"
+    ],
+    "/parameter_events": [
+      "rcl_interfaces/msg/ParameterEvent"
+    ],
+    "/performance_metrics": [
+      "gazebo_msgs/msg/PerformanceMetrics"
+    ],
+    "/robot_description": [
+      "std_msgs/msg/String"
+    ],
+    "/rosout": [
+      "rcl_interfaces/msg/Log"
+    ],
+    "/tf": [
+      "tf2_msgs/msg/TFMessage"
+    ],
+    "/tf_static": [
+      "tf2_msgs/msg/TFMessage"
+    ]
+  },
+  "publishers": {
+    "/clock": [
+      {
+        "node": "/gazebo",
+        "reliability": "ReliabilityPolicy.BEST_EFFORT",
+        "durability": "DurabilityPolicy.VOLATILE",
+        "depth": 0
+      }
+    ],
+    "/ground_truth/odom": [
+      {
+        "node": "/ground_truthground_truth",
+        "reliability": "ReliabilityPolicy.RELIABLE",
+        "durability": "DurabilityPolicy.VOLATILE",
+        "depth": 0
+      }
+    ],
+    "/jackal/cmd_vel": [],
+    "/tf": [
+      {
+        "node": "/jackalfael_jackal_drive",
+        "reliability": "ReliabilityPolicy.RELIABLE",
+        "durability": "DurabilityPolicy.VOLATILE",
+        "depth": 0
+      },
+      {
+        "node": "/robot_state_publisher",
+        "reliability": "ReliabilityPolicy.RELIABLE",
+        "durability": "DurabilityPolicy.VOLATILE",
+        "depth": 0
+      },
+      {
+        "node": "/ground_truth_tf",
+        "reliability": "ReliabilityPolicy.RELIABLE",
+        "durability": "DurabilityPolicy.VOLATILE",
+        "depth": 0
+      }
+    ],
+    "/tf_static": [
+      {
+        "node": "/robot_state_publisher",
+        "reliability": "ReliabilityPolicy.RELIABLE",
+        "durability": "DurabilityPolicy.TRANSIENT_LOCAL",
+        "depth": 0
+      }
+    ]
+  },
+  "subscribers": {
+    "/jackal/cmd_vel": [
+      {
+        "node": "/r1_interface_probe",
+        "reliability": "ReliabilityPolicy.RELIABLE",
+        "durability": "DurabilityPolicy.VOLATILE",
+        "depth": 0
+      },
+      {
+        "node": "/jackalfael_jackal_drive",
+        "reliability": "ReliabilityPolicy.RELIABLE",
+        "durability": "DurabilityPolicy.VOLATILE",
+        "depth": 0
+      }
+    ]
+  },
+  "rates_wall_hz": {
+    "clock": 0,
+    "odom": 30.010853307353305,
+    "cmd": 0,
+    "tf": 308.92972233494424,
+    "tf_static": 0
+  },
+  "counts": {
+    "clock": 0,
+    "odom": 210,
+    "cmd": 0,
+    "tf": 3088,
+    "tf_static": 1
+  },
+  "tf_edges": {
+    "world -> base_link": 294,
+    "base_link -> VLP_16": 1,
+    "base_link -> front_fender_link": 1,
+    "base_link -> rear_fender_link": 1,
+    "base_link -> rear_right_wheel_link": 699,
+    "base_link -> rear_left_wheel_link": 699,
+    "base_link -> front_right_wheel_link": 698,
+    "base_link -> front_left_wheel_link": 698
+  },
+  "odometry_samples": [
+    {
+      "stamp": 29.581,
+      "frame": "world",
+      "child": "base_link",
+      "x": 0.0020449088995556242,
+      "y": -0.0005907673174353628,
+      "yaw": 0.002355161594251702,
+      "twist_x": 8.378838294808256e-05,
+      "twist_y": 5.996828489072578e-07
+    },
+    {
+      "stamp": 29.615,
+      "frame": "world",
+      "child": "base_link",
+      "x": 0.002051951147206294,
+      "y": -0.0006071073108148614,
+      "yaw": 0.002381876238300855,
+      "twist_x": -0.00012557664927235405,
+      "twist_y": -0.0018089178547789002
+    },
+    {
+      "stamp": 29.649,
+      "frame": "world",
+      "child": "base_link",
+      "x": 0.0020495438795098287,
+      "y": -0.0006063979215806558,
+      "yaw": 0.002398202686944602,
+      "twist_x": -0.0002806347134307569,
+      "twist_y": -0.00027852678818519774
+    },
+    {
+      "stamp": 29.683,
+      "frame": "world",
+      "child": "base_link",
+      "x": 0.0020438773709071777,
+      "y": -0.0006075034528992035,
+      "yaw": 0.0024055509677932516,
+      "twist_x": -0.00015692974122598813,
+      "twist_y": 3.933591813192009e-05
+    },
+    {
+      "stamp": 29.717,
+      "frame": "world",
+      "child": "base_link",
+      "x": 0.0020415878127068316,
+      "y": -0.0006158398131287832,
+      "yaw": 0.0024242462376671096,
+      "twist_x": -0.00029702738706156417,
+      "twist_y": -0.003333165520573427
+    },
+    {
+      "stamp": 29.751,
+      "frame": "world",
+      "child": "base_link",
+      "x": 0.00204360001195014,
+      "y": -0.0006116907229964913,
+      "yaw": 0.0024352162475977635,
+      "twist_x": 8.407328159441134e-05,
+      "twist_y": 5.067132035174533e-07
+    },
+    {
+      "stamp": 29.785,
+      "frame": "world",
+      "child": "base_link",
+      "x": 0.0020464562461264026,
+      "y": -0.0006116678591361502,
+      "yaw": 0.0024368252883584275,
+      "twist_x": 8.401016500887557e-05,
+      "twist_y": 6.275124078517718e-07
+    },
+    {
+      "stamp": 29.819,
+      "frame": "world",
+      "child": "base_link",
+      "x": 0.0020493123782604483,
+      "y": -0.0006116464819615375,
+      "yaw": 0.002437365727688602,
+      "twist_x": 8.399654102272495e-05,
+      "twist_y": 6.292631291750101e-07
+    },
+    {
+      "stamp": 29.853,
+      "frame": "world",
+      "child": "base_link",
+      "x": 0.0020521679408692112,
+      "y": -0.0006116250992092309,
+      "yaw": 0.0024375401392793834,
+      "twist_x": 8.397804073475945e-05,
+      "twist_y": 6.283319267014981e-07
+    },
+    {
+      "stamp": 29.887,
+      "frame": "world",
+      "child": "base_link",
+      "x": 0.002055022861191495,
+      "y": -0.0006116037660140418,
+      "yaw": 0.0024375894210167883,
+      "twist_x": 8.395916453249302e-05,
+      "twist_y": 6.265584733319366e-07
+    }
+  ]
+}

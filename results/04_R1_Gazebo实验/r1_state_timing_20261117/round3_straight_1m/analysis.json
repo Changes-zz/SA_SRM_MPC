@@ -1,0 +1,87 @@
+{
+  "success": true,
+  "issues": [],
+  "goal_latched": true,
+  "max_displacement": 0.9027626771956091,
+  "max_speed": 0.07733043666437878,
+  "last_distance": 0.09735611207925049,
+  "last_speed": 9.574294208296483e-05,
+  "odom_count": 1990,
+  "command_count": 1897,
+  "active_wheels": 2774,
+  "zero_targets": 4921,
+  "owners": [
+    "/safe_mpc_controller"
+  ],
+  "tf": [
+    [
+      "base_link",
+      "front_left_wheel_link"
+    ],
+    [
+      "base_link",
+      "front_right_wheel_link"
+    ],
+    [
+      "base_link",
+      "rear_left_wheel_link"
+    ],
+    [
+      "base_link",
+      "rear_right_wheel_link"
+    ],
+    [
+      "world",
+      "base_link"
+    ]
+  ],
+  "forced_cleanup": true,
+  "remaining": [],
+  "plans": {
+    "results": 933,
+    "accepted": 931,
+    "requests": 934,
+    "rejected_expired": 1,
+    "solve": {
+      "n": 933,
+      "mean_ms": 21.488296406198746,
+      "p95_ms": 24.071843599085696,
+      "p99_ms": 26.823570320411797,
+      "over_100ms": 0
+    },
+    "end_to_end": {
+      "n": 933,
+      "mean_ms": 30.616243486589003,
+      "p95_ms": 30.700626600082614,
+      "p99_ms": 40.01978720079933,
+      "over_100ms": 1
+    }
+  },
+  "state_and_zero_commands": {
+    "ticks": 1292,
+    "state_fresh_ticks": 1271,
+    "state_fresh_fraction": 0.9837461300309598,
+    "tick_reasons": {
+      "no valid plan": 9,
+      "plan expiry guard": 150,
+      "active": 1112,
+      "state stale": 21
+    },
+    "zero_tick_reasons": {
+      "no valid plan": 9,
+      "plan expiry guard": 150,
+      "state stale": 21
+    },
+    "state_invalid_reasons": {},
+    "watchdog_stop_reasons": {
+      "plan expiry guard": 604,
+      "state stale": 1
+    }
+  },
+  "prediction_error": {
+    "n": 931,
+    "p95_position_m": 0.004217010633869618,
+    "p95_heading_rad": 0.0024222318062102092,
+    "p95_speed_mps": 0.09442559820275731
+  }
+}

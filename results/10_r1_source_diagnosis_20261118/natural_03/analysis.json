@@ -1,0 +1,99 @@
+{
+  "start": 2763.890147609,
+  "end": 2908.769183866,
+  "duration": 144.87903625699983,
+  "streams": {
+    "gazebo_updates": {
+      "samples": 13919,
+      "max_gap_s": 0.03103922300033446,
+      "max_gap_start": 2905.894807461,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "gazebo_native_stats": {
+      "samples": 724,
+      "max_gap_s": 0.20204229099999793,
+      "max_gap_start": 2853.484151845,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "publish_enter_/clock": {
+      "samples": 14472,
+      "max_gap_s": 0.032235407999905874,
+      "max_gap_start": 2826.593006247,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "publish_return_/clock": {
+      "samples": 14472,
+      "max_gap_s": 0.032300741000199196,
+      "max_gap_start": 2826.59304523,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "publish_enter_/ground_truth/odom": {
+      "samples": 4256,
+      "max_gap_s": 0.056275463000019954,
+      "max_gap_start": 2826.572032366,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "publish_return_/ground_truth/odom": {
+      "samples": 4256,
+      "max_gap_s": 0.056281584999851475,
+      "max_gap_start": 2826.572059116,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "publish_enter_/sa_srm_mpc/lease_events": {
+      "samples": 14472,
+      "max_gap_s": 0.03227783800002726,
+      "max_gap_start": 2826.59403814,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "publish_return_/sa_srm_mpc/lease_events": {
+      "samples": 14472,
+      "max_gap_s": 0.03286672099966381,
+      "max_gap_start": 2826.584080556,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "receive_clock": {
+      "samples": 14472,
+      "max_gap_s": 0.03244317799999408,
+      "max_gap_start": 2826.593145718,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "receive_odom": {
+      "samples": 4256,
+      "max_gap_s": 0.05627781800012599,
+      "max_gap_start": 2826.572316147,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "receive_boundary": {
+      "samples": 14472,
+      "max_gap_s": 0.03311850999989474,
+      "max_gap_start": 2905.892900247,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    }
+  },
+  "wheel_enabled_count": 0,
+  "wrong_dry_run_count": 0,
+  "publish_failures": 0,
+  "boundary_source_receive_max_s": 0.023254323999935878,
+  "publish_call_max_s": {
+    "/clock": 0.020344491999821912,
+    "/sa_srm_mpc/lease_events": 0.022909136999714974,
+    "/ground_truth/odom": 0.0037217929998405452
+  },
+  "unmatched_publish_returns": 0,
+  "native_paused_samples": 0,
+  "world_sim_start_end": [
+    2.726,
+    147.438
+  ]
+}

@@ -1,0 +1,785 @@
+[
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 36,
+    "function": "run_simulation",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 0.0067311210000000005,
+    "cumulative_seconds": 9.081693425000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/solver.py",
+    "line": 49,
+    "function": "solve",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.011971712,
+    "cumulative_seconds": 8.975798471000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/tools/validate_performance_optimization.py",
+    "line": 94,
+    "function": "measured_minimize",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.002040683,
+    "cumulative_seconds": 8.126512545
+  },
+  {
+    "file": "/usr/lib/python3/dist-packages/scipy/optimize/_minimize.py",
+    "line": 45,
+    "function": "minimize",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.0028600160000000004,
+    "cumulative_seconds": 8.124119857
+  },
+  {
+    "file": "/usr/lib/python3/dist-packages/scipy/optimize/_slsqp_py.py",
+    "line": 214,
+    "function": "_minimize_slsqp",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 2.458825184,
+    "cumulative_seconds": 8.081348741000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/evaluation.py",
+    "line": 93,
+    "function": "evaluate",
+    "primitive_calls": 20981,
+    "calls": 20981,
+    "exclusive_seconds": 0.25502787,
+    "cumulative_seconds": 5.4156548220000005
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/solver.py",
+    "line": 82,
+    "function": "<lambda>",
+    "primitive_calls": 6094,
+    "calls": 6094,
+    "exclusive_seconds": 0.006563844,
+    "cumulative_seconds": 5.0620894640000005
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/evaluation.py",
+    "line": 28,
+    "function": "batched_risk",
+    "primitive_calls": 6222,
+    "calls": 6222,
+    "exclusive_seconds": 1.124825804,
+    "cumulative_seconds": 2.528781773
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/evaluation.py",
+    "line": 13,
+    "function": "rollout_sensitivities",
+    "primitive_calls": 6222,
+    "calls": 6222,
+    "exclusive_seconds": 0.646964285,
+    "cumulative_seconds": 1.8174176930000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/mpc/robot_dynamics.py",
+    "line": 18,
+    "function": "rollout",
+    "primitive_calls": 6635,
+    "calls": 6635,
+    "exclusive_seconds": 0.10454835700000001,
+    "cumulative_seconds": 1.045456827
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/mpc/robot_dynamics.py",
+    "line": 5,
+    "function": "step",
+    "primitive_calls": 133046,
+    "calls": 133046,
+    "exclusive_seconds": 0.5878145290000001,
+    "cumulative_seconds": 0.9400516200000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/solver.py",
+    "line": 42,
+    "function": "prepare_context",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.0006614790000000001,
+    "cumulative_seconds": 0.19812257100000003
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/monte_carlo.py",
+    "line": 56,
+    "function": "prepare_risk_context",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.0025054440000000003,
+    "cumulative_seconds": 0.19729602100000002
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/mpc/mpc_objective.py",
+    "line": 12,
+    "function": "control_cost",
+    "primitive_calls": 6222,
+    "calls": 6222,
+    "exclusive_seconds": 0.051288256000000004,
+    "cumulative_seconds": 0.186382143
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/mpc/constraints.py",
+    "line": 30,
+    "function": "project_controls",
+    "primitive_calls": 546,
+    "calls": 546,
+    "exclusive_seconds": 0.016922431,
+    "cumulative_seconds": 0.18585738400000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/mpc/mpc_solver.py",
+    "line": 39,
+    "function": "_initial_guess",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.001782815,
+    "cumulative_seconds": 0.098648067
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/monte_carlo.py",
+    "line": 10,
+    "function": "validate_prediction",
+    "primitive_calls": 412,
+    "calls": 412,
+    "exclusive_seconds": 0.0025927380000000002,
+    "cumulative_seconds": 0.07463515500000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/monte_carlo.py",
+    "line": 68,
+    "function": "<listcomp>",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.00022293400000000002,
+    "cumulative_seconds": 0.074044971
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/monte_carlo.py",
+    "line": 24,
+    "function": "sample_obstacle_states",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.0038374240000000003,
+    "cumulative_seconds": 0.07382203700000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/mpc/mpc_objective.py",
+    "line": 6,
+    "function": "goal_cost",
+    "primitive_calls": 6222,
+    "calls": 6222,
+    "exclusive_seconds": 0.026342814000000003,
+    "cumulative_seconds": 0.065201545
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/monte_carlo.py",
+    "line": 67,
+    "function": "<listcomp>",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.0017547620000000002,
+    "cumulative_seconds": 0.048691585
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/spectral_risk.py",
+    "line": 17,
+    "function": "spectral_weights",
+    "primitive_calls": 4120,
+    "calls": 4120,
+    "exclusive_seconds": 0.02622835,
+    "cumulative_seconds": 0.046936823
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/solver.py",
+    "line": 77,
+    "function": "<lambda>",
+    "primitive_calls": 6300,
+    "calls": 6300,
+    "exclusive_seconds": 0.002634885,
+    "cumulative_seconds": 0.041002562
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/monte_carlo.py",
+    "line": 60,
+    "function": "<listcomp>",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.000181229,
+    "cumulative_seconds": 0.038648307
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/_validation.py",
+    "line": 25,
+    "function": "covariance_stack",
+    "primitive_calls": 618,
+    "calls": 618,
+    "exclusive_seconds": 0.009394224000000001,
+    "cumulative_seconds": 0.035377162000000004
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/evaluation.py",
+    "line": 84,
+    "function": "__init__",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.0005246620000000001,
+    "cumulative_seconds": 0.031544922
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 60,
+    "function": "<listcomp>",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.000220566,
+    "cumulative_seconds": 0.031026275000000002
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/evaluation.py",
+    "line": 74,
+    "function": "required_clearance",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.001171614,
+    "cumulative_seconds": 0.030967447000000002
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/environment/dynamic_obstacle.py",
+    "line": 21,
+    "function": "observe",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.000546314,
+    "cumulative_seconds": 0.030805709
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/obstacle_predictor.py",
+    "line": 33,
+    "function": "predict_horizon",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.022155523,
+    "cumulative_seconds": 0.023069879
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/_validation.py",
+    "line": 5,
+    "function": "finite_array",
+    "primitive_calls": 7210,
+    "calls": 7210,
+    "exclusive_seconds": 0.0064742210000000005,
+    "cumulative_seconds": 0.019134937
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/solver.py",
+    "line": 78,
+    "function": "<lambda>",
+    "primitive_calls": 3984,
+    "calls": 3984,
+    "exclusive_seconds": 0.0013947340000000001,
+    "cumulative_seconds": 0.017898631
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/_validation.py",
+    "line": 12,
+    "function": "scalar",
+    "primitive_calls": 4738,
+    "calls": 4738,
+    "exclusive_seconds": 0.005484616,
+    "cumulative_seconds": 0.017409942
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/solver.py",
+    "line": 83,
+    "function": "<lambda>",
+    "primitive_calls": 3984,
+    "calls": 3984,
+    "exclusive_seconds": 0.0014881220000000001,
+    "cumulative_seconds": 0.016613931000000002
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/solver.py",
+    "line": 124,
+    "function": "_violation",
+    "primitive_calls": 412,
+    "calls": 412,
+    "exclusive_seconds": 0.001060255,
+    "cumulative_seconds": 0.015546409
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/obstacle_predictor.py",
+    "line": 20,
+    "function": "update",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.000572453,
+    "cumulative_seconds": 0.014294838
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/adaptive_theta.py",
+    "line": 6,
+    "function": "compute_prediction_uncertainty",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.000837307,
+    "cumulative_seconds": 0.01355312
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/mpc/constraints.py",
+    "line": 21,
+    "function": "constraint_violation",
+    "primitive_calls": 412,
+    "calls": 412,
+    "exclusive_seconds": 0.001358693,
+    "cumulative_seconds": 0.012685542000000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 18,
+    "function": "segment_surface_gaps",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.0030046160000000003,
+    "cumulative_seconds": 0.010509577
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/kalman_filter.py",
+    "line": 77,
+    "function": "update",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.004109303,
+    "cumulative_seconds": 0.010145754
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/kalman_filter.py",
+    "line": 12,
+    "function": "covariance",
+    "primitive_calls": 212,
+    "calls": 212,
+    "exclusive_seconds": 0.002246838,
+    "cumulative_seconds": 0.008472427000000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/mpc/constraints.py",
+    "line": 27,
+    "function": "<listcomp>",
+    "primitive_calls": 412,
+    "calls": 412,
+    "exclusive_seconds": 0.003320968,
+    "cumulative_seconds": 0.008066133
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/mpc/constraints.py",
+    "line": 13,
+    "function": "velocity_constraint",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.0013145930000000002,
+    "cumulative_seconds": 0.006389365
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/adaptive_theta.py",
+    "line": 12,
+    "function": "adaptive_theta",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.001555029,
+    "cumulative_seconds": 0.005945701
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/mpc/constraints.py",
+    "line": 6,
+    "function": "input_bounds",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.000570586,
+    "cumulative_seconds": 0.004624219000000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 109,
+    "function": "<dictcomp>",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 1.0461e-05,
+    "cumulative_seconds": 0.00374981
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/monte_carlo.py",
+    "line": 69,
+    "function": "<listcomp>",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.000307521,
+    "cumulative_seconds": 0.00294605
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/kalman_filter.py",
+    "line": 71,
+    "function": "predict",
+    "primitive_calls": 204,
+    "calls": 204,
+    "exclusive_seconds": 0.002393412,
+    "cumulative_seconds": 0.002741063
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/_validation.py",
+    "line": 19,
+    "function": "count",
+    "primitive_calls": 4532,
+    "calls": 4532,
+    "exclusive_seconds": 0.001957183,
+    "cumulative_seconds": 0.0026432
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/monte_carlo.py",
+    "line": 41,
+    "function": "_immutable",
+    "primitive_calls": 1236,
+    "calls": 1236,
+    "exclusive_seconds": 0.001028112,
+    "cumulative_seconds": 0.002638529
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/mpc/constraints.py",
+    "line": 25,
+    "function": "<genexpr>",
+    "primitive_calls": 1648,
+    "calls": 1648,
+    "exclusive_seconds": 0.0010569660000000001,
+    "cumulative_seconds": 0.002632479
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/environment/robot.py",
+    "line": 11,
+    "function": "apply",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.00027567900000000003,
+    "cumulative_seconds": 0.00248298
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 56,
+    "function": "<lambda>",
+    "primitive_calls": 212,
+    "calls": 212,
+    "exclusive_seconds": 0.000261967,
+    "cumulative_seconds": 0.002119867
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/environment/simulation.py",
+    "line": 16,
+    "function": "goal_reached",
+    "primitive_calls": 212,
+    "calls": 212,
+    "exclusive_seconds": 0.00047510900000000003,
+    "cumulative_seconds": 0.0018579000000000002
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/kalman_filter.py",
+    "line": 5,
+    "function": "vector",
+    "primitive_calls": 416,
+    "calls": 416,
+    "exclusive_seconds": 0.000586349,
+    "cumulative_seconds": 0.0014883160000000002
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/solver.py",
+    "line": 52,
+    "function": "<genexpr>",
+    "primitive_calls": 824,
+    "calls": 824,
+    "exclusive_seconds": 0.00046931100000000003,
+    "cumulative_seconds": 0.0013419530000000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/environment/dynamic_obstacle.py",
+    "line": 16,
+    "function": "advance",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.0007932350000000001,
+    "cumulative_seconds": 0.00092723
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/solver.py",
+    "line": 50,
+    "function": "<genexpr>",
+    "primitive_calls": 824,
+    "calls": 824,
+    "exclusive_seconds": 0.000263506,
+    "cumulative_seconds": 0.00048242600000000005
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/kalman_filter.py",
+    "line": 63,
+    "function": "mean",
+    "primitive_calls": 616,
+    "calls": 616,
+    "exclusive_seconds": 0.000233631,
+    "cumulative_seconds": 0.00044599900000000004
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/kalman_filter.py",
+    "line": 67,
+    "function": "cov",
+    "primitive_calls": 616,
+    "calls": 616,
+    "exclusive_seconds": 0.000158266,
+    "cumulative_seconds": 0.00040233500000000003
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 45,
+    "function": "<listcomp>",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 7.342e-06,
+    "cumulative_seconds": 0.00028583600000000003
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/obstacle_predictor.py",
+    "line": 15,
+    "function": "_check_horizon",
+    "primitive_calls": 208,
+    "calls": 208,
+    "exclusive_seconds": 0.00020518900000000002,
+    "cumulative_seconds": 0.000249791
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/environment/dynamic_obstacle.py",
+    "line": 12,
+    "function": "state",
+    "primitive_calls": 414,
+    "calls": 414,
+    "exclusive_seconds": 0.000124145,
+    "cumulative_seconds": 0.000230842
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/obstacle_predictor.py",
+    "line": 7,
+    "function": "__init__",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 5.1480000000000005e-06,
+    "cumulative_seconds": 0.00021313000000000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 74,
+    "function": "<listcomp>",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.000117189,
+    "cumulative_seconds": 0.00021204200000000001
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/kalman_filter.py",
+    "line": 51,
+    "function": "__init__",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 7.384000000000001e-06,
+    "cumulative_seconds": 0.00020464500000000002
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/monte_carlo.py",
+    "line": 61,
+    "function": "<genexpr>",
+    "primitive_calls": 412,
+    "calls": 412,
+    "exclusive_seconds": 0.000171952,
+    "cumulative_seconds": 0.000171952
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/solver.py",
+    "line": 47,
+    "function": "<dictcomp>",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 0.000165071,
+    "cumulative_seconds": 0.000165071
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/monte_carlo.py",
+    "line": 63,
+    "function": "<listcomp>",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 5.7090000000000004e-05,
+    "cumulative_seconds": 5.7090000000000004e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/kalman_filter.py",
+    "line": 37,
+    "function": "acceleration_process_covariance",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 1.8065e-05,
+    "cumulative_seconds": 5.2690000000000005e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/risk/monte_carlo.py",
+    "line": 64,
+    "function": "<listcomp>",
+    "primitive_calls": 206,
+    "calls": 206,
+    "exclusive_seconds": 5.1034000000000006e-05,
+    "cumulative_seconds": 5.1034000000000006e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 121,
+    "function": "<listcomp>",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 4.7589e-05,
+    "cumulative_seconds": 4.7589e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 132,
+    "function": "<genexpr>",
+    "primitive_calls": 208,
+    "calls": 208,
+    "exclusive_seconds": 3.2221e-05,
+    "cumulative_seconds": 3.2221e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 41,
+    "function": "<listcomp>",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 2.9360000000000003e-06,
+    "cumulative_seconds": 2.9796e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 134,
+    "function": "<genexpr>",
+    "primitive_calls": 208,
+    "calls": 208,
+    "exclusive_seconds": 2.7535000000000003e-05,
+    "cumulative_seconds": 2.7535000000000003e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/environment/dynamic_obstacle.py",
+    "line": 7,
+    "function": "__init__",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 3.6570000000000003e-06,
+    "cumulative_seconds": 2.686e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 140,
+    "function": "<genexpr>",
+    "primitive_calls": 208,
+    "calls": 208,
+    "exclusive_seconds": 2.5839e-05,
+    "cumulative_seconds": 2.5839e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 135,
+    "function": "<genexpr>",
+    "primitive_calls": 208,
+    "calls": 208,
+    "exclusive_seconds": 2.1604000000000002e-05,
+    "cumulative_seconds": 2.1604000000000002e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 136,
+    "function": "<genexpr>",
+    "primitive_calls": 208,
+    "calls": 208,
+    "exclusive_seconds": 1.7808e-05,
+    "cumulative_seconds": 1.7808e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/kalman_filter.py",
+    "line": 26,
+    "function": "transition_matrix",
+    "primitive_calls": 6,
+    "calls": 6,
+    "exclusive_seconds": 8.987e-06,
+    "cumulative_seconds": 1.6421e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 141,
+    "function": "<genexpr>",
+    "primitive_calls": 208,
+    "calls": 208,
+    "exclusive_seconds": 1.3183e-05,
+    "cumulative_seconds": 1.3183e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 133,
+    "function": "<genexpr>",
+    "primitive_calls": 208,
+    "calls": 208,
+    "exclusive_seconds": 1.2372000000000001e-05,
+    "cumulative_seconds": 1.2372000000000001e-05
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/results/performance_optimization_20261113/baseline_source/integration/solver.py",
+    "line": 36,
+    "function": "__init__",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 3.518e-06,
+    "cumulative_seconds": 4.970000000000001e-06
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 51,
+    "function": "<listcomp>",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 2.204e-06,
+    "cumulative_seconds": 4.198e-06
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/integration/simulation.py",
+    "line": 53,
+    "function": "<dictcomp>",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 2.855e-06,
+    "cumulative_seconds": 2.855e-06
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/prediction/kalman_filter.py",
+    "line": 33,
+    "function": "measurement_matrix",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 1.131e-06,
+    "cumulative_seconds": 2.273e-06
+  },
+  {
+    "file": "/home/changes/科研/SA_SRM_MPC/mpc/mpc_solver.py",
+    "line": 34,
+    "function": "__init__",
+    "primitive_calls": 2,
+    "calls": 2,
+    "exclusive_seconds": 1.452e-06,
+    "cumulative_seconds": 1.452e-06
+  }
+]

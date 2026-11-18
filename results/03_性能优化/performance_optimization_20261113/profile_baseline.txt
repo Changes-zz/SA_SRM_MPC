@@ -1,0 +1,73 @@
+         6523527 function calls (6384978 primitive calls) in 9.082 seconds
+
+   Ordered by: cumulative time
+   List reduced from 465 to 65 due to restriction <65>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        2    0.007    0.003    9.082    4.541 simulation.py:36(run_simulation)
+      206    0.012    0.000    8.976    0.044 solver.py:49(solve)
+      206    0.002    0.000    8.127    0.039 validate_performance_optimization.py:94(measured_minimize)
+      206    0.003    0.000    8.124    0.039 _minimize.py:45(minimize)
+      206    2.459    0.012    8.081    0.039 _slsqp_py.py:214(_minimize_slsqp)
+    20981    0.255    0.000    5.416    0.000 evaluation.py:93(evaluate)
+    10078    0.007    0.000    5.250    0.001 _optimize.py:275(eval)
+     6094    0.008    0.000    5.139    0.001 _differentiable_functions.py:264(fun)
+     6300    0.004    0.000    5.092    0.001 _differentiable_functions.py:249(_update_fun)
+     6094    0.003    0.000    5.088    0.001 _differentiable_functions.py:154(update_fun)
+     6094    0.010    0.000    5.085    0.001 _differentiable_functions.py:132(fun_wrapped)
+     6094    0.007    0.000    5.062    0.001 solver.py:82(<lambda>)
+     6222    1.125    0.000    2.529    0.000 evaluation.py:28(batched_risk)
+478840/341017    0.343    0.000    2.337    0.000 {built-in method numpy.core._multiarray_umath.implement_array_function}
+     6222    0.647    0.000    1.817    0.000 evaluation.py:13(rollout_sensitivities)
+     6635    0.105    0.000    1.045    0.000 robot_dynamics.py:18(rollout)
+   428756    0.948    0.000    0.948    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+   133046    0.588    0.000    0.940    0.000 robot_dynamics.py:5(step)
+    69272    0.033    0.000    0.738    0.000 <__array_function__ internals>:177(sum)
+    69272    0.047    0.000    0.675    0.000 fromnumeric.py:2188(sum)
+    80407    0.068    0.000    0.648    0.000 fromnumeric.py:69(_wrapreduction)
+   302105    0.057    0.000    0.338    0.000 {method 'all' of 'numpy.ndarray' objects}
+    23920    0.011    0.000    0.333    0.000 fromnumeric.py:51(_wrapfunc)
+   307465    0.056    0.000    0.287    0.000 _methods.py:61(_all)
+    13620    0.008    0.000    0.222    0.000 <__array_function__ internals>:177(norm)
+   130874    0.160    0.000    0.207    0.000 twodim_base.py:162(eye)
+    13620    0.058    0.000    0.205    0.000 linalg.py:2342(norm)
+      206    0.001    0.000    0.198    0.001 solver.py:42(prepare_context)
+      206    0.003    0.000    0.197    0.001 monte_carlo.py:56(prepare_risk_context)
+     6222    0.004    0.000    0.197    0.000 <__array_function__ internals>:177(argsort)
+     6222    0.004    0.000    0.190    0.000 fromnumeric.py:1038(argsort)
+     6222    0.051    0.000    0.186    0.000 mpc_objective.py:12(control_cost)
+      546    0.017    0.000    0.186    0.000 constraints.py:30(project_controls)
+     6222    0.181    0.000    0.181    0.000 {method 'argsort' of 'numpy.ndarray' objects}
+    17074    0.007    0.000    0.173    0.000 <__array_function__ internals>:177(clip)
+     7047    0.037    0.000    0.158    0.000 index_tricks.py:329(__getitem__)
+    20613    0.010    0.000    0.158    0.000 <__array_function__ internals>:177(vstack)
+     6094    0.009    0.000    0.154    0.000 _slsqp_py.py:464(_eval_constraint)
+    17074    0.007    0.000    0.153    0.000 fromnumeric.py:2111(clip)
+     3984    0.009    0.000    0.147    0.000 _slsqp_py.py:483(_eval_con_normals)
+    68335    0.036    0.000    0.145    0.000 <__array_function__ internals>:177(concatenate)
+    16660    0.010    0.000    0.134    0.000 {method 'clip' of 'numpy.generic' objects}
+    17074    0.019    0.000    0.129    0.000 _methods.py:127(_clip)
+     6094    0.010    0.000    0.127    0.000 _slsqp_py.py:473(<listcomp>)
+    20613    0.020    0.000    0.127    0.000 shape_base.py:223(vstack)
+     6222    0.004    0.000    0.120    0.000 <__array_function__ internals>:177(put_along_axis)
+    30853    0.012    0.000    0.120    0.000 <__array_function__ internals>:177(array_equal)
+    19071    0.009    0.000    0.117    0.000 <__array_function__ internals>:177(column_stack)
+     6222    0.049    0.000    0.113    0.000 shape_base.py:177(put_along_axis)
+    12444    0.051    0.000    0.103    0.000 shape_base.py:29(_make_along_axis_idx)
+    12650    0.006    0.000    0.099    0.000 <__array_function__ internals>:177(einsum)
+      206    0.002    0.000    0.099    0.000 mpc_solver.py:39(_initial_guess)
+    30853    0.041    0.000    0.094    0.000 numeric.py:2407(array_equal)
+     6222    0.003    0.000    0.090    0.000 <__array_function__ internals>:177(take_along_axis)
+    19071    0.035    0.000    0.088    0.000 shape_base.py:612(column_stack)
+     7047    0.009    0.000    0.088    0.000 numerictypes.py:597(find_common_type)
+    34148    0.042    0.000    0.086    0.000 _methods.py:93(_clip_dep_is_scalar_nan)
+     6222    0.042    0.000    0.083    0.000 shape_base.py:56(take_along_axis)
+   217729    0.079    0.000    0.079    0.000 {built-in method numpy.array}
+      412    0.003    0.000    0.075    0.000 monte_carlo.py:10(validate_prediction)
+      206    0.000    0.000    0.074    0.000 monte_carlo.py:68(<listcomp>)
+    14094    0.048    0.000    0.074    0.000 numerictypes.py:573(_can_coerce_all)
+      206    0.004    0.000    0.074    0.000 monte_carlo.py:24(sample_obstacle_states)
+    12650    0.006    0.000    0.073    0.000 <__array_function__ internals>:177(zeros_like)
+     3984    0.004    0.000    0.071    0.000 _slsqp_py.py:492(<listcomp>)
+
+

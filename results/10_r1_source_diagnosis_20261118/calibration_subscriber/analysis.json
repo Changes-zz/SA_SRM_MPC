@@ -1,0 +1,93 @@
+{
+  "start": 2714.856363587,
+  "end": 2733.689573379,
+  "duration": 18.83320979200016,
+  "streams": {
+    "gazebo_updates": {
+      "samples": 1816,
+      "max_gap_s": 0.02637365900000077,
+      "max_gap_start": 2727.132849127,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "gazebo_native_stats": {
+      "samples": 95,
+      "max_gap_s": 0.20132133399965824,
+      "max_gap_start": 2724.476910056,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "publish_enter_/clock": {
+      "samples": 1881,
+      "max_gap_s": 0.030383850999896822,
+      "max_gap_start": 2727.135849627,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "publish_return_/clock": {
+      "samples": 1881,
+      "max_gap_s": 0.03040101299984599,
+      "max_gap_start": 2727.13587778,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "publish_enter_/ground_truth/odom": {
+      "samples": 553,
+      "max_gap_s": 0.05436918700024762,
+      "max_gap_start": 2727.125897857,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "publish_return_/ground_truth/odom": {
+      "samples": 553,
+      "max_gap_s": 0.054371020999951725,
+      "max_gap_start": 2727.125909358,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "publish_enter_/sa_srm_mpc/lease_events": {
+      "samples": 1880,
+      "max_gap_s": 0.030408587000238185,
+      "max_gap_start": 2727.137871905,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "publish_return_/sa_srm_mpc/lease_events": {
+      "samples": 1880,
+      "max_gap_s": 0.03125507300001118,
+      "max_gap_start": 2727.127884718,
+      "gaps_over_025": 0,
+      "gaps_over_035": 0
+    },
+    "receive_clock": {
+      "samples": 1881,
+      "max_gap_s": 0.803180233999683,
+      "max_gap_start": 2723.754177995,
+      "gaps_over_025": 1,
+      "gaps_over_035": 1
+    },
+    "receive_odom": {
+      "samples": 539,
+      "max_gap_s": 0.8331747749998613,
+      "max_gap_start": 2723.724369262,
+      "gaps_over_025": 1,
+      "gaps_over_035": 1
+    },
+    "receive_boundary": {
+      "samples": 1880,
+      "max_gap_s": 0.8108961259999887,
+      "max_gap_start": 2723.746145059,
+      "gaps_over_025": 1,
+      "gaps_over_035": 1
+    }
+  },
+  "wheel_enabled_count": 0,
+  "wrong_dry_run_count": 0,
+  "publish_failures": 0,
+  "boundary_source_receive_max_s": 0.8009919850001097,
+  "native_paused_samples": 0,
+  "world_sim_start_end": [
+    2.917,
+    21.711
+  ]
+}

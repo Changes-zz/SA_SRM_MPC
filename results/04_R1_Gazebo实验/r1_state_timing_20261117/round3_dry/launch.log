@@ -1,0 +1,80 @@
+[INFO] [launch]: All log files can be found below /tmp/sa_state_232_ros/2026-11-17-13-02-14-623777-changes-Jiaolong-Series-MRID6-21849
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [21850]
+[INFO] [robot_state_publisher-2]: process started with pid [21852]
+[INFO] [spawn_entity.py-3]: process started with pid [21854]
+[INFO] [odom_tf-4]: process started with pid [21856]
+[robot_state_publisher-2] [WARN] [1794891734.856497197] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1794891734.856555407] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1794891734.856584422] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794891734.856588480] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1794891734.856591846] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1794891734.856595123] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1794891734.856598098] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1794891734.856601044] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1794891734.856603949] [robot_state_publisher]: got segment rear_right_wheel_link
+[spawn_entity.py-3] [INFO] [1794891735.065441234] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1794891735.065666460] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1794891735.066788906] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1794891735.077430429] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1794891735.077692475] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-3] [INFO] [1794891735.580563474] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1794891735.617221387] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1794891735.617564036] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1794891735.713359737] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1794891735.829783092] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1794891735.829813479] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1794891735.829818980] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1794891735.829823468] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1794891735.830527912] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=true
+[gzserver-1] [INFO] [1794891735.830659451] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[gzserver-1] [INFO] [1794891735.831737483] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1794891735.831748805] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 21854]
+[INFO] [safe_mpc_controller-5]: process started with pid [21996]
+[safe_mpc_controller-5] [INFO] [1794891739.067530146] [safe_mpc_controller]: Stage 1 root: /home/changes/科研/SA_SRM_MPC; config SHA-256: 308130f02d5f80d6ee0b719cac003882ce4a9d074917e0ef3ff2e42b0dad1355
+[safe_mpc_controller-5] [INFO] [1794891739.122012431] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-5] [INFO] [1794891739.172021866] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891739.371988509] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891739.471955990] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891739.522103225] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891739.621890065] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891739.671937912] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891739.721974548] [safe_mpc_controller]: controller: plan expiry guard
+[safe_mpc_controller-5] [INFO] [1794891739.771952022] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891739.822079259] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891739.872047125] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891739.922179532] [safe_mpc_controller]: controller: plan expiry guard
+[safe_mpc_controller-5] [INFO] [1794891739.972138501] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891740.021875199] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891740.072081966] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891740.172100151] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891740.221860532] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891740.271911765] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891740.371984664] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891740.421890701] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891740.522131618] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891740.622182565] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891740.721933334] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891740.771994395] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891740.822069262] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891740.971903164] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891741.021890435] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891741.122082156] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891741.171978454] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891741.321950945] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891741.372062921] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891741.421975961] [safe_mpc_controller]: controller: plan expiry guard
+[safe_mpc_controller-5] [INFO] [1794891741.471937903] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891741.571897164] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891741.671992203] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891741.771943910] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891741.872078734] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891741.971940650] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891742.022121517] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891742.072229214] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891742.121968233] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891742.172164448] [safe_mpc_controller]: controller: plan expiry guard
+[safe_mpc_controller-5] [INFO] [1794891742.221916280] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794891742.322030373] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794891742.422220128] [safe_mpc_controller]: controller: active

@@ -1,0 +1,121 @@
+finished fixed_0.02 seeds 10
+finished fixed_0.05 seeds 10
+finished fixed_0.1 seeds 10
+finished fixed_0.2 seeds 10
+finished fixed_0.4 seeds 10
+finished adaptive_0.2_3.5 seeds 10
+finished adaptive_0.2_5 seeds 10
+finished adaptive_0.4_3.5 seeds 10
+finished adaptive_0.4_5 seeds 10
+finished fixed_0.02 seeds 20
+finished fixed_0.05 seeds 20
+finished fixed_0.1 seeds 20
+finished fixed_0.2 seeds 20
+finished fixed_0.4 seeds 20
+finished adaptive_0.2_3.5 seeds 20
+finished adaptive_0.2_5 seeds 20
+finished adaptive_0.4_3.5 seeds 20
+finished adaptive_0.4_5 seeds 20
+{
+  "reference_fixed": "fixed_0.05",
+  "selected": "adaptive_0.4_3.5",
+  "retained": null,
+  "test_gates": {
+    "adaptive_0.2_3.5": {
+      "pass": false,
+      "cv_pass": true,
+      "maneuvers": {
+        "step": {
+          "mean_improvement": 0.1658139463014583,
+          "wins": 20,
+          "seeds": 20,
+          "p95_ratio": 0.9707834233257149
+        },
+        "accel": {
+          "mean_improvement": 0.07303684832971757,
+          "wins": 19,
+          "seeds": 20,
+          "p95_ratio": 0.9415427539974378
+        },
+        "decel": {
+          "mean_improvement": 0.1435745814845003,
+          "wins": 20,
+          "seeds": 20,
+          "p95_ratio": 0.8571033175951559
+        }
+      }
+    },
+    "adaptive_0.2_5": {
+      "pass": false,
+      "cv_pass": true,
+      "maneuvers": {
+        "step": {
+          "mean_improvement": 0.09256165066098776,
+          "wins": 20,
+          "seeds": 20,
+          "p95_ratio": 0.9995760808086759
+        },
+        "accel": {
+          "mean_improvement": 0.007265055551754496,
+          "wins": 7,
+          "seeds": 20,
+          "p95_ratio": 0.9952475030181375
+        },
+        "decel": {
+          "mean_improvement": 0.03409077818847717,
+          "wins": 18,
+          "seeds": 20,
+          "p95_ratio": 0.9513593244638319
+        }
+      }
+    },
+    "adaptive_0.4_3.5": {
+      "pass": false,
+      "cv_pass": false,
+      "maneuvers": {
+        "step": {
+          "mean_improvement": 0.2125038623025729,
+          "wins": 20,
+          "seeds": 20,
+          "p95_ratio": 0.9552470207805707
+        },
+        "accel": {
+          "mean_improvement": 0.13051916931079555,
+          "wins": 19,
+          "seeds": 20,
+          "p95_ratio": 0.9260563133193628
+        },
+        "decel": {
+          "mean_improvement": 0.22398685136161312,
+          "wins": 20,
+          "seeds": 20,
+          "p95_ratio": 0.818799612018469
+        }
+      }
+    },
+    "adaptive_0.4_5": {
+      "pass": false,
+      "cv_pass": true,
+      "maneuvers": {
+        "step": {
+          "mean_improvement": 0.1177823121681485,
+          "wins": 20,
+          "seeds": 20,
+          "p95_ratio": 0.9993060087778981
+        },
+        "accel": {
+          "mean_improvement": 0.017729675699675762,
+          "wins": 7,
+          "seeds": 20,
+          "p95_ratio": 0.9912415702111828
+        },
+        "decel": {
+          "mean_improvement": 0.07118670366810909,
+          "wins": 20,
+          "seeds": 20,
+          "p95_ratio": 0.9439369698574109
+        }
+      }
+    }
+  }
+}

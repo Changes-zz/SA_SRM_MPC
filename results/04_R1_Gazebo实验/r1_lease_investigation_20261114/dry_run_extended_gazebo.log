@@ -1,0 +1,33 @@
+[INFO] [launch]: All log files can be found below /tmp/sa_lease_ros_logs/2026-11-14-01-09-12-225296-changes-Jiaolong-Series-MRID6-48657
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [48659]
+[INFO] [robot_state_publisher-2]: process started with pid [48661]
+[INFO] [spawn_entity.py-3]: process started with pid [48663]
+[robot_state_publisher-2] [WARN] [1794589752.463167498] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1794589752.463261053] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1794589752.463304525] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794589752.463308593] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1794589752.463311919] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1794589752.463315586] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1794589752.463319022] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1794589752.463322609] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1794589752.463325384] [robot_state_publisher]: got segment rear_right_wheel_link
+[spawn_entity.py-3] [INFO] [1794589752.694329518] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1794589752.694608100] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1794589752.695711848] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1794589752.706220450] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1794589752.706473745] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-3] [INFO] [1794589753.209230150] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1794589753.251678635] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1794589753.252048869] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1794589753.354686363] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1794589753.473277693] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1794589753.473308019] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1794589753.473315744] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1794589753.473321515] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1794589753.474270954] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=true
+[gzserver-1] [INFO] [1794589753.474463926] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[gzserver-1] [INFO] [1794589753.475972873] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1794589753.475987431] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 48663]
+[gzserver-1] [WARN] [1794589757.694199825] [ground_truth.ground_truth]: Negative update time difference detected.

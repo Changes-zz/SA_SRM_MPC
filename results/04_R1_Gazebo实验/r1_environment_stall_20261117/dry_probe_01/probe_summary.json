@@ -1,0 +1,91 @@
+{
+  "probe_count": 2364,
+  "probe_interval_p95": 0.05506610739948883,
+  "probe_interval_p99": 0.05510867155997403,
+  "probe_interval_max": 0.05585031699956744,
+  "probe_gaps_at_least_200ms": [],
+  "boottime_minus_monotonic_variation": 1.0280000424245372e-05,
+  "sampled_roles": [
+    "child",
+    "controller",
+    "gazebo",
+    "guard"
+  ],
+  "last_clock": {
+    "received": 5606.504097527,
+    "sim": 118.34
+  },
+  "last_boundary": {
+    "received": 5606.504235505,
+    "source": 5606.504040099,
+    "sim": 118.34,
+    "seq": 17916,
+    "event": "wheel_apply",
+    "reason": "dry_run"
+  },
+  "observed_boundary_source_delay_max": 0.002062849000139977,
+  "guard": {
+    "success": true,
+    "issues": [],
+    "goal_latched": false,
+    "max_displacement": 0.00852886146919688,
+    "max_speed": 0.0038701866864722626,
+    "last_distance": 0.19177586924646398,
+    "last_speed": 8.382304615504295e-05,
+    "odom_count": 3475,
+    "command_count": 5729,
+    "active_wheels": 0,
+    "zero_targets": 12192,
+    "owners": [
+      "/safe_mpc_controller"
+    ],
+    "tf": [
+      [
+        "base_link",
+        "front_left_wheel_link"
+      ],
+      [
+        "base_link",
+        "front_right_wheel_link"
+      ],
+      [
+        "base_link",
+        "rear_left_wheel_link"
+      ],
+      [
+        "base_link",
+        "rear_right_wheel_link"
+      ],
+      [
+        "world",
+        "base_link"
+      ]
+    ],
+    "forced_cleanup": true,
+    "remaining": []
+  },
+  "health_last": {
+    "steady": 5605.563773599,
+    "ros": 117.4,
+    "clock_age": 1.3485000636137556e-05,
+    "odom_age": 0.03184468100062077,
+    "boundary_age": 0.00143327100067836,
+    "event_seq": 17775,
+    "event_steady": 5605.561633335,
+    "loop_max_s": 0.010799104000398074,
+    "spin_max_s": 0.010616892000143707,
+    "trace_max_s": 0.0,
+    "loop_worst_cpu_s": 0.0007157929999999924,
+    "reader_wall_max_s": 0.0070938310000201454,
+    "reader_cpu_max_s": 0.00045623500000013806,
+    "reader_worst_wall_cpu_s": 0.0002408099999999802,
+    "reader_worst_at": 5577.477581843,
+    "reader_records": 30476,
+    "issue": null
+  },
+  "guard_max_loop": 0.010799104000398074,
+  "guard_max_spin": 0.010616892000143707,
+  "guard_max_reader_wall": 0.0070938310000201454,
+  "guard_event_sequence_gaps": 0,
+  "number_boundary_events": 17916
+}

@@ -1,0 +1,63 @@
+{
+  "note": "same original code/inputs; second run profiled; numeric check only, timing not compared",
+  "scenes": {
+    "crossing": {
+      "maximum_array_errors": {
+        "measurements": 0.0,
+        "estimates": 0.0,
+        "estimate_covariances": 0.0,
+        "robot_plans": 0.0,
+        "planned_controls": 0.0,
+        "slack": 0.0,
+        "obstacle_means": 0.0,
+        "obstacle_covariances": 0.0,
+        "samples": 0.0,
+        "sigma": 0.0,
+        "theta": 0.0,
+        "weights": 0.0,
+        "risks": 0.0,
+        "segment_gaps": 0.0,
+        "states": 0.0,
+        "obstacle_truth": 0.0,
+        "controls": 0.0,
+        "goal": 0.0,
+        "dt": 0.0
+      },
+      "maximum_robot_position_difference_m": 0.0,
+      "maximum_prediction_position_difference_m": 0.0,
+      "maximum_acceleration_difference": 0.0,
+      "maximum_yaw_rate_difference": 0.0,
+      "first_differing_control_cycle_zero_based": null,
+      "within_tolerance": true
+    },
+    "moving_ahead": {
+      "maximum_array_errors": {
+        "measurements": 0.0,
+        "estimates": 0.0,
+        "estimate_covariances": 0.0,
+        "robot_plans": 0.09975786530377162,
+        "planned_controls": 0.48051272150624214,
+        "slack": 0.0003603332635200296,
+        "obstacle_means": 0.0,
+        "obstacle_covariances": 0.0,
+        "samples": 0.0,
+        "sigma": 0.0,
+        "theta": 0.0,
+        "weights": 0.0,
+        "risks": 0.012007409439653172,
+        "segment_gaps": 0.003412271501776365,
+        "states": 0.018334512419237545,
+        "obstacle_truth": 0.0,
+        "controls": 0.141156012055614,
+        "goal": 0.0,
+        "dt": 0.0
+      },
+      "maximum_robot_position_difference_m": 0.0052181089346105035,
+      "maximum_prediction_position_difference_m": 0.014421443731690737,
+      "maximum_acceleration_difference": 0.001488315592456324,
+      "maximum_yaw_rate_difference": 0.141156012055614,
+      "first_differing_control_cycle_zero_based": 31,
+      "within_tolerance": false
+    }
+  }
+}

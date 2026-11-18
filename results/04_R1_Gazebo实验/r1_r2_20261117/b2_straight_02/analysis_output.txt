@@ -1,0 +1,65 @@
+{
+  "success": false,
+  "issues": [],
+  "goal_latched": false,
+  "max_displacement": 0.09700680673989233,
+  "max_speed": 0.020941211027500406,
+  "last_distance": 0.10699016512670996,
+  "last_speed": 0.00023486779682495477,
+  "odom_count": 2600,
+  "command_count": 1883,
+  "active_wheels": 1161,
+  "zero_targets": 8034,
+  "owners": [
+    "/safe_mpc_controller"
+  ],
+  "tf": [
+    [
+      "base_link",
+      "front_left_wheel_link"
+    ],
+    [
+      "base_link",
+      "front_right_wheel_link"
+    ],
+    [
+      "base_link",
+      "rear_left_wheel_link"
+    ],
+    [
+      "base_link",
+      "rear_right_wheel_link"
+    ],
+    [
+      "world",
+      "base_link"
+    ]
+  ],
+  "forced_cleanup": true,
+  "remaining": [],
+  "plans": {
+    "results": 388,
+    "accepted": 386,
+    "rejected_expired": 2,
+    "solve": {
+      "n": 388,
+      "mean_ms": 22.949304139181727,
+      "p95_ms": 25.348733400005585,
+      "p99_ms": 26.186176229987268,
+      "over_100ms": 0
+    },
+    "end_to_end": {
+      "n": 388,
+      "mean_ms": 33.184265345350354,
+      "p95_ms": 40.02733159992431,
+      "p99_ms": 41.390257169973616,
+      "over_100ms": 2
+    }
+  },
+  "prediction_error": {
+    "n": 386,
+    "p95_position_m": 0.0007929723674950846,
+    "p95_heading_rad": 0.0020365284540052038,
+    "p95_speed_mps": 0.028159495369213926
+  }
+}

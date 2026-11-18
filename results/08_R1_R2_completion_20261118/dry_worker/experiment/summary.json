@@ -1,0 +1,45 @@
+{
+  "success": false,
+  "issues": [],
+  "goal_latched": false,
+  "max_displacement": 0.002011104354774844,
+  "max_speed": 0.0038701866864722626,
+  "last_distance": 0.9980622785502231,
+  "last_speed": 8.385482565644312e-05,
+  "odom_count": 827,
+  "command_count": 1238,
+  "active_wheels": 0,
+  "zero_targets": 2822,
+  "owners": [
+    "/safe_mpc_controller"
+  ],
+  "fault": "worker_timeout",
+  "fault_time": null,
+  "fault_pid": null,
+  "fault_stop_time": null,
+  "fault_recovery_time": null,
+  "tf": [
+    [
+      "base_link",
+      "front_left_wheel_link"
+    ],
+    [
+      "base_link",
+      "front_right_wheel_link"
+    ],
+    [
+      "base_link",
+      "rear_left_wheel_link"
+    ],
+    [
+      "base_link",
+      "rear_right_wheel_link"
+    ],
+    [
+      "world",
+      "base_link"
+    ]
+  ],
+  "forced_cleanup": true,
+  "remaining": []
+}

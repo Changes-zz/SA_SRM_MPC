@@ -1,0 +1,36 @@
+{"success": false, "issues": [], "goal_latched": false, "max_displacement": 0.002011104354774844, "max_speed": 0.0038701866864722626, "last_distance": 0.9980622785502231, "last_speed": 8.385482565644312e-05, "odom_count": 827, "command_count": 1238, "active_wheels": 0, "zero_targets": 2822, "owners": ["/safe_mpc_controller"], "fault": "worker_timeout", "fault_time": null, "fault_pid": null, "fault_stop_time": null, "fault_recovery_time": null, "tf": [["base_link", "front_left_wheel_link"], ["base_link", "front_right_wheel_link"], ["base_link", "rear_left_wheel_link"], ["base_link", "rear_right_wheel_link"], ["world", "base_link"]], "forced_cleanup": true, "remaining": []}
+Traceback (most recent call last):
+  File "/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo/test/r1_experiment.py", line 267, in main
+    rclpy.spin_once(guard, timeout_sec=.01)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 746, in _spin_once_impl
+    handler()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/task.py", line 254, in __call__
+    self._handler.send(None)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 439, in handler
+    with work_tracker:
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 80, in __exit__
+    self._work_condition.notify_all()
+  File "/usr/lib/python3.10/threading.py", line 396, in notify_all
+    self.notify(len(self._waiters))
+  File "/usr/lib/python3.10/threading.py", line 372, in notify
+    while waiters and n > 0:
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo/test/r1_experiment.py", line 434, in <module>
+    main()
+  File "/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo/test/r1_experiment.py", line 428, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241

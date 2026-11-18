@@ -1,0 +1,39 @@
+[INFO] [launch]: All log files can be found below /tmp/r1_source_ros_logs/2026-11-18-14-11-00-034252-changes-Jiaolong-Series-MRID6-19468
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [19480]
+[INFO] [robot_state_publisher-2]: process started with pid [19482]
+[INFO] [spawn_entity.py-3]: process started with pid [19484]
+[robot_state_publisher-2] [WARN] [1794982260.253446683] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1794982260.253499422] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1794982260.253526663] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794982260.253530530] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1794982260.253533686] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1794982260.253536782] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1794982260.253539567] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1794982260.253542342] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1794982260.253545187] [robot_state_publisher]: got segment rear_right_wheel_link
+[spawn_entity.py-3] [INFO] [1794982260.456620951] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1794982260.456893883] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1794982260.457950011] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1794982260.468463414] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1794982260.468714815] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-3] [INFO] [1794982260.971491627] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1794982261.023989495] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1794982261.024385146] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1794982261.127901259] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1794982261.246352938] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1794982261.246385649] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1794982261.246396009] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1794982261.246402982] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1794982261.250582982] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=true
+[gzserver-1] [INFO] [1794982261.250884717] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[gzserver-1] [INFO] [1794982261.253445624] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1794982261.253461714] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 19484]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1794982409.955968755] [rclcpp]: signal_handler(signum=2)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 19482]
+[INFO] [gzserver-1]: process has finished cleanly [pid 19480]
+[INFO] [launch]: process[gzserver-1] was required: shutting down launched system

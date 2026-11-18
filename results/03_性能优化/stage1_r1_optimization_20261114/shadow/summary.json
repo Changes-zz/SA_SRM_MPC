@@ -1,0 +1,79 @@
+{
+  "results": 123,
+  "accepted": 123,
+  "acceptance": 1.0,
+  "late_accepted": 0,
+  "positive_candidate_ticks": 122,
+  "published_nonzero_ticks": 0,
+  "receipt_minus_odom_stamp_ros": {
+    "count": 421,
+    "mean_ms": -4.995249406174974,
+    "p95_ms": -0.9999999999994458,
+    "p99_ms": -0.9999999999976694,
+    "max_ms": -0.9999999999976694
+  },
+  "odom_receipt_to_submit_steady": {
+    "count": 127,
+    "mean_ms": 17.317174055115963,
+    "p95_ms": 32.217590200093575,
+    "p99_ms": 35.996551000034735,
+    "max_ms": 36.99943799983885
+  },
+  "submit_to_worker_start_steady": {
+    "count": 123,
+    "mean_ms": 1.0014783008241872,
+    "p95_ms": 1.2742119000222374,
+    "p99_ms": 1.3997093000989482,
+    "max_ms": 1.491063999992548
+  },
+  "worker_full_steady": {
+    "count": 123,
+    "mean_ms": 29.008367065039128,
+    "p95_ms": 30.773853799996687,
+    "p99_ms": 37.539431399955,
+    "max_ms": 42.80283499997495
+  },
+  "solver_steady": {
+    "count": 123,
+    "mean_ms": 23.594656813015458,
+    "p95_ms": 25.189540500105064,
+    "p99_ms": 31.64792602004582,
+    "max_ms": 35.341952999942805
+  },
+  "worker_end_to_parent_mailbox_steady": {
+    "count": 123,
+    "mean_ms": 0.21912949592305955,
+    "p95_ms": 0.42201489998205943,
+    "p99_ms": 0.6713968799613212,
+    "max_ms": 0.994547999880524
+  },
+  "parent_mailbox_to_ros_receipt_steady": {
+    "count": 123,
+    "mean_ms": 4.34148829269058,
+    "p95_ms": 9.695832799980053,
+    "p99_ms": 9.771112039975378,
+    "max_ms": 9.822191000012026
+  },
+  "submit_to_ros_receipt_steady": {
+    "count": 123,
+    "mean_ms": 34.570463154476954,
+    "p95_ms": 40.028890799931105,
+    "p99_ms": 40.04266984014066,
+    "max_ms": 50.30476299998554
+  },
+  "accept_to_first_plan_tick_steady": {
+    "count": 122,
+    "mean_ms": 15.723829852457829,
+    "p95_ms": 20.28056119994517,
+    "p99_ms": 20.33926297993503,
+    "max_ms": 20.357112000056077
+  },
+  "publish_period_steady": {
+    "count": 286,
+    "mean_ms": 49.999456419580106,
+    "p95_ms": 50.17197750004243,
+    "p99_ms": 50.2523176498471,
+    "max_ms": 50.32622299995637
+  },
+  "rejection_reasons": {}
+}

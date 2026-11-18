@@ -1,0 +1,39 @@
+{
+  "solver_s": {
+    "n": 46,
+    "mean": 0.02399725039129447,
+    "p95": 0.025315669499946125,
+    "max": 0.02587137000000439
+  },
+  "submit_to_result_s": {
+    "n": 46,
+    "mean": 0.04285929554349304,
+    "p95": 0.04769314250006573,
+    "max": 0.18998902500015902
+  },
+  "num_results": 46,
+  "accepted": 44,
+  "received_expired": 2,
+  "first_step_position_error_m": {
+    "n": 43,
+    "mean": 0.00015695900734099522,
+    "p95": 0.00042547550555040365,
+    "max": 0.0006003911000923766
+  },
+  "first_step_yaw_abs_error_rad": {
+    "n": 43,
+    "mean": 0.001160965536330706,
+    "p95": 0.0012984742806951342,
+    "max": 0.001329457122685644
+  },
+  "first_step_forward_speed_abs_error_m_s": {
+    "n": 43,
+    "mean": 0.02718088605975821,
+    "p95": 0.03089492500311925,
+    "max": 0.03224902026566512
+  },
+  "first_step_comparison_note": "Prediction assumes its first control for full 0.1 s; R1 executor uses remaining time and may stop early; odometry nearest within 0.02 s.",
+  "watchdog_stop_events": 43,
+  "nonzero_ticks": 43,
+  "dropped_trace_events": 0
+}

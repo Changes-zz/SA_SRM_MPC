@@ -1,0 +1,36 @@
+{
+  "changed": [
+    "sa_srm_mpc_gazebo/test/analyze_r1.py",
+    "sa_srm_mpc_gazebo/test/r1_experiment.py",
+    "sa_srm_mpc_ros/sa_srm_mpc_ros/core.py",
+    "sa_srm_mpc_ros/sa_srm_mpc_ros/node.py",
+    "sa_srm_mpc_ros/test/test_ros_watchdog.py"
+  ],
+  "added": [
+    "sa_srm_mpc_ros/test/test_near_zero_velocity.py"
+  ],
+  "deleted": [],
+  "algorithm_baseline_hashes": {
+    "config.yaml": {
+      "unchanged": true
+    },
+    "settings.py": {
+      "unchanged": true
+    },
+    "mpc/mpc_solver.py": {
+      "unchanged": true
+    },
+    "mpc/mpc_objective.py": {
+      "unchanged": true
+    },
+    "mpc/robot_dynamics.py": {
+      "unchanged": true
+    },
+    "mpc/constraints.py": {
+      "unchanged": true
+    },
+    "mpc/analytic_solver.py": {
+      "unchanged": true
+    }
+  }
+}

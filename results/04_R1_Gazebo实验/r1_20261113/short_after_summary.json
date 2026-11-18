@@ -1,0 +1,35 @@
+{
+  "events": {
+    "tick": 2028,
+    "state": 2672,
+    "request": 891,
+    "result": 313,
+    "state_invalid": 154,
+    "trace_end": 1
+  },
+  "solve": {
+    "mean_ms": 317.1937700095824,
+    "p95_ms": 347.85278559993446,
+    "p99_ms": 375.338129600459,
+    "count_over_100ms": 313,
+    "count": 313
+  },
+  "request_to_result": {
+    "mean_ms": 411.346681175716,
+    "p95_ms": 500.00453880038555,
+    "p99_ms": 550.0229409597523,
+    "count_over_100ms": 313,
+    "count": 313
+  },
+  "plan_expired_at_reception": 313,
+  "accepted_results": 0,
+  "max_command_speed_m_s": 0.0,
+  "observed_tick_period": {
+    "mean_ms": 49.99984515046873,
+    "p95_ms": 50.08149180002874,
+    "p99_ms": 50.18515827967349,
+    "count_over_100ms": 0,
+    "count": 2027
+  },
+  "note": "Prediction examples are rejected stale results; actual path is nearly stationary, not an executed closed loop."
+}

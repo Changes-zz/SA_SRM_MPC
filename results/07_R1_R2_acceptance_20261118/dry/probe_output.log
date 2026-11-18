@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/changes/科研/SA_SRM_MPC/results/04_R1_Gazebo实验/r1_environment_stall_20261117/probe.py", line 15, in <module>
+    from rclpy.node import Node
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 64, in <module>
+    from rclpy.parameter_service import ParameterService
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/parameter_service.py", line 18, in <module>
+    from rcl_interfaces.srv import DescribeParameters, GetParameters, GetParameterTypes
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rcl_interfaces/srv/__init__.py", line 4, in <module>
+    from rcl_interfaces.srv._list_parameters import ListParameters  # noqa: F401
+KeyboardInterrupt

@@ -1,0 +1,47 @@
+{
+  "success": false,
+  "issues": [
+    "fault recovery or stable stop timed out"
+  ],
+  "goal_latched": false,
+  "max_displacement": 0.000815976896534355,
+  "max_speed": 0.003346447830235767,
+  "last_distance": 0.9992183704056421,
+  "last_speed": 0.00016173411120996934,
+  "odom_count": 332,
+  "command_count": 7,
+  "active_wheels": 0,
+  "zero_targets": 1132,
+  "owners": [
+    "/safe_mpc_controller"
+  ],
+  "fault": "plan_expiry",
+  "fault_time": 1353.342801478,
+  "fault_pid": 12387,
+  "fault_stop_time": null,
+  "fault_recovery_time": null,
+  "tf": [
+    [
+      "base_link",
+      "front_left_wheel_link"
+    ],
+    [
+      "base_link",
+      "front_right_wheel_link"
+    ],
+    [
+      "base_link",
+      "rear_left_wheel_link"
+    ],
+    [
+      "base_link",
+      "rear_right_wheel_link"
+    ],
+    [
+      "world",
+      "base_link"
+    ]
+  ],
+  "forced_cleanup": false,
+  "remaining": []
+}

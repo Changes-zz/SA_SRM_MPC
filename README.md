@@ -1,13 +1,15 @@
 # Stage 1：普通 Goal-Oriented MPC
 
-Stage 3 的独立风险模块已完成，见 [Stage 3 使用说明](STAGE3_README.md) 和 [验收报告](STAGE3_REPORT.md)。
+> 文档入口：[文档总目录](docs/README.md) · [R1 报告与实验索引](docs/R1_INDEX.md)。本 README 下文保留 Stage 1 阶段的历史描述；项目当前状态请查阅索引中的最新报告。
+
+Stage 3 的独立风险模块已完成，见 [Stage 3 使用说明](docs/02_阶段说明与报告/STAGE3_README.md) 和 [验收报告](docs/02_阶段说明与报告/STAGE3_REPORT.md)。
 当前尚未将风险接入 MPC，Stage 4 未开发。
 
 本文件保留 Stage 1 的运行与设计说明。Stage 2 已作为独立预测模块完成，见
-[Stage 2 使用说明](STAGE2_README.md) 和 [Stage 2 验收报告](STAGE2_REPORT.md)。
+[Stage 2 使用说明](docs/02_阶段说明与报告/STAGE2_README.md) 和 [Stage 2 验收报告](docs/02_阶段说明与报告/STAGE2_REPORT.md)。
 Stage 1 控制器、配置及原测试保持不变；下述“本轮”指 Stage 1 开发记录。
 
-实现依据为同目录《SA_SRM_MPC_算法实现任务书.md》第 5.2、5.4、5.5、5.9 和第七节 Stage 1。
+实现依据为[算法实现任务书](docs/01_任务书与总体设计/SA_SRM_MPC_算法实现任务书.md)第 5.2、5.4、5.5、5.9 和第七节 Stage 1。
 本轮范围为无障碍物、无噪声、无参考路径的闭环导航。未实现 Stage 2–5。
 
 ## 运行
@@ -54,7 +56,7 @@ python3 tools/verify_results.py results/my_stage1_run
 `--suite` 包含默认/朝北/朝南/精确背向目标/已有背向速度/目标点仍在运动/偏移起点/已到达八个场景。
 若任一场景未到达、发生求解失败或违反约束，主程序保存诊断数据后返回非零退出码。
 完整测试记录位于 `results/stage1_validated/test_results.xml` 和 `test_output.txt`。
-验收汇总见 `results/stage1_validated/acceptance.md`，开发说明见 `STAGE1_REPORT.md`。
+验收汇总见 `results/stage1_validated/acceptance.md`，开发说明见 [Stage 1 报告](docs/02_阶段说明与报告/STAGE1_REPORT.md)。
 
 ## 模块组织
 

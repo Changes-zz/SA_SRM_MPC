@@ -1,0 +1,288 @@
+{
+  "straight_02_samecap": {
+    "success": true,
+    "issues": [],
+    "plans": {
+      "results": 117,
+      "accepted": 116,
+      "requests": 117,
+      "rejected_expired": 1,
+      "solve": {
+        "n": 117,
+        "mean_ms": 22.791321897357115,
+        "p95_ms": 25.28524820008897,
+        "p99_ms": 26.09424051901442,
+        "over_100ms": 0
+      },
+      "end_to_end": {
+        "n": 117,
+        "mean_ms": 34.089451871878765,
+        "p95_ms": 40.06111260023317,
+        "p99_ms": 40.923114479664946,
+        "over_100ms": 1
+      }
+    },
+    "duration_to_goal_sim_s": 6.944000000000001,
+    "boundary_active_fraction_before_goal": 0.9629816167212286,
+    "boundary_window_s": 3.9710000000000005,
+    "boundary_expiry_count": 20,
+    "expired_wheel_events": 0,
+    "event_sequence_gaps": 0,
+    "watchdog_stop_reasons": {
+      "plan expiry guard": 3,
+      "state stale": 1
+    },
+    "state_invalid_reasons": {},
+    "position_error_m": 0.018377121145324447,
+    "residual_speed_mps": 8.371532711650965e-05,
+    "goal_sample": {
+      "steady": "26217.629290184",
+      "ros": "7.33",
+      "stamp": "7.332",
+      "x": "0.1806885445093251",
+      "y": "-0.0001921851961485812",
+      "yaw": "-0.0006414132459483784",
+      "vx": "0.044142976802898214",
+      "vy": "-7.327294420479044e-05",
+      "omega": "0.009711784047621684",
+      "speed": "0.04414303761575048",
+      "distance": "0.019312411768547637"
+    },
+    "stop_sample": {
+      "steady": "26217.663224275",
+      "ros": "7.36",
+      "stamp": "7.366",
+      "x": "0.18154539696190494",
+      "y": "-0.0002119549716802008",
+      "yaw": "-0.0004969988783716431",
+      "vx": "-0.0005012604587778693",
+      "vy": "0.00020060089625078008",
+      "omega": "-0.0017197692907001212",
+      "speed": "0.0005399099620407242",
+      "distance": "0.018455820171525503"
+    },
+    "request_state_interval_median_s": 0.03399999999999981,
+    "observer_health_last": {
+      "steady": 26217.709166181,
+      "ros": 7.41,
+      "clock_age": 0.002030332001595525,
+      "odom_age": 0.011490957000205526,
+      "boundary_age": 0.00976549600090948,
+      "event_seq": 951,
+      "event_steady": 26217.699063093,
+      "loop_max_s": 0.012564156000735238,
+      "spin_max_s": 0.010445870000694413,
+      "trace_max_s": 0.00016280500130960718,
+      "issue": null
+    },
+    "observer_trace_max_s": 0.00016280500130960718,
+    "observer_loop_max_s": 0.012564156000735238,
+    "last_boundary_event": {
+      "event_seq": 1064,
+      "event": "wheel_apply",
+      "reason": "stopped",
+      "sim": 8.342,
+      "steady": 26218.639044504,
+      "session": 40566158485318,
+      "epoch": 0,
+      "plan": 117,
+      "seq": 204,
+      "state_stamp": 7.298,
+      "expires": 7.398,
+      "emitted_ros": 7.33,
+      "published_steady": 26217.635067853,
+      "gate_active": false,
+      "would_v": 0,
+      "would_omega": 0,
+      "wheel_enabled": false,
+      "zero_joint_targets_issued": true,
+      "zero_joint_targets_accepted": true,
+      "dry_run": false,
+      "observer_steady": 26218.639412753
+    }
+  },
+  "straight_1m": {
+    "success": true,
+    "issues": [],
+    "plans": {
+      "results": 287,
+      "accepted": 286,
+      "requests": 288,
+      "rejected_expired": 1,
+      "solve": {
+        "n": 287,
+        "mean_ms": 23.09847009755464,
+        "p95_ms": 26.156046400501506,
+        "p99_ms": 28.1292144001054,
+        "over_100ms": 0
+      },
+      "end_to_end": {
+        "n": 287,
+        "mean_ms": 33.58143314641675,
+        "p95_ms": 40.26099739858182,
+        "p99_ms": 50.01551633977215,
+        "over_100ms": 1
+      }
+    },
+    "duration_to_goal_sim_s": 13.433000000000002,
+    "boundary_active_fraction_before_goal": 0.9516549648946834,
+    "boundary_window_s": 9.97,
+    "boundary_expiry_count": 55,
+    "expired_wheel_events": 0,
+    "event_sequence_gaps": 0,
+    "watchdog_stop_reasons": {
+      "plan expiry guard": 15,
+      "state stale": 1
+    },
+    "state_invalid_reasons": {},
+    "position_error_m": 0.027605109388221163,
+    "residual_speed_mps": 8.404658863076761e-05,
+    "goal_sample": {
+      "steady": "26250.261148038",
+      "ros": "13.62",
+      "stamp": "13.627",
+      "x": "1.0269372264055883",
+      "y": "-0.0005435547934963905",
+      "yaw": "-0.002989836012668743",
+      "vx": "0.04798925284326859",
+      "vy": "-0.00014218011012229813",
+      "omega": "-0.0004236947660194649",
+      "speed": "0.04798946346479482",
+      "distance": "0.026942709927538"
+    },
+    "stop_sample": {
+      "steady": "26250.295300906",
+      "ros": "13.66",
+      "stamp": "13.661",
+      "x": "1.0275257344579076",
+      "y": "-0.00052246720347691",
+      "yaw": "-0.0029601579617689455",
+      "vx": "7.334708931809178e-05",
+      "vy": "8.93904468596535e-05",
+      "omega": "-0.00010930450496883107",
+      "speed": "0.00011563065121845795",
+      "distance": "0.02753069249811839"
+    },
+    "request_state_interval_median_s": 0.03399999999999981,
+    "observer_health_last": {
+      "steady": 26250.317152502,
+      "ros": 13.68,
+      "clock_age": 0.0030299739992187824,
+      "odom_age": 0.021851596000487916,
+      "boundary_age": 0.007618185001774691,
+      "event_seq": 1970,
+      "event_steady": 26250.309328232,
+      "loop_max_s": 0.010840709001058713,
+      "spin_max_s": 0.010374155001045438,
+      "trace_max_s": 0.003952752002078341,
+      "issue": null
+    },
+    "observer_trace_max_s": 0.003952752002078341,
+    "observer_loop_max_s": 0.010840709001058713,
+    "last_boundary_event": {
+      "event_seq": 2085,
+      "event": "wheel_apply",
+      "reason": "stopped",
+      "sim": 14.633,
+      "steady": 26251.267071187,
+      "session": 264669531543138,
+      "epoch": 0,
+      "plan": 287,
+      "seq": 507,
+      "state_stamp": 13.559,
+      "expires": 13.658999999999999,
+      "emitted_ros": 13.620000000000001,
+      "published_steady": 26250.259091427,
+      "gate_active": false,
+      "would_v": 0,
+      "would_omega": 0,
+      "wheel_enabled": false,
+      "zero_joint_targets_issued": true,
+      "zero_joint_targets_accepted": true,
+      "dry_run": false,
+      "observer_steady": 26251.267525487
+    }
+  },
+  "turn90": {
+    "success": false,
+    "issues": [
+      "boundary event source timeout"
+    ],
+    "plans": {
+      "results": 80,
+      "accepted": 79,
+      "requests": 113,
+      "rejected_expired": 1,
+      "solve": {
+        "n": 80,
+        "mean_ms": 26.94866563783762,
+        "p95_ms": 30.039063501135388,
+        "p99_ms": 36.030853981937845,
+        "over_100ms": 0
+      },
+      "end_to_end": {
+        "n": 80,
+        "mean_ms": 42.12140956242365,
+        "p95_ms": 41.13960050199239,
+        "p99_ms": 101.58522014964453,
+        "over_100ms": 1
+      }
+    },
+    "duration_to_goal_sim_s": null,
+    "boundary_active_fraction_before_goal": 0.39079525126036807,
+    "boundary_window_s": 6.149,
+    "boundary_expiry_count": 14,
+    "expired_wheel_events": 0,
+    "event_sequence_gaps": 0,
+    "watchdog_stop_reasons": {
+      "state stale": 25,
+      "plan expiry guard": 9
+    },
+    "state_invalid_reasons": {
+      "measured forward speed outside model bounds": 33
+    },
+    "position_error_m": 0.5179106911427172,
+    "residual_speed_mps": 8.737241013205057e-05,
+    "goal_sample": null,
+    "stop_sample": null,
+    "request_state_interval_median_s": 0.034000000000000696,
+    "observer_health_last": {
+      "steady": 26286.073048477,
+      "ros": 9.23,
+      "clock_age": 1.194914534000418,
+      "odom_age": 1.20963706999828,
+      "boundary_age": 0.00011058699965360574,
+      "event_seq": 1254,
+      "event_steady": 26284.879038787,
+      "loop_max_s": 1.1949030319992744,
+      "spin_max_s": 0.010530837000260362,
+      "trace_max_s": 1.1939295390002371,
+      "issue": "boundary event source timeout"
+    },
+    "observer_trace_max_s": 1.1939295390002371,
+    "observer_loop_max_s": 1.1949030319992744,
+    "last_boundary_event": {
+      "event_seq": 1254,
+      "event": "wheel_apply",
+      "reason": "stopped",
+      "sim": 9.231,
+      "steady": 26284.879038787,
+      "session": 210914587887719,
+      "epoch": 0,
+      "plan": 111,
+      "seq": 238,
+      "state_stamp": 9.045,
+      "expires": 9.145,
+      "emitted_ros": 9.110000000000001,
+      "published_steady": 26284.767225832,
+      "gate_active": false,
+      "would_v": 0,
+      "would_omega": 0,
+      "wheel_enabled": false,
+      "zero_joint_targets_issued": true,
+      "zero_joint_targets_accepted": true,
+      "dry_run": false,
+      "observer_steady": 26286.07293789
+    }
+  }
+}

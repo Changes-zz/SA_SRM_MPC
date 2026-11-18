@@ -1,0 +1,32 @@
+{
+  "probe_count": 187,
+  "probe_interval_p95": 0.0550857617499787,
+  "probe_interval_p99": 0.055099455950312404,
+  "probe_interval_max": 0.05511996600034763,
+  "probe_gaps_at_least_200ms": [],
+  "boottime_minus_monotonic_variation": 3.6880001061945222e-06,
+  "sampled_roles": [
+    "child",
+    "controller",
+    "gazebo",
+    "guard"
+  ],
+  "last_clock": {
+    "received": 5659.885451235,
+    "sim": 7.94
+  },
+  "last_boundary": {
+    "received": 5659.881478554,
+    "source": 5659.88135901,
+    "sim": 7.936,
+    "seq": 992,
+    "event": "wheel_apply",
+    "reason": "dry_run"
+  },
+  "observed_boundary_source_delay_max": 0.0006619380001211539,
+  "guard_max_loop": 0.6011470240000563,
+  "guard_max_spin": 0.010554061999755504,
+  "guard_max_reader_wall": 0.0009346480001113378,
+  "guard_event_sequence_gaps": 0,
+  "number_boundary_events": 903
+}

@@ -1,0 +1,73 @@
+[INFO] [launch]: All log files can be found below /tmp/sa_mpc_r1_roslog/2026-11-13-23-48-32-440521-changes-Jiaolong-Series-MRID6-87749
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [87753]
+[INFO] [gzclient-2]: process started with pid [87755]
+[INFO] [robot_state_publisher-3]: process started with pid [87757]
+[INFO] [spawn_entity.py-4]: process started with pid [87759]
+[INFO] [odom_tf-5]: process started with pid [87761]
+[robot_state_publisher-3] [WARN] [1794584912.973741322] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-3] [INFO] [1794584912.974290001] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-3] [INFO] [1794584912.974331018] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-3] [INFO] [1794584912.974335326] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-3] [INFO] [1794584912.974338732] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-3] [INFO] [1794584912.974342259] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-3] [INFO] [1794584912.974345345] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-3] [INFO] [1794584912.974348531] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-3] [INFO] [1794584912.974351456] [robot_state_publisher]: got segment rear_right_wheel_link
+[spawn_entity.py-4] [INFO] [1794584913.169417227] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-4] [INFO] [1794584913.169656866] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-4] [INFO] [1794584913.172917098] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-4] [INFO] [1794584913.184475555] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-4] [INFO] [1794584913.184690628] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-4] [INFO] [1794584913.945585021] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1794584913.989667227] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1794584913.990101111] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-4] [INFO] [1794584914.096702534] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1794584914.217918474] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1794584914.217950965] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1794584914.217956655] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1794584914.217961204] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1794584914.218392182] [jackal.fael_jackal_drive]: Subscribed to [/jackal/cmd_vel]
+[gzserver-1] [INFO] [1794584914.218558964] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[gzserver-1] [INFO] [1794584914.219727074] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1794584914.219740279] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [spawn_entity.py-4]: process has finished cleanly [pid 87759]
+[gzclient-2] gzclient: /usr/include/boost/smart_ptr/shared_ptr.hpp:728: typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = gazebo::rendering::Camera; typename boost::detail::sp_member_access<T>::type = gazebo::rendering::Camera*]: 断言 "px != 0" 失败。
+[ERROR] [gzclient-2]: process has died [pid 87755, exit code -6, cmd 'gzclient --gui-client-plugin=libgazebo_ros_eol_gui.so'].
+[gzserver-1] [WARN] [1794584943.805515257] [gazebo]: New subscription discovered on topic '/clock', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[INFO] [odom_tf-5]: sending signal 'SIGINT' to process[odom_tf-5]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-3] [INFO] [1794585002.276001745] [rclcpp]: signal_handler(signum=2)
+[robot_state_publisher-3] [INFO] [1794585002.278403865] [rclcpp]: signal_handler(signum=2)
+[odom_tf-5] Traceback (most recent call last):
+[odom_tf-5]   File "/tmp/sa_mpc_r1_install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/odom_tf.py", line 32, in main
+[odom_tf-5]     rclpy.spin(node)
+[odom_tf-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[odom_tf-5]     executor.spin_once()
+[odom_tf-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+[odom_tf-5]     self._spin_once_impl(timeout_sec)
+[odom_tf-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 740, in _spin_once_impl
+[odom_tf-5]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[odom_tf-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 723, in wait_for_ready_callbacks
+[odom_tf-5]     return next(self._cb_iter)
+[odom_tf-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 620, in _wait_for_ready_callbacks
+[odom_tf-5]     wait_set.wait(timeout_nsec)
+[odom_tf-5] KeyboardInterrupt
+[odom_tf-5] 
+[odom_tf-5] During handling of the above exception, another exception occurred:
+[odom_tf-5] 
+[odom_tf-5] Traceback (most recent call last):
+[odom_tf-5]   File "/tmp/sa_mpc_r1_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf", line 33, in <module>
+[odom_tf-5]     sys.exit(load_entry_point('sa-srm-mpc-ros==0.1.0', 'console_scripts', 'odom_tf')())
+[odom_tf-5]   File "/tmp/sa_mpc_r1_install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/odom_tf.py", line 34, in main
+[odom_tf-5]     node.destroy_node()
+[odom_tf-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1697, in destroy_node
+[odom_tf-5]     self.__node.destroy_when_not_in_use()
+[odom_tf-5] KeyboardInterrupt
+[ERROR] [odom_tf-5]: process has died [pid 87761, exit code -2, cmd '/tmp/sa_mpc_r1_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_6fe5r6r2'].
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 87757]
+[INFO] [gzserver-1]: process has finished cleanly [pid 87753]
+[INFO] [launch]: process[gzserver-1] was required: shutting down launched system
