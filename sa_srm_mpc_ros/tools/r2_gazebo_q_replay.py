@@ -37,7 +37,7 @@ class Driver(Node):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--root',required=True);parser.add_argument('--output',required=True);a=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--root',required=True);parser.add_argument('--output',required=True);parser.add_argument('--stamped',action='store_true');parser.add_argument('--observation-std',type=float,default=.15);a=parser.parse_args()
     out=Path(a.output);out.mkdir(parents=True,exist_ok=False);rclpy.init();driver=Driver();ex=SingleThreadedExecutor();ex.add_node(driver);nodes=[]
     try:
         if not driver.spawn.wait_for_service(timeout_sec=20) or not driver.move.wait_for_service(timeout_sec=20):raise RuntimeError('Gazebo services unavailable')
@@ -49,7 +49,9 @@ def main():
         start=driver.get_clock().now().nanoseconds*1e-9;driver.start=start
         for seed in (17,42,73):
             params=[Parameter('use_sim_time',value=True),Parameter('stage2_root',value=a.root),Parameter('model_name',value='r2_obstacle'),
-                    Parameter('seed',value=seed),Parameter('trace_path',value=str(out/f'raw_seed_{seed}.jsonl'))]
+                    Parameter('seed',value=seed),Parameter('observation_std',value=a.observation_std),Parameter('trace_path',value=str(out/f'raw_seed_{seed}.jsonl'))]
+            if a.stamped:
+                params.append(Parameter('observation_topic',value='/sa_srm_mpc/observations/r2_obstacle'))
             node=PredictionNode(parameter_overrides=params,node_name=f'r2_seed_{seed}');nodes.append(node);ex.add_node(node)
         deadline=time.monotonic()+120
         while rclpy.ok() and driver.get_clock().now().nanoseconds*1e-9<start+34 and time.monotonic()<deadline and not driver.error:ex.spin_once(timeout_sec=.1)
@@ -58,14 +60,14 @@ def main():
         nodes=[]
         # This root is already inserted by PredictionNode. Each replay sees identical positions and stamps.
         from sa_srm_mpc_ros.obstacle_tracking import ObstacleTracking
-        result={'start':start,'velocity_reference':'centred 0.5 s difference of recorded Gazebo positions; position timestamps are receive-time approximations','runs':{}}
+        result={'start':start,'observation_std':a.observation_std,'velocity_reference':('centred 0.5 s difference of recorded Gazebo positions; timestamps are Gazebo source time' if a.stamped else 'centred 0.5 s difference of recorded Gazebo positions; position timestamps are receive-time approximations'),'runs':{}}
         for seed in (17,42,73):
             rows=[json.loads(line) for line in (out/f'raw_seed_{seed}.jsonl').read_text().splitlines()]
             t=np.array([r['stamp'] for r in rows]);truth=np.array([r['truth'] for r in rows]);obs=np.array([r['observation'] for r in rows]);
             if len(rows)<200 or any(r['observation'] is None for r in rows):raise RuntimeError('missing observations')
             interval=np.diff(t);result['runs'][str(seed)]={'samples':len(rows),'dt_mean':float(np.mean(interval)),'dt_max':float(np.max(interval)),'q':{}}
             for sigma in (.05,.1,.2):
-                tr=ObstacleTracking(acceleration_std=sigma);means=[];forecasts=[]
+                tr=ObstacleTracking(acceleration_std=sigma,measurement_std=a.observation_std);means=[];forecasts=[]
                 for timestamp,z in zip(t,obs):
                     m,_,f=tr.step(float(timestamp),z);means.append(m);forecasts.append(f['mean_positions'][[4,9,14,19]])
                 means=np.array(means);forecasts=np.array(forecasts)

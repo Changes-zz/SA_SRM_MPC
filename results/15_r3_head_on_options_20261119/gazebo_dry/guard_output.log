@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo/test/r1_experiment.py", line 539, in <module>
+    main()
+  File "/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo/test/r1_experiment.py", line 288, in main
+    with socket.socket() as sock:
+  File "/usr/lib/python3.10/socket.py", line 232, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted

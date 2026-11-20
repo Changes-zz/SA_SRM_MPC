@@ -77,3 +77,13 @@ def test_result_for_prior_state_cannot_rearm_infeasible_current_state():
     assert not sup.accept(Result(req,True,True,.1,1.,.01),1.02,10.03)
     assert 'negative_speed_infeasible' in sup.reason
     assert sup.plan is None
+
+
+def test_negative_measurement_remains_signed_while_command_accumulator_is_nonnegative():
+    sup = Supervisor(expiry_margin=0., command_step=.05)
+    sup.observe_clock(1., 10.)
+    sup.set_state(State(1., 10., 0., 0., 0., -.04))
+    request = sup.request(1., 10., (1., 0.))
+    assert request.state.v == -.04
+    assert sup.accept(Result(request, True, True, .5, .2, .01), 1., 10.01)
+    assert sup.tick(1.02, 10.02)[0] == pytest.approx(.025)

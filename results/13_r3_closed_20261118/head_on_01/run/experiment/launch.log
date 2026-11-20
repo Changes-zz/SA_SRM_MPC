@@ -1,0 +1,43 @@
+[INFO] [launch]: All log files can be found below /tmp/r3_closed_roslog/2026-11-18-23-30-13-625048-changes-Jiaolong-Series-MRID6-32399
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [32401]
+[INFO] [robot_state_publisher-2]: process started with pid [32403]
+[INFO] [spawn_entity.py-3]: process started with pid [32405]
+[INFO] [odom_tf-4]: process started with pid [32407]
+[INFO] [obstacle_prediction-5]: process started with pid [32409]
+[robot_state_publisher-2] [WARN] [1795015813.855596811] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1795015813.855659839] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1795015813.855691458] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795015813.855695686] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1795015813.855698882] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1795015813.855702118] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1795015813.855705033] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1795015813.855707869] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1795015813.855711075] [robot_state_publisher]: got segment rear_right_wheel_link
+[spawn_entity.py-3] [INFO] [1795015814.077190867] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1795015814.077447518] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1795015814.079021175] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1795015814.089541869] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1795015814.089728909] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-3] [INFO] [1795015814.342899382] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1795015814.350572572] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1795015814.351066357] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1795015814.594532175] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1795015814.720472919] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1795015814.720512734] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1795015814.720522101] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1795015814.720527672] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1795015814.724944784] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+[gzserver-1] [INFO] [1795015814.725285252] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 32405]
+[gzserver-1] [INFO] [1795015814.728220268] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1795015814.728235798] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [safe_mpc_controller-6]: process started with pid [32645]
+[safe_mpc_controller-6] [INFO] [1795015818.059073319] [safe_mpc_controller]: Stage 1 root: /home/changes/科研/SA_SRM_MPC; config SHA-256: 308130f02d5f80d6ee0b719cac003882ce4a9d074917e0ef3ff2e42b0dad1355
+[safe_mpc_controller-6] [INFO] [1795015818.113876655] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-6] [INFO] [1795015819.464026406] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-6] [INFO] [1795015827.713916405] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-6] [INFO] [1795015828.763840740] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-6] /usr/lib/python3/dist-packages/scipy/optimize/_optimize.py:284: RuntimeWarning: Values in x were outside bounds during a minimize step, clipping to bounds
+[safe_mpc_controller-6]   warnings.warn("Values in x were outside bounds during a "
+[safe_mpc_controller-6] [INFO] [1795015830.313822050] [safe_mpc_controller]: controller: no valid plan

@@ -22,20 +22,21 @@ class ShadowLeaseEncoder:
         return [float(self.session), float(epoch), 1., 0., float(self.sequence),
                 float(now), float(now), 0., 0., float(now), time.monotonic()]
 
-    def command(self, epoch, now, request, v, omega):
+    def command(self, epoch, now, request, v, omega, plan_end=None):
         if v == 0. and omega == 0.:
             return self.zero(epoch, now)
         stamp = request.state.stamp
+        plan_end = stamp + .1 if plan_end is None else plan_end
         if (not isinstance(epoch, int) or not 0 <= epoch < 2**53 or
                 request.epoch != epoch or not isinstance(request.plan_id, int) or
                 not 0 < request.plan_id < 2**53 or
-                not all(math.isfinite(x) for x in (stamp, now, v, omega)) or
-                stamp <= 0 or not stamp <= now < stamp + .1 or
+                not all(math.isfinite(x) for x in (stamp, now, plan_end, v, omega)) or
+                stamp <= 0 or not stamp <= now or now + .1 > plan_end + 1e-10 or
                 not 0 <= v <= 1. or abs(omega) > 1.5):
             raise ValueError('invalid or expired plan command')
         self.sequence += 1
         if self.sequence >= 2**53:
             raise OverflowError('lease sequence exhausted')
         return [float(self.session), float(epoch), 1., float(request.plan_id),
-                float(self.sequence), float(stamp), float(stamp + .1),
+                float(self.sequence), float(now), float(now + .1),
                 float(v), float(omega), float(now), time.monotonic()]

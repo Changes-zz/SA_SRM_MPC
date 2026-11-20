@@ -65,7 +65,8 @@ def test_mean_gap_guard_is_separate_from_slack_feasibility():
     cfg["safety"]["first_step_slack_limit"] = 2.
     fake = SimpleNamespace(x=np.r_[np.zeros(40), np.ones(20)], fun=1., success=True, status=0, message="fixture", nit=1)
     with patch("integration.solver.minimize", return_value=fake):
-        result = IntegratedSolver(cfg).solve([0, 0, 0, .5], [5, 0], [0, 0], [prediction(.63)], np.random.default_rng(2))
+        center = cfg['loss']['robot_radius'] + cfg['loss']['obstacle_radius'] + .03
+        result = IntegratedSolver(cfg).solve([0, 0, 0, .5], [5, 0], [0, 0], [prediction(center)], np.random.default_rng(2))
     assert not result.accepted and result.fallback_reason == "first_step_mean_gap_guard"
 
 

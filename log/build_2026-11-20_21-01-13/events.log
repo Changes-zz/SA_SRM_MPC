@@ -1,0 +1,421 @@
+[0.000000] (-) TimerEvent: {}
+[0.000438] (sa_srm_mpc_ros) JobQueued: {'identifier': 'sa_srm_mpc_ros', 'dependencies': OrderedDict()}
+[0.000460] (sa_srm_mpc_gazebo) JobQueued: {'identifier': 'sa_srm_mpc_gazebo', 'dependencies': OrderedDict([('sa_srm_mpc_ros', '/tmp/r3_fix_build/install/sa_srm_mpc_ros')])}
+[0.000475] (sa_srm_mpc_ros) JobStarted: {'identifier': 'sa_srm_mpc_ros'}
+[0.099819] (-) TimerEvent: {}
+[0.200239] (-) TimerEvent: {}
+[0.300472] (-) TimerEvent: {}
+[0.400771] (-) TimerEvent: {}
+[0.501108] (-) TimerEvent: {}
+[0.507224] (sa_srm_mpc_ros) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'egg_info', '--egg-base', '../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros', 'build', '--build-base', '/tmp/r3_fix_build/build/sa_srm_mpc_ros/build', 'install', '--record', '/tmp/r3_fix_build/build/sa_srm_mpc_ros/install.log', '--single-version-externally-managed', 'install_data'], 'cwd': '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros', 'env': {'JJ_PAGER': 'cat', 'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'LESSOPEN': '| /usr/bin/lesspipe %s', 'CHROME_DEVTOOLS_MCP_JS': '/opt/antigravity/resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js', 'LANGUAGE': 'zh_CN:en', 'USER': 'changes', 'ANTIGRAVITY_SOURCE_METADATA': '{"tool":{"conversationId":"03442121-8363-43cc-9957-1ca859f9c9b3","stepIndex":143,"toolCall":{"id":"call_1688165705857489115","name":"run_command","argumentsJson":"{\\"BypassSandbox\\":true,\\"CommandLine\\":\\"bash -c \'source /opt/ros/humble/setup.bash \\\\u0026\\\\u0026 colcon build --base-paths /home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros /home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo --build-base /tmp/r3_fix_build/build --install-base /tmp/r3_fix_build/install --packages-select sa_srm_mpc_ros sa_srm_mpc_gazebo\'\\",\\"WaitMsBeforeAsync\\":10000,\\"toolSummary\\":\\"Build ROS and Gazebo packages with colcon\\"}"}}}', 'LC_TIME': 'zh_CN.UTF-8', 'GIT_EDITOR': 'false', 'XDG_SESSION_TYPE': 'x11', 'ANTIGRAVITY_AGENTAPI_EXE': '/opt/antigravity/resources/bin/language_server', 'SHLVL': '0', 'LD_LIBRARY_PATH': '/home/changes/dev_ws/install/learning_interface/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib', 'HOME': '/home/changes', 'CHROME_DESKTOP': 'antigravity.desktop', 'DESKTOP_SESSION': 'ubuntu', 'GIO_LAUNCHED_DESKTOP_FILE': '/home/changes/桌面/antigravity.desktop', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'PAGER': 'cat', 'LC_MONETARY': 'zh_CN.UTF-8', 'JJ_EDITOR': 'false', 'MANAGERPID': '1717', 'SYSTEMD_EXEC_PID': '2018', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'ANTIGRAVITY_AGENT': '1', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '3247', 'COLCON_PREFIX_PATH': '/home/changes/dev_ws/install', 'ROS_DISTRO': 'humble', 'GTK_IM_MODULE': 'ibus', 'LOGNAME': 'changes', 'CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS': '1', 'JOURNAL_STREAM': '8:18398', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'changes', 'TERM': 'dumb', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'FC_FONTATIONS': '1', 'ROS_LOCALHOST_ONLY': '0', 'ANTIGRAVITY_APP_DATA_DIR': '/home/changes/.gemini/antigravity', 'WINDOWPATH': '2', 'ANTIGRAVITY_LS_VERSION': 'hub-2.33.0', 'PATH': '/home/changes/.gemini/antigravity/bin:/home/changes/.config/Antigravity/bin:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'SESSION_MANAGER': 'local/changes-Jiaolong-Series-MRID6:@/tmp/.ICE-unix/1991,unix/changes-Jiaolong-Series-MRID6:/tmp/.ICE-unix/1991', 'CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS': '1', 'INVOCATION_ID': 'b3bfe89e74fb470c92158729c7b8310f', 'PAPERSIZE': 'a4', 'XDG_MENU_PREFIX': 'gnome-', 'LC_ADDRESS': 'zh_CN.UTF-8', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':1', 'LANG': 'zh_CN.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'ANTIGRAVITY_CONVERSATION_ID': '03442121-8363-43cc-9957-1ca859f9c9b3', 'LC_TELEPHONE': 'zh_CN.UTF-8', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/gdm/Xauthority', 'LS_COLORS': '', 'SSH_AGENT_LAUNCHER': 'gnome-keyring', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'AMENT_PREFIX_PATH': '/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble', 'ANTIGRAVITY_PROJECT_ID': '33906c6b-7f3b-418f-bee8-10b949e91f83', 'SHELL': '/bin/bash', 'ANTIGRAVITY_LS_ADDRESS': 'localhost:43207', 'LC_NAME': 'zh_CN.UTF-8', 'QT_ACCESSIBILITY': '1', 'NO_AT_BRIDGE': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'LC_MEASUREMENT': 'zh_CN.UTF-8', 'GPG_AGENT_INFO': '/run/user/1000/gnupg/S.gpg-agent:0:1', 'GJS_DEBUG_OUTPUT': 'stderr', 'LC_IDENTIFICATION': 'zh_CN.UTF-8', 'GIT_PAGER': 'cat', 'QT_IM_MODULE': 'ibus', 'ANTIGRAVITY_TRAJECTORY_ID': '0582e2d7-34a6-4c62-be35-9677804bfbc8', 'PWD': '/tmp/r3_fix_build/build/sa_srm_mpc_ros', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'HGEDITOR': 'false', 'PYTHONPATH': '/tmp/r3_fix_build/build/sa_srm_mpc_ros/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_urdf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_topic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_tf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_service/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_qos/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_pkg_python/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_parameter/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_node/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_launch/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_action/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_interface/local/lib/python3.10/dist-packages:/home/changes/dev_ws/install/learning_gazebo_harmonic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_gazebo/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_cv/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages:/home/changes/ros2_ws/src/venv/lib/python3.10/site-packages', 'LC_NUMERIC': 'zh_CN.UTF-8', 'LC_PAPER': 'zh_CN.UTF-8', 'COLCON': '1', 'ANTIGRAVITY_CSRF_TOKEN': 'f449f689-1947-489d-8643-02aecd72756f', 'CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY': '1', 'CMAKE_PREFIX_PATH': '/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_interface'}, 'shell': False}
+[0.601211] (-) TimerEvent: {}
+[0.659165] (sa_srm_mpc_ros) StdoutLine: {'line': b'running egg_info\n'}
+[0.659401] (sa_srm_mpc_ros) StdoutLine: {'line': b'creating ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info\n'}
+[0.659507] (sa_srm_mpc_ros) StdoutLine: {'line': b'writing ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/PKG-INFO\n'}
+[0.659633] (sa_srm_mpc_ros) StdoutLine: {'line': b'writing dependency_links to ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/dependency_links.txt\n'}
+[0.659713] (sa_srm_mpc_ros) StdoutLine: {'line': b'writing entry points to ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/entry_points.txt\n'}
+[0.659765] (sa_srm_mpc_ros) StdoutLine: {'line': b'writing requirements to ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/requires.txt\n'}
+[0.659815] (sa_srm_mpc_ros) StdoutLine: {'line': b'writing top-level names to ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/top_level.txt\n'}
+[0.659887] (sa_srm_mpc_ros) StdoutLine: {'line': b"writing manifest file '../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/SOURCES.txt'\n"}
+[0.661144] (sa_srm_mpc_ros) StdoutLine: {'line': b"reading manifest file '../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/SOURCES.txt'\n"}
+[0.661704] (sa_srm_mpc_ros) StdoutLine: {'line': b"writing manifest file '../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/SOURCES.txt'\n"}
+[0.661815] (sa_srm_mpc_ros) StdoutLine: {'line': b'running build\n'}
+[0.661851] (sa_srm_mpc_ros) StdoutLine: {'line': b'running build_py\n'}
+[0.661945] (sa_srm_mpc_ros) StdoutLine: {'line': b'creating /tmp/r3_fix_build/build/sa_srm_mpc_ros/build\n'}
+[0.661987] (sa_srm_mpc_ros) StdoutLine: {'line': b'creating /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib\n'}
+[0.662039] (sa_srm_mpc_ros) StdoutLine: {'line': b'creating /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662087] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying sa_srm_mpc_ros/obstacle_prediction_node.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662139] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying sa_srm_mpc_ros/__init__.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662195] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying sa_srm_mpc_ros/worker.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662267] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying sa_srm_mpc_ros/experiment_process.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662331] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying sa_srm_mpc_ros/odom_tf.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662386] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying sa_srm_mpc_ros/obstacle_tracking.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662438] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying sa_srm_mpc_ros/node.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662529] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying sa_srm_mpc_ros/srm_shadow_node.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662608] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying sa_srm_mpc_ros/lease_protocol.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662663] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying sa_srm_mpc_ros/srm_shadow.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662725] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying sa_srm_mpc_ros/trace.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662778] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying sa_srm_mpc_ros/core.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros\n'}
+[0.662959] (sa_srm_mpc_ros) StdoutLine: {'line': b'running install\n'}
+[0.663129] (sa_srm_mpc_ros) StdoutLine: {'line': b'running install_lib\n'}
+[0.663505] (sa_srm_mpc_ros) StdoutLine: {'line': b'creating /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.663563] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/obstacle_prediction_node.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.663638] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/__init__.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.663693] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/worker.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.663760] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/experiment_process.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.663815] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/odom_tf.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.663867] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/obstacle_tracking.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.663917] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/node.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.664003] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/srm_shadow_node.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.664061] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/lease_protocol.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.664112] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/srm_shadow.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.664168] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/trace.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.664224] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/core.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros\n'}
+[0.664619] (sa_srm_mpc_ros) StdoutLine: {'line': b'byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/obstacle_prediction_node.py to obstacle_prediction_node.cpython-310.pyc\n'}
+[0.665832] (sa_srm_mpc_ros) StdoutLine: {'line': b'byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/__init__.py to __init__.cpython-310.pyc\n'}
+[0.665925] (sa_srm_mpc_ros) StdoutLine: {'line': b'byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/worker.py to worker.cpython-310.pyc\n'}
+[0.667250] (sa_srm_mpc_ros) StdoutLine: {'line': b'byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/experiment_process.py to experiment_process.cpython-310.pyc\n'}
+[0.667793] (sa_srm_mpc_ros) StdoutLine: {'line': b'byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/odom_tf.py to odom_tf.cpython-310.pyc\n'}
+[0.668031] (sa_srm_mpc_ros) StdoutLine: {'line': b'byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/obstacle_tracking.py to obstacle_tracking.cpython-310.pyc\n'}
+[0.668409] (sa_srm_mpc_ros) StdoutLine: {'line': b'byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/node.py to node.cpython-310.pyc\n'}
+[0.672178] (sa_srm_mpc_ros) StdoutLine: {'line': b'byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/srm_shadow_node.py to srm_shadow_node.cpython-310.pyc\n'}
+[0.673040] (sa_srm_mpc_ros) StdoutLine: {'line': b'byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/lease_protocol.py to lease_protocol.cpython-310.pyc\n'}
+[0.673383] (sa_srm_mpc_ros) StdoutLine: {'line': b'byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/srm_shadow.py to srm_shadow.cpython-310.pyc\n'}
+[0.674391] (sa_srm_mpc_ros) StdoutLine: {'line': b'byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/trace.py to trace.cpython-310.pyc\n'}
+[0.674651] (sa_srm_mpc_ros) StdoutLine: {'line': b'byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/core.py to core.cpython-310.pyc\n'}
+[0.676645] (sa_srm_mpc_ros) StdoutLine: {'line': b'running install_data\n'}
+[0.676719] (sa_srm_mpc_ros) StdoutLine: {'line': b'creating /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/ament_index\n'}
+[0.676766] (sa_srm_mpc_ros) StdoutLine: {'line': b'creating /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/ament_index/resource_index\n'}
+[0.676819] (sa_srm_mpc_ros) StdoutLine: {'line': b'creating /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/ament_index/resource_index/packages\n'}
+[0.676849] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying resource/sa_srm_mpc_ros -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/ament_index/resource_index/packages\n'}
+[0.676890] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying package.xml -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros\n'}
+[0.676934] (sa_srm_mpc_ros) StdoutLine: {'line': b'creating /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/launch\n'}
+[0.676976] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying launch/r0_adapter.launch.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/launch\n'}
+[0.677021] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying launch/r1_gazebo.launch.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/launch\n'}
+[0.677073] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying launch/r3_shadow.launch.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/launch\n'}
+[0.677123] (sa_srm_mpc_ros) StdoutLine: {'line': b'creating /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/config\n'}
+[0.677160] (sa_srm_mpc_ros) StdoutLine: {'line': b'copying config/gazebo_clock.yaml -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/config\n'}
+[0.677198] (sa_srm_mpc_ros) StdoutLine: {'line': b'running install_egg_info\n'}
+[0.678252] (sa_srm_mpc_ros) StdoutLine: {'line': b'Copying ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info to /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros-0.1.0-py3.10.egg-info\n'}
+[0.678761] (sa_srm_mpc_ros) StdoutLine: {'line': b'running install_scripts\n'}
+[0.691254] (sa_srm_mpc_ros) StdoutLine: {'line': b'Installing obstacle_prediction script to /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros\n'}
+[0.691353] (sa_srm_mpc_ros) StdoutLine: {'line': b'Installing odom_tf script to /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros\n'}
+[0.691407] (sa_srm_mpc_ros) StdoutLine: {'line': b'Installing safe_mpc_controller script to /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros\n'}
+[0.691446] (sa_srm_mpc_ros) StdoutLine: {'line': b'Installing srm_shadow script to /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros\n'}
+[0.691788] (sa_srm_mpc_ros) StdoutLine: {'line': b"writing list of installed files to '/tmp/r3_fix_build/build/sa_srm_mpc_ros/install.log'\n"}
+[0.701270] (-) TimerEvent: {}
+[0.711385] (sa_srm_mpc_ros) CommandEnded: {'returncode': 0}
+[0.721699] (sa_srm_mpc_ros) JobEnded: {'identifier': 'sa_srm_mpc_ros', 'rc': 0}
+[0.722420] (sa_srm_mpc_gazebo) JobStarted: {'identifier': 'sa_srm_mpc_gazebo'}
+[0.727180] (sa_srm_mpc_gazebo) JobProgress: {'identifier': 'sa_srm_mpc_gazebo', 'progress': 'cmake'}
+[0.727535] (sa_srm_mpc_gazebo) Command: {'cmd': ['/usr/bin/cmake', '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo', '-DCMAKE_INSTALL_PREFIX=/tmp/r3_fix_build/install/sa_srm_mpc_gazebo'], 'cwd': '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo', 'env': OrderedDict([('JJ_PAGER', 'cat'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CHROME_DEVTOOLS_MCP_JS', '/opt/antigravity/resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'changes'), ('ANTIGRAVITY_SOURCE_METADATA', '{"tool":{"conversationId":"03442121-8363-43cc-9957-1ca859f9c9b3","stepIndex":143,"toolCall":{"id":"call_1688165705857489115","name":"run_command","argumentsJson":"{\\"BypassSandbox\\":true,\\"CommandLine\\":\\"bash -c \'source /opt/ros/humble/setup.bash \\\\u0026\\\\u0026 colcon build --base-paths /home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros /home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo --build-base /tmp/r3_fix_build/build --install-base /tmp/r3_fix_build/install --packages-select sa_srm_mpc_ros sa_srm_mpc_gazebo\'\\",\\"WaitMsBeforeAsync\\":10000,\\"toolSummary\\":\\"Build ROS and Gazebo packages with colcon\\"}"}}}'), ('LC_TIME', 'zh_CN.UTF-8'), ('GIT_EDITOR', 'false'), ('XDG_SESSION_TYPE', 'x11'), ('ANTIGRAVITY_AGENTAPI_EXE', '/opt/antigravity/resources/bin/language_server'), ('SHLVL', '0'), ('LD_LIBRARY_PATH', '/home/changes/dev_ws/install/learning_interface/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/changes'), ('CHROME_DESKTOP', 'antigravity.desktop'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/changes/桌面/antigravity.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('JJ_EDITOR', 'false'), ('MANAGERPID', '1717'), ('SYSTEMD_EXEC_PID', '2018'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('ANTIGRAVITY_AGENT', '1'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3247'), ('COLCON_PREFIX_PATH', '/home/changes/dev_ws/install'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('LOGNAME', 'changes'), ('CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS', '1'), ('JOURNAL_STREAM', '8:18398'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'changes'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('ANTIGRAVITY_APP_DATA_DIR', '/home/changes/.gemini/antigravity'), ('WINDOWPATH', '2'), ('ANTIGRAVITY_LS_VERSION', 'hub-2.33.0'), ('PATH', '/home/changes/.gemini/antigravity/bin:/home/changes/.config/Antigravity/bin:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/changes-Jiaolong-Series-MRID6:@/tmp/.ICE-unix/1991,unix/changes-Jiaolong-Series-MRID6:/tmp/.ICE-unix/1991'), ('CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS', '1'), ('INVOCATION_ID', 'b3bfe89e74fb470c92158729c7b8310f'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('ANTIGRAVITY_CONVERSATION_ID', '03442121-8363-43cc-9957-1ca859f9c9b3'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/tmp/r3_fix_build/install/sa_srm_mpc_ros:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble'), ('ANTIGRAVITY_PROJECT_ID', '33906c6b-7f3b-418f-bee8-10b949e91f83'), ('SHELL', '/bin/bash'), ('ANTIGRAVITY_LS_ADDRESS', 'localhost:43207'), ('LC_NAME', 'zh_CN.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('NO_AT_BRIDGE', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('ANTIGRAVITY_TRAJECTORY_ID', '0582e2d7-34a6-4c62-be35-9677804bfbc8'), ('PWD', '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo'), ('LC_ALL', 'en_US.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('HGEDITOR', 'false'), ('PYTHONPATH', '/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_urdf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_topic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_tf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_service/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_qos/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_pkg_python/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_parameter/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_node/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_launch/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_action/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_interface/local/lib/python3.10/dist-packages:/home/changes/dev_ws/install/learning_gazebo_harmonic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_gazebo/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_cv/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages:/home/changes/ros2_ws/src/venv/lib/python3.10/site-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('ANTIGRAVITY_CSRF_TOKEN', 'f449f689-1947-489d-8643-02aecd72756f'), ('CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY', '1'), ('CMAKE_PREFIX_PATH', '/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble')]), 'shell': False}
+[0.801468] (-) TimerEvent: {}
+[0.846530] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[0.901598] (-) TimerEvent: {}
+[0.919473] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[0.926532] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.983441] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.987627] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.987918] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.988454] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.991027] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[1.001660] (-) TimerEvent: {}
+[1.053342] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[1.057661] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[1.057833] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[1.058109] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[1.066655] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[1.101747] (-) TimerEvent: {}
+[1.186483] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[1.201817] (-) TimerEvent: {}
+[1.290595] (sa_srm_mpc_gazebo) StderrLine: {'line': b'CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):\n'}
+[1.290765] (sa_srm_mpc_gazebo) StderrLine: {'line': b'  The package name passed to `find_package_handle_standard_args` (PkgConfig)\n'}
+[1.290808] (sa_srm_mpc_gazebo) StderrLine: {'line': b'  does not match the name of the calling package (gazebo).  This can lead to\n'}
+[1.290840] (sa_srm_mpc_gazebo) StderrLine: {'line': b'  problems in calling code that expects `find_package` result variables\n'}
+[1.290869] (sa_srm_mpc_gazebo) StderrLine: {'line': b'  (e.g., `_FOUND`) to follow a certain pattern.\n'}
+[1.290897] (sa_srm_mpc_gazebo) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[1.290923] (sa_srm_mpc_gazebo) StderrLine: {'line': b'  /usr/share/cmake-3.22/Modules/FindPkgConfig.cmake:99 (find_package_handle_standard_args)\n'}
+[1.290950] (sa_srm_mpc_gazebo) StderrLine: {'line': b'  /usr/lib/x86_64-linux-gnu/cmake/gazebo/gazebo-config.cmake:72 (include)\n'}
+[1.290975] (sa_srm_mpc_gazebo) StderrLine: {'line': b'  CMakeLists.txt:4 (find_package)\n'}
+[1.291000] (sa_srm_mpc_gazebo) StderrLine: {'line': b'This warning is for project developers.  Use -Wno-dev to suppress it.\n'}
+[1.291025] (sa_srm_mpc_gazebo) StderrLine: {'line': b'\n'}
+[1.291050] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.2") \n'}
+[1.295768] (sa_srm_mpc_gazebo) StdoutLine: {'line': b"-- Checking for module 'bullet>=2.82'\n"}
+[1.301890] (-) TimerEvent: {}
+[1.305361] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'--   Found bullet, version 3.05\n'}
+[1.390287] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found fcl: /usr/include (found suitable version "0.7.0", minimum required is "0.5.0") \n'}
+[1.401982] (-) TimerEvent: {}
+[1.424596] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found assimp: /usr/include (found version "5.2.0") \n'}
+[1.455001] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found DART: /usr/include (Required is at least version "6.6") found components: dart \n'}
+[1.502132] (-) TimerEvent: {}
+[1.602491] (-) TimerEvent: {}
+[1.604401] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found suitable version "1.74.0", minimum required is "1.40.0") found components: thread system filesystem program_options regex iostreams date_time \n'}
+[1.623034] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found version "3.12.4") \n'}
+[1.630320] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-math6 -- found version 6.15.1\n'}
+[1.638186] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Searching for dependencies of ignition-math6\n'}
+[1.639653] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for OGRE...\n'}
+[1.639888] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- OGRE_PREFIX_WATCH changed.\n'}
+[1.643462] (sa_srm_mpc_gazebo) StdoutLine: {'line': b"-- Checking for module 'OGRE'\n"}
+[1.653092] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'--   Found OGRE, version 1.9.0\n'}
+[1.676428] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found Ogre Ghadamon (1.9.0)\n'}
+[1.685633] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found OGRE: optimized;/usr/lib/x86_64-linux-gnu/libOgreMain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreMain.so\n'}
+[1.692131] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for OGRE_Paging...\n'}
+[1.697447] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found OGRE_Paging: optimized;/usr/lib/x86_64-linux-gnu/libOgrePaging.so;debug;/usr/lib/x86_64-linux-gnu/libOgrePaging.so\n'}
+[1.697552] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for OGRE_Terrain...\n'}
+[1.702120] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found OGRE_Terrain: optimized;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so\n'}
+[1.702268] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for OGRE_Property...\n'}
+[1.702545] (-) TimerEvent: {}
+[1.707055] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found OGRE_Property: optimized;/usr/lib/x86_64-linux-gnu/libOgreProperty.so;debug;/usr/lib/x86_64-linux-gnu/libOgreProperty.so\n'}
+[1.707154] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for OGRE_RTShaderSystem...\n'}
+[1.711732] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found OGRE_RTShaderSystem: optimized;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so;debug;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so\n'}
+[1.711823] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for OGRE_Volume...\n'}
+[1.716268] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found OGRE_Volume: optimized;/usr/lib/x86_64-linux-gnu/libOgreVolume.so;debug;/usr/lib/x86_64-linux-gnu/libOgreVolume.so\n'}
+[1.716345] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for OGRE_Overlay...\n'}
+[1.720644] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found OGRE_Overlay: optimized;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so;debug;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so\n'}
+[1.802750] (-) TimerEvent: {}
+[1.826448] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-math6 -- found version 6.15.1\n'}
+[1.831769] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-transport8 -- found version 8.2.1\n'}
+[1.832098] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Searching for dependencies of ignition-transport8\n'}
+[1.847340] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found suitable version "3.12.4", minimum required is "3") \n'}
+[1.856546] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Config-file not installed for ZeroMQ -- checking for pkg-config\n'}
+[1.860201] (sa_srm_mpc_gazebo) StdoutLine: {'line': b"-- Checking for module 'libzmq >= 4'\n"}
+[1.871277] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'--   Found libzmq , version 4.3.4\n'}
+[1.895504] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found ZeroMQ: TRUE (Required is at least version "4") \n'}
+[1.899793] (sa_srm_mpc_gazebo) StdoutLine: {'line': b"-- Checking for module 'uuid'\n"}
+[1.902722] (-) TimerEvent: {}
+[1.908710] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'--   Found uuid, version 2.37.2\n'}
+[1.930068] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found UUID: TRUE  \n'}
+[1.933850] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-msgs5 -- found version 5.8.1\n'}
+[1.934165] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Searching for dependencies of ignition-msgs5\n'}
+[1.949686] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-math6 -- found version 6.15.1\n'}
+[1.954588] (sa_srm_mpc_gazebo) StdoutLine: {'line': b"-- Checking for module 'tinyxml2'\n"}
+[1.964959] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'--   Found tinyxml2, version 9.0.0\n'}
+[1.990017] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-msgs5 -- found version 5.8.1\n'}
+[1.993967] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-common3 -- found version 3.14.0\n'}
+[1.994228] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Searching for dependencies of ignition-common3\n'}
+[1.994737] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for dlfcn.h - found\n'}
+[1.995675] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for libdl - found\n'}
+[1.996608] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found DL: TRUE  \n'}
+[2.002786] (-) TimerEvent: {}
+[2.008201] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found tinyobjloader: /usr/lib/x86_64-linux-gnu/cmake/tinyobjloader/tinyobjloader-config.cmake (found version "2.0.0") \n'}
+[2.008814] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Searching for <ignition-common3> component [graphics]\n'}
+[2.012437] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-common3-graphics -- found version 3.14.0\n'}
+[2.012732] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Searching for dependencies of ignition-common3-graphics\n'}
+[2.012935] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-math6 -- found version 6.15.1\n'}
+[2.017178] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-fuel_tools4 -- found version 4.4.0\n'}
+[2.017415] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Searching for dependencies of ignition-fuel_tools4\n'}
+[2.084828] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found CURL: /usr/lib/x86_64-linux-gnu/libcurl.so (found version "7.81.0")  \n'}
+[2.095527] (sa_srm_mpc_gazebo) StdoutLine: {'line': b"-- Checking for module 'jsoncpp'\n"}
+[2.102894] (-) TimerEvent: {}
+[2.107023] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'--   Found jsoncpp, version 1.9.5\n'}
+[2.130901] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found JSONCPP: TRUE  \n'}
+[2.137170] (sa_srm_mpc_gazebo) StdoutLine: {'line': b"-- Checking for module 'libzip'\n"}
+[2.146926] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'--   Found libzip, version 1.7.3\n'}
+[2.170418] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found ZIP: TRUE  \n'}
+[2.170656] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-common3 -- found version 3.14.0\n'}
+[2.170876] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-math6 -- found version 6.15.1\n'}
+[2.171091] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Looking for ignition-msgs5 -- found version 5.8.1\n'}
+[2.179587] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found gazebo_ros: 3.9.0 (/opt/ros/humble/share/gazebo_ros/cmake)\n'}
+[2.202966] (-) TimerEvent: {}
+[2.234518] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[2.241700] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[2.251964] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[2.267512] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[2.285139] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[2.303034] (-) TimerEvent: {}
+[2.334105] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[2.338311] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.8 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[2.403164] (-) TimerEvent: {}
+[2.416245] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  \n'}
+[2.437612] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found FastRTPS: /opt/ros/humble/include  \n'}
+[2.470200] (sa_srm_mpc_gazebo) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[2.482641] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found Threads: TRUE  \n'}
+[2.503216] (-) TimerEvent: {}
+[2.530921] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Gazebo version: 11.10\n'}
+[2.531095] (sa_srm_mpc_gazebo) StdoutLine: {'line': b"-- Checking for module 'tbb'\n"}
+[2.541636] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'--   Found tbb, version 2021.5.0\n'}
+[2.569622] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found geometry_msgs: 4.9.0 (/opt/ros/humble/share/geometry_msgs/cmake)\n'}
+[2.581974] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found nav_msgs: 4.9.0 (/opt/ros/humble/share/nav_msgs/cmake)\n'}
+[2.597862] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found tf2: 0.25.16 (/opt/ros/humble/share/tf2/cmake)\n'}
+[2.603276] (-) TimerEvent: {}
+[2.610433] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found tf2_ros: 0.25.16 (/opt/ros/humble/share/tf2_ros/cmake)\n'}
+[2.694137] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found tf2_geometry_msgs: 0.25.16 (/opt/ros/humble/share/tf2_geometry_msgs/cmake)\n'}
+[2.703364] (-) TimerEvent: {}
+[2.705959] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)\n'}
+[2.707118] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Found Eigen3: TRUE (found version "3.4.0") \n'}
+[2.707207] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target\n'}
+[2.769567] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Configuring done\n'}
+[2.803445] (-) TimerEvent: {}
+[2.832760] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Generating done\n'}
+[2.838122] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Build files have been written to: /tmp/r3_fix_build/build/sa_srm_mpc_gazebo\n'}
+[2.851458] (sa_srm_mpc_gazebo) CommandEnded: {'returncode': 0}
+[2.852031] (sa_srm_mpc_gazebo) JobProgress: {'identifier': 'sa_srm_mpc_gazebo', 'progress': 'build'}
+[2.852593] (sa_srm_mpc_gazebo) Command: {'cmd': ['/usr/bin/cmake', '--build', '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo', '--', '-j16', '-l16'], 'cwd': '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo', 'env': OrderedDict([('JJ_PAGER', 'cat'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CHROME_DEVTOOLS_MCP_JS', '/opt/antigravity/resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'changes'), ('ANTIGRAVITY_SOURCE_METADATA', '{"tool":{"conversationId":"03442121-8363-43cc-9957-1ca859f9c9b3","stepIndex":143,"toolCall":{"id":"call_1688165705857489115","name":"run_command","argumentsJson":"{\\"BypassSandbox\\":true,\\"CommandLine\\":\\"bash -c \'source /opt/ros/humble/setup.bash \\\\u0026\\\\u0026 colcon build --base-paths /home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros /home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo --build-base /tmp/r3_fix_build/build --install-base /tmp/r3_fix_build/install --packages-select sa_srm_mpc_ros sa_srm_mpc_gazebo\'\\",\\"WaitMsBeforeAsync\\":10000,\\"toolSummary\\":\\"Build ROS and Gazebo packages with colcon\\"}"}}}'), ('LC_TIME', 'zh_CN.UTF-8'), ('GIT_EDITOR', 'false'), ('XDG_SESSION_TYPE', 'x11'), ('ANTIGRAVITY_AGENTAPI_EXE', '/opt/antigravity/resources/bin/language_server'), ('SHLVL', '0'), ('LD_LIBRARY_PATH', '/home/changes/dev_ws/install/learning_interface/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/changes'), ('CHROME_DESKTOP', 'antigravity.desktop'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/changes/桌面/antigravity.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('JJ_EDITOR', 'false'), ('MANAGERPID', '1717'), ('SYSTEMD_EXEC_PID', '2018'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('ANTIGRAVITY_AGENT', '1'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3247'), ('COLCON_PREFIX_PATH', '/home/changes/dev_ws/install'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('LOGNAME', 'changes'), ('CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS', '1'), ('JOURNAL_STREAM', '8:18398'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'changes'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('ANTIGRAVITY_APP_DATA_DIR', '/home/changes/.gemini/antigravity'), ('WINDOWPATH', '2'), ('ANTIGRAVITY_LS_VERSION', 'hub-2.33.0'), ('PATH', '/home/changes/.gemini/antigravity/bin:/home/changes/.config/Antigravity/bin:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/changes-Jiaolong-Series-MRID6:@/tmp/.ICE-unix/1991,unix/changes-Jiaolong-Series-MRID6:/tmp/.ICE-unix/1991'), ('CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS', '1'), ('INVOCATION_ID', 'b3bfe89e74fb470c92158729c7b8310f'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('ANTIGRAVITY_CONVERSATION_ID', '03442121-8363-43cc-9957-1ca859f9c9b3'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/tmp/r3_fix_build/install/sa_srm_mpc_ros:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble'), ('ANTIGRAVITY_PROJECT_ID', '33906c6b-7f3b-418f-bee8-10b949e91f83'), ('SHELL', '/bin/bash'), ('ANTIGRAVITY_LS_ADDRESS', 'localhost:43207'), ('LC_NAME', 'zh_CN.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('NO_AT_BRIDGE', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('ANTIGRAVITY_TRAJECTORY_ID', '0582e2d7-34a6-4c62-be35-9677804bfbc8'), ('PWD', '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo'), ('LC_ALL', 'en_US.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('HGEDITOR', 'false'), ('PYTHONPATH', '/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_urdf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_topic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_tf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_service/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_qos/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_pkg_python/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_parameter/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_node/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_launch/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_action/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_interface/local/lib/python3.10/dist-packages:/home/changes/dev_ws/install/learning_gazebo_harmonic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_gazebo/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_cv/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages:/home/changes/ros2_ws/src/venv/lib/python3.10/site-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('ANTIGRAVITY_CSRF_TOKEN', 'f449f689-1947-489d-8643-02aecd72756f'), ('CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY', '1'), ('CMAKE_PREFIX_PATH', '/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble')]), 'shell': False}
+[2.896382] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'[ 50%] \x1b[32mBuilding CXX object CMakeFiles/sa_stamped_observations.dir/src/stamped_observations.cpp.o\x1b[0m\n'}
+[2.896707] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'[ 50%] \x1b[32mBuilding CXX object CMakeFiles/sa_lease_diff_drive.dir/src/lease_diff_drive.cpp.o\x1b[0m\n'}
+[2.896765] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'[ 50%] \x1b[32mBuilding CXX object CMakeFiles/lease_gate_test.dir/test/lease_gate_test.cpp.o\x1b[0m\n'}
+[2.903521] (-) TimerEvent: {}
+[3.003745] (-) TimerEvent: {}
+[3.104066] (-) TimerEvent: {}
+[3.204350] (-) TimerEvent: {}
+[3.227097] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'[ 66%] \x1b[32m\x1b[1mLinking CXX executable lease_gate_test\x1b[0m\n'}
+[3.282427] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'[ 66%] Built target lease_gate_test\n'}
+[3.304432] (-) TimerEvent: {}
+[3.404752] (-) TimerEvent: {}
+[3.505190] (-) TimerEvent: {}
+[3.605667] (-) TimerEvent: {}
+[3.706122] (-) TimerEvent: {}
+[3.806521] (-) TimerEvent: {}
+[3.906988] (-) TimerEvent: {}
+[4.007381] (-) TimerEvent: {}
+[4.107862] (-) TimerEvent: {}
+[4.208191] (-) TimerEvent: {}
+[4.308650] (-) TimerEvent: {}
+[4.409076] (-) TimerEvent: {}
+[4.509496] (-) TimerEvent: {}
+[4.609828] (-) TimerEvent: {}
+[4.710104] (-) TimerEvent: {}
+[4.810361] (-) TimerEvent: {}
+[4.910822] (-) TimerEvent: {}
+[5.011306] (-) TimerEvent: {}
+[5.111659] (-) TimerEvent: {}
+[5.212041] (-) TimerEvent: {}
+[5.312610] (-) TimerEvent: {}
+[5.413052] (-) TimerEvent: {}
+[5.513400] (-) TimerEvent: {}
+[5.613862] (-) TimerEvent: {}
+[5.714173] (-) TimerEvent: {}
+[5.814465] (-) TimerEvent: {}
+[5.914747] (-) TimerEvent: {}
+[6.015004] (-) TimerEvent: {}
+[6.115273] (-) TimerEvent: {}
+[6.215540] (-) TimerEvent: {}
+[6.315770] (-) TimerEvent: {}
+[6.416027] (-) TimerEvent: {}
+[6.516273] (-) TimerEvent: {}
+[6.616539] (-) TimerEvent: {}
+[6.716754] (-) TimerEvent: {}
+[6.817000] (-) TimerEvent: {}
+[6.917240] (-) TimerEvent: {}
+[7.017501] (-) TimerEvent: {}
+[7.117875] (-) TimerEvent: {}
+[7.218336] (-) TimerEvent: {}
+[7.318753] (-) TimerEvent: {}
+[7.419180] (-) TimerEvent: {}
+[7.519714] (-) TimerEvent: {}
+[7.620024] (-) TimerEvent: {}
+[7.720418] (-) TimerEvent: {}
+[7.820730] (-) TimerEvent: {}
+[7.921118] (-) TimerEvent: {}
+[8.021407] (-) TimerEvent: {}
+[8.121747] (-) TimerEvent: {}
+[8.222019] (-) TimerEvent: {}
+[8.322280] (-) TimerEvent: {}
+[8.422644] (-) TimerEvent: {}
+[8.523084] (-) TimerEvent: {}
+[8.623458] (-) TimerEvent: {}
+[8.723726] (-) TimerEvent: {}
+[8.824098] (-) TimerEvent: {}
+[8.924546] (-) TimerEvent: {}
+[9.024941] (-) TimerEvent: {}
+[9.125326] (-) TimerEvent: {}
+[9.225810] (-) TimerEvent: {}
+[9.326332] (-) TimerEvent: {}
+[9.426764] (-) TimerEvent: {}
+[9.527163] (-) TimerEvent: {}
+[9.627657] (-) TimerEvent: {}
+[9.728044] (-) TimerEvent: {}
+[9.828310] (-) TimerEvent: {}
+[9.928587] (-) TimerEvent: {}
+[10.028848] (-) TimerEvent: {}
+[10.129095] (-) TimerEvent: {}
+[10.229360] (-) TimerEvent: {}
+[10.329610] (-) TimerEvent: {}
+[10.429874] (-) TimerEvent: {}
+[10.530159] (-) TimerEvent: {}
+[10.630447] (-) TimerEvent: {}
+[10.730913] (-) TimerEvent: {}
+[10.831340] (-) TimerEvent: {}
+[10.931671] (-) TimerEvent: {}
+[11.032090] (-) TimerEvent: {}
+[11.132561] (-) TimerEvent: {}
+[11.232932] (-) TimerEvent: {}
+[11.333353] (-) TimerEvent: {}
+[11.433667] (-) TimerEvent: {}
+[11.534080] (-) TimerEvent: {}
+[11.634394] (-) TimerEvent: {}
+[11.734713] (-) TimerEvent: {}
+[11.834964] (-) TimerEvent: {}
+[11.935229] (-) TimerEvent: {}
+[12.035494] (-) TimerEvent: {}
+[12.135747] (-) TimerEvent: {}
+[12.236012] (-) TimerEvent: {}
+[12.336275] (-) TimerEvent: {}
+[12.436539] (-) TimerEvent: {}
+[12.536752] (-) TimerEvent: {}
+[12.637010] (-) TimerEvent: {}
+[12.737275] (-) TimerEvent: {}
+[12.837723] (-) TimerEvent: {}
+[12.938190] (-) TimerEvent: {}
+[13.038575] (-) TimerEvent: {}
+[13.138986] (-) TimerEvent: {}
+[13.239303] (-) TimerEvent: {}
+[13.339647] (-) TimerEvent: {}
+[13.440091] (-) TimerEvent: {}
+[13.540528] (-) TimerEvent: {}
+[13.640990] (-) TimerEvent: {}
+[13.741405] (-) TimerEvent: {}
+[13.841795] (-) TimerEvent: {}
+[13.942142] (-) TimerEvent: {}
+[14.042494] (-) TimerEvent: {}
+[14.142759] (-) TimerEvent: {}
+[14.243014] (-) TimerEvent: {}
+[14.343313] (-) TimerEvent: {}
+[14.443729] (-) TimerEvent: {}
+[14.544101] (-) TimerEvent: {}
+[14.644491] (-) TimerEvent: {}
+[14.744843] (-) TimerEvent: {}
+[14.845339] (-) TimerEvent: {}
+[14.856995] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'[ 83%] \x1b[32m\x1b[1mLinking CXX shared library libsa_stamped_observations.so\x1b[0m\n'}
+[14.945442] (-) TimerEvent: {}
+[15.045766] (-) TimerEvent: {}
+[15.146153] (-) TimerEvent: {}
+[15.246466] (-) TimerEvent: {}
+[15.337383] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'[ 83%] Built target sa_stamped_observations\n'}
+[15.346527] (-) TimerEvent: {}
+[15.446803] (-) TimerEvent: {}
+[15.547152] (-) TimerEvent: {}
+[15.647410] (-) TimerEvent: {}
+[15.747761] (-) TimerEvent: {}
+[15.848036] (-) TimerEvent: {}
+[15.948300] (-) TimerEvent: {}
+[16.048620] (-) TimerEvent: {}
+[16.148890] (-) TimerEvent: {}
+[16.249139] (-) TimerEvent: {}
+[16.349430] (-) TimerEvent: {}
+[16.449774] (-) TimerEvent: {}
+[16.524376] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'[100%] \x1b[32m\x1b[1mLinking CXX shared library libsa_lease_diff_drive.so\x1b[0m\n'}
+[16.549856] (-) TimerEvent: {}
+[16.650113] (-) TimerEvent: {}
+[16.750381] (-) TimerEvent: {}
+[16.850622] (-) TimerEvent: {}
+[16.950877] (-) TimerEvent: {}
+[17.051114] (-) TimerEvent: {}
+[17.151363] (-) TimerEvent: {}
+[17.220548] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'[100%] Built target sa_lease_diff_drive\n'}
+[17.229726] (sa_srm_mpc_gazebo) CommandEnded: {'returncode': 0}
+[17.230152] (sa_srm_mpc_gazebo) JobProgress: {'identifier': 'sa_srm_mpc_gazebo', 'progress': 'install'}
+[17.237060] (sa_srm_mpc_gazebo) Command: {'cmd': ['/usr/bin/cmake', '--install', '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo'], 'cwd': '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo', 'env': OrderedDict([('JJ_PAGER', 'cat'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CHROME_DEVTOOLS_MCP_JS', '/opt/antigravity/resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'changes'), ('ANTIGRAVITY_SOURCE_METADATA', '{"tool":{"conversationId":"03442121-8363-43cc-9957-1ca859f9c9b3","stepIndex":143,"toolCall":{"id":"call_1688165705857489115","name":"run_command","argumentsJson":"{\\"BypassSandbox\\":true,\\"CommandLine\\":\\"bash -c \'source /opt/ros/humble/setup.bash \\\\u0026\\\\u0026 colcon build --base-paths /home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros /home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo --build-base /tmp/r3_fix_build/build --install-base /tmp/r3_fix_build/install --packages-select sa_srm_mpc_ros sa_srm_mpc_gazebo\'\\",\\"WaitMsBeforeAsync\\":10000,\\"toolSummary\\":\\"Build ROS and Gazebo packages with colcon\\"}"}}}'), ('LC_TIME', 'zh_CN.UTF-8'), ('GIT_EDITOR', 'false'), ('XDG_SESSION_TYPE', 'x11'), ('ANTIGRAVITY_AGENTAPI_EXE', '/opt/antigravity/resources/bin/language_server'), ('SHLVL', '0'), ('LD_LIBRARY_PATH', '/home/changes/dev_ws/install/learning_interface/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/changes'), ('CHROME_DESKTOP', 'antigravity.desktop'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/changes/桌面/antigravity.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('JJ_EDITOR', 'false'), ('MANAGERPID', '1717'), ('SYSTEMD_EXEC_PID', '2018'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('ANTIGRAVITY_AGENT', '1'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3247'), ('COLCON_PREFIX_PATH', '/home/changes/dev_ws/install'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('LOGNAME', 'changes'), ('CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS', '1'), ('JOURNAL_STREAM', '8:18398'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'changes'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('ANTIGRAVITY_APP_DATA_DIR', '/home/changes/.gemini/antigravity'), ('WINDOWPATH', '2'), ('ANTIGRAVITY_LS_VERSION', 'hub-2.33.0'), ('PATH', '/home/changes/.gemini/antigravity/bin:/home/changes/.config/Antigravity/bin:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/changes-Jiaolong-Series-MRID6:@/tmp/.ICE-unix/1991,unix/changes-Jiaolong-Series-MRID6:/tmp/.ICE-unix/1991'), ('CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS', '1'), ('INVOCATION_ID', 'b3bfe89e74fb470c92158729c7b8310f'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('ANTIGRAVITY_CONVERSATION_ID', '03442121-8363-43cc-9957-1ca859f9c9b3'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/tmp/r3_fix_build/install/sa_srm_mpc_ros:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble'), ('ANTIGRAVITY_PROJECT_ID', '33906c6b-7f3b-418f-bee8-10b949e91f83'), ('SHELL', '/bin/bash'), ('ANTIGRAVITY_LS_ADDRESS', 'localhost:43207'), ('LC_NAME', 'zh_CN.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('NO_AT_BRIDGE', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('ANTIGRAVITY_TRAJECTORY_ID', '0582e2d7-34a6-4c62-be35-9677804bfbc8'), ('PWD', '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo'), ('LC_ALL', 'en_US.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('HGEDITOR', 'false'), ('PYTHONPATH', '/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_urdf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_topic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_tf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_service/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_qos/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_pkg_python/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_parameter/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_node/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_launch/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_action/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_interface/local/lib/python3.10/dist-packages:/home/changes/dev_ws/install/learning_gazebo_harmonic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_gazebo/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_cv/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages:/home/changes/ros2_ws/src/venv/lib/python3.10/site-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('ANTIGRAVITY_CSRF_TOKEN', 'f449f689-1947-489d-8643-02aecd72756f'), ('CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY', '1'), ('CMAKE_PREFIX_PATH', '/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble')]), 'shell': False}
+[17.243250] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[17.243452] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/lib/libsa_lease_diff_drive.so\n'}
+[17.251415] (-) TimerEvent: {}
+[17.251995] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Set runtime path of "/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/lib/libsa_lease_diff_drive.so" to ""\n'}
+[17.252068] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/lib/libsa_stamped_observations.so\n'}
+[17.255100] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Set runtime path of "/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/lib/libsa_stamped_observations.so" to ""\n'}
+[17.255156] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/include\n'}
+[17.255209] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/include/sa_srm_mpc_gazebo\n'}
+[17.255258] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/include/sa_srm_mpc_gazebo/lease_diff_drive.hpp\n'}
+[17.255345] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/include/sa_srm_mpc_gazebo/lease_gate.hpp\n'}
+[17.255436] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/launch\n'}
+[17.255517] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/launch/__pycache__\n'}
+[17.255562] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/launch/__pycache__/lease_dry_run.launch.cpython-310.pyc\n'}
+[17.255647] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/launch/lease_dry_run.launch.py\n'}
+[17.255734] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/launch/r1_isolated.launch.py\n'}
+[17.255905] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/ament_index/resource_index/package_run_dependencies/sa_srm_mpc_gazebo\n'}
+[17.256061] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/ament_index/resource_index/parent_prefix_path/sa_srm_mpc_gazebo\n'}
+[17.256235] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/environment/ament_prefix_path.sh\n'}
+[17.256367] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/environment/ament_prefix_path.dsv\n'}
+[17.256490] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/environment/path.sh\n'}
+[17.256619] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/environment/path.dsv\n'}
+[17.256746] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/local_setup.bash\n'}
+[17.256837] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/local_setup.sh\n'}
+[17.256929] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/local_setup.zsh\n'}
+[17.257013] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/local_setup.dsv\n'}
+[17.257094] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/package.dsv\n'}
+[17.257211] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/ament_index/resource_index/packages/sa_srm_mpc_gazebo\n'}
+[17.257321] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/cmake/sa_srm_mpc_gazeboConfig.cmake\n'}
+[17.257395] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/cmake/sa_srm_mpc_gazeboConfig-version.cmake\n'}
+[17.257479] (sa_srm_mpc_gazebo) StdoutLine: {'line': b'-- Installing: /tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/package.xml\n'}
+[17.259431] (sa_srm_mpc_gazebo) CommandEnded: {'returncode': 0}
+[17.267782] (sa_srm_mpc_gazebo) JobEnded: {'identifier': 'sa_srm_mpc_gazebo', 'rc': 0}
+[17.268245] (-) EventReactorShutdown: {}

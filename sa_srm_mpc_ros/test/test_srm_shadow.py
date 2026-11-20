@@ -1,0 +1,128 @@
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from integration.settings import load_config
+from prediction.kalman_filter import transition_matrix, acceleration_process_covariance
+from risk.monte_carlo import prepare_risk_context, evaluate_candidate
+from sa_srm_mpc_ros.srm_shadow import ShadowEngine, align_prediction, recheck_remaining_plan
+from sa_srm_mpc_ros.core import Result, State, Supervisor
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def distribution():
+    return {'id': 'obstacle', 'frame': 'world', 'stamp': 10., 'valid_until': 10.3,
+            'valid': True, 'acceleration_std': .05, 'forecast_dt': .1,
+            'mean': [1., 2., .5, -.2], 'covariance': np.eye(4).tolist()}
+
+
+def test_alignment_uses_four_dimensional_posterior_and_elapsed_time():
+    cfg = load_config(ROOT/'integration_config.yaml')
+    actual = align_prediction(distribution(), 10.05, cfg)
+    first = transition_matrix(.1) @ transition_matrix(.05) @ np.array(distribution()['mean'])
+    np.testing.assert_allclose(actual['mean_states'][0], first)
+    a = transition_matrix(.05)
+    cov = a @ np.eye(4) @ a.T + acceleration_process_covariance(.05, .05)
+    a = transition_matrix(.1)
+    np.testing.assert_allclose(actual['cov_states'][0], a @ cov @ a.T + acceleration_process_covariance(.1, .05))
+    assert actual['cov_states'][0, 0, 2] != 0
+
+
+def test_alignment_rejects_time_and_parameter_mismatches():
+    cfg = load_config(ROOT/'integration_config.yaml')
+    for stamp in (9.99, 10.3):
+        with pytest.raises(ValueError):
+            align_prediction(distribution(), stamp, cfg)
+    with pytest.raises(ValueError):
+        align_prediction({**distribution(), 'acceleration_std': .2}, 10.05, cfg)
+    with pytest.raises(ValueError):
+        align_prediction({**distribution(), 'valid': False}, 10.05, cfg)
+
+
+def test_remaining_plan_checks_partial_segments_and_latest_posterior():
+    cfg = load_config(ROOT/'integration_config.yaml')
+    sup = Supervisor(plan_steps=3, state_age=.2, expiry_margin=0.)
+    sup.observe_clock(10., 20.)
+    sup.set_state(State(10., 20., 0., 0., 0., .1))
+    old = {**distribution(), 'id': 'a', 'stamp_basis': 'gazebo_world_update',
+           'mean': [3., 0., 0., 0.], 'covariance': (np.eye(4)*.0001).tolist()}
+    req = sup.request(10., 20., (4., 0.))
+    from dataclasses import replace
+    req = replace(req, obstacles=(old,), prediction_deadline=10.3)
+    plan = Result(req, True, True, 0., 0., .01, controls=((0., 0.), (0., .5), (0., 0.)))
+    state = State(10.14, 20.14, .014, 0., 0., .1)
+    fresh = {**old, 'stamp': 10.12, 'valid_until': 10.4}
+    check = recheck_remaining_plan(plan, state, 10.15, sup.plan_end(plan), (fresh,), cfg, .25)
+    assert check['safe'] and check['plan_id'] == plan.request.plan_id
+    assert check['times'] == pytest.approx([10.14, 10.2, 10.3])
+    assert check['end'] == pytest.approx(10.3)
+    # Crossing the robot within the first fraction of a segment is detected,
+    # even if the obstacle posterior and plan were once valid.
+    near = {**fresh, 'mean': [.54, 0., 0., 0.]}
+    assert not recheck_remaining_plan(plan, state, 10.15, sup.plan_end(plan), (near,), cfg, .25)['safe']
+    # This posterior crosses the robot within the 60 ms remainder although
+    # both endpoints of that partial segment are outside the clearance.
+    crossing = {**fresh, 'mean': [-1.5, 0., 30., 0.]}
+    assert not recheck_remaining_plan(plan, state, 10.15, sup.plan_end(plan), (crossing,), cfg, .25)['safe']
+    with pytest.raises(ValueError):
+        recheck_remaining_plan(plan, state, 10.15, sup.plan_end(plan), ({**fresh, 'stamp': 10.15},), cfg, .25)
+    with pytest.raises(ValueError):
+        recheck_remaining_plan(plan, state, 10.15, sup.plan_end(plan), ({**fresh, 'valid_until': 10.25},), cfg, .25)
+    with pytest.raises(ValueError):
+        recheck_remaining_plan(plan, state, 10.15, sup.plan_end(plan), ({**fresh, 'id': 'b'},), cfg, .25)
+    with pytest.raises(ValueError):
+        recheck_remaining_plan(plan, state, 10.15, sup.plan_end(plan), ({**fresh, 'forecast_dt': float('nan')},), cfg, .25)
+    with pytest.raises(ValueError):
+        recheck_remaining_plan(plan, state, 10.15, sup.plan_end(plan), ({**fresh, 'valid': 'true'},), cfg, .25)
+    invalid_cov = np.eye(4)*.0001
+    invalid_cov[0, 0] = -.1
+    with pytest.raises(ValueError):
+        recheck_remaining_plan(plan, state, 10.15, sup.plan_end(plan), ({**fresh, 'covariance': invalid_cov.tolist()},), cfg, .25)
+
+
+def test_remaining_plan_supports_less_than_one_tenth_second():
+    cfg = load_config(ROOT/'integration_config.yaml')
+    from dataclasses import replace
+    sup = Supervisor(plan_steps=3, state_age=.2, expiry_margin=0.)
+    sup.observe_clock(10., 20.)
+    sup.set_state(State(10., 20., 0., 0., 0., .1))
+    obs = {**distribution(), 'id': 'a', 'stamp_basis': 'gazebo_world_update',
+           'mean': [3., 0., 0., 0.], 'covariance': (np.eye(4)*.0001).tolist(), 'valid_until': 10.4}
+    req = replace(sup.request(10., 20., (4., 0.)), obstacles=(obs,), prediction_deadline=10.4)
+    plan = Result(req, True, True, 0., 0., .01, controls=((0., 0.),)*3)
+    state = State(10.26, 20.26, .026, 0., 0., .1)
+    proof = recheck_remaining_plan(plan, state, 10.27, sup.plan_end(plan), (obs,), cfg, .25)
+    assert proof['safe'] and proof['times'] == pytest.approx([10.26, 10.3])
+
+
+def test_integrated_shadow_retains_negative_initial_speed_and_warm_start():
+    engine = ShadowEngine(ROOT/'integration_config.yaml')
+    data = {'state': [0., 0., 0., -.02], 'goal': [2., 0.], 'previous': [0., 0.],
+            'stamp': 10.05, 'seed': 2026, 'speed_limit': .25,
+            'obstacles': [{**distribution(), 'covariance': (np.eye(4)*.001).tolist()}]}
+    first = engine.solve(data)
+    assert first['states'][0][3] == -.02
+    assert min(row[3] for row in first['states'][1:]) >= -1e-8
+    assert max(row[3] for row in first['states'][1:]) <= .25 + 1e-8
+    assert first['accepted']
+    prediction = [{k: np.asarray(v) for k, v in p.items()} for p in first['predictions']]
+    cfg = engine.config
+    context = prepare_risk_context(prediction, cfg['model']['sample_count'], np.random.default_rng(data['seed']),
+        **{key: cfg['risk'][key] for key in ('theta_min', 'theta_max', 'sigma_ref')})
+    states = np.asarray(first['states'])[1:]
+    velocities = states[:, 3, None] * np.column_stack((np.cos(states[:, 2]), np.sin(states[:, 2])))
+    replay = evaluate_candidate(states[:, :2], velocities, context, cfg['loss'])
+    assert replay['total_risk'] == pytest.approx(first['risk_cost'], abs=1e-10)
+    np.testing.assert_allclose(context.theta, first['theta'], atol=1e-12)
+    second = engine.solve(data)
+    assert second['warm_started']
+    with pytest.raises(ValueError):
+        engine.solve({**data, 'state': [0., 0., 0., -.2]})
+    above = engine.solve({**data, 'state': [0., 0., 0., .251]})
+    assert above['states'][0][3] == .251
+    assert max(row[3] for row in above['states'][1:]) <= .25 + 1e-8
+    with pytest.raises(ValueError):
+        engine.solve({**data, 'state': [0., 0., 0., .36]})

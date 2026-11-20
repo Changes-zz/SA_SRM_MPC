@@ -1,0 +1,91 @@
+{
+  "success": false,
+  "issues": [
+    "obstacle collision envelope breached"
+  ],
+  "goal_latched": false,
+  "ready_at": 3072.146904554,
+  "max_displacement": 0.30468206606330495,
+  "max_speed": 0.1552400662880451,
+  "last_distance": 0.6963448818743572,
+  "last_speed": 0.000131052983801977,
+  "odom_count": 519,
+  "command_count": 464,
+  "active_wheels": 972,
+  "zero_targets": 796,
+  "owners": [
+    "/safe_mpc_controller"
+  ],
+  "fault": null,
+  "fault_time": null,
+  "fault_pid": null,
+  "fault_stop_time": null,
+  "min_obstacle_center_distance": 0.4988692792147938,
+  "fault_recovery_time": null,
+  "tf": [
+    [
+      "base_link",
+      "front_left_wheel_link"
+    ],
+    [
+      "base_link",
+      "front_right_wheel_link"
+    ],
+    [
+      "base_link",
+      "rear_left_wheel_link"
+    ],
+    [
+      "base_link",
+      "rear_right_wheel_link"
+    ],
+    [
+      "world",
+      "base_link"
+    ]
+  ],
+  "forced_cleanup": false,
+  "remaining": [],
+  "plans": {
+    "results": 257,
+    "accepted": 222,
+    "requests": 330,
+    "rejected_expired": 1,
+    "solve": {
+      "n": 257,
+      "mean_ms": 19.07937878986948,
+      "p95_ms": 61.82800599990513,
+      "p99_ms": 89.18941400013864,
+      "over_100ms": 1
+    },
+    "end_to_end": {
+      "n": 257,
+      "mean_ms": 24.342939151754102,
+      "p95_ms": 70.00338739999279,
+      "p99_ms": 94.5160439999381,
+      "over_100ms": 1
+    }
+  },
+  "state_and_zero_commands": {
+    "ticks": 239,
+    "state_fresh_ticks": 239,
+    "state_fresh_fraction": 1.0,
+    "tick_reasons": {
+      "no valid plan": 91,
+      "active": 148
+    },
+    "zero_tick_reasons": {
+      "no valid plan": 91
+    },
+    "state_invalid_reasons": {},
+    "watchdog_stop_reasons": {
+      "prediction expiry guard": 2
+    }
+  },
+  "prediction_error": {
+    "n": 222,
+    "p95_position_m": 0.002961593411574259,
+    "p95_heading_rad": 0.07777989687009261,
+    "p95_speed_mps": 0.028211735074246652
+  }
+}

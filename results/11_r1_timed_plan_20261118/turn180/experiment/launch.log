@@ -1,0 +1,49 @@
+[INFO] [launch]: All log files can be found below /tmp/r1_timed_roslog/2026-11-18-17-49-30-063699-changes-Jiaolong-Series-MRID6-32306
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [32320]
+[INFO] [robot_state_publisher-2]: process started with pid [32322]
+[INFO] [spawn_entity.py-3]: process started with pid [32324]
+[INFO] [odom_tf-4]: process started with pid [32326]
+[robot_state_publisher-2] [WARN] [1794995370.313509465] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1794995370.313604444] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1794995370.313651402] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794995370.313655860] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1794995370.313659387] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1794995370.313662984] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1794995370.313666440] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1794995370.313669696] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1794995370.313672963] [robot_state_publisher]: got segment rear_right_wheel_link
+[spawn_entity.py-3] [INFO] [1794995370.548459257] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1794995370.548838160] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1794995370.551986645] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1794995370.563426143] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1794995370.563681604] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-3] [INFO] [1794995371.066698800] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1794995371.096494973] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1794995371.096918560] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1794995371.199390570] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1794995371.320154934] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1794995371.320188928] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1794995371.320197855] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1794995371.320203365] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1794995371.324839891] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+[gzserver-1] [INFO] [1794995371.325130638] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 32324]
+[gzserver-1] [INFO] [1794995371.327884480] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1794995371.327900350] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [safe_mpc_controller-5]: process started with pid [32633]
+[safe_mpc_controller-5] [INFO] [1794995374.507632764] [safe_mpc_controller]: Stage 1 root: /home/changes/科研/SA_SRM_MPC; config SHA-256: 308130f02d5f80d6ee0b719cac003882ce4a9d074917e0ef3ff2e42b0dad1355
+[safe_mpc_controller-5] [INFO] [1794995374.564772500] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1794995374.764662187] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-5] [INFO] [1794995381.614768115] [safe_mpc_controller]: controller: state stale
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [safe_mpc_controller-5]: sending signal 'SIGINT' to process[safe_mpc_controller-5]
+[INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1794995382.599221071] [rclcpp]: signal_handler(signum=2)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 32322]
+[INFO] [odom_tf-4]: process has finished cleanly [pid 32326]
+[INFO] [safe_mpc_controller-5]: process has finished cleanly [pid 32633]
+[INFO] [gzserver-1]: process has finished cleanly [pid 32320]
+[INFO] [launch]: process[gzserver-1] was required: shutting down launched system

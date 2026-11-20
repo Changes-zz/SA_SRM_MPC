@@ -11,17 +11,52 @@ from mpc.mpc_objective import goal_cost, control_cost
 
 
 def rollout_sensitivities(state, controls, dt):
-    states = rollout(state, controls, dt)
+    state = np.asarray(state, dtype=float)
+    controls = np.asarray(controls, dtype=float)
     n = len(controls)
+    if state.shape != (4,) or controls.ndim != 2 or controls.shape[1] != 2:
+        raise ValueError("expected state (4,) and controls (N, 2)")
+    if not np.isfinite(state).all() or not np.isfinite(controls).all() or not np.isfinite(dt) or dt <= 0:
+        raise ValueError("state/control must be finite and dt positive")
+    states = np.empty((n+1, 4))
+    states[0] = state
+    psi = np.empty(n+1)
+    v = np.empty(n+1)
+    psi[0] = state[2]
+    v[0] = state[3]
+    if n:
+        np.cumsum(controls[:, 1], out=psi[1:])
+        psi[1:] *= dt
+        psi[1:] += state[2]
+        np.cumsum(controls[:, 0], out=v[1:])
+        v[1:] *= dt
+        v[1:] += state[3]
+        cos_p = np.cos(psi[:-1])
+        sin_p = np.sin(psi[:-1])
+        v_cos = v[:-1] * cos_p
+        v_sin = v[:-1] * sin_p
+        states[1:, 0] = state[0] + np.cumsum(v_cos) * dt
+        states[1:, 1] = state[1] + np.cumsum(v_sin) * dt
+        states[1:, 2] = psi[1:]
+        states[1:, 3] = v[1:]
     sensitivity = np.zeros((n+1, 4, 2*n))
-    for k in range(n):
-        psi, v = states[k, 2:]
-        f = np.eye(4)
-        f[0, 2], f[0, 3] = -v*np.sin(psi)*dt, np.cos(psi)*dt
-        f[1, 2], f[1, 3] = v*np.cos(psi)*dt, np.sin(psi)*dt
-        sensitivity[k+1] = f @ sensitivity[k]
-        sensitivity[k+1, 2, 2*k+1] += dt
-        sensitivity[k+1, 3, 2*k] += dt
+    if n:
+        tril_strict = np.tril(np.ones((n, n), dtype=bool), k=-1)
+        tril_incl = np.tril(np.ones((n, n), dtype=bool), k=0)
+        sensitivity[1:, 2, 1::2] = np.where(tril_incl, dt, 0.)
+        sensitivity[1:, 3, 0::2] = np.where(tril_incl, dt, 0.)
+        dt2 = dt * dt
+        c_cs = np.concatenate(([0.], np.cumsum(cos_p)))
+        s_cs = np.concatenate(([0.], np.cumsum(sin_p)))
+        vc_cs = np.concatenate(([0.], np.cumsum(v_cos)))
+        vs_cs = np.concatenate(([0.], np.cumsum(v_sin)))
+        # For step k (1..n) and control j (0..k-2): sum_{m=j+1}^{k-1} term[m]
+        k_idx = np.arange(1, n+1)[:, None]
+        j1_idx = np.arange(1, n+1)[None, :]
+        sensitivity[1:, 0, 0::2] = np.where(tril_strict, (c_cs[k_idx] - c_cs[j1_idx]) * dt2, 0.)
+        sensitivity[1:, 0, 1::2] = np.where(tril_strict, -(vs_cs[k_idx] - vs_cs[j1_idx]) * dt2, 0.)
+        sensitivity[1:, 1, 0::2] = np.where(tril_strict, (s_cs[k_idx] - s_cs[j1_idx]) * dt2, 0.)
+        sensitivity[1:, 1, 1::2] = np.where(tril_strict, (vc_cs[k_idx] - vc_cs[j1_idx]) * dt2, 0.)
     return states, sensitivity
 
 
@@ -32,42 +67,66 @@ def batched_risk(states, context, parameters):
         return 0., np.zeros((n, 4)), np.empty((0, n, 0)), np.empty((0, n))
     future = states[1:]
     psi, speed = future[:, 2], future[:, 3]
-    heading = np.column_stack([np.cos(psi), np.sin(psi)])
-    velocity = speed[:, None]*heading
-    relative = future[None, :, None, :2]-context.samples[..., :2]
-    distance = np.linalg.norm(relative, axis=-1)
-    unit = np.divide(relative, distance[..., None], out=np.zeros_like(relative), where=distance[..., None] > 0)
-    denominator = np.maximum(distance, parameters["direction_epsilon"])
-    direction = relative/denominator[..., None]
-    dv = velocity[None, :, None, :]-context.samples[..., 2:]
-    signed = -np.sum(direction*dv, axis=-1)
-    closing, active = np.maximum(signed, 0), signed > 0
-    gap = distance-parameters["robot_radius"]-parameters["obstacle_radius"]
-    proximity = expit((parameters["d_safe"]-gap)/parameters["h"])
+    cos_p, sin_p = np.cos(psi), np.sin(psi)
+    vx, vy = speed * cos_p, speed * sin_p
+    samples = context.samples
+    rx = future[None, :, None, 0] - samples[..., 0]
+    ry = future[None, :, None, 1] - samples[..., 1]
+    distance = np.sqrt(rx * rx + ry * ry)
+    pos_dist = distance > 0
+    inv_dist = np.where(pos_dist, 1.0 / np.where(pos_dist, distance, 1.0), 0.0)
+    ux = rx * inv_dist
+    uy = ry * inv_dist
+    eps = parameters["direction_epsilon"]
+    denominator = np.maximum(distance, eps)
+    inv_denom = 1.0 / denominator
+    dx_dir = rx * inv_denom
+    dy_dir = ry * inv_denom
+    dvx = vx[None, :, None] - samples[..., 2]
+    dvy = vy[None, :, None] - samples[..., 3]
+    dot = dx_dir * dvx + dy_dir * dvy
+    signed = -dot
+    active = signed > 0
+    closing = np.where(active, signed, 0.0)
+    gap = distance - (parameters["robot_radius"] + parameters["obstacle_radius"])
+    inv_h = 1.0 / parameters["h"]
+    proximity = expit((parameters["d_safe"] - gap) * inv_h)
     vref = parameters["v_ref"]
-    fraction = (closing/np.hypot(closing, vref))**2
-    amplification = 1+parameters["kappa"]*fraction
-    losses = proximity*amplification
+    vref2 = vref * vref
+    c2 = closing * closing
+    denom_v = c2 + vref2
+    fraction = c2 / denom_v
+    kappa = parameters["kappa"]
+    amplification = 1.0 + kappa * fraction
+    losses = proximity * amplification
     order = np.argsort(losses, axis=-1)
+    no, _, m = losses.shape
+    i0 = np.arange(no)[:, None, None]
+    i1 = np.arange(n)[None, :, None]
+    sorted_losses = losses[i0, i1, order]
+    risks = np.sum(sorted_losses * context.weights, axis=-1)
     ranked_weights = np.empty_like(context.weights)
-    np.put_along_axis(ranked_weights, order, context.weights, axis=-1)
-    risks = np.sum(np.take_along_axis(losses, order, axis=-1)*context.weights, axis=-1)
+    ranked_weights[i0, i1, order] = context.weights
     # Derivative of regularized n=r/max(||r||,eps), with no formula smoothing.
-    dc_position = -dv/denominator[..., None]
-    ordinary = distance >= parameters["direction_epsilon"]
-    dc_position += np.where(ordinary[..., None], direction*np.sum(direction*dv, axis=-1)[..., None]/denominator[..., None], 0)
-    dc_position *= active[..., None]
-    dc_velocity = -direction*active[..., None]
-    derivative_fraction = 2*closing*vref**2/(closing**2+vref**2)**2
-    coefficient = proximity*parameters["kappa"]*derivative_fraction
-    dp = -proximity[..., None]*(1-proximity[..., None])/parameters["h"]*unit*amplification[..., None] + coefficient[..., None]*dc_position
-    dv_loss = coefficient[..., None]*dc_velocity
-    dp_risk = np.sum(ranked_weights[..., None]*dp, axis=(0, 2))
-    dv_risk = np.sum(ranked_weights[..., None]*dv_loss, axis=(0, 2))
-    gradient = np.zeros((n, 4))
-    gradient[:, :2] = dp_risk
-    gradient[:, 2] = np.sum(dv_risk*(speed[:, None]*np.column_stack([-np.sin(psi), np.cos(psi)])), axis=-1)
-    gradient[:, 3] = np.sum(dv_risk*heading, axis=-1)
+    ordinary = distance >= eps
+    dot_over_denom = np.where(ordinary, dot * inv_denom, 0.0)
+    dcp_x = np.where(active, (-dvx * inv_denom + dx_dir * dot_over_denom), 0.0)
+    dcp_y = np.where(active, (-dvy * inv_denom + dy_dir * dot_over_denom), 0.0)
+    dcv_x = np.where(active, -dx_dir, 0.0)
+    dcv_y = np.where(active, -dy_dir, 0.0)
+    derivative_fraction = (2.0 * closing * vref2) / (denom_v * denom_v)
+    coefficient = proximity * (kappa * derivative_fraction)
+    prox_term = -proximity * (1.0 - proximity) * inv_h * amplification
+    w = ranked_weights
+    dp_x = np.sum(w * (prox_term * ux + coefficient * dcp_x), axis=(0, 2))
+    dp_y = np.sum(w * (prox_term * uy + coefficient * dcp_y), axis=(0, 2))
+    dv_x = np.sum(w * (coefficient * dcv_x), axis=(0, 2))
+    dv_y = np.sum(w * (coefficient * dcv_y), axis=(0, 2))
+    gradient = np.empty((n, 4))
+    gradient[:, 0] = dp_x
+    gradient[:, 1] = dp_y
+    gradient[:, 2] = speed * (-sin_p * dv_x + cos_p * dv_y)
+    gradient[:, 3] = cos_p * dv_x + sin_p * dv_y
     return float(risks.sum()), gradient, losses, risks
 
 
@@ -87,6 +146,9 @@ class CycleProblem:
         self.n = config["base"].model["horizon"]
         self.no = 0 if context is None else context.samples.shape[0]
         self.clearance = required_clearance(context, config)
+        self._eye_ns = np.eye(self.no * self.n)
+        self._control_diag = np.asarray(config["base"].cost["control_diagonal"], dtype=float)
+        self._change_diag = np.asarray(config["base"].cost["change_diagonal"], dtype=float)
         self.last_x, self.last_value = None, None
         self.evaluations = 0
 
@@ -98,28 +160,36 @@ class CycleProblem:
         controls = np.asarray(x[:2*n]).reshape(n, 2)
         slack = np.asarray(x[2*n:]).reshape(self.no, n)
         states, sensitivity = rollout_sensitivities(self.state, controls, base.model["dt"])
-        jg = goal_cost(states, self.goal, base.cost["goal_weight"])
-        jc = control_cost(controls, self.previous, base.cost["control_diagonal"], base.cost["change_diagonal"])
+        goal_diff = states[1:, :2] - self.goal
+        jg = float(base.cost["goal_weight"] * np.sum(goal_diff * goal_diff))
+        changes = np.empty_like(controls)
+        changes[0] = controls[0] - self.previous
+        changes[1:] = controls[1:] - controls[:-1]
+        jc = float(np.sum((controls * controls) * self._control_diag + (changes * changes) * self._change_diag))
         jr, risk_gradient, losses, risks = batched_risk(states, self.context, cfg["loss"])
-        js = cfg["safety"]["slack_weight"]*np.sum(slack**2)
-        state_gradient = cfg["risk"]["weight"]*risk_gradient
-        state_gradient[:, :2] += 2*base.cost["goal_weight"]*(states[1:, :2]-self.goal)
+        js = float(cfg["safety"]["slack_weight"] * np.sum(slack * slack))
+        state_gradient = cfg["risk"]["weight"] * risk_gradient
+        state_gradient[:, :2] += (2.0 * base.cost["goal_weight"]) * goal_diff
         control_gradient = np.einsum("ni,nij->j", state_gradient, sensitivity[1:])
-        changes = np.diff(np.vstack([self.previous, controls]), axis=0)
-        effort = 2*controls*np.array(base.cost["control_diagonal"])
-        smooth = 2*changes*np.array(base.cost["change_diagonal"])
+        effort = 2.0 * controls * self._control_diag
+        smooth = 2.0 * changes * self._change_diag
         effort += smooth
         effort[:-1] -= smooth[1:]
         control_gradient += effort.ravel()
-        objective_gradient = np.r_[control_gradient, 2*cfg["safety"]["slack_weight"]*slack.ravel()]
-        delta = states[None, 1:, :2]-self.context.mean_states[..., :2] if self.no else np.empty((0, n, 2))
-        distance = np.linalg.norm(delta, axis=-1)
-        unit = np.divide(delta, distance[..., None], out=np.zeros_like(delta), where=distance[..., None] > 0)
-        constraint = distance-self.clearance+slack
-        geometry_jac = np.einsum("jni,nik->jnk", unit, sensitivity[1:, :2]).reshape(self.no*n, 2*n)
-        constraint_jac = np.column_stack([geometry_jac, np.eye(self.no*n)])
+        objective_gradient = np.r_[control_gradient, (2.0 * cfg["safety"]["slack_weight"]) * slack.ravel()]
+        if self.no:
+            delta = states[None, 1:, :2] - self.context.mean_states[..., :2]
+            distance = np.sqrt(delta[..., 0] * delta[..., 0] + delta[..., 1] * delta[..., 1])
+            pos_d = distance > 0
+            unit = np.where(pos_d[..., None], delta / np.where(pos_d, distance, 1.0)[..., None], 0.0)
+            constraint = distance - self.clearance + slack
+            geometry_jac = np.einsum("jni,nik->jnk", unit, sensitivity[1:, :2]).reshape(self.no*n, 2*n)
+            constraint_jac = np.hstack((geometry_jac, self._eye_ns))
+        else:
+            constraint = np.empty((0, n))
+            constraint_jac = np.empty((0, 2*n))
         value = {"objective": float(jg+jc+cfg["risk"]["weight"]*jr+js), "gradient": objective_gradient,
-                 "goal_cost": jg, "control_cost": jc, "risk_cost": jr, "slack_cost": float(js),
+                 "goal_cost": jg, "control_cost": jc, "risk_cost": jr, "slack_cost": js,
                  "states": states, "controls": controls, "slack": slack, "losses": losses, "risks": risks,
                  "constraint": constraint.ravel(), "constraint_jac": constraint_jac}
         self.last_x, self.last_value = np.array(x, copy=True), value

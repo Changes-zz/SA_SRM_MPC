@@ -1,0 +1,76 @@
+[0.508s] Invoking command in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros': PYTHONPATH=/tmp/r3_fix_build/build/sa_srm_mpc_ros/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros build --build-base /tmp/r3_fix_build/build/sa_srm_mpc_ros/build install --record /tmp/r3_fix_build/build/sa_srm_mpc_ros/install.log --single-version-externally-managed install_data
+[0.659s] running egg_info
+[0.659s] creating ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info
+[0.659s] writing ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/PKG-INFO
+[0.659s] writing dependency_links to ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/dependency_links.txt
+[0.659s] writing entry points to ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/entry_points.txt
+[0.659s] writing requirements to ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/requires.txt
+[0.659s] writing top-level names to ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/top_level.txt
+[0.659s] writing manifest file '../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/SOURCES.txt'
+[0.661s] reading manifest file '../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/SOURCES.txt'
+[0.661s] writing manifest file '../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info/SOURCES.txt'
+[0.661s] running build
+[0.661s] running build_py
+[0.661s] creating /tmp/r3_fix_build/build/sa_srm_mpc_ros/build
+[0.661s] creating /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib
+[0.662s] creating /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] copying sa_srm_mpc_ros/obstacle_prediction_node.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] copying sa_srm_mpc_ros/__init__.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] copying sa_srm_mpc_ros/worker.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] copying sa_srm_mpc_ros/experiment_process.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] copying sa_srm_mpc_ros/odom_tf.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] copying sa_srm_mpc_ros/obstacle_tracking.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] copying sa_srm_mpc_ros/node.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] copying sa_srm_mpc_ros/srm_shadow_node.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] copying sa_srm_mpc_ros/lease_protocol.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] copying sa_srm_mpc_ros/srm_shadow.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] copying sa_srm_mpc_ros/trace.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] copying sa_srm_mpc_ros/core.py -> /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros
+[0.662s] running install
+[0.663s] running install_lib
+[0.663s] creating /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.663s] copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/obstacle_prediction_node.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.663s] copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/__init__.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.663s] copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/worker.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.663s] copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/experiment_process.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.663s] copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/odom_tf.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.663s] copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/obstacle_tracking.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.663s] copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/node.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.663s] copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/srm_shadow_node.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.664s] copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/lease_protocol.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.664s] copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/srm_shadow.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.664s] copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/trace.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.664s] copying /tmp/r3_fix_build/build/sa_srm_mpc_ros/build/lib/sa_srm_mpc_ros/core.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros
+[0.664s] byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/obstacle_prediction_node.py to obstacle_prediction_node.cpython-310.pyc
+[0.665s] byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/__init__.py to __init__.cpython-310.pyc
+[0.665s] byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/worker.py to worker.cpython-310.pyc
+[0.667s] byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/experiment_process.py to experiment_process.cpython-310.pyc
+[0.667s] byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/odom_tf.py to odom_tf.cpython-310.pyc
+[0.668s] byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/obstacle_tracking.py to obstacle_tracking.cpython-310.pyc
+[0.668s] byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/node.py to node.cpython-310.pyc
+[0.672s] byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/srm_shadow_node.py to srm_shadow_node.cpython-310.pyc
+[0.673s] byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/lease_protocol.py to lease_protocol.cpython-310.pyc
+[0.673s] byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/srm_shadow.py to srm_shadow.cpython-310.pyc
+[0.674s] byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/trace.py to trace.cpython-310.pyc
+[0.674s] byte-compiling /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros/core.py to core.cpython-310.pyc
+[0.676s] running install_data
+[0.676s] creating /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/ament_index
+[0.676s] creating /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/ament_index/resource_index
+[0.676s] creating /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/ament_index/resource_index/packages
+[0.676s] copying resource/sa_srm_mpc_ros -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/ament_index/resource_index/packages
+[0.676s] copying package.xml -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros
+[0.676s] creating /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/launch
+[0.676s] copying launch/r0_adapter.launch.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/launch
+[0.676s] copying launch/r1_gazebo.launch.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/launch
+[0.677s] copying launch/r3_shadow.launch.py -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/launch
+[0.677s] creating /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/config
+[0.677s] copying config/gazebo_clock.yaml -> /tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/config
+[0.677s] running install_egg_info
+[0.678s] Copying ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros/sa_srm_mpc_ros.egg-info to /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages/sa_srm_mpc_ros-0.1.0-py3.10.egg-info
+[0.678s] running install_scripts
+[0.691s] Installing obstacle_prediction script to /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros
+[0.691s] Installing odom_tf script to /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros
+[0.691s] Installing safe_mpc_controller script to /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros
+[0.691s] Installing srm_shadow script to /tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros
+[0.691s] writing list of installed files to '/tmp/r3_fix_build/build/sa_srm_mpc_ros/install.log'
+[0.711s] Invoked command in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros' returned '0': PYTHONPATH=/tmp/r3_fix_build/build/sa_srm_mpc_ros/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros build --build-base /tmp/r3_fix_build/build/sa_srm_mpc_ros/build install --record /tmp/r3_fix_build/build/sa_srm_mpc_ros/install.log --single-version-externally-managed install_data

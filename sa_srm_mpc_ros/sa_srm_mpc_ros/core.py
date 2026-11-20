@@ -26,6 +26,10 @@ class Request:
     goal: tuple
     previous: tuple
     submitted: float
+    obstacles: tuple = ()
+    prediction_deadline: float = None
+    speed_limit: float = None
+    integration_digest: str = ''
 
 
 @dataclass(frozen=True)
@@ -44,6 +48,13 @@ class Result:
     worker_started: float = None
     worker_finished: float = None
     parent_received: float = None
+    controls: tuple = ()
+    risk_cost: float = None
+    theta: tuple = ()
+    fallback_reason: str = ''
+    raw_violation: float = None
+    first_step_slack: float = None
+    iterations: int = 0
 
 
 class StateAdapter:
@@ -93,7 +104,7 @@ class Supervisor:
     def __init__(self, dt=0.1, speed=(0., 1.), acceleration=(-1., 1.), yaw_rate=(-1.5, 1.5),
                  state_age=0.1, odom_steady=0.3, solve_budget=0.1, clock_stall=0.2,
                  position_error=0.15, yaw_error=0.3, speed_error=0.3, expiry_margin=0.015,
-                 command_step=None):
+                 command_step=None, plan_steps=1):
         self.dt, self.speed, self.acceleration, self.yaw_rate = dt, speed, acceleration, yaw_rate
         self.state_age, self.odom_steady, self.solve_budget, self.clock_stall = state_age, odom_steady, solve_budget, clock_stall
         self.position_error, self.yaw_error, self.speed_error = position_error, yaw_error, speed_error
@@ -101,17 +112,22 @@ class Supervisor:
         if command_step is not None and (not finite(command_step) or not 0 < command_step <= dt):
             raise ValueError('invalid command update interval')
         self.command_step = command_step
+        if not isinstance(plan_steps, int) or not 1 <= plan_steps <= 3:
+            raise ValueError('invalid plan length')
+        self.plan_steps = plan_steps
         self.epoch = 0
         self.goal_revision = 0
         self.last_ros = None
         self.clock_progress = None
         self.state = None
         self.plan = None
+        self.plan_retained = False
         self.last_id = 0
         self.last_request = 0
         self.revoked = 0
         self.last_tick = None
         self.v_cmd = 0.
+        self.v_horizon = None
         self.previous = (0., 0.)
         self.sent_v = 0.
         self.sent_ros = None
@@ -119,7 +135,9 @@ class Supervisor:
 
     def invalidate(self, reason, reset_state=False):
         self.plan = None
+        self.plan_retained = False
         self.v_cmd = 0.
+        self.v_horizon = None
         self.reason = reason
         if reset_state:
             self.revoked = self.last_request
@@ -167,39 +185,106 @@ class Supervisor:
         self.last_request += 1
         return Request(self.last_request, self.epoch, self.goal_revision, self.state, tuple(goal), self.previous, steady)
 
-    def accept(self, result, ros, steady):
-        r = result.request
-        s = self.state
-        checks = {
-            'solver_failed': result.accepted and result.success,
-            'nonfinite_result': finite(result.a, result.omega, result.elapsed, r.submitted),
-            'solve_timeout': result.elapsed >= 0 and 0 <= steady-r.submitted <= self.solve_budget and result.elapsed <= self.solve_budget,
+    def _request_checks(self, result, ros, steady):
+        r, s = result.request, self.state
+        return {
+            'solve_timeout': (finite(result.elapsed, r.submitted) and result.elapsed >= 0 and
+                              0 <= steady-r.submitted <= self.solve_budget and result.elapsed <= self.solve_budget),
             'epoch_or_goal_changed': r.epoch == self.epoch and r.goal_revision == self.goal_revision,
             'superseded_or_revoked': r.plan_id == self.last_request and r.plan_id > max(self.last_id, self.revoked),
             'state_stale': self.fresh(ros, steady),
-            'negative_speed_infeasible': (s is not None and
-                s.v + self.acceleration[1] * self.dt >= self.speed[0] - 1e-12 and
-                r.state.v + self.acceleration[1] * self.dt >= self.speed[0] - 1e-12),
-            'plan_expired': 0 <= ros-r.state.stamp < self.dt,
-            'control_bounds': (self.acceleration[0] <= result.a <= self.acceleration[1] and
-                               self.yaw_rate[0] <= result.omega <= self.yaw_rate[1]),
-            'nonfinite_prediction': all(finite(*row) for row in result.predicted),
+            'request_state_stale': (r.prediction_deadline is None or
+                                    0 <= ros-r.state.stamp < self.state_age + self.solve_budget),
             'state_mismatch': (s is not None and
                 math.hypot(s.x-r.state.x, s.y-r.state.y) <= self.position_error and
                 abs(math.atan2(math.sin(s.yaw-r.state.yaw), math.cos(s.yaw-r.state.yaw))) <= self.yaw_error and
                 abs(s.v-r.state.v) <= self.speed_error),
         }
+
+    def accept(self, result, ros, steady):
+        r = result.request
+        s = self.state
+        controls = result.controls if self.plan_steps > 1 else ((result.a, result.omega),)
+        controls_ok = (len(controls) >= self.plan_steps and
+                       all(len(row) == 2 and finite(*row) and
+                           self.acceleration[0] <= row[0] <= self.acceleration[1] and
+                           self.yaw_rate[0] <= row[1] <= self.yaw_rate[1]
+                           for row in controls[:self.plan_steps]))
+        checks = {
+            **self._request_checks(result, ros, steady),
+            'solver_failed': result.accepted and result.success,
+            'nonfinite_result': finite(result.a, result.omega, result.elapsed, r.submitted),
+            'negative_speed_infeasible': (s is not None and
+                s.v + self.acceleration[1] * self.dt >= self.speed[0] - 1e-12 and
+                r.state.v + self.acceleration[1] * self.dt >= self.speed[0] - 1e-12),
+            'plan_expired': 0 <= ros-r.state.stamp and ros < self.plan_end(result),
+            'prediction_expired': (r.prediction_deadline is None or
+                                   (finite(r.prediction_deadline) and ros + .1 <= r.prediction_deadline + 1e-10)),
+            'control_bounds': (self.acceleration[0] <= result.a <= self.acceleration[1] and
+                               self.yaw_rate[0] <= result.omega <= self.yaw_rate[1]),
+            'nonfinite_prediction': all(finite(*row) for row in result.predicted),
+            'control_sequence': controls_ok,
+        }
         if not all(checks.values()):
             self.revoked = max(self.revoked, r.plan_id)
+            # A replacement that cannot cover the mandatory 100 ms lease is
+            # unusable, but an independently validated prior plan may still
+            # run under its own unchanged deadline while another solve starts.
+            if (r.prediction_deadline is not None and not checks['prediction_expired'] and
+                    all(ok for name, ok in checks.items() if name != 'prediction_expired') and
+                    self.plan is not None and ros < self.plan_end(self.plan)):
+                self.reason = 'replacement too short for lease'
+                return False
             self.invalidate('result rejected: ' + ','.join(name for name, ok in checks.items() if not ok))
             return False
+        prior_plan = self.plan
         self.last_id = r.plan_id
         self.plan = result
-        self.v_cmd = s.v
+        self.plan_retained = False
+        # The optimizer receives the signed measurement unchanged.  The
+        # actuator target, however, is constrained to nonnegative velocity;
+        # keep its integration accumulator inside that same command range
+        # without erasing active breakaway increments across handoffs.
+        if prior_plan is None or self.sent_ros is None:
+            self.v_cmd = max(self.speed[0], min(self.speed[1], s.v))
+        else:
+            self.v_cmd = max(self.speed[0], min(self.speed[1], self.v_cmd))
         # New control only acts after its reception, never over an earlier interval.
         self.last_tick = ros
         self.reason = 'active'
         return True
+
+    def plan_end(self, plan):
+        end = plan.request.state.stamp + self.plan_steps * self.dt
+        return min(end, plan.request.prediction_deadline) if plan.request.prediction_deadline is not None else end
+
+    def retain_after_linesearch_failure(self, result, ros, steady, current_obstacles, slack_limit,
+                                        checked_plan=None, checked_state=None, checked_end=None):
+        """Retain only the exact active plan independently checked by the caller."""
+        old, r, s = self.plan, result.request, self.state
+        if not (old is not None and r.prediction_deadline is not None and
+                result.status == 8 and not result.success and not result.accepted and
+                result.fallback_reason == 'solver_failure' and
+                result.first_step_slack is not None and
+                finite(result.first_step_slack, slack_limit) and
+                0 <= result.first_step_slack <= slack_limit and
+                all(self._request_checks(result, ros, steady).values()) and
+                old.request.epoch == self.epoch and old.request.goal_revision == self.goal_revision and
+                0 <= ros-old.request.state.stamp and ros + self.expiry_margin < self.plan_end(old) and
+                current_obstacles and checked_plan is old and checked_state is s and
+                checked_end == self.plan_end(old)):
+            return False
+        self.revoked = max(self.revoked, r.plan_id)
+        self.plan_retained = True
+        self.reason = 'line search failed; retained prior plan'
+        return True
+
+    def control_at(self, plan, ros):
+        age = ros - plan.request.state.stamp
+        if not 0 <= age < self.plan_steps * self.dt:
+            raise ValueError('plan expired')
+        controls = plan.controls if self.plan_steps > 1 else ((plan.a, plan.omega),)
+        return controls[min(int((age + 1e-10) / self.dt), self.plan_steps - 1)]
 
     def _command(self, ros, v, omega):
         dt = None if self.sent_ros is None else ros-self.sent_ros
@@ -222,10 +307,53 @@ class Supervisor:
             return True
         plan = self.plan
         if plan is not None and (ros < plan.request.state.stamp or
-                ros + self.expiry_margin >= plan.request.state.stamp + self.dt):
-            self.invalidate('plan expiry guard')
+                ros + self.expiry_margin >= self.plan_end(plan)):
+            self.invalidate('prediction expiry guard' if plan.request.prediction_deadline is not None and
+                            plan.request.prediction_deadline <= plan.request.state.stamp + self.plan_steps*self.dt
+                            else 'plan expiry guard')
             return True
         return False
+
+    def _integrate_acceleration(self, plan, start, end):
+        end = min(end, self.plan_end(plan))
+        delta = 0.
+        cur = start
+        while cur < end - 1e-12:
+            a, _ = self.control_at(plan, cur)
+            index = min(int((cur - plan.request.state.stamp + 1e-10) / self.dt), self.plan_steps - 1)
+            segment_end = min(end, plan.request.state.stamp + (index + 1) * self.dt)
+            if segment_end <= cur:
+                break
+            delta += a * (segment_end - cur)
+            cur = segment_end
+        return delta, max(0., cur - start)
+
+    def handoff_command(self, plan, ros):
+        """Return (v, omega) for immediate plan handoff.
+
+        When the remaining prediction window is too short for the next 20 Hz
+        tick to publish a fresh 0.1 s lease, advance v_cmd here so acceleration
+        is not starved across deferred ticks.
+        """
+        _, omega = self.control_at(plan, ros)
+        if (self.command_step is not None and plan.request.prediction_deadline is not None and
+                ros + self.command_step + .1 > self.plan_end(plan) + 1e-10):
+            target_end = min(ros + self.command_step, self.plan_end(plan))
+            needed = self.command_step if self.v_horizon is None else max(0., target_end - self.v_horizon)
+            step_dt = min(self.dt, needed)
+            if step_dt > 1e-9:
+                delta, covered = self._integrate_acceleration(plan, ros, ros + step_dt)
+                new_v = max(self.speed[0], min(self.speed[1], self.v_cmd + delta))
+                if covered > 1e-9:
+                    a_eff = (new_v - self.v_cmd) / covered
+                    self.v_cmd = new_v
+                    self.v_horizon = max(self.v_horizon, target_end) if self.v_horizon is not None else target_end
+                    self.previous = (a_eff, omega)
+                    self.sent_v, self.sent_ros = new_v, ros
+                    self.last_tick = ros
+                    return new_v, omega
+        self.previous = (self.previous[0], omega)
+        return self.sent_v, omega
 
     def stop_command(self, ros):
         return self._command(ros, 0., 0.)
@@ -235,7 +363,7 @@ class Supervisor:
             self.last_tick = ros
             return self.stop_command(ros)
         plan = self.plan
-        if plan is None or ros < plan.request.state.stamp or ros >= plan.request.state.stamp+self.dt:
+        if plan is None or ros < plan.request.state.stamp or ros >= self.plan_end(plan):
             self.invalidate('no valid plan')
             self.last_tick = ros
             return self._command(ros, 0., 0.)
@@ -244,9 +372,17 @@ class Supervisor:
         elapsed = (self.command_step if self.command_step is not None else
                    (0. if self.last_tick is None else max(0., ros-self.last_tick)))
         elapsed = min(elapsed, self.dt)
-        before = self.v_cmd
-        self.v_cmd = max(self.speed[0], min(self.speed[1], before + plan.a*elapsed))
-        omega = max(self.yaw_rate[0], min(self.yaw_rate[1], plan.omega))
+        # Apply each acceleration only over the part of the command interval
+        # covered by its own plan segment. Never extrapolate beyond the plan.
+        start = ros if self.command_step is not None else ros-elapsed
+        end = min(start + elapsed, self.plan_end(plan))
+        if self.command_step is not None and self.v_horizon is not None and self.v_horizon > start:
+            start = min(self.v_horizon, end)
+        delta, _ = self._integrate_acceleration(plan, start, end)
+        self.v_cmd = max(self.speed[0], min(self.speed[1], self.v_cmd + delta))
+        if self.command_step is not None:
+            self.v_horizon = max(self.v_horizon, end) if self.v_horizon is not None else end
+        _, omega = self.control_at(plan, ros)
         self.last_tick = ros
         return self._command(ros, self.v_cmd, omega)
 

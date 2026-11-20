@@ -17,10 +17,10 @@ from sa_srm_mpc_ros.obstacle_prediction_node import PredictionNode
 SDF='<sdf version="1.6"><model name="cylinder"><static>true</static><link name="body"><visual name="visual"><geometry><cylinder><radius>0.2</radius><length>1</length></cylinder></geometry></visual></link></model></sdf>'
 
 class Driver(Node):
-    def __init__(self):
+    def __init__(self, crossing=False):
         super().__init__('r2_multi_driver', parameter_overrides=[Parameter('use_sim_time',value=True)])
         self.spawn=self.create_client(SpawnEntity,'/spawn_entity'); self.move=self.create_client(SetEntityState,'/gazebo/set_entity_state')
-        self.start=None; self.pending={}; self.errors=[]; self.create_timer(.05,self.tick)
+        self.start=None; self.pending={}; self.errors=[]; self.crossing=crossing; self.create_timer(.05,self.tick)
         self.statuses={name:[] for name in ('r2_a','r2_b')}; self.paths={name:[] for name in ('r2_a','r2_b')}
         for name in ('r2_a','r2_b'):
             self.create_subscription(String, '/obstacle_prediction_'+name+'/status', lambda msg,n=name:self.statuses[n].append(json.loads(msg.data)), 10)
@@ -28,7 +28,9 @@ class Driver(Node):
     def tick(self):
         if self.start is None: return
         t=max(0.,self.get_clock().now().nanoseconds*1e-9-self.start)
-        for name,x,y in [('r2_a',.4*t,0.),('r2_b',6.-.4*t,.4)]:
+        trajectories = ([('r2_a',2.5,-1.8+.3*t),('r2_b',3.5,1.8-.3*t)] if self.crossing else
+                        [('r2_a',.4*t,0.),('r2_b',6.-.4*t,.4)])
+        for name,x,y in trajectories:
             old=self.pending.get(name)
             if old is not None:
                 if not old.done(): continue
@@ -39,13 +41,16 @@ class Driver(Node):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--root',required=True);parser.add_argument('--output',required=True);parser.add_argument('--seed',type=int,default=20261028); a=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--root',required=True);parser.add_argument('--output',required=True);parser.add_argument('--seed',type=int,default=20261028);parser.add_argument('--crossing',action='store_true'); a=parser.parse_args()
     out=Path(a.output);out.mkdir(parents=True,exist_ok=False)
-    rclpy.init();driver=Driver();executor=SingleThreadedExecutor();executor.add_node(driver);predictors=[]
+    rclpy.init();driver=Driver(crossing=a.crossing);executor=SingleThreadedExecutor();executor.add_node(driver);predictors=[]
     try:
         if not driver.spawn.wait_for_service(timeout_sec=20) or not driver.move.wait_for_service(timeout_sec=20): raise RuntimeError('Gazebo services unavailable')
         for name in ('r2_a','r2_b'):
-            req=SpawnEntity.Request();req.name=name;req.xml=SDF;req.reference_frame='world';req.initial_pose.position.z=.5;req.initial_pose.position.x=6. if name=='r2_b' else 0.;req.initial_pose.position.y=.4 if name=='r2_b' else 0.;req.initial_pose.orientation.w=1.
+            req=SpawnEntity.Request();req.name=name;req.xml=SDF;req.reference_frame='world';req.initial_pose.position.z=.5
+            req.initial_pose.position.x=(3.5 if name=='r2_b' else 2.5) if a.crossing else (6. if name=='r2_b' else 0.)
+            req.initial_pose.position.y=(1.8 if name=='r2_b' else -1.8) if a.crossing else (.4 if name=='r2_b' else 0.)
+            req.initial_pose.orientation.w=1.
             future=driver.spawn.call_async(req)
             while not future.done(): executor.spin_once(timeout_sec=.1)
             if not future.result().success: raise RuntimeError(future.result().status_message)

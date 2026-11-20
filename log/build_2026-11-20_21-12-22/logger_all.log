@@ -1,0 +1,85 @@
+[0.074s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--base-paths', '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros', '--build-base', '/tmp/r3_fix_build/build', '--install-base', '/tmp/r3_fix_build/install', '--packages-select', 'sa_srm_mpc_ros']
+[0.074s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='/tmp/r3_fix_build/build', install_base='/tmp/r3_fix_build/install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=16, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['sa_srm_mpc_ros'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x7ee205823b20>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7ee2058231f0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7ee2058231f0>>)
+[0.198s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.198s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.198s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.198s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.198s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.198s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros'
+[0.199s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extensions ['ignore', 'ignore_ament_install']
+[0.199s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extension 'ignore'
+[0.199s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extension 'ignore_ament_install'
+[0.199s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extensions ['colcon_pkg']
+[0.199s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extension 'colcon_pkg'
+[0.199s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extensions ['colcon_meta']
+[0.199s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extension 'colcon_meta'
+[0.199s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extensions ['ros']
+[0.199s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extension 'ros'
+[0.215s] DEBUG:colcon.colcon_core.package_identification:Package '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros' with type 'ros.ament_python' and name 'sa_srm_mpc_ros'
+[0.215s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.230s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.230s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.231s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 21 installed packages in /home/changes/dev_ws/install
+[0.233s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 328 installed packages in /opt/ros/humble
+[0.234s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.260s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'cmake_args' from command line to 'None'
+[0.260s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'cmake_target' from command line to 'None'
+[0.260s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.260s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'cmake_clean_cache' from command line to 'False'
+[0.260s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'cmake_clean_first' from command line to 'False'
+[0.260s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'cmake_force_configure' from command line to 'False'
+[0.260s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'ament_cmake_args' from command line to 'None'
+[0.260s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'catkin_cmake_args' from command line to 'None'
+[0.260s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.260s] DEBUG:colcon.colcon_core.verb:Building package 'sa_srm_mpc_ros' with the following arguments: {'ament_cmake_args': None, 'build_base': '/tmp/r3_fix_build/build/sa_srm_mpc_ros', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/tmp/r3_fix_build/install/sa_srm_mpc_ros', 'merge_install': False, 'path': '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros', 'symlink_install': False, 'test_result_base': None}
+[0.260s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.261s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.261s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros' with build type 'ament_python'
+[0.261s] Level 1:colcon.colcon_core.shell:create_environment_hook('sa_srm_mpc_ros', 'ament_prefix_path')
+[0.263s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.263s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/hook/ament_prefix_path.ps1'
+[0.263s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/hook/ament_prefix_path.dsv'
+[0.264s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/hook/ament_prefix_path.sh'
+[0.264s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.264s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.443s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros'
+[0.443s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.443s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.684s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros': PYTHONPATH=/tmp/r3_fix_build/build/sa_srm_mpc_ros/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros build --build-base /tmp/r3_fix_build/build/sa_srm_mpc_ros/build install --record /tmp/r3_fix_build/build/sa_srm_mpc_ros/install.log --single-version-externally-managed install_data
+[0.891s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros' returned '0': PYTHONPATH=/tmp/r3_fix_build/build/sa_srm_mpc_ros/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros build --build-base /tmp/r3_fix_build/build/sa_srm_mpc_ros/build install --record /tmp/r3_fix_build/build/sa_srm_mpc_ros/install.log --single-version-externally-managed install_data
+[0.892s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros' for CMake module files
+[0.893s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros' for CMake config files
+[0.893s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib'
+[0.893s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros/bin'
+[0.893s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/pkgconfig/sa_srm_mpc_ros.pc'
+[0.893s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages'
+[0.893s] Level 1:colcon.colcon_core.shell:create_environment_hook('sa_srm_mpc_ros', 'pythonpath')
+[0.894s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/hook/pythonpath.ps1'
+[0.894s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/hook/pythonpath.dsv'
+[0.894s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/hook/pythonpath.sh'
+[0.895s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros/bin'
+[0.895s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(sa_srm_mpc_ros)
+[0.895s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/package.ps1'
+[0.895s] INFO:colcon.colcon_core.shell:Creating package descriptor '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/package.dsv'
+[0.896s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/package.sh'
+[0.896s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/package.bash'
+[0.896s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/package.zsh'
+[0.897s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/colcon-core/packages/sa_srm_mpc_ros)
+[0.897s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[0.897s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[0.897s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[0.897s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[0.901s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[0.901s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[0.901s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[0.907s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[0.907s] INFO:colcon.colcon_core.shell:Creating prefix script '/tmp/r3_fix_build/install/local_setup.ps1'
+[0.908s] INFO:colcon.colcon_core.shell:Creating prefix util module '/tmp/r3_fix_build/install/_local_setup_util_ps1.py'
+[0.909s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/tmp/r3_fix_build/install/setup.ps1'
+[0.910s] INFO:colcon.colcon_core.shell:Creating prefix script '/tmp/r3_fix_build/install/local_setup.sh'
+[0.910s] INFO:colcon.colcon_core.shell:Creating prefix util module '/tmp/r3_fix_build/install/_local_setup_util_sh.py'
+[0.910s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/tmp/r3_fix_build/install/setup.sh'
+[0.911s] INFO:colcon.colcon_core.shell:Creating prefix script '/tmp/r3_fix_build/install/local_setup.bash'
+[0.912s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/tmp/r3_fix_build/install/setup.bash'
+[0.913s] INFO:colcon.colcon_core.shell:Creating prefix script '/tmp/r3_fix_build/install/local_setup.zsh'
+[0.913s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/tmp/r3_fix_build/install/setup.zsh'

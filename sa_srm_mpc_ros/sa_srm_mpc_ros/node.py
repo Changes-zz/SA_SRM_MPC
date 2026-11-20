@@ -1,8 +1,11 @@
 """Single ROS adapter/supervisor: only this node publishes final commands."""
 import hashlib
+from dataclasses import replace
+from functools import wraps
 import json
 import math
 import os
+import sys
 from pathlib import Path
 import time
 from urllib.parse import urlparse
@@ -16,15 +19,30 @@ from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
 from std_msgs.msg import Float64MultiArray, String
 import yaml
+from numpy.linalg import LinAlgError
 
 from .core import OdomBuffer, StateAdapter, Supervisor, WorkerRecovery, goal_reached
-from .worker import SolverWorker
+from .worker import SolverWorker, stage4_solve
 from .trace import Trace
 from .lease_protocol import ShadowLeaseEncoder
 
 
 def seconds(stamp):
     return stamp.sec + stamp.nanosec * 1e-9
+
+
+def timed_callback(function):
+    """Record callback wall time through the existing asynchronous trace."""
+    @wraps(function)
+    def measured(self, *args, **kwargs):
+        started = time.monotonic()
+        try:
+            return function(self, *args, **kwargs)
+        finally:
+            finished = time.monotonic()
+            self.trace.emit('callback_timing', callback=function.__name__,
+                            steady=started, elapsed=finished-started)
+    return measured
 
 
 def request_due(stamp, last_stamp, model_dt):
@@ -58,6 +76,7 @@ class SafeMPC(Node):
         self.declare_parameter('shadow_mode', True)
         self.declare_parameter('command_speed_limit', 1.0)
         self.declare_parameter('position_tolerance', -1.0)
+        self.declare_parameter('avoidance_topics', '')
         root = Path(self.get_parameter('stage1_root').value).resolve()
         if not (root / 'mpc' / 'mpc_solver.py').is_file():
             raise ValueError('stage1_root must point to the original project root')
@@ -74,7 +93,7 @@ class SafeMPC(Node):
             raise ValueError('command_speed_limit must be within Stage 1 speed bounds')
         self.supervisor = Supervisor(dt=float(model['dt']), speed=(limits['speed'][0], speed_cap),
                                      acceleration=tuple(limits['acceleration']), yaw_rate=tuple(limits['yaw_rate']),
-                                     expiry_margin=0., command_step=.05)
+                                     expiry_margin=0., command_step=.05, plan_steps=3)
         self.odom_buffer = OdomBuffer()
         self.adapter = StateAdapter(self.get_parameter('frame').value, self.get_parameter('child_frame').value,
                                     limits['speed'][1])
@@ -95,7 +114,32 @@ class SafeMPC(Node):
         self.shadow_mode = self.get_parameter('shadow_mode').value
         require_isolated_simulation(self.shadow_mode, self.get_parameter('use_sim_time').value, os.environ)
         self.trace = Trace(self.get_parameter('trace_path').value)
-        self.worker = SolverWorker(str(root), config_digest=config_digest)
+        topics = [x.strip() for x in self.get_parameter('avoidance_topics').value.split(',') if x.strip()]
+        if len(topics) != len(set(topics)) or any(not x.startswith('/') for x in topics):
+            raise ValueError('avoidance_topics must be unique absolute topic names')
+        self.avoidance_topics = tuple(topics)
+        self.r3_obstacles = {}
+        self.integration_digest = hashlib.sha256((root/'integration_config.yaml').read_bytes()).hexdigest() if topics else ''
+        self.first_step_slack_limit = (float(yaml.safe_load((root/'integration_config.yaml').read_text())
+                                             ['safety']['first_step_slack_limit']) if topics else None)
+        self.r3_config = None
+        if topics:
+            sys.path.insert(0, str(root))
+            from integration.settings import load_config
+            self.r3_config = load_config(root/'integration_config.yaml')
+            # Import Stage 4 recheck dependencies before timers/subscriptions
+            # start; the first SciPy import must not stall a live callback.
+            from . import srm_shadow  # noqa: F401
+        if topics:
+            self.worker = SolverWorker(str(root), solver=stage4_solve, config_digest=config_digest,
+                                       integration_digest=self.integration_digest)
+            try:
+                self.worker.wait_ready()
+            except Exception:
+                self.worker.close()
+                raise
+        else:
+            self.worker = SolverWorker(str(root), config_digest=config_digest)
         self.recovery = WorkerRecovery()
         self.planar_speed = None
         self.planar_speed_stamp = None
@@ -103,8 +147,11 @@ class SafeMPC(Node):
             QoSProfile(depth=1000, reliability=ReliabilityPolicy.BEST_EFFORT))
         self.publisher = self.create_publisher(Twist, '/jackal/cmd_vel', 10)
         self.lease_publisher = self.create_publisher(Float64MultiArray, '/sa_srm_mpc/leased_cmd', 1)
+        self.shadow_input = self.create_publisher(String, '/sa_srm_mpc/shadow_input', 10)
         self.lease_encoder = ShadowLeaseEncoder()
         self.subscription = self.create_subscription(Odometry, self.get_parameter('odom_topic').value, self.on_odom, 10)
+        self.r3_subscriptions = [self.create_subscription(String, topic,
+            lambda msg, topic=topic: self.on_obstacle(topic, msg), 10) for topic in topics]
         self.steady_clock = Clock(clock_type=ClockType.STEADY_TIME)
         self.timer = self.create_timer(0.05, self.on_tick, clock=self.steady_clock)
         self.result_timer = self.create_timer(0.01, self.on_result, clock=self.steady_clock)
@@ -112,13 +159,128 @@ class SafeMPC(Node):
         self.request_in_flight = False
         self.last_epoch = self.supervisor.epoch
         self.last_reason = None
+        self._last_solve_elapsed = 0.0
+        self._plan_verified = False
+        self._verified_obstacles = None
+        self._verified_until = None
+        self._verified_steady_until = None
         self.add_on_set_parameters_callback(self.on_parameters)
 
     def on_parameters(self, parameters):
-        fixed = {'stage1_root', 'goal_x', 'goal_y', 'odom_topic', 'frame', 'child_frame', 'odom_velocity_frame', 'use_sim_time', 'trace_path', 'shadow_mode', 'command_speed_limit', 'position_tolerance'}
+        fixed = {'stage1_root', 'goal_x', 'goal_y', 'odom_topic', 'frame', 'child_frame', 'odom_velocity_frame', 'use_sim_time', 'trace_path', 'shadow_mode', 'command_speed_limit', 'position_tolerance', 'avoidance_topics'}
         if any(param.name in fixed for param in parameters):
             return SetParametersResult(successful=False, reason='R0 parameters are fixed at startup')
         return SetParametersResult(successful=True)
+
+    def _mark_plan_dirty(self):
+        self._plan_verified = False
+        self._verified_obstacles = None
+        self._verified_until = None
+        self._verified_steady_until = None
+
+    def _stop_for_prediction_fault(self, ros, steady, reason=None):
+        SafeMPC._mark_plan_dirty(self)
+        self.supervisor.invalidate(reason or 'prediction fault', True)
+        if not self.recovery.active:
+            self.recovery.trigger()
+        self.supervisor.stop_command(ros)
+        self._publish_command(ros)
+        kwargs = {'reason': reason} if reason is not None else {}
+        self.trace.emit('prediction_recovery_started', ros=ros, steady=steady, **kwargs)
+
+    def _ensure_retained_plan_safe(self, ros=None, steady=None):
+        """Return True when the retained plan was already verified for the current inputs."""
+        if getattr(self, '_plan_verified', False):
+            until = getattr(self, '_verified_until', None)
+            steady_until = getattr(self, '_verified_steady_until', None)
+            if ((until is None or ros is None or ros + .1 <= until) and
+                    (steady_until is None or steady is None or steady < steady_until)):
+                return True
+        ok = bool(self._retained_plan_safe())
+        if not ok:
+            SafeMPC._mark_plan_dirty(self)
+        else:
+            self._plan_verified = True
+        return ok
+
+    @timed_callback
+    def on_obstacle(self, topic, msg):
+        SafeMPC._mark_plan_dirty(self)
+        try:
+            value = json.loads(msg.data)
+            if not isinstance(value, dict) or not isinstance(value.get('id'), str):
+                raise ValueError('invalid obstacle message')
+            steady = time.monotonic()
+            self.r3_obstacles[topic] = (value, steady)
+            if self.supervisor.plan is not None:
+                if not value.get('valid', False):
+                    SafeMPC._stop_for_prediction_fault(
+                        self, self.get_clock().now().nanoseconds * 1e-9, steady, 'obstacle prediction invalid')
+                elif getattr(self.supervisor, 'plan_retained', False) and not SafeMPC._ensure_retained_plan_safe(self):
+                    SafeMPC._stop_for_prediction_fault(
+                        self, self.get_clock().now().nanoseconds * 1e-9, steady, 'retained plan recheck failed')
+        except (ValueError, TypeError):
+            self.r3_obstacles.pop(topic, None)
+            if getattr(self.supervisor, 'plan_retained', False):
+                SafeMPC._stop_for_prediction_fault(
+                    self, self.get_clock().now().nanoseconds * 1e-9, time.monotonic(), 'retained plan prediction malformed')
+
+    def _obstacles_for_state(self, stamp, ros, steady):
+        values = []
+        for topic in self.avoidance_topics:
+            item, received = self.r3_obstacles[topic]
+            if (not item['valid'] or item['frame'] != 'world' or item.get('stamp_basis') != 'gazebo_world_update' or
+                not 0 <= steady-received < .3 or not item['stamp'] <= stamp < item['valid_until'] or
+                ros + .1 > item['valid_until'] or not math.isfinite(item['valid_until'])):
+                raise ValueError('obstacle data unavailable or stale')
+            values.append(item)
+        if len({x['id'] for x in values}) != len(values):
+            raise ValueError('duplicate obstacle IDs')
+        return tuple(values)
+
+    def _retained_plan_safe(self):
+        """Recheck against the latest complete posterior and the active parent plan."""
+        try:
+            from .srm_shadow import recheck_remaining_plan
+            sup = self.supervisor
+            plan, state = sup.plan, sup.state
+            ros = self.get_clock().now().nanoseconds * 1e-9
+            steady = time.monotonic()
+            if (plan is None or state is None or not sup.fresh(ros, steady) or
+                    plan.request.epoch != sup.epoch or plan.request.goal_revision != sup.goal_revision):
+                SafeMPC._mark_plan_dirty(self)
+                return False
+            obstacles = self._obstacles_for_state(state.stamp, ros, steady)
+            end = sup.plan_end(plan)
+            outcome = recheck_remaining_plan(plan, state, ros, end, obstacles, self.r3_config, sup.speed[1])
+            # Validation may take time. Re-read the clock and all identities;
+            # the existing plan and prediction deadlines never move forward.
+            checked_ros = self.get_clock().now().nanoseconds * 1e-9
+            checked_steady = time.monotonic()
+            if (not outcome['safe'] or sup.plan is not plan or sup.state is not state or
+                    sup.plan_end(plan) != end or not sup.fresh(checked_ros, checked_steady) or
+                    checked_ros >= end or self._obstacles_for_state(state.stamp, checked_ros, checked_steady) != obstacles):
+                SafeMPC._mark_plan_dirty(self)
+                self.trace.emit('retained_plan_recheck_rejected', ros=checked_ros, steady=checked_steady,
+                                plan_id=plan.request.plan_id, reason='margin or identity/time changed',
+                                min_margin=outcome['min_margin'])
+                return False
+            self._plan_verified = True
+            self._verified_obstacles = obstacles
+            self._verified_until = min(o['valid_until'] for o in obstacles)
+            r3_obs = getattr(self, 'r3_obstacles', {})
+            topics = getattr(self, 'avoidance_topics', ())
+            self._verified_steady_until = (
+                min(r3_obs[t][1] + .3 for t in topics) if topics and all(t in r3_obs for t in topics) else None)
+            self.trace.emit('retained_plan_recheck', ros=checked_ros, steady=checked_steady,
+                            plan_id=plan.request.plan_id, state_stamp=state.stamp,
+                            posterior_stamps=[x['stamp'] for x in obstacles], end=end,
+                            min_margin=outcome['min_margin'], checkpoints=outcome['times'])
+            return True
+        except (KeyError, TypeError, ValueError, AttributeError, ArithmeticError, LinAlgError) as exc:
+            SafeMPC._mark_plan_dirty(self)
+            self.trace.emit('retained_plan_recheck_rejected', reason=str(exc))
+            return False
 
     def on_drive_event(self, msg):
         try:
@@ -156,9 +318,11 @@ class SafeMPC(Node):
                 state = self.adapter.update(seconds(msg.header.stamp), steady, msg.header.frame_id,
                                             msg.child_frame_id, p.x, p.y, q.x, q.y, q.z, q.w, *velocity)
                 if state is None:
+                    SafeMPC._mark_plan_dirty(self)
                     self.supervisor.invalidate('waiting for second odometry sample', True)
                 else:
                     self.supervisor.set_state(state)
+                    SafeMPC._mark_plan_dirty(self)
                     vx, vy = msg.twist.twist.linear.x, msg.twist.twist.linear.y
                     self.planar_speed = math.hypot(vx, vy) if math.isfinite(vx) and math.isfinite(vy) else None
                     self.planar_speed_stamp = state.stamp
@@ -176,9 +340,11 @@ class SafeMPC(Node):
         if self.last_epoch != self.supervisor.epoch:
             self.adapter.reset()
             self.odom_buffer.clear()
+            SafeMPC._mark_plan_dirty(self)
             self.last_epoch = self.supervisor.epoch
             self.last_request_stamp = None
             self.goal_latched = False
+            self.r3_obstacles.clear()
         if clock_ok:
             self.drain_odom(ros)
         else:
@@ -201,10 +367,18 @@ class SafeMPC(Node):
             v = omega = 0.
         try:
             if v != 0. or omega != 0.:
-                data = self.lease_encoder.command(self.supervisor.epoch, actual_ros, plan.request, v, omega)
+                if plan is None or self.supervisor.plan is not plan:
+                    raise ValueError('plan identity mismatch before command')
+                actual_ros = self.get_clock().now().nanoseconds * 1e-9
+                data = self.lease_encoder.command(self.supervisor.epoch, actual_ros, plan.request, v, omega,
+                                                  self.supervisor.plan_end(plan))
             else:
                 data = self.lease_encoder.zero(self.supervisor.epoch, actual_ros)
         except (AttributeError, ValueError, OverflowError):
+            if plan is not None and plan.request.prediction_deadline is not None and not self.recovery.active:
+                self.recovery.trigger()
+                self.trace.emit('prediction_recovery_started', ros=actual_ros, steady=time.monotonic())
+            SafeMPC._mark_plan_dirty(self)
             self.supervisor.invalidate('command expired or invalid', True)
             self.supervisor.stop_command(actual_ros)
             v = omega = 0.
@@ -220,15 +394,168 @@ class SafeMPC(Node):
         if (not self.request_in_flight and clock_ok and exclusive and not self.goal_latched and state is not None and
                 self.supervisor.fresh(ros, steady) and
                 request_due(state.stamp, self.last_request_stamp, self.supervisor.dt)):
+            obstacles = ()
+            prediction_deadline = None
+            if getattr(self, 'avoidance_topics', ()):
+                try:
+                    obstacles = self._obstacles_for_state(state.stamp, ros, steady)
+                    prediction_deadline = min(o['valid_until'] for o in obstacles)
+                except (KeyError, TypeError, ValueError):
+                    return
+                solve_reserve = min(0.05, max(0.0, getattr(self, '_last_solve_elapsed', 0.0)))
+                active = self.supervisor.plan
+                if active is not None and prediction_deadline <= self.supervisor.plan_end(active) + 1e-9:
+                    solve_reserve = max(solve_reserve, 0.05)
+                if ros + 0.1 + solve_reserve > prediction_deadline + 1e-10:
+                    return
             request = self.supervisor.request(ros, steady, self.goal)
             if request is not None:
+                if getattr(self, 'avoidance_topics', ()):
+                    request = replace(request, obstacles=obstacles,
+                        prediction_deadline=prediction_deadline,
+                        speed_limit=self.supervisor.speed[1], integration_digest=self.integration_digest)
                 self.worker.submit(request)
+                if hasattr(self, 'shadow_input'):
+                    s = request.state
+                    self.shadow_input.publish(String(data=json.dumps({'stamp': s.stamp, 'epoch': request.epoch,
+                        'plan_id': request.plan_id, 'state': [s.x, s.y, s.yaw, s.v],
+                        'goal': request.goal, 'previous': request.previous,
+                        'speed_limit': self.supervisor.speed[1], 'state_received_steady': s.received,
+                        'input_published_steady': time.monotonic()}, allow_nan=False)))
                 self.request_in_flight = True
                 self.trace.emit('request', ros=ros, steady=steady, plan_id=request.plan_id,
                                 state_stamp=request.state.stamp, state_received=request.state.received,
-                                epoch=request.epoch, goal=request.goal, previous=request.previous)
+                                epoch=request.epoch, goal=request.goal, previous=request.previous,
+                                state=[state.x, state.y, state.yaw, state.v], obstacles=request.obstacles,
+                                prediction_deadline=request.prediction_deadline, speed_limit=request.speed_limit)
                 self.last_request_stamp = state.stamp
 
+    def _prediction_recovery_needed(self, ros, steady):
+        topics = getattr(self, 'avoidance_topics', ())
+        obs_map = getattr(self, 'r3_obstacles', None)
+        if not topics or not obs_map or not self.request_in_flight:
+            return True
+        try:
+            for topic in topics:
+                item, received = obs_map[topic]
+                if (not item['valid'] or not 0 <= steady - received < .3 or
+                        not math.isfinite(item['valid_until']) or ros >= item['valid_until']):
+                    return True
+            return False
+        except (KeyError, TypeError, ValueError):
+            return True
+
+    def _maybe_trigger_prediction_recovery(self, ros, steady):
+        if (self.supervisor.reason == 'prediction expiry guard' and not self.recovery.active and
+                SafeMPC._prediction_recovery_needed(self, ros, steady)):
+            self.recovery.trigger()
+            self.trace.emit('prediction_recovery_started', ros=ros, steady=steady)
+
+    def _handle_failed_result(self, result, old, ros, steady, clock_ok, exclusive, must_stop, was_nonzero):
+        # Only the parent's active plan can be rechecked; never substitute
+        # the worker's warm start or reset the original deadline.
+        if (getattr(self, 'avoidance_topics', ()) and not self.recovery.active and
+                not must_stop and clock_ok and exclusive and not self.goal_latched and
+                self.supervisor.plan is not None):
+            try:
+                checked_plan, checked_state = self.supervisor.plan, self.supervisor.state
+                checked_end = self.supervisor.plan_end(checked_plan)
+                safe = SafeMPC._ensure_retained_plan_safe(self, ros, steady)
+                ros = self.get_clock().now().nanoseconds * 1e-9
+                steady = time.monotonic()
+                current = self._obstacles_for_state(checked_state.stamp, ros, steady)
+                verified_obs = getattr(self, '_verified_obstacles', None)
+                retained = (safe and (verified_obs is None or current == verified_obs) and
+                    self.supervisor.retain_after_linesearch_failure(
+                        result, ros, steady, current, self.first_step_slack_limit,
+                        checked_plan, checked_state, checked_end))
+            except (KeyError, TypeError, ValueError, AttributeError):
+                retained = False
+            if retained:
+                self._plan_verified = True
+                self.trace.emit('failed_replacement_retained', ros=ros, steady=steady,
+                                plan_id=result.request.plan_id, retained_plan_id=old.request.plan_id,
+                                retained_expires=self.supervisor.plan_end(old), status=result.status,
+                                first_step_slack=result.first_step_slack)
+                return True
+        # Distinguish completed SLSQP failures and safety-guard rejections from
+        # actual worker process faults (timeout/crash). Stop when there is no
+        # verified retained plan, without starting or resetting a 1 s hold.
+        if getattr(self, 'avoidance_topics', ()) and result.status >= 0:
+            if result.fallback_reason == 'solver_failure':
+                SafeMPC._mark_plan_dirty(self)
+                self.supervisor.invalidate('solver failure')
+                if was_nonzero:
+                    self.supervisor.stop_command(ros)
+                    self._publish_command(ros)
+                self.trace.emit('solver_failure_stop', ros=ros, steady=steady,
+                                plan_id=result.request.plan_id, status=result.status)
+                SafeMPC._emit_result_trace(self, result, ros, steady, False)
+                return True
+            if result.fallback_reason in ('first_step_slack_guard', 'first_step_mean_gap_guard', 'status8_repair_guard'):
+                SafeMPC._mark_plan_dirty(self)
+                self.supervisor.invalidate('safety guard: ' + result.fallback_reason)
+                if was_nonzero:
+                    self.supervisor.stop_command(ros)
+                    self._publish_command(ros)
+                self.trace.emit('safety_guard_stop', ros=ros, steady=steady,
+                                plan_id=result.request.plan_id, status=result.status,
+                                fallback_reason=result.fallback_reason)
+                SafeMPC._emit_result_trace(self, result, ros, steady, False)
+                return True
+        SafeMPC._mark_plan_dirty(self)
+        self.recovery.trigger()
+        self.supervisor.invalidate('worker failure')
+        if was_nonzero:
+            self.supervisor.stop_command(ros)
+            self._publish_command(ros)
+            self.trace.emit('result_rejection_stop', ros=ros, steady=steady,
+                            published_steady=time.monotonic(), plan_id=result.request.plan_id)
+        self.trace.emit('worker_recovery_started', ros=ros, steady=steady, plan_id=result.request.plan_id)
+        return False
+
+    def _publish_plan_handoff(self, result, ros, steady, accepted, was_nonzero):
+        if was_nonzero and (not accepted or getattr(self, 'stop_on_plan_switch', False)):
+            # Rejected results stop immediately. An accepted replacement may
+            # leave the old command only until its unchanged driver deadline.
+            self.supervisor.stop_command(ros)
+            self._publish_command(ros)
+            self.trace.emit('plan_switch_stop' if accepted else 'result_rejection_stop',
+                            ros=ros, steady=steady, published_steady=time.monotonic(),
+                            plan_id=result.request.plan_id)
+        elif accepted and not getattr(self, 'stop_on_plan_switch', False):
+            # Carry or advance the speed target under the NEW verified plan,
+            # with its own angular control and original lease. When the
+            # remaining prediction window would defer the next 20 Hz tick,
+            # handoff_command integrates acceleration immediately to prevent
+            # zero-speed starvation.
+            v, omega = self.supervisor.handoff_command(result, ros)
+            v, omega, published = self._publish_command(ros, v, omega, plan=result)
+            if self.shadow_mode:
+                self.supervisor.previous = (0., 0.)
+                self.supervisor.sent_v = 0.
+                self.supervisor.v_horizon = None
+            self.trace.emit('plan_handoff', ros=ros, steady=steady, published_steady=published,
+                            plan_id=result.request.plan_id, v=v, omega=omega,
+                            expires=self.supervisor.plan_end(result))
+
+    def _emit_result_trace(self, result, ros, steady, accepted):
+        self.trace.emit('result', ros=ros, steady=steady, plan_id=result.request.plan_id,
+                        state_stamp=result.request.state.stamp, submitted=result.request.submitted,
+                        elapsed=result.elapsed, end_to_end=steady-result.request.submitted,
+                        expires=self.supervisor.plan_end(result), controls=result.controls,
+                        success=result.success, solver_accepted=result.accepted, accepted=accepted,
+                        worker_started=result.worker_started, worker_finished=result.worker_finished,
+                        parent_received=result.parent_received, state_received=result.request.state.received,
+                        status=result.status, nfev=result.nfev, njev=result.njev, message=result.message, reason=self.supervisor.reason,
+                        risk_cost=result.risk_cost, theta=result.theta, fallback_reason=result.fallback_reason,
+                        raw_violation=result.raw_violation, first_step_slack=result.first_step_slack,
+                        iterations=result.iterations,
+                        a=result.a if math.isfinite(result.a) else None,
+                        omega=result.omega if math.isfinite(result.omega) else None,
+                        predicted=result.predicted if all(all(math.isfinite(v) for v in row) for row in result.predicted) else ())
+
+    @timed_callback
     def on_result(self):
         # This steady timer is also an independent early-expiry watchdog.  It
         # never waits for the worker, and can publish zero between 20 Hz ticks.
@@ -241,6 +568,8 @@ class SafeMPC(Node):
         result = self.worker.poll()
         if result is not None:
             self.request_in_flight = False
+            if result.status >= 0 and math.isfinite(result.elapsed):
+                self._last_solve_elapsed = max(0.0, float(result.elapsed))
         # A replacement already in the result queue may be validated at the
         # same callback as the old lease deadline. Do that before expiring the
         # old plan; the replacement still keeps its own original deadline.
@@ -249,24 +578,30 @@ class SafeMPC(Node):
         if (result is not None and result.accepted and result.success and old is not None and
                 not self.recovery.active and clock_ok and exclusive and not self.goal_latched and
                 self.supervisor.fresh(ros, steady) and
-                ros + self.supervisor.expiry_margin >= old.request.state.stamp + self.supervisor.dt):
+                ros + self.supervisor.expiry_margin >= self.supervisor.plan_end(old)):
             preaccepted = self.supervisor.accept(result, ros, steady)
+            if preaccepted:
+                SafeMPC._mark_plan_dirty(self)
         must_stop = self.supervisor.watchdog(ros, steady, exclusive) or not clock_ok
+        if must_stop:
+            SafeMPC._maybe_trigger_prediction_recovery(self, ros, steady)
         if must_stop and was_nonzero:
             self.supervisor.stop_command(ros)
             self._publish_command(ros)
             self.trace.emit('watchdog_stop', ros=ros, steady=steady,
                             published_steady=time.monotonic(), reason=self.supervisor.reason)
         if result is not None and (not result.accepted or not result.success):
-            self.recovery.trigger()
-            self.supervisor.invalidate('worker failure')
-            if was_nonzero:
-                self.supervisor.stop_command(ros)
-                self._publish_command(ros)
-                self.trace.emit('result_rejection_stop', ros=ros, steady=steady,
-                                published_steady=time.monotonic(), plan_id=result.request.plan_id)
-                was_nonzero = False
-            self.trace.emit('worker_recovery_started', ros=ros, steady=steady, plan_id=result.request.plan_id)
+            if SafeMPC._handle_failed_result(self, result, old, ros, steady, clock_ok, exclusive, must_stop, was_nonzero):
+                # Failure handling can recheck predictions and publish a stop;
+                # never stamp the next request with the callback's old time.
+                next_ros = self.get_clock().now().nanoseconds * 1e-9
+                next_steady = time.monotonic()
+                next_clock_ok = self._update_clock(next_ros, next_steady)
+                next_exclusive = (self.count_publishers('/jackal/cmd_vel') <= 1 and
+                                  self.count_publishers('/sa_srm_mpc/leased_cmd') <= 1)
+                self._submit_due(next_ros, next_steady, next_clock_ok, next_exclusive)
+                return
+            was_nonzero = False
         ready = self.recovery.ready(steady, self.supervisor.fresh(ros, steady) and
                                     self.supervisor.state is not None and
                                     self.count_publishers('/sa_srm_mpc/lease_events') == 1 and
@@ -281,50 +616,33 @@ class SafeMPC(Node):
         unsafe = (not clock_ok or not exclusive or self.goal_latched or
                   not self.supervisor.fresh(ros, steady))
         if result is None or (must_stop and unsafe):
+            if (not must_stop and not unsafe and getattr(self.supervisor, 'plan_retained', False) and
+                    not SafeMPC._ensure_retained_plan_safe(self, ros, steady)):
+                SafeMPC._stop_for_prediction_fault(self, ros, steady, 'retained plan recheck failed')
             self._submit_due(ros, steady, clock_ok, exclusive)
             return
         accepted = preaccepted if preaccepted is not None else self.supervisor.accept(result, ros, steady)
+        if accepted:
+            SafeMPC._mark_plan_dirty(self)
+        if not accepted and self.supervisor.reason == 'replacement too short for lease':
+            if getattr(self.supervisor, 'plan_retained', False) and not SafeMPC._ensure_retained_plan_safe(self, ros, steady):
+                SafeMPC._stop_for_prediction_fault(self, ros, steady, 'retained plan recheck failed')
+            self.trace.emit('replacement_skipped', ros=ros, steady=steady, plan_id=result.request.plan_id,
+                            reason=self.supervisor.reason, prediction_deadline=result.request.prediction_deadline)
+            self._submit_due(ros, steady, clock_ok, exclusive)
+            return
+        if (not accepted and getattr(self, 'avoidance_topics', ()) and not self.recovery.active and
+                'solve_timeout' in self.supervisor.reason):
+            self.recovery.trigger()
+            self.trace.emit('worker_recovery_started', ros=ros, steady=steady, plan_id=result.request.plan_id)
         if accepted and self.recovery.active:
             self.recovery.release()
             self.trace.emit('worker_recovery_complete', ros=ros, steady=steady, plan_id=result.request.plan_id)
-        if was_nonzero and (not accepted or getattr(self, 'stop_on_plan_switch', False)):
-            # Rejected results stop immediately. An accepted replacement may
-            # leave the old command only until its unchanged driver deadline.
-            self.supervisor.stop_command(ros)
-            self._publish_command(ros)
-            self.trace.emit('plan_switch_stop' if accepted else 'result_rejection_stop',
-                            ros=ros, steady=steady, published_steady=time.monotonic(),
-                            plan_id=result.request.plan_id)
-        elif accepted and not getattr(self, 'stop_on_plan_switch', False):
-            # Carry the already-applied speed target forward under the NEW
-            # verified plan, with its own angular control and original lease.
-            # Acceleration integration remains exclusively on the 20 Hz tick.
-            v, omega = self.supervisor.sent_v, result.omega
-            # This handoff does not update the speed target. Preserve both the
-            # last 20 Hz acceleration and its timestamp; treating each lease
-            # refresh as a velocity update corrupts the solver's previous input.
-            self.supervisor.previous = (self.supervisor.previous[0], omega)
-            v, omega, published = self._publish_command(ros, v, omega, plan=result)
-            if self.shadow_mode:
-                self.supervisor.previous = (0., 0.)
-                self.supervisor.sent_v = 0.
-            self.trace.emit('plan_handoff', ros=ros, steady=steady, published_steady=published,
-                            plan_id=result.request.plan_id, v=v, omega=omega,
-                            expires=result.request.state.stamp+self.supervisor.dt)
-        self.trace.emit('result', ros=ros, steady=steady, plan_id=result.request.plan_id,
-                        state_stamp=result.request.state.stamp, submitted=result.request.submitted,
-                        elapsed=result.elapsed, end_to_end=steady-result.request.submitted,
-                        expires=result.request.state.stamp+self.supervisor.dt,
-                        success=result.success, solver_accepted=result.accepted, accepted=accepted,
-                        worker_started=result.worker_started, worker_finished=result.worker_finished,
-                        parent_received=result.parent_received, state_received=result.request.state.received,
-                        status=result.status, nfev=result.nfev, njev=result.njev, message=result.message, reason=self.supervisor.reason,
-                        a=result.a if math.isfinite(result.a) else None,
-                        omega=result.omega if math.isfinite(result.omega) else None,
-                        predicted=result.predicted if all(all(math.isfinite(v) for v in row) for row in result.predicted) else ())
+        SafeMPC._publish_plan_handoff(self, result, ros, steady, accepted, was_nonzero)
+        SafeMPC._emit_result_trace(self, result, ros, steady, accepted)
         self._submit_due(ros, steady, clock_ok, exclusive)
 
-
+    @timed_callback
     def on_tick(self):
         ros, steady = self.get_clock().now().nanoseconds * 1e-9, time.monotonic()
         clock_ok = self._update_clock(ros, steady)
@@ -333,7 +651,24 @@ class SafeMPC(Node):
                      self.count_publishers('/sa_srm_mpc/leased_cmd') <= 1)
         if not clock_ok or not exclusive:
             self.supervisor.invalidate('clock or command ownership invalid', True)
+        if getattr(self.supervisor, 'plan_retained', False):
+            if self.supervisor.watchdog(ros, steady, exclusive):
+                SafeMPC._maybe_trigger_prediction_recovery(self, ros, steady)
+            elif not SafeMPC._ensure_retained_plan_safe(self, ros, steady):
+                SafeMPC._stop_for_prediction_fault(self, ros, steady, 'retained plan recheck failed')
+                return
+        plan = self.supervisor.plan
+        if (plan is not None and plan.request.prediction_deadline is not None and
+                ros < self.supervisor.plan_end(plan) and
+                ros + .1 > self.supervisor.plan_end(plan) + 1e-10 and
+                not self.supervisor.watchdog(ros, steady, exclusive)):
+            # Existing driver lease cannot exceed this plan's prediction end.
+            # Leave it unchanged while an in-flight replacement may arrive.
+            self.trace.emit('lease_refresh_deferred', ros=ros, steady=steady,
+                            plan_id=plan.request.plan_id, expires=self.supervisor.plan_end(plan))
+            return
         cmd = self.supervisor.tick(ros, steady, exclusive)
+        SafeMPC._maybe_trigger_prediction_recovery(self, ros, steady)
         v, omega, published_steady = self._publish_command(ros, *cmd, plan=self.supervisor.plan)
         if self.shadow_mode:
             # Keep optimization history tied to the zero command actually published.
@@ -348,7 +683,7 @@ class SafeMPC(Node):
                         state_ros_age=ros-state.stamp if state else None,
                         odom_steady_age=steady-state.received if state else None,
                         plan_id=plan.request.plan_id if plan else None,
-                        expires=plan.request.state.stamp+self.supervisor.dt if plan else None,
+                        expires=self.supervisor.plan_end(plan) if plan else None,
                         a=plan.a if plan else None)
         if self.supervisor.reason != self.last_reason:
             self.get_logger().info('controller: ' + self.supervisor.reason)

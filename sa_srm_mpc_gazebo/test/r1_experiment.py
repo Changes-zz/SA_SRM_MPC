@@ -12,7 +12,7 @@ import threading
 import time
 
 import rclpy
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import Twist, PoseStamped
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy
@@ -45,6 +45,8 @@ class Guard(Node):
         self.audit = BoundaryAudit()
         self.issue = None
         self.odom = []
+        self.distances = []
+        self.obstacle_received = {}
         self.commands = []
         self.current_lease = None
         self.twists = []
@@ -73,6 +75,25 @@ class Guard(Node):
         self.create_subscription(Odometry, '/ground_truth/odom', self.on_odom, 10)
         self.create_subscription(Clock, '/clock', self.on_clock, best)
         self.create_subscription(TFMessage, '/tf', self.on_tf, best)
+        self.obstacle_subs = [self.create_subscription(PoseStamped, '/sa_srm_mpc/observations/' + name,
+            lambda msg, name=name: self.on_obstacle(name, msg), 100)
+            for name in args.observation_models.split(',') if name]
+
+    def on_obstacle(self, name, msg):
+        if not self.odom:
+            return
+        now = time.monotonic()
+        self.obstacle_received[name] = now
+        o = self.odom[-1]
+        stamp = msg.header.stamp.sec + msg.header.stamp.nanosec*1e-9
+        if (msg.header.frame_id != 'world' or not math.isfinite(stamp) or stamp <= 0 or
+                not math.isfinite(msg.pose.position.x) or not math.isfinite(msg.pose.position.y)):
+            self.issue = 'invalid obstacle truth observation'
+            return
+        center = math.hypot(msg.pose.position.x-o[3], msg.pose.position.y-o[4])
+        self.distances.append((now, stamp, name, msg.pose.position.x, msg.pose.position.y, o[2], o[3], o[4], center))
+        if self.args.avoidance_topics and center <= .5:
+            self.issue = 'obstacle collision envelope breached'
 
     def on_clock(self, msg):
         self.last_clock = time.monotonic()
@@ -97,6 +118,10 @@ class Guard(Node):
             self.last_gate_active = e['gate_active']
         if e['wheel_enabled']:
             self.active_wheels += 1
+            if self.args.avoidance_topics and any(
+                    name not in self.obstacle_received or self.last_event-self.obstacle_received[name] > .25
+                    for name in self.args.observation_models.split(',') if name):
+                self.issue = 'obstacle truth observation unavailable or stale'
             if self.ready_at is None:
                 self.issue = 'wheel enabled before startup ready'
             if self.args.dry_run:
@@ -193,6 +218,7 @@ class TraceReader:
         self.path, self.reader = path, reader
         self.goal = threading.Event()
         self.recovered = threading.Event()
+        self.recovered_steady = None
         self.stop = threading.Event()
         self.error = None
         self.max_wall = self.max_cpu = 0.
@@ -217,6 +243,8 @@ class TraceReader:
                 if any(record.get('event') == 'goal_reached' for record in records):
                     self.goal.set()
                 if any(record.get('event') == 'worker_recovery_complete' for record in records):
+                    self.recovered_steady = max(record['steady'] for record in records
+                                                if record.get('event') == 'worker_recovery_complete')
                     self.recovered.set()
                 if not records:
                     self.stop.wait(.01)
@@ -241,8 +269,10 @@ def main():
     parser.add_argument('--min-displacement', type=float, default=.05)
     parser.add_argument('--seconds', type=float, default=60.)
     parser.add_argument('--position-tolerance', type=float, default=.1)
-    parser.add_argument('--fault', choices=('state_loss', 'plan_expiry', 'worker_timeout', 'solver_failure'), default=None)
+    parser.add_argument('--fault', choices=('state_loss', 'plan_expiry', 'worker_timeout', 'solver_failure', 'prediction_expiry'), default=None)
     parser.add_argument('--stage1-root', default=str(ROOT))
+    parser.add_argument('--observation-models', default='')
+    parser.add_argument('--avoidance-topics', default='')
     args = parser.parse_args()
     if args.fault == 'solver_failure' and not Path(args.stage1_root).resolve().is_relative_to(Path('/tmp')):
         raise ValueError('solver failure injection requires a temporary test copy')
@@ -272,6 +302,10 @@ def main():
            'goal_y:=' + str(args.goal_y), 'spawn_yaw:=' + str(args.spawn_yaw),
            'speed_limit:=' + str(args.speed_limit), 'trace_path:=' + str(trace)]
     cmd.append('position_tolerance:=' + str(args.position_tolerance))
+    if args.observation_models:
+        cmd.append('observation_models:=' + args.observation_models)
+    if args.avoidance_topics:
+        cmd.append('avoidance_topics:=' + args.avoidance_topics)
     if args.fault == 'state_loss':
         cmd.append('odom_topic:=/sa_srm_mpc/test_odom')
     process, issues, success, settled, goal_latched = None, [], False, None, False
@@ -281,6 +315,7 @@ def main():
     fault_time = fault_pid = fault_stop_time = None
     fault_settled = None
     fault_recovery_time = None
+    predictor_resumed = False
     forced_cleanup = False
     last_loop = last_health = began
     last_loop_cpu = time.thread_time()
@@ -362,6 +397,20 @@ def main():
                         guard.relay_enabled = False
                     elif args.fault == 'solver_failure':
                         (Path(args.stage1_root)/'inject_solver_failure').touch(exist_ok=False)
+                    elif args.fault == 'prediction_expiry':
+                        predictors = []
+                        for pid in members(process.pid):
+                            try:
+                                line = Path(f'/proc/{pid}/cmdline').read_bytes().replace(b'\0', b' ').decode(errors='replace')
+                                if 'lib/sa_srm_mpc_ros/obstacle_prediction' in line:
+                                    predictors.append(pid)
+                            except OSError:
+                                pass
+                        if len(predictors) != 1:
+                            guard.issue = 'cannot uniquely identify prediction process for fault injection'
+                        else:
+                            fault_pid = predictors[0]
+                            os.kill(fault_pid, signal.SIGSTOP)
                     else:
                         fault_pid = candidates[0]
                         if args.fault == 'worker_timeout':
@@ -390,8 +439,12 @@ def main():
                     elif fault_settled is not None and now-fault_settled < 1.:
                         issues.append('motion or nonzero command before one-second stop')
                         break
-                    if args.fault in ('worker_timeout', 'solver_failure'):
-                        if trace_reader.recovered.is_set() and fault_recovery_time is None:
+                    if args.fault == 'prediction_expiry' and fault_settled is not None and now-fault_settled >= 1. and not predictor_resumed:
+                        os.kill(fault_pid, signal.SIGCONT)
+                        predictor_resumed = True
+                    if args.fault in ('worker_timeout', 'solver_failure', 'prediction_expiry'):
+                        if (trace_reader.recovered_steady is not None and
+                                trace_reader.recovered_steady >= fault_time and fault_recovery_time is None):
                             fault_recovery_time = now
                         resumed = (guard.current_lease is not None and guard.current_lease[0] > .01 and
                                    (args.dry_run or guard.last_wheel_enabled))
@@ -460,6 +513,8 @@ def main():
         write_csv(out/'odom.csv', ['steady','ros','stamp','x','y','yaw','vx','vy','omega','speed','distance'], guard.odom)
         write_csv(out/'commands.csv', ['received','ros','session','epoch','goal','plan','seq','stamp','expiry','v','omega','emitted_ros','published_steady'], guard.commands)
         write_csv(out/'twist.csv', ['received','ros','v','omega'], guard.twists)
+        write_csv(out/'obstacle_distances.csv', ['steady','obstacle_stamp','id','obstacle_x','obstacle_y',
+                  'robot_stamp','robot_x','robot_y','center_distance'], guard.distances)
         summary = dict(success=success and not issues and not remaining, issues=issues,
                        goal_latched=goal_latched, ready_at=guard.ready_at, max_displacement=guard.max_displacement,
                        max_speed=guard.max_speed, last_distance=guard.last_distance,
@@ -467,6 +522,7 @@ def main():
                        command_count=len(guard.commands), active_wheels=guard.active_wheels,
                        zero_targets=guard.zero_targets, owners=sorted(guard.owners),
                        fault=args.fault, fault_time=fault_time, fault_pid=fault_pid, fault_stop_time=fault_stop_time,
+                       min_obstacle_center_distance=min((d[-1] for d in guard.distances), default=None),
                        fault_recovery_time=fault_recovery_time,
                        tf=sorted(guard.tf), forced_cleanup=forced_cleanup, remaining=remaining)
         (out/'summary.json').write_text(json.dumps(summary, indent=2) + '\n')

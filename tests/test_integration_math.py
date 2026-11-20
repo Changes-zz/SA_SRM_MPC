@@ -60,5 +60,6 @@ def test_model_sensitivity_and_no_risk_side_effects():
 def test_uncertainty_buffer_is_task_chi_square_expression():
     cfg, context, _, _ = setup_problem()
     from scipy.stats import chi2
-    expected = .3+.3+.1+np.sqrt(chi2.ppf(.9, 2)*np.linalg.eigvalsh(context.cov_states[..., :2, :2])[..., -1])
+    expected = (cfg['loss']['robot_radius'] + cfg['loss']['obstacle_radius'] + cfg['safety']['d_min'] +
+                np.sqrt(chi2.ppf(.9, 2)*np.linalg.eigvalsh(context.cov_states[..., :2, :2])[..., -1]))
     np.testing.assert_allclose(required_clearance(context, cfg), expected)

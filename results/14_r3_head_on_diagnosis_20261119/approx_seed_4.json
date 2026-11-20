@@ -1,0 +1,300 @@
+{
+  "caveat": "Reconstruct head-on inputs from archived truth, not the unavailable KF posterior.\n\nThe recorded theta recovers only the largest positional standard deviation;\nisotropic covariance and truth-derived mean/velocity are explicit assumptions.\nResults therefore diagnose representative problems, not exact historical solves.\n",
+  "seed_offset": 4,
+  "cases": [
+    {
+      "plan_id": 160,
+      "stamp": 7.884,
+      "state": [
+        0.26785435846214134,
+        -0.007004656427540623,
+        0.311455373971948,
+        0.008725808249425052
+      ],
+      "assumed_obstacle_position": [
+        1.5978000000000003,
+        0.0
+      ],
+      "assumed_velocity": [
+        -0.08,
+        0.0
+      ],
+      "first_distance": 1.321132220617436,
+      "first_clearance": 0.7431019229105158,
+      "first_slack_lower_bound": 0.0,
+      "first_guard_limit": 0.02,
+      "solves": [
+        {
+          "initialization": "cold",
+          "accepted": true,
+          "success": true,
+          "status": 0,
+          "message": "Optimization terminated successfully",
+          "fallback_reason": "",
+          "raw_violation": 8.365403975324936e-17,
+          "seconds": 0.03013860900000509,
+          "first_control": [
+            -0.08725808249425052,
+            0.03456302020700457
+          ],
+          "first_slack": 0.0,
+          "max_slack": 0.0,
+          "objective": 24.11847798708623,
+          "terminal_state": [
+            0.26868495819069865,
+            -0.006737258994908585,
+            0.29821216502874764,
+            2.616019753124024e-16
+          ],
+          "min_mean_distance": 1.169134454048605
+        },
+        {
+          "initialization": "left",
+          "accepted": true,
+          "success": true,
+          "status": 0,
+          "message": "Optimization terminated successfully",
+          "fallback_reason": "",
+          "raw_violation": 8.824704855747711e-12,
+          "seconds": 0.047739796000087154,
+          "first_control": [
+            -0.08725808249425052,
+            1.5
+          ],
+          "first_slack": 0.0,
+          "max_slack": 0.0,
+          "objective": 23.859612596516378,
+          "terminal_state": [
+            0.1853645502052528,
+            0.07602924294658618,
+            2.87872179425863,
+            0.11999963914568257
+          ],
+          "min_mean_distance": 1.237455876898082
+        },
+        {
+          "initialization": "right",
+          "accepted": true,
+          "success": true,
+          "status": 0,
+          "message": "Optimization terminated successfully",
+          "fallback_reason": "",
+          "raw_violation": 1.2489226319859044e-15,
+          "seconds": 0.025371510000013586,
+          "first_control": [
+            -0.0872580824942494,
+            0.0678309768472811
+          ],
+          "first_slack": 0.0,
+          "max_slack": 0.0,
+          "objective": 24.118488291586303,
+          "terminal_state": [
+            0.2686849581906986,
+            -0.006737258994908621,
+            0.3114157553170597,
+            1.8758191439457776e-16
+          ],
+          "min_mean_distance": 1.1691344540486053
+        }
+      ],
+      "gradient_max_abs_error": 8.947154128691182e-09,
+      "constraint_jac_max_abs_error": 3.219616562829923e-11
+    },
+    {
+      "plan_id": 232,
+      "stamp": 9.924,
+      "state": [
+        0.2688886120761551,
+        -0.006857085740022296,
+        0.3166629331054783,
+        0.0001649325986719982
+      ],
+      "assumed_obstacle_position": [
+        1.4344000000000001,
+        0.0
+      ],
+      "assumed_velocity": [
+        -0.08,
+        0.0
+      ],
+      "first_distance": 1.1575159950473979,
+      "first_clearance": 0.7443296115818179,
+      "first_slack_lower_bound": 0.0,
+      "first_guard_limit": 0.02,
+      "solves": [
+        {
+          "initialization": "cold",
+          "accepted": true,
+          "success": true,
+          "status": 0,
+          "message": "Optimization terminated successfully",
+          "fallback_reason": "",
+          "raw_violation": 4.783776898800944e-11,
+          "seconds": 0.028197863999821493,
+          "first_control": [
+            -0.0016493259867199819,
+            -0.011731742176496543
+          ],
+          "first_slack": 0.0,
+          "max_slack": 1.5940668841029956e-09,
+          "objective": 31.827174494639134,
+          "terminal_state": [
+            0.26890428529001464,
+            -0.006851949785500508,
+            0.29180359569460596,
+            5.588767420948314e-13
+          ],
+          "min_mean_distance": 1.0055190607422655
+        },
+        {
+          "initialization": "left",
+          "accepted": true,
+          "success": true,
+          "status": 0,
+          "message": "Optimization terminated successfully",
+          "fallback_reason": "",
+          "raw_violation": 4.318657120805369e-08,
+          "seconds": 0.04404828199994881,
+          "first_control": [
+            -0.0016493256624090329,
+            1.5
+          ],
+          "first_slack": 0.0,
+          "max_slack": 0.0,
+          "objective": 31.48710795031088,
+          "terminal_state": [
+            0.18416708610392565,
+            0.07765775349551574,
+            2.9222559483413013,
+            0.1199999775145948
+          ],
+          "min_mean_distance": 1.0749354596073124
+        },
+        {
+          "initialization": "right",
+          "accepted": true,
+          "success": true,
+          "status": 0,
+          "message": "Optimization terminated successfully",
+          "fallback_reason": "",
+          "raw_violation": 0.0,
+          "seconds": 0.023935600999948292,
+          "first_control": [
+            -0.0016493259867129384,
+            0.022322566676710925
+          ],
+          "first_slack": 0.0,
+          "max_slack": 0.0,
+          "objective": 31.827181043470105,
+          "terminal_state": [
+            0.26890428528884575,
+            -0.006851949785855672,
+            0.3090901991995631,
+            4.8671526602942464e-15
+          ],
+          "min_mean_distance": 1.0055190607434368
+        }
+      ],
+      "gradient_max_abs_error": 8.947154128691182e-09,
+      "constraint_jac_max_abs_error": 4.087404741927314e-11
+    },
+    {
+      "plan_id": 377,
+      "stamp": 14.072,
+      "state": [
+        0.2731254098733149,
+        -0.017944606038617528,
+        0.5512254224477565,
+        8.603422073574684e-05
+      ],
+      "assumed_obstacle_position": [
+        1.1024,
+        0.0
+      ],
+      "assumed_velocity": [
+        -0.08,
+        0.0
+      ],
+      "first_distance": 0.821463183111596,
+      "first_clearance": 0.7427369521839533,
+      "first_slack_lower_bound": 0.0,
+      "first_guard_limit": 0.02,
+      "solves": [
+        {
+          "initialization": "cold",
+          "accepted": true,
+          "success": true,
+          "status": 0,
+          "message": "Optimization terminated successfully",
+          "fallback_reason": "",
+          "raw_violation": 1.2314484168496342e-07,
+          "seconds": 0.02487450900002841,
+          "first_control": [
+            -0.0008602937099362094,
+            -0.25592020165971696
+          ],
+          "first_slack": 0.0,
+          "max_slack": 0.15487636238434643,
+          "objective": 582.1912378439567,
+          "terminal_state": [
+            0.27313276628538874,
+            -0.017940091352802688,
+            0.2647465427483836,
+            1.923893112974348e-08
+          ],
+          "min_mean_distance": 0.6695076377471395
+        },
+        {
+          "initialization": "left",
+          "accepted": true,
+          "success": true,
+          "status": 0,
+          "message": "Optimization terminated successfully",
+          "fallback_reason": "",
+          "raw_violation": 1.9445516633020965e-07,
+          "seconds": 0.05529614900001434,
+          "first_control": [
+            -0.0008603422073574684,
+            1.4999999954828633
+          ],
+          "first_slack": 6.8492251155679e-07,
+          "max_slack": 0.04553693497099287,
+          "objective": 125.40627477180729,
+          "terminal_state": [
+            0.16672594707930802,
+            0.07023186267429404,
+            3.1319823522625776,
+            0.11999982174410553
+          ],
+          "min_mean_distance": 0.7530985897419268
+        },
+        {
+          "initialization": "right",
+          "accepted": true,
+          "success": true,
+          "status": 0,
+          "message": "Optimization terminated successfully",
+          "fallback_reason": "",
+          "raw_violation": 3.4249861557977823e-07,
+          "seconds": 0.020613928999864584,
+          "first_control": [
+            -0.0008599913368487278,
+            0.37669292472015065
+          ],
+          "first_slack": 2.0455815010279578e-13,
+          "max_slack": 0.1548763509512685,
+          "objective": 582.1911541733974,
+          "terminal_state": [
+            0.27313275482196825,
+            -0.01794009037406133,
+            0.18153681009491118,
+            0.0
+          ],
+          "min_mean_distance": 0.6695076491802174
+        }
+      ],
+      "gradient_max_abs_error": 9.934362920184861e-09,
+      "constraint_jac_max_abs_error": 2.549385702543816e-11
+    }
+  ]
+}

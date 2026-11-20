@@ -3,6 +3,9 @@ import os
 from pathlib import Path
 import shutil
 import tempfile
+import re
+import xml.etree.ElementTree as ET
+import yaml
 from ament_index_python.packages import get_package_prefix, get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, RegisterEventHandler, SetEnvironmentVariable, TimerAction
@@ -34,6 +37,34 @@ def setup(context):
     if robot.count(old) != 1:
         raise RuntimeError('expected one Jackal drive')
     robot = robot.replace(old, f'filename="libsa_lease_diff_drive.so"><lease_dry_run>{dry}</lease_dry_run>')
+    world_path = share / 'gazebo/dynamic_obstacles_empty.world'
+    models = [name.strip() for name in arg('observation_models').split(',') if name.strip()]
+    if models:
+        if len(set(models)) != len(models) or any(not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', n) for n in models):
+            raise ValueError('invalid observation model names')
+        tree = ET.parse(world_path)
+        world = tree.getroot().find('world')
+        plugin_element = ET.SubElement(world, 'plugin', name='stamped_observations', filename='libsa_stamped_observations.so')
+        ET.SubElement(plugin_element, 'update_rate').text = '50.0'
+        for name in models:
+            ET.SubElement(plugin_element, 'model_name').text = name
+        world_path = Path(temp.name) / 'stamped.world'
+        tree.write(world_path, encoding='unicode', xml_declaration=True)
+    predictors = []
+    if arg('avoidance_topics'):
+        expected = ','.join('/r3_predictor_' + name + '/distribution' for name in models)
+        if arg('avoidance_topics') != expected:
+            raise ValueError('avoidance_topics must match observation_models in order')
+        cfg = yaml.safe_load((Path(arg('stage1_root')) / 'integration_config.yaml').read_text())
+        for i, name in enumerate(models):
+            predictors.append(Node(package='sa_srm_mpc_ros', executable='obstacle_prediction',
+                name='r3_predictor_' + name, parameters=[{'use_sim_time': True,
+                'stage2_root': arg('stage1_root'), 'model_name': name,
+                'sample_period': float(cfg['model']['dt']), 'horizon': int(cfg['model']['horizon']),
+                'observation_topic': '/sa_srm_mpc/observations/' + name,
+                'observation_std': float(cfg['filter']['measurement_std']),
+                'acceleration_std': float(cfg['filter']['acceleration_std']),
+                'seed': int(cfg['simulation']['measurement_seed']) + i}], output='screen'))
     return [
         RegisterEventHandler(OnShutdown(on_shutdown=[OpaqueFunction(function=lambda c: temp.cleanup() or [])])),
         SetEnvironmentVariable('GAZEBO_PLUGIN_PATH', plugin),
@@ -41,7 +72,7 @@ def setup(context):
         SetEnvironmentVariable('GAZEBO_MODEL_DATABASE_URI', ''),
         SetEnvironmentVariable('GAZEBO_MODEL_PATH', '/usr/share/gazebo-11/models'),
         IncludeLaunchDescription(PythonLaunchDescriptionSource(str(gazebo / 'launch/gazebo.launch.py')),
-            launch_arguments={'world': str(share / 'gazebo/dynamic_obstacles_empty.world'), 'gui': 'false',
+            launch_arguments={'world': str(world_path), 'gui': 'false',
                               'server_required': 'true', 'params_file': str(ours / 'config/gazebo_clock.yaml')}.items()),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[{'robot_description': robot, 'use_sim_time': True}], output='screen'),
@@ -55,14 +86,15 @@ def setup(context):
                           'goal_y': float(arg('goal_y')), 'odom_topic': arg('odom_topic'),
                           # Gazebo P3D publishes world-frame velocities despite the odom child frame.
                           'odom_velocity_frame': 'world',
-                          'trace_path': arg('trace_path'), 'use_sim_time': True}], output='screen')]),
-    ]
+                          'trace_path': arg('trace_path'), 'avoidance_topics': arg('avoidance_topics'),
+                          'use_sim_time': True}], output='screen')]),
+    ] + predictors
 
 
 def generate_launch_description():
     defaults = {'stage1_root': '', 'dry_run': 'true', 'shadow_mode': 'true',
                 'speed_limit': '0.12', 'goal_x': '0.2', 'goal_y': '0.0',
                 'spawn_yaw': '0.0', 'trace_path': '', 'odom_topic': '/ground_truth/odom',
-                'position_tolerance': '-1.0'}
+                'position_tolerance': '-1.0', 'observation_models': '', 'avoidance_topics': ''}
     return LaunchDescription([*(DeclareLaunchArgument(k, default_value=v) for k, v in defaults.items()),
                               OpaqueFunction(function=setup)])

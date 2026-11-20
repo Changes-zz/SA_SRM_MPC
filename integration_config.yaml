@@ -8,7 +8,7 @@ risk:
   weight: 2.0 # lambda_R, initial trial value; distinct from theta
 loss:
   robot_radius: 0.3
-  obstacle_radius: 0.3
+  obstacle_radius: 0.2 # Gazebo R3 cylinder visual radius
   d_safe: 0.5
   h: 0.2
   kappa: 1.0

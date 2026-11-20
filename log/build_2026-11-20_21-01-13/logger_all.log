@@ -1,0 +1,159 @@
+[0.109s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--base-paths', '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros', '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo', '--build-base', '/tmp/r3_fix_build/build', '--install-base', '/tmp/r3_fix_build/install', '--packages-select', 'sa_srm_mpc_ros', 'sa_srm_mpc_gazebo']
+[0.109s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='/tmp/r3_fix_build/build', install_base='/tmp/r3_fix_build/install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=16, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros', '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['sa_srm_mpc_ros', 'sa_srm_mpc_gazebo'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x79a92bffbb20>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x79a92bffb1f0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x79a92bffb1f0>>)
+[0.286s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.287s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.287s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.287s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.287s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.287s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros', '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extensions ['ignore', 'ignore_ament_install']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extension 'ignore'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extension 'ignore_ament_install'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extensions ['colcon_pkg']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extension 'colcon_pkg'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extensions ['colcon_meta']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extension 'colcon_meta'
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extensions ['ros']
+[0.287s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros) by extension 'ros'
+[0.306s] DEBUG:colcon.colcon_core.package_identification:Package '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros' with type 'ros.ament_python' and name 'sa_srm_mpc_ros'
+[0.306s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo) by extensions ['ignore', 'ignore_ament_install']
+[0.306s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo) by extension 'ignore'
+[0.306s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo) by extension 'ignore_ament_install'
+[0.306s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo) by extensions ['colcon_pkg']
+[0.306s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo) by extension 'colcon_pkg'
+[0.306s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo) by extensions ['colcon_meta']
+[0.306s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo) by extension 'colcon_meta'
+[0.306s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo) by extensions ['ros']
+[0.306s] Level 1:colcon.colcon_core.package_identification:_identify(/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo) by extension 'ros'
+[0.307s] DEBUG:colcon.colcon_core.package_identification:Package '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo' with type 'ros.ament_cmake' and name 'sa_srm_mpc_gazebo'
+[0.307s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.328s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.328s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.333s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 21 installed packages in /home/changes/dev_ws/install
+[0.334s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 328 installed packages in /opt/ros/humble
+[0.335s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'cmake_args' from command line to 'None'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'cmake_target' from command line to 'None'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'cmake_clean_cache' from command line to 'False'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'cmake_clean_first' from command line to 'False'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'cmake_force_configure' from command line to 'False'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'ament_cmake_args' from command line to 'None'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'catkin_cmake_args' from command line to 'None'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_ros' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.369s] DEBUG:colcon.colcon_core.verb:Building package 'sa_srm_mpc_ros' with the following arguments: {'ament_cmake_args': None, 'build_base': '/tmp/r3_fix_build/build/sa_srm_mpc_ros', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/tmp/r3_fix_build/install/sa_srm_mpc_ros', 'merge_install': False, 'path': '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros', 'symlink_install': False, 'test_result_base': None}
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_gazebo' build argument 'cmake_args' from command line to 'None'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_gazebo' build argument 'cmake_target' from command line to 'None'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_gazebo' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_gazebo' build argument 'cmake_clean_cache' from command line to 'False'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_gazebo' build argument 'cmake_clean_first' from command line to 'False'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_gazebo' build argument 'cmake_force_configure' from command line to 'False'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_gazebo' build argument 'ament_cmake_args' from command line to 'None'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_gazebo' build argument 'catkin_cmake_args' from command line to 'None'
+[0.369s] Level 5:colcon.colcon_core.verb:set package 'sa_srm_mpc_gazebo' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.369s] DEBUG:colcon.colcon_core.verb:Building package 'sa_srm_mpc_gazebo' with the following arguments: {'ament_cmake_args': None, 'build_base': '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo', 'merge_install': False, 'path': '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo', 'symlink_install': False, 'test_result_base': None}
+[0.370s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.370s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.371s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros' with build type 'ament_python'
+[0.371s] Level 1:colcon.colcon_core.shell:create_environment_hook('sa_srm_mpc_ros', 'ament_prefix_path')
+[0.374s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.374s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/hook/ament_prefix_path.ps1'
+[0.375s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/hook/ament_prefix_path.dsv'
+[0.375s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/hook/ament_prefix_path.sh'
+[0.375s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.376s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.568s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros'
+[0.569s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.569s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.879s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros': PYTHONPATH=/tmp/r3_fix_build/build/sa_srm_mpc_ros/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros build --build-base /tmp/r3_fix_build/build/sa_srm_mpc_ros/build install --record /tmp/r3_fix_build/build/sa_srm_mpc_ros/install.log --single-version-externally-managed install_data
+[1.082s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_ros' returned '0': PYTHONPATH=/tmp/r3_fix_build/build/sa_srm_mpc_ros/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../../tmp/r3_fix_build/build/sa_srm_mpc_ros build --build-base /tmp/r3_fix_build/build/sa_srm_mpc_ros/build install --record /tmp/r3_fix_build/build/sa_srm_mpc_ros/install.log --single-version-externally-managed install_data
+[1.087s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros' for CMake module files
+[1.087s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros' for CMake config files
+[1.087s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib'
+[1.088s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros/bin'
+[1.088s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/pkgconfig/sa_srm_mpc_ros.pc'
+[1.088s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages'
+[1.088s] Level 1:colcon.colcon_core.shell:create_environment_hook('sa_srm_mpc_ros', 'pythonpath')
+[1.088s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/hook/pythonpath.ps1'
+[1.088s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/hook/pythonpath.dsv'
+[1.088s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/hook/pythonpath.sh'
+[1.089s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_ros/bin'
+[1.089s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(sa_srm_mpc_ros)
+[1.089s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/package.ps1'
+[1.090s] INFO:colcon.colcon_core.shell:Creating package descriptor '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/package.dsv'
+[1.090s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/package.sh'
+[1.091s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/package.bash'
+[1.091s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/package.zsh'
+[1.092s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/tmp/r3_fix_build/install/sa_srm_mpc_ros/share/colcon-core/packages/sa_srm_mpc_ros)
+[1.092s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo' with build type 'ament_cmake'
+[1.092s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo'
+[1.092s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.092s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.099s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo': AMENT_PREFIX_PATH=/tmp/r3_fix_build/install/sa_srm_mpc_ros:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble PYTHONPATH=/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake /home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo -DCMAKE_INSTALL_PREFIX=/tmp/r3_fix_build/install/sa_srm_mpc_gazebo
+[3.222s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo' returned '0': AMENT_PREFIX_PATH=/tmp/r3_fix_build/install/sa_srm_mpc_ros:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble PYTHONPATH=/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake /home/changes/科研/SA_SRM_MPC/sa_srm_mpc_gazebo -DCMAKE_INSTALL_PREFIX=/tmp/r3_fix_build/install/sa_srm_mpc_gazebo
+[3.224s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo': AMENT_PREFIX_PATH=/tmp/r3_fix_build/install/sa_srm_mpc_ros:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble PYTHONPATH=/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --build /tmp/r3_fix_build/build/sa_srm_mpc_gazebo -- -j16 -l16
+[17.600s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo' returned '0': AMENT_PREFIX_PATH=/tmp/r3_fix_build/install/sa_srm_mpc_ros:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble PYTHONPATH=/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --build /tmp/r3_fix_build/build/sa_srm_mpc_gazebo -- -j16 -l16
+[17.608s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo': AMENT_PREFIX_PATH=/tmp/r3_fix_build/install/sa_srm_mpc_ros:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble PYTHONPATH=/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --install /tmp/r3_fix_build/build/sa_srm_mpc_gazebo
+[17.629s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(sa_srm_mpc_gazebo)
+[17.630s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo' for CMake module files
+[17.630s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/tmp/r3_fix_build/build/sa_srm_mpc_gazebo' returned '0': AMENT_PREFIX_PATH=/tmp/r3_fix_build/install/sa_srm_mpc_ros:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble PYTHONPATH=/tmp/r3_fix_build/install/sa_srm_mpc_ros/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --install /tmp/r3_fix_build/build/sa_srm_mpc_gazebo
+[17.630s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo' for CMake config files
+[17.630s] Level 1:colcon.colcon_core.shell:create_environment_hook('sa_srm_mpc_gazebo', 'cmake_prefix_path')
+[17.630s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/hook/cmake_prefix_path.ps1'
+[17.631s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/hook/cmake_prefix_path.dsv'
+[17.631s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/hook/cmake_prefix_path.sh'
+[17.631s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/lib'
+[17.631s] Level 1:colcon.colcon_core.shell:create_environment_hook('sa_srm_mpc_gazebo', 'ld_library_path_lib')
+[17.631s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/hook/ld_library_path_lib.ps1'
+[17.632s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/hook/ld_library_path_lib.dsv'
+[17.632s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/hook/ld_library_path_lib.sh'
+[17.632s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/bin'
+[17.632s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/lib/pkgconfig/sa_srm_mpc_gazebo.pc'
+[17.632s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/lib/python3.10/site-packages'
+[17.632s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/bin'
+[17.633s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/package.ps1'
+[17.633s] INFO:colcon.colcon_core.shell:Creating package descriptor '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/package.dsv'
+[17.633s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/package.sh'
+[17.633s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/package.bash'
+[17.634s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/package.zsh'
+[17.634s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/colcon-core/packages/sa_srm_mpc_gazebo)
+[17.634s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(sa_srm_mpc_gazebo)
+[17.634s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo' for CMake module files
+[17.634s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo' for CMake config files
+[17.634s] Level 1:colcon.colcon_core.shell:create_environment_hook('sa_srm_mpc_gazebo', 'cmake_prefix_path')
+[17.635s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/hook/cmake_prefix_path.ps1'
+[17.635s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/hook/cmake_prefix_path.dsv'
+[17.635s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/hook/cmake_prefix_path.sh'
+[17.635s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/lib'
+[17.635s] Level 1:colcon.colcon_core.shell:create_environment_hook('sa_srm_mpc_gazebo', 'ld_library_path_lib')
+[17.636s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/hook/ld_library_path_lib.ps1'
+[17.636s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/hook/ld_library_path_lib.dsv'
+[17.636s] INFO:colcon.colcon_core.shell:Creating environment hook '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/hook/ld_library_path_lib.sh'
+[17.636s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/bin'
+[17.636s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/lib/pkgconfig/sa_srm_mpc_gazebo.pc'
+[17.636s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/lib/python3.10/site-packages'
+[17.637s] Level 1:colcon.colcon_core.environment:checking '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/bin'
+[17.637s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/package.ps1'
+[17.637s] INFO:colcon.colcon_core.shell:Creating package descriptor '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/package.dsv'
+[17.637s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/package.sh'
+[17.638s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/package.bash'
+[17.638s] INFO:colcon.colcon_core.shell:Creating package script '/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/package.zsh'
+[17.638s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/tmp/r3_fix_build/install/sa_srm_mpc_gazebo/share/colcon-core/packages/sa_srm_mpc_gazebo)
+[17.638s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[17.638s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[17.638s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[17.639s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[17.644s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[17.644s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[17.644s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[17.651s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[17.652s] INFO:colcon.colcon_core.shell:Creating prefix script '/tmp/r3_fix_build/install/local_setup.ps1'
+[17.653s] INFO:colcon.colcon_core.shell:Creating prefix util module '/tmp/r3_fix_build/install/_local_setup_util_ps1.py'
+[17.653s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/tmp/r3_fix_build/install/setup.ps1'
+[17.654s] INFO:colcon.colcon_core.shell:Creating prefix script '/tmp/r3_fix_build/install/local_setup.sh'
+[17.655s] INFO:colcon.colcon_core.shell:Creating prefix util module '/tmp/r3_fix_build/install/_local_setup_util_sh.py'
+[17.655s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/tmp/r3_fix_build/install/setup.sh'
+[17.656s] INFO:colcon.colcon_core.shell:Creating prefix script '/tmp/r3_fix_build/install/local_setup.bash'
+[17.657s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/tmp/r3_fix_build/install/setup.bash'
+[17.658s] INFO:colcon.colcon_core.shell:Creating prefix script '/tmp/r3_fix_build/install/local_setup.zsh'
+[17.658s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/tmp/r3_fix_build/install/setup.zsh'

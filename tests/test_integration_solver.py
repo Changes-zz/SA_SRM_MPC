@@ -53,3 +53,52 @@ def test_solver_failure_brakes_without_reusing_failed_warm_start(failure):
     assert result.states[-1, 3] == 0
     assert solver.seed_solver._last_controls is None
     assert result.violation < 1e-12
+
+
+def test_experimental_status8_keeps_convergence_status_and_requires_no_worse_feasible_candidate():
+    cfg = load_config()
+    cfg['solver']['accept_status8'] = True
+    def status8(fun, x0, **kwargs):
+        return SimpleNamespace(x=x0.copy(), fun=fun(x0), success=False, status=8,
+                               message='line search', nit=1)
+    with patch('integration.solver.minimize', side_effect=status8):
+        out = IntegratedSolver(cfg).solve([0, 0, 0, .2], [4, 0], [0, 0], [], np.random.default_rng(2))
+    assert out.accepted and not out.solver_success and out.status == 8
+    def worse(fun, x0, **kwargs):
+        x = x0.copy()
+        x[1] = 1.5
+        return SimpleNamespace(x=x, fun=fun(x), success=False, status=8, message='line search', nit=1)
+    with patch('integration.solver.minimize', side_effect=worse):
+        out = IntegratedSolver(cfg).solve([0, 0, 0, .2], [4, 0], [0, 0], [], np.random.default_rng(2))
+    assert not out.accepted
+    def infeasible(fun, x0, **kwargs):
+        x = x0.copy()
+        x[0] = 10.
+        return SimpleNamespace(x=x, fun=fun(x), success=False, status=8, message='line search', nit=1)
+    with patch('integration.solver.minimize', side_effect=infeasible):
+        out = IntegratedSolver(cfg).solve([0, 0, 0, .2], [4, 0], [0, 0], [], np.random.default_rng(2))
+    assert not out.accepted
+    n = cfg['model']['horizon']
+    near = {'mean_states': np.tile([.5, 0., 0., 0.], (n, 1)),
+            'cov_states': np.repeat((np.eye(4)*.0001)[None], n, axis=0)}
+    with patch('integration.solver.minimize', side_effect=status8):
+        out = IntegratedSolver(cfg).solve([0, 0, 0, .2], [4, 0], [0, 0], [near], np.random.default_rng(2))
+    assert not out.accepted and out.fallback_reason == 'first_step_slack_guard'
+
+
+def test_experimental_directional_seed_only_for_cold_near_obstacle():
+    cfg = load_config()
+    cfg['solver']['directional_seed'] = True
+    n = cfg['model']['horizon']
+    cov = np.repeat((np.eye(4)*.0001)[None], n, axis=0)
+    def observed_seed(x):
+        initial = []
+        def fail(fun, x0, **kwargs):
+            initial.append(x0.copy())
+            raise RuntimeError('fixture')
+        pred = {'mean_states': np.tile([x, 0., 0., 0.], (n, 1)), 'cov_states': cov}
+        with patch('integration.solver.minimize', side_effect=fail):
+            IntegratedSolver(cfg).solve([0, 0, 0, .2], [4, 0], [0, 0], [pred], np.random.default_rng(2))
+        return initial[0][:2*n].reshape(n, 2)
+    assert np.allclose(observed_seed(.9)[:10, 1], .5)
+    assert np.allclose(observed_seed(4.)[:, 1], 0.)
