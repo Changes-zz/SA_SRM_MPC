@@ -1,0 +1,42 @@
+1795315623.4242322 [INFO] [launch]: All log files can be found below /home/changes/科研/SA_SRM_MPC/results/23_mixed_fixed_retry_video_20261122/ros_logs/2026-11-22-10-47-03-423533-changes-Jiaolong-Series-MRID6-26584
+1795315623.4243317 [INFO] [launch]: Default logging verbosity is set to INFO
+1795315623.7971938 [INFO] [gzserver-1]: process started with pid [26644]
+1795315623.7974584 [INFO] [gzclient-2]: process started with pid [26646]
+1795315623.7975192 [INFO] [robot_state_publisher-3]: process started with pid [26648]
+1795315623.7975671 [INFO] [spawn_entity.py-4]: process started with pid [26650]
+1795315623.7976124 [INFO] [odom_tf-5]: process started with pid [26652]
+1795315623.7976546 [INFO] [obstacle_prediction-6]: process started with pid [26654]
+1795315623.7976966 [INFO] [rviz2-7]: process started with pid [26656]
+1795315624.6471665 [gzserver-1] [INFO] [1795315624.646851934] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1795315624.6475048 [gzserver-1] [INFO] [1795315624.647292031] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1795315624.8981650 [gzserver-1] [INFO] [1795315624.897904004] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1795315624.8983018 [gzserver-1] [INFO] [1795315624.897937973] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1795315624.8983448 [gzserver-1] [INFO] [1795315624.897946209] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1795315624.8983719 [gzserver-1] [INFO] [1795315624.897951730] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1795315624.9026675 [gzserver-1] [INFO] [1795315624.902398074] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1795315624.9029300 [gzserver-1] [INFO] [1795315624.902754302] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1795315624.9056726 [gzserver-1] [INFO] [1795315624.905578505] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1795315624.9057298 [gzserver-1] [INFO] [1795315624.905592523] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1795315624.9116940 [INFO] [spawn_entity.py-4]: process has finished cleanly [pid 26650]
+1795315625.7985826 [INFO] [python3-8]: process started with pid [26972]
+1795315627.7995291 [INFO] [safe_mpc_controller-9]: process started with pid [27062]
+1795315640.4468091 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795315640.4544735 [INFO] [safe_mpc_controller-9]: sending signal 'SIGINT' to process[safe_mpc_controller-9]
+1795315640.4552786 [INFO] [python3-8]: sending signal 'SIGINT' to process[python3-8]
+1795315640.4560182 [INFO] [rviz2-7]: sending signal 'SIGINT' to process[rviz2-7]
+1795315640.4566994 [INFO] [obstacle_prediction-6]: sending signal 'SIGINT' to process[obstacle_prediction-6]
+1795315640.4573333 [INFO] [odom_tf-5]: sending signal 'SIGINT' to process[odom_tf-5]
+1795315640.4587309 [INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+1795315640.4593265 [INFO] [gzclient-2]: sending signal 'SIGINT' to process[gzclient-2]
+1795315640.4599237 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1795315640.4612541 [ERROR] [python3-8]: process has died [pid 26972, exit code -2, cmd '/usr/bin/python3 /home/changes/科研/SA_SRM_MPC/results/23_mixed_fixed_retry_video_20261122/config_root/sa_srm_mpc_ros/tools/r3_gazebo_obstacles.py --scene crossing --seconds 3600 --physical-collision --static-cylinder 1.65 0.6 0.2'].
+1795315640.4627242 [ERROR] [odom_tf-5]: process has died [pid 26652, exit code -2, cmd '/tmp/sa_video_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_f734icnz'].
+1795315640.4631643 [ERROR] [robot_state_publisher-3]: process has died [pid 26648, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_ajp_m_fc'].
+1795315640.5061550 [ERROR] [obstacle_prediction-6]: process has died [pid 26654, exit code -2, cmd '/tmp/sa_video_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/obstacle_prediction --ros-args -r __node:=r3_predictor_r3_a --params-file /tmp/launch_params_1syvju7_'].
+1795315640.5453169 [ERROR] [safe_mpc_controller-9]: process has died [pid 27062, exit code -2, cmd '/tmp/sa_video_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_jlndnb0a'].
+1795315640.6357143 [INFO] [gzserver-1]: process has finished cleanly [pid 26644]
+1795315640.6360922 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+1795315640.6542692 [INFO] [rviz2-7]: process has finished cleanly [pid 26656]
+1795315645.4584162 [ERROR] [gzclient-2]: process[gzclient-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1795315645.4591579 [INFO] [gzclient-2]: sending signal 'SIGTERM' to process[gzclient-2]
+1795315645.4835594 [ERROR] [gzclient-2]: process has died [pid 26646, exit code -15, cmd 'gzclient --gui-client-plugin=libgazebo_ros_eol_gui.so'].

@@ -23,6 +23,7 @@ ament_target_dependencies(sa_lease_diff_drive gazebo_ros rclcpp std_msgs geometr
 install(TARGETS sa_lease_diff_drive sa_stamped_observations LIBRARY DESTINATION lib)
 install(DIRECTORY include/ DESTINATION include)
 install(DIRECTORY launch/ DESTINATION share/${PROJECT_NAME}/launch)
+install(DIRECTORY config/ DESTINATION share/${PROJECT_NAME}/config)
 if(BUILD_TESTING)
   enable_testing()
   add_executable(lease_gate_test test/lease_gate_test.cpp)

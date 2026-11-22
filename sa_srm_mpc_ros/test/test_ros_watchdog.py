@@ -1,6 +1,7 @@
 """Test node-level immediate zero publishing without starting ROS or a robot."""
 from dataclasses import replace
 from types import SimpleNamespace
+import json
 import pytest
 pytest.importorskip('rclpy')
 
@@ -52,6 +53,27 @@ def test_watchdog_publishes_zero_between_regular_ticks(monkeypatch):
     assert h.publisher.sent==[(0.,0.)]
     assert h.supervisor.plan is None
     assert h.trace.events[1][0]=='watchdog_stop'
+
+
+def test_motion_waits_for_driver_zero_acknowledgement(monkeypatch):
+    h = Harness(1.05)
+    h.supervisor.plan_steps = 3
+    h.lease_armed = False
+    monkeypatch.setattr(adapter.time, 'monotonic', lambda: 10.05)
+    plan = h.supervisor.plan
+    assert h._publish_command(1.05, .1, .2, plan)[:2] == (0., 0.)
+    assert h.lease_publisher.sent[-1][7:9] == [0., 0.]
+    # A different session cannot arm this controller.
+    event = {'event': 'receive', 'reason': 'session_zero', 'session': 999, 'epoch': h.supervisor.epoch}
+    adapter.SafeMPC.on_drive_event(h, SimpleNamespace(data=json.dumps(event)))
+    assert not h.lease_armed
+    event['session'] = h.lease_encoder.session
+    adapter.SafeMPC.on_drive_event(h, SimpleNamespace(data=json.dumps(event)))
+    assert h.lease_armed
+    assert h._publish_command(1.05, .1, .2, plan)[:2] == (.1, .2)
+    event['reason'] = 'unarmed_session'
+    adapter.SafeMPC.on_drive_event(h, SimpleNamespace(data=json.dumps(event)))
+    assert not h.lease_armed
 
 
 def test_rejected_result_stops_old_command_immediately(monkeypatch):
@@ -585,14 +607,15 @@ def test_accept_rejection_distinguishes_prediction_expiry_from_solve_timeout(mon
     adapter.SafeMPC.on_result(h)
     assert not h.recovery.active and h.supervisor.plan is None
     assert h.lease_publisher.sent[-1][7:9] == [0., 0.]
-    # Actual solve timeout still triggers 1 s worker recovery.
+    # A completed but late solve is rejected without treating the worker as dead.
     h.now = 1.07
     h.supervisor.set_state(State(1.07, 10.07, 0., 0., 0., .4))
     req2 = replace(h.supervisor.request(1.07, 10.07, (5., 3.)), prediction_deadline=1.3)
     h.worker = SimpleNamespace(poll=lambda: Result(req2, True, True, .2, 0., .15, controls=((.2, 0.),) * 3))
     monkeypatch.setattr(adapter.time, 'monotonic', lambda: 10.09)
     adapter.SafeMPC.on_result(h)
-    assert h.recovery.active and h.supervisor.plan is None
+    assert not h.recovery.active and h.supervisor.plan is None
+    assert any(event == 'completed_solve_late' for event, _ in h.trace.events)
 
 
 def test_worker_process_fault_status_negative_still_triggers_recovery(monkeypatch):

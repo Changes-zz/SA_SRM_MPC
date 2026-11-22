@@ -26,7 +26,7 @@ def harness():
         period=.1, loss_start=-1., loss_end=-1., rng=np.random.default_rng(4), trace=None,
         prediction_validity=prediction_validity, receipt=1.03)
     h.get_clock = lambda: SimpleNamespace(now=lambda: time_at(h.receipt))
-    for name in ('status', 'distribution', 'estimate', 'path'):
+    for name in ('status', 'distribution', 'estimate', 'path', 'ellipses'):
         setattr(h, name, Publisher())
     return h
 

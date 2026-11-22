@@ -39,6 +39,7 @@ def run_simulation(config, scene):
     robot = Robot(np.asarray(scene["initial_state"], float), dt)
     goal = np.asarray(scene["goal"], float)
     obstacles = [DynamicObstacle(state, dt) for state in scene["obstacles"]]
+    static = np.asarray(scene.get('static_obstacles', []), dtype=float).reshape(-1, 3)
     no = len(obstacles)
     f = config["filter"]
     r = np.eye(2)*f["measurement_std"]**2
@@ -55,7 +56,9 @@ def run_simulation(config, scene):
     previous = np.asarray(base.simulation["previous_control"], float)
     reached = lambda: goal_reached(robot.state, goal, config["simulation"]["position_tolerance"], config["simulation"]["speed_tolerance"])
     minimum_gap = float(np.min(np.linalg.norm(robot.state[:2]-truths[0][:, :2], axis=-1)-combined_radius)) if no else float("inf")
-    collision = minimum_gap <= 0
+    static_gap = (float(np.min(np.linalg.norm(robot.state[:2]-static[:, :2], axis=-1) -
+                               config['loss']['robot_radius'] - static[:, 2])) if len(static) else float('inf'))
+    collision = min(minimum_gap, static_gap) <= 0
     while not reached() and not collision and len(controls) < config["simulation"]["max_steps"]:
         measurements = np.array([o.observe(measurement_rng, r) for o in obstacles]).reshape(no, 2)
         estimates, covariances, predictions = [], [], []
@@ -66,7 +69,7 @@ def run_simulation(config, scene):
             predictions.append(predictor.predict_horizon(n))
         # The solver sees only robot state, goal, actual previous input, and
         # predictions from position measurements. No ground-truth future input.
-        result = solver.solve(robot.state, goal, previous, predictions, sampling_rng)
+        result = solver.solve(robot.state, goal, previous, predictions, sampling_rng, static_obstacles=static)
         control = result.controls[0].copy()
         robot.apply(control)
         for obstacle in obstacles:
@@ -76,6 +79,11 @@ def run_simulation(config, scene):
         if no:
             minimum_gap = min(minimum_gap, float(np.min(gaps)))
             collision = bool(np.min(gaps) <= 0)
+        if len(static):
+            static_gaps = segment_surface_gaps(states[-1][:2], robot.state[:2], static[:, :2], static[:, :2],
+                                               config['loss']['robot_radius'] + static[:, 2])
+            static_gap = min(static_gap, float(np.min(static_gaps)))
+            collision = collision or bool(np.min(static_gaps) <= 0)
         controls.append(control)
         states.append(robot.state.copy())
         truths.append(next_truth)
@@ -129,6 +137,7 @@ def run_simulation(config, scene):
                "steps": t, "simulation_seconds": t*dt,
                "final_distance": float(np.linalg.norm(robot.state[:2]-goal)), "final_speed": float(robot.state[3]),
                "minimum_realized_surface_gap": minimum_gap if no else None,
+               "minimum_static_surface_gap": static_gap if len(static) else None,
                "solver_failures": sum(not record["accepted"] for record in records),
                "failure_fraction": sum(not record["accepted"] for record in records)/max(t, 1),
                "max_constraint_violation": max((record["violation"] for record in records), default=0.),

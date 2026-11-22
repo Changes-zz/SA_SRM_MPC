@@ -90,6 +90,7 @@ def recheck_remaining_plan(plan, state, now, end, obstacles, config, speed_limit
     if not np.isfinite(robot).all():
         raise ValueError('invalid robot state')
     radius = loss['robot_radius'] + loss['obstacle_radius']
+    static = np.asarray(config.get('static_obstacles', []), dtype=float).reshape(-1, 3)
     quantile = math.sqrt(-2*math.log(safety['delta']))
     minimum_margin = float('inf')
     initial_in_bounds = 0. <= robot[3] <= speed_limit
@@ -102,6 +103,13 @@ def recheck_remaining_plan(plan, state, now, end, obstacles, config, speed_limit
             raise ValueError('invalid control segment')
         u = controls[idx]
         next_robot = step(robot, u, next_t-t)
+        for obstacle in static:
+            relative = robot[:2]-obstacle[:2]
+            segment = next_robot[:2]-robot[:2]
+            squared = float(segment @ segment)
+            fraction = float(np.clip(-relative @ segment/squared, 0., 1.)) if squared > 0 else 0.
+            clearance = loss['robot_radius'] + obstacle[2] + safety['d_min']
+            minimum_margin = min(minimum_margin, float(np.linalg.norm(relative + fraction*segment))-clearance)
         if t < start+dt < next_t:
             v_at_dt = robot[3] + u[0]*(start+dt-t)
             if not -1e-10 <= v_at_dt <= speed_limit+1e-10:
@@ -159,7 +167,8 @@ class ShadowEngine:
         seed = request['seed']
         result = self.solver.solve(state, request['goal'], request['previous'], predictions,
                                    np.random.default_rng(seed), allow_negative_initial=True,
-                                   allow_above_limit_initial=True)
+                                   allow_above_limit_initial=True,
+                                   static_obstacles=self.config.get('static_obstacles', []))
         return {'request': request, 'predictions': [{k: v.tolist() for k, v in p.items()} for p in predictions],
                 'accepted': result.accepted, 'solver_success': result.solver_success,
                 'status': result.status, 'iterations': result.iterations,

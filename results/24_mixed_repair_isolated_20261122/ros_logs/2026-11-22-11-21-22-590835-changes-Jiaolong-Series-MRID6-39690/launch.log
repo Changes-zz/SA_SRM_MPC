@@ -1,0 +1,34 @@
+1795317682.5915341 [INFO] [launch]: All log files can be found below /home/changes/科研/SA_SRM_MPC/results/24_mixed_repair_isolated_20261122/ros_logs/2026-11-22-11-21-22-590835-changes-Jiaolong-Series-MRID6-39690
+1795317682.5916381 [INFO] [launch]: Default logging verbosity is set to INFO
+1795317682.8253388 [INFO] [gzserver-1]: process started with pid [39702]
+1795317682.8254812 [INFO] [robot_state_publisher-2]: process started with pid [39704]
+1795317682.8255312 [INFO] [spawn_entity.py-3]: process started with pid [39706]
+1795317682.8255653 [INFO] [odom_tf-4]: process started with pid [39708]
+1795317682.8255956 [INFO] [obstacle_prediction-5]: process started with pid [39710]
+1795317683.3184252 [gzserver-1] [INFO] [1795317683.318100530] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1795317683.3187320 [gzserver-1] [INFO] [1795317683.318529915] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1795317683.7220297 [gzserver-1] [INFO] [1795317683.721824281] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1795317683.7221723 [gzserver-1] [INFO] [1795317683.721857502] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1795317683.7222078 [gzserver-1] [INFO] [1795317683.721866639] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1795317683.7222347 [gzserver-1] [INFO] [1795317683.721871889] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1795317683.7261424 [gzserver-1] [INFO] [1795317683.726025567] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1795317683.7263803 [gzserver-1] [INFO] [1795317683.726313009] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1795317683.7293041 [gzserver-1] [INFO] [1795317683.729205834] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1795317683.7293611 [gzserver-1] [INFO] [1795317683.729221152] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1795317683.7404413 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 39706]
+1795317684.8283088 [INFO] [python3-6]: process started with pid [39861]
+1795317686.8304589 [INFO] [safe_mpc_controller-7]: process started with pid [39928]
+1795317698.0152667 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795317698.0190825 [INFO] [safe_mpc_controller-7]: sending signal 'SIGINT' to process[safe_mpc_controller-7]
+1795317698.0196295 [INFO] [python3-6]: sending signal 'SIGINT' to process[python3-6]
+1795317698.0200381 [INFO] [obstacle_prediction-5]: sending signal 'SIGINT' to process[obstacle_prediction-5]
+1795317698.0204599 [INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+1795317698.0222287 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1795317698.0229607 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1795317698.0254319 [ERROR] [obstacle_prediction-5]: process has died [pid 39710, exit code -2, cmd '/tmp/sa_fix_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/obstacle_prediction --ros-args -r __node:=r3_predictor_r3_a --params-file /tmp/launch_params_vf_0sgc7'].
+1795317698.0264673 [ERROR] [odom_tf-4]: process has died [pid 39708, exit code -2, cmd '/tmp/sa_fix_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_477c0xus'].
+1795317698.0528185 [ERROR] [python3-6]: process has died [pid 39861, exit code -2, cmd '/usr/bin/python3 /home/changes/科研/SA_SRM_MPC/results/24_mixed_repair_isolated_20261122/config_root/sa_srm_mpc_ros/tools/r3_gazebo_obstacles.py --scene crossing --seconds 3600 --physical-collision --static-cylinder 1.65 0.6 0.2'].
+1795317698.1000707 [ERROR] [safe_mpc_controller-7]: process has died [pid 39928, exit code -2, cmd '/tmp/sa_fix_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_ijk79t23'].
+1795317698.1250675 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 39704]
+1795317698.6532755 [INFO] [gzserver-1]: process has finished cleanly [pid 39702]
+1795317698.6536369 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system

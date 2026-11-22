@@ -1,0 +1,47 @@
+[INFO] [launch]: All log files can be found below /tmp/sa_demo_ros_logs/2026-11-21-19-13-40-535654-changes-Jiaolong-Series-MRID6-31487
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [31489]
+[INFO] [gzclient-2]: process started with pid [31491]
+[INFO] [robot_state_publisher-3]: process started with pid [31493]
+[INFO] [spawn_entity.py-4]: process started with pid [31495]
+[INFO] [odom_tf-5]: process started with pid [31497]
+[INFO] [obstacle_prediction-6]: process started with pid [31499]
+[INFO] [rviz2-7]: process started with pid [31501]
+[robot_state_publisher-3] [WARN] [1795259620.917431069] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-3] [INFO] [1795259620.917503045] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-3] [INFO] [1795259620.917536547] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-3] [INFO] [1795259620.917540515] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-3] [INFO] [1795259620.917543851] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-3] [INFO] [1795259620.917547047] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-3] [INFO] [1795259620.917550033] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-3] [INFO] [1795259620.917553108] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-3] [INFO] [1795259620.917556114] [robot_state_publisher]: got segment rear_right_wheel_link
+[rviz2-7] [INFO] [1795259621.175179770] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-7] [INFO] [1795259621.175248429] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-7] [INFO] [1795259621.186209156] [rviz2]: Stereo is NOT SUPPORTED
+[spawn_entity.py-4] [INFO] [1795259621.189904359] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-4] [INFO] [1795259621.190228037] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-4] [INFO] [1795259621.191494273] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-4] [INFO] [1795259621.201960361] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-4] [INFO] [1795259621.202230769] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] [INFO] [1795259621.550396166] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1795259621.550834649] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-4] [INFO] [1795259621.705171576] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-4] [INFO] [1795259621.998306805] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1795259622.117692469] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1795259622.117727955] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1795259622.117737864] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1795259622.117744887] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1795259622.121771312] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+[gzserver-1] [INFO] [1795259622.122121910] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[INFO] [spawn_entity.py-4]: process has finished cleanly [pid 31495]
+[gzserver-1] [INFO] [1795259622.125058761] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1795259622.125075742] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [python3-8]: process started with pid [31777]
+[INFO] [safe_mpc_controller-9]: process started with pid [31836]
+[safe_mpc_controller-9] [INFO] [1795259625.143859958] [safe_mpc_controller]: Stage 1 root: /home/changes/科研/SA_SRM_MPC; config SHA-256: 308130f02d5f80d6ee0b719cac003882ce4a9d074917e0ef3ff2e42b0dad1355
+[safe_mpc_controller-9] [INFO] [1795259625.635155708] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795259626.134962565] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795259626.184895496] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795259636.234959805] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795259636.284754429] [safe_mpc_controller]: controller: active

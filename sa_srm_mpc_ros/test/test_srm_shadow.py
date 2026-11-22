@@ -59,6 +59,9 @@ def test_remaining_plan_checks_partial_segments_and_latest_posterior():
     assert check['safe'] and check['plan_id'] == plan.request.plan_id
     assert check['times'] == pytest.approx([10.14, 10.2, 10.3])
     assert check['end'] == pytest.approx(10.3)
+    with_static = dict(cfg, static_obstacles=[[.3, 0., .2]])
+    assert not recheck_remaining_plan(plan, state, 10.15, sup.plan_end(plan),
+                                      (fresh,), with_static, .25)['safe']
     # Crossing the robot within the first fraction of a segment is detected,
     # even if the obstacle posterior and plan were once valid.
     near = {**fresh, 'mean': [.54, 0., 0., 0.]}

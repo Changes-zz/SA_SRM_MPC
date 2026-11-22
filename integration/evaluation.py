@@ -138,15 +138,39 @@ def required_clearance(context, config):
     return loss["robot_radius"]+loss["obstacle_radius"]+safety["d_min"]+buffer
 
 
+def static_segment_clearance(states, obstacles, robot_radius, d_min):
+    """Signed continuous clearance of every Euler segment to each circle."""
+    obstacles = np.asarray(obstacles, dtype=float).reshape(-1, 3)
+    if not len(obstacles):
+        return np.empty((0, len(states)-1))
+    start = states[None, :-1, :2] - obstacles[:, None, :2]
+    delta = states[None, 1:, :2] - states[None, :-1, :2]
+    squared = np.sum(delta*delta, axis=-1)
+    alpha = np.clip(np.divide(-np.sum(start*delta, axis=-1), squared,
+                              out=np.zeros_like(start[..., 0]), where=squared > 0), 0., 1.)
+    nearest = start + alpha[..., None]*delta
+    return np.linalg.norm(nearest, axis=-1) - robot_radius - obstacles[:, None, 2] - d_min
+
+
 class CycleProblem:
     """Cache one evaluation for SLSQP fun/jac/constraint calls at the same point."""
-    def __init__(self, state, goal, previous_control, context, config):
+    def __init__(self, state, goal, previous_control, context, config, static_obstacles=()):
         self.state, self.goal, self.previous = np.asarray(state), np.asarray(goal), np.asarray(previous_control)
         self.context, self.config = context, config
         self.n = config["base"].model["horizon"]
         self.no = 0 if context is None else context.samples.shape[0]
+        self.static_obstacles = np.asarray(static_obstacles, dtype=float)
+        if self.static_obstacles.size == 0:
+            self.static_obstacles = np.empty((0, 3))
+        if (self.static_obstacles.ndim != 2 or self.static_obstacles.shape[1] != 3 or
+                not np.isfinite(self.static_obstacles).all() or np.any(self.static_obstacles[:, 2] <= 0)):
+            raise ValueError('static obstacles must be finite (x, y, positive radius) rows')
+        self.nstatic = len(self.static_obstacles)
         self.clearance = required_clearance(context, config)
         self._eye_ns = np.eye(self.no * self.n)
+        self._eye_static = np.eye(self.nstatic * self.n)
+        self._zeros_dynamic_static = np.zeros((self.no*self.n, self.nstatic*self.n))
+        self._zeros_static_dynamic = np.zeros((self.nstatic*self.n, self.no*self.n))
         self._control_diag = np.asarray(config["base"].cost["control_diagonal"], dtype=float)
         self._change_diag = np.asarray(config["base"].cost["change_diagonal"], dtype=float)
         self.last_x, self.last_value = None, None
@@ -158,7 +182,9 @@ class CycleProblem:
         self.evaluations += 1
         cfg, base, n = self.config, self.config["base"], self.n
         controls = np.asarray(x[:2*n]).reshape(n, 2)
-        slack = np.asarray(x[2*n:]).reshape(self.no, n)
+        dynamic_end = 2*n + self.no*n
+        slack = np.asarray(x[2*n:dynamic_end]).reshape(self.no, n)
+        static_slack = np.asarray(x[dynamic_end:]).reshape(self.nstatic, n)
         states, sensitivity = rollout_sensitivities(self.state, controls, base.model["dt"])
         goal_diff = states[1:, :2] - self.goal
         jg = float(base.cost["goal_weight"] * np.sum(goal_diff * goal_diff))
@@ -167,7 +193,7 @@ class CycleProblem:
         changes[1:] = controls[1:] - controls[:-1]
         jc = float(np.sum((controls * controls) * self._control_diag + (changes * changes) * self._change_diag))
         jr, risk_gradient, losses, risks = batched_risk(states, self.context, cfg["loss"])
-        js = float(cfg["safety"]["slack_weight"] * np.sum(slack * slack))
+        js = float(cfg["safety"]["slack_weight"] * (np.sum(slack * slack) + np.sum(static_slack * static_slack)))
         state_gradient = cfg["risk"]["weight"] * risk_gradient
         state_gradient[:, :2] += (2.0 * base.cost["goal_weight"]) * goal_diff
         control_gradient = np.einsum("ni,nij->j", state_gradient, sensitivity[1:])
@@ -176,7 +202,8 @@ class CycleProblem:
         effort += smooth
         effort[:-1] -= smooth[1:]
         control_gradient += effort.ravel()
-        objective_gradient = np.r_[control_gradient, (2.0 * cfg["safety"]["slack_weight"]) * slack.ravel()]
+        objective_gradient = np.r_[control_gradient, (2.0 * cfg["safety"]["slack_weight"]) * slack.ravel(),
+                                   (2.0 * cfg["safety"]["slack_weight"]) * static_slack.ravel()]
         if self.no:
             delta = states[None, 1:, :2] - self.context.mean_states[..., :2]
             distance = np.sqrt(delta[..., 0] * delta[..., 0] + delta[..., 1] * delta[..., 1])
@@ -184,13 +211,27 @@ class CycleProblem:
             unit = np.where(pos_d[..., None], delta / np.where(pos_d, distance, 1.0)[..., None], 0.0)
             constraint = distance - self.clearance + slack
             geometry_jac = np.einsum("jni,nik->jnk", unit, sensitivity[1:, :2]).reshape(self.no*n, 2*n)
-            constraint_jac = np.hstack((geometry_jac, self._eye_ns))
+            constraint_jac = np.hstack((geometry_jac, self._eye_ns, self._zeros_dynamic_static))
         else:
             constraint = np.empty((0, n))
-            constraint_jac = np.empty((0, 2*n))
+            constraint_jac = np.empty((0, 2*n + self.nstatic*n))
+        if len(self.static_obstacles):
+            # Smooth knot constraints during optimization. Executable plans
+            # receive a separate zero-slack continuous segment check.
+            delta = states[None, 1:, :2] - self.static_obstacles[:, None, :2]
+            distances = np.sqrt(delta[..., 0]**2 + delta[..., 1]**2)
+            units = np.divide(delta, distances[..., None], out=np.zeros_like(delta), where=distances[..., None] > 0)
+            clearance = (cfg['loss']['robot_radius'] + self.static_obstacles[:, None, 2] +
+                         cfg['safety']['d_min'] + cfg['safety'].get('static_knot_margin', .005))
+            static_constraint = (distances - clearance + static_slack).ravel()
+            jac = np.einsum('jni,nik->jnk', units, sensitivity[1:, :2]).reshape(-1, 2*n)
+            constraint = np.r_[constraint.ravel(), static_constraint]
+            constraint_jac = np.vstack((constraint_jac, np.hstack((jac, self._zeros_static_dynamic,
+                                                                     self._eye_static))))
         value = {"objective": float(jg+jc+cfg["risk"]["weight"]*jr+js), "gradient": objective_gradient,
                  "goal_cost": jg, "control_cost": jc, "risk_cost": jr, "slack_cost": js,
-                 "states": states, "controls": controls, "slack": slack, "losses": losses, "risks": risks,
+                 "states": states, "controls": controls, "slack": slack, "static_slack": static_slack,
+                 "losses": losses, "risks": risks,
                  "constraint": constraint.ravel(), "constraint_jac": constraint_jac}
         self.last_x, self.last_value = np.array(x, copy=True), value
         return value

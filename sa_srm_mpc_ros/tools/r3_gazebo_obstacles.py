@@ -1,10 +1,12 @@
 """Isolated Gazebo obstacle trajectories for bounded R3 experiments."""
 import argparse
 import time
+from pathlib import Path
 import rclpy
 from rclpy.node import Node
 from rclpy.parameter import Parameter
 from gazebo_msgs.srv import SpawnEntity, SetEntityState
+from r3_scene_geometry import obstacle_position, validate_geometry
 
 SDF = '''<sdf version="1.6"><model name="obstacle"><static>true</static><link name="body"><visual name="v"><geometry><cylinder><radius>0.2</radius><length>1</length></cylinder></geometry></visual></link></model></sdf>'''
 
@@ -21,11 +23,7 @@ class Driver(Node):
         self.create_timer(.05, self.tick)
 
     def position(self, name, elapsed):
-        if self.scene == 'fault': return (1.2, -.9)
-        if self.scene == 'crossing': return (1.1, -1.5 + .12*elapsed)
-        if self.scene == 'head_on': return (2.2 - .08*elapsed, 0.)
-        if self.scene == 'head_on_long': return (4.0 - .08*elapsed, 0.)
-        return ((1.1, -1.5+.12*elapsed) if name == 'r3_a' else (2.4-.08*elapsed, .6))
+        return obstacle_position(self.scene, name, elapsed)
 
     def tick(self):
         if self.start is None: return
@@ -45,16 +43,42 @@ class Driver(Node):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument('--scene', choices=('fault','crossing','head_on','head_on_long','dual'), required=True)
-    p.add_argument('--seconds', type=float, default=80.); args = p.parse_args()
+    p.add_argument('--seconds', type=float, default=80.)
+    p.add_argument('--physical-collision', action='store_true',
+                   help='spawn kinematic cylinders with collision geometry (radius 0.2 m)')
+    p.add_argument('--static-cylinder', type=float, nargs=3, metavar=('X', 'Y', 'R'),
+                   help='add one stationary collision cylinder at (X,Y) with radius R')
+    args = p.parse_args()
+    validate_geometry(args.scene, args.static_cylinder)
+    physical = (Path(__file__).resolve().parents[1] / 'models/dynamic_cylinder.sdf').read_text() if args.physical_collision else None
     rclpy.init(); node = Driver(args.scene)
     try:
         if not node.spawn.wait_for_service(timeout_sec=20) or not node.move.wait_for_service(timeout_sec=20):
             raise RuntimeError('Gazebo services unavailable')
         for name in (('r3_a', 'r3_b') if args.scene == 'dual' else ('r3_a',)):
             x, y = node.position(name, 0.)
-            req = SpawnEntity.Request(); req.name = name; req.xml = SDF; req.reference_frame = 'world'
+            req = SpawnEntity.Request(); req.name = name
+            req.xml = physical.format(name=name, radius=0.2, height=1.0, rgba='0.12 0.42 0.95 1') if physical else SDF
+            req.reference_frame = 'world'
             req.initial_pose.position.x = x; req.initial_pose.position.y = y
             req.initial_pose.position.z = .5; req.initial_pose.orientation.w = 1.
+            future = node.spawn.call_async(req)
+            while rclpy.ok() and not future.done(): rclpy.spin_once(node, timeout_sec=.1)
+            if not future.result().success: raise RuntimeError(future.result().status_message)
+        if args.static_cylinder is not None:
+            x, y, radius = args.static_cylinder
+            if radius <= 0:
+                raise ValueError('static cylinder radius must be positive')
+            req = SpawnEntity.Request()
+            req.name, req.reference_frame = 'r3_static', 'world'
+            req.xml = (f'<sdf version="1.6"><model name="r3_static"><static>true</static><link name="body">'
+                       f'<collision name="collision"><geometry><cylinder><radius>{radius}</radius><length>1</length>'
+                       f'</cylinder></geometry></collision><visual name="visual"><geometry><cylinder><radius>{radius}'
+                       f'</radius><length>1</length></cylinder></geometry>'
+                       f'<material><ambient>0.9 0.45 0.05 1</ambient><diffuse>0.9 0.45 0.05 1</diffuse>'
+                       f'</material></visual></link></model></sdf>')
+            req.initial_pose.position.x, req.initial_pose.position.y = x, y
+            req.initial_pose.position.z, req.initial_pose.orientation.w = .5, 1.
             future = node.spawn.call_async(req)
             while rclpy.ok() and not future.done(): rclpy.spin_once(node, timeout_sec=.1)
             if not future.result().success: raise RuntimeError(future.result().status_message)

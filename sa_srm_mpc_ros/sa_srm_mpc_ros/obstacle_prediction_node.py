@@ -12,6 +12,7 @@ from gazebo_msgs.msg import ModelStates
 from geometry_msgs.msg import PoseStamped
 from nav_msgs.msg import Odometry, Path as RosPath
 from std_msgs.msg import String
+from visualization_msgs.msg import Marker, MarkerArray
 
 
 class PredictionNode(Node):
@@ -42,6 +43,7 @@ class PredictionNode(Node):
         self.trace = open(p('trace_path'), 'w', buffering=1) if p('trace_path') else None
         self.estimate = self.create_publisher(Odometry, '~/estimate', 10)
         self.path = self.create_publisher(RosPath, '~/trajectory', 10)
+        self.ellipses = self.create_publisher(MarkerArray, '~/uncertainty_95', 10)
         self.status = self.create_publisher(String, '~/status', 10)
         # Atomic full joint distribution: Odometry cannot represent the
         # position/velocity cross covariance needed by Stage 4 sampling.
@@ -130,6 +132,28 @@ class PredictionNode(Node):
             path.poses.append(pose)
         if valid:
             self.path.publish(path)
+            markers = MarkerArray()
+            # The 95% contour of the predicted bivariate Gaussian is an
+            # ellipse with principal semi-axes sqrt(chi2_2(.95)*eigenvalue).
+            for i, (xy, covariance) in enumerate(zip(forecast['mean_positions'], forecast['cov_states'])):
+                eigenvalues, eigenvectors = np.linalg.eigh(covariance[:2, :2])
+                eigenvalues = np.maximum(eigenvalues, 0.)
+                angle = math.atan2(eigenvectors[1, 1], eigenvectors[0, 1])
+                marker = Marker()
+                marker.header = odom.header
+                marker.ns, marker.id = self.name, i
+                marker.type, marker.action = Marker.CYLINDER, Marker.ADD
+                marker.pose.position.x, marker.pose.position.y = map(float, xy)
+                marker.pose.position.z = .02
+                marker.pose.orientation.z = math.sin(angle / 2.)
+                marker.pose.orientation.w = math.cos(angle / 2.)
+                marker.scale.x = float(2. * math.sqrt(5.991464547 * eigenvalues[1]))
+                marker.scale.y = float(2. * math.sqrt(5.991464547 * eigenvalues[0]))
+                marker.scale.z = .02
+                marker.color.r, marker.color.g, marker.color.b, marker.color.a = 1., .5, 0., .15
+                marker.lifetime = rclpy.duration.Duration(seconds=.4).to_msg()
+                markers.markers.append(marker)
+            self.ellipses.publish(markers)
         if self.trace:
             self.trace.write(json.dumps({**status, 'truth': truth.tolist(),
                 'observation': None if observation is None else observation.tolist(), 'mean': mean.tolist(),

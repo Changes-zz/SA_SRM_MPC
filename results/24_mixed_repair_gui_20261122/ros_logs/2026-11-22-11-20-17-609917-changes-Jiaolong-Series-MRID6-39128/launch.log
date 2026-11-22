@@ -1,0 +1,24 @@
+1795317617.6106532 [INFO] [launch]: All log files can be found below /home/changes/科研/SA_SRM_MPC/results/24_mixed_repair_gui_20261122/ros_logs/2026-11-22-11-20-17-609917-changes-Jiaolong-Series-MRID6-39128
+1795317617.6107478 [INFO] [launch]: Default logging verbosity is set to INFO
+1795317617.9993684 [INFO] [gzserver-1]: process started with pid [39186]
+1795317617.9997392 [INFO] [gzclient-2]: process started with pid [39188]
+1795317617.9998651 [INFO] [robot_state_publisher-3]: process started with pid [39190]
+1795317617.9999228 [INFO] [spawn_entity.py-4]: process started with pid [39192]
+1795317617.9999666 [INFO] [odom_tf-5]: process started with pid [39194]
+1795317618.0000098 [INFO] [obstacle_prediction-6]: process started with pid [39196]
+1795317618.0000529 [INFO] [rviz2-7]: process started with pid [39198]
+1795317618.2082074 [ERROR] [gzserver-1]: process has died [pid 39186, exit code 255, cmd 'gzserver /tmp/sa_r1_isolated_ndgk_2g0/stamped.world -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so --ros-args --params-file /tmp/sa_fix_install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/config/gazebo_clock.yaml --'].
+1795317618.2085450 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+1795317618.2119257 [INFO] [rviz2-7]: sending signal 'SIGINT' to process[rviz2-7]
+1795317618.2125678 [INFO] [obstacle_prediction-6]: sending signal 'SIGINT' to process[obstacle_prediction-6]
+1795317618.2131553 [INFO] [odom_tf-5]: sending signal 'SIGINT' to process[odom_tf-5]
+1795317618.2136919 [INFO] [spawn_entity.py-4]: sending signal 'SIGINT' to process[spawn_entity.py-4]
+1795317618.2142768 [INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+1795317618.2148433 [INFO] [gzclient-2]: sending signal 'SIGINT' to process[gzclient-2]
+1795317618.2280834 [ERROR] [gzclient-2]: process has died [pid 39188, exit code -2, cmd 'gzclient --gui-client-plugin=libgazebo_ros_eol_gui.so'].
+1795317618.2509184 [ERROR] [spawn_entity.py-4]: process has died [pid 39192, exit code -2, cmd '/opt/ros/humble/lib/gazebo_ros/spawn_entity.py -topic robot_description -entity fael_jackal -z 0.0655 -Y 0.0 --ros-args'].
+1795317618.2517586 [ERROR] [odom_tf-5]: process has died [pid 39194, exit code -2, cmd '/tmp/sa_fix_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_xcwo8gwt'].
+1795317618.3243997 [INFO] [robot_state_publisher-3]: process has finished cleanly [pid 39190]
+1795317618.3488705 [INFO] [obstacle_prediction-6]: process has finished cleanly [pid 39196]
+1795317620.1694186 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795317620.7333934 [ERROR] [rviz2-7]: process has died [pid 39198, exit code -6, cmd '/opt/ros/humble/lib/rviz2/rviz2 -d /tmp/sa_fix_install/sa_srm_mpc_gazebo/share/sa_srm_mpc_gazebo/config/r3_demo.rviz --ros-args --params-file /tmp/launch_params_c5qmwas7'].

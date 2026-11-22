@@ -53,7 +53,8 @@ class FrozenRiskContext:
     weights: np.ndarray      # (No,N,M), rank weights, not state probabilities
 
 
-def prepare_risk_context(predictions, sample_count, rng, theta_min=0., theta_max=5., sigma_ref=.5):
+def prepare_risk_context(predictions, sample_count, rng, theta_min=0., theta_max=5., sigma_ref=.5,
+                         fixed_theta=None):
     if not predictions:
         raise ValueError("at least one obstacle prediction is required")
     count(sample_count, "sample_count")
@@ -64,6 +65,11 @@ def prepare_risk_context(predictions, sample_count, rng, theta_min=0., theta_max
     covariances = np.stack([p[1] for p in validated])
     sigma = compute_prediction_uncertainty(covariances[:, :, :2, :2])
     theta = adaptive_theta(sigma, theta_min, theta_max, sigma_ref)
+    if fixed_theta is not None:
+        fixed_theta = float(fixed_theta)
+        if not np.isfinite(fixed_theta) or fixed_theta < 0:
+            raise ValueError('fixed_theta must be finite and nonnegative')
+        theta = np.full_like(sigma, fixed_theta)
     weights = np.stack([spectral_weights(t, sample_count) for t in theta.ravel()]).reshape(*theta.shape, sample_count)
     samples = np.stack([sample_obstacle_states(p, sample_count, rng) for p in predictions])
     return FrozenRiskContext(*[_immutable(a) for a in (means, covariances, samples, sigma, theta, weights)])

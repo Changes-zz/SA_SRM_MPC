@@ -20,6 +20,10 @@ def load_config(path=None):
     base.simulation.update({key: cfg["simulation"][key] for key in ("max_steps", "position_tolerance", "speed_tolerance")})
     base.validate()
     cfg["base"] = base
+    static = np.asarray(cfg.get('static_obstacles', []), dtype=float)
+    if static.size and (static.ndim != 2 or static.shape[1] != 3 or
+                        not np.isfinite(static).all() or np.any(static[:, 2] <= 0)):
+        raise ValueError('static_obstacles must be [x, y, radius] rows with positive radii')
     if not isinstance(cfg["model"]["sample_count"], int) or cfg["model"]["sample_count"] < 1:
         raise ValueError("sample_count must be a positive integer")
     adaptive_theta([0], **{key: cfg["risk"][key] for key in ("theta_min", "theta_max", "sigma_ref")})
@@ -36,6 +40,14 @@ def load_config(path=None):
                 raise ValueError(f"invalid {group}.{key}")
     if not np.isfinite(cfg["safety"]["slack_weight"]) or cfg["safety"]["slack_weight"] <= 0:
         raise ValueError("slack_weight must be positive")
+    if (not np.isfinite(cfg['safety'].get('static_knot_margin', .005)) or
+            cfg['safety'].get('static_knot_margin', .005) < 0):
+        raise ValueError('static_knot_margin must be finite and nonnegative')
+    if (not np.isfinite(cfg['solver'].get('static_solve_budget', .12)) or
+            cfg['solver'].get('static_solve_budget', .12) <= 0):
+        raise ValueError('static_solve_budget must be finite and positive')
+    if not np.isfinite(cfg['solver'].get('static_ftol', 1e-4)) or cfg['solver'].get('static_ftol', 1e-4) <= 0:
+        raise ValueError('static_ftol must be finite and positive')
     for scene in cfg["scenarios"].values():
         state, goal, obstacles = (np.asarray(scene[key], float) for key in ("initial_state", "goal", "obstacles"))
         if state.shape != (4,) or goal.shape != (2,) or obstacles.ndim != 2 or obstacles.shape[1] != 4:

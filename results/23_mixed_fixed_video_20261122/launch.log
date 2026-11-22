@@ -1,0 +1,132 @@
+[INFO] [launch]: All log files can be found below /home/changes/科研/SA_SRM_MPC/results/23_mixed_fixed_video_20261122/ros_logs/2026-11-22-10-45-21-588925-changes-Jiaolong-Series-MRID6-23918
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [23978]
+[INFO] [gzclient-2]: process started with pid [23980]
+[INFO] [robot_state_publisher-3]: process started with pid [23982]
+[INFO] [spawn_entity.py-4]: process started with pid [23984]
+[INFO] [odom_tf-5]: process started with pid [23986]
+[INFO] [obstacle_prediction-6]: process started with pid [23988]
+[INFO] [rviz2-7]: process started with pid [23990]
+[robot_state_publisher-3] [WARN] [1795315521.978796996] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-3] [INFO] [1795315521.978862335] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-3] [INFO] [1795315521.978896406] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-3] [INFO] [1795315521.978900694] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-3] [INFO] [1795315521.978904371] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-3] [INFO] [1795315521.978907907] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-3] [INFO] [1795315521.978910843] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-3] [INFO] [1795315521.978914148] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-3] [INFO] [1795315521.978917264] [robot_state_publisher]: got segment rear_right_wheel_link
+[rviz2-7] [INFO] [1795315522.203576630] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-7] [INFO] [1795315522.203648680] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[spawn_entity.py-4] [INFO] [1795315522.204063541] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-4] [INFO] [1795315522.204299228] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-4] [INFO] [1795315522.205659772] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-4] [INFO] [1795315522.216258932] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-4] [INFO] [1795315522.216458183] [spawn_entity]: Waiting for service /spawn_entity
+[rviz2-7] [INFO] [1795315522.217057728] [rviz2]: Stereo is NOT SUPPORTED
+[spawn_entity.py-4] [INFO] [1795315522.719473382] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1795315522.794025802] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1795315522.794489011] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-4] [INFO] [1795315522.909151662] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1795315523.029013576] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1795315523.029071180] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1795315523.029082481] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1795315523.029091216] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1795315523.034380022] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+[gzserver-1] [INFO] [1795315523.034774826] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[gzserver-1] [INFO] [1795315523.037718907] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1795315523.037735737] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [spawn_entity.py-4]: process has finished cleanly [pid 23984]
+[INFO] [python3-8]: process started with pid [24307]
+[INFO] [safe_mpc_controller-9]: process started with pid [24406]
+[safe_mpc_controller-9] [INFO] [1795315526.206375891] [safe_mpc_controller]: Stage 1 root: /home/changes/科研/SA_SRM_MPC/results/23_mixed_fixed_video_20261122/config_root; config SHA-256: 308130f02d5f80d6ee0b719cac003882ce4a9d074917e0ef3ff2e42b0dad1355
+[safe_mpc_controller-9] [INFO] [1795315526.685629622] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795315526.786305259] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795315529.385828503] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795315529.585496560] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795315529.836020986] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795315529.935434193] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795315530.035590503] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] /usr/lib/python3/dist-packages/scipy/optimize/_optimize.py:284: RuntimeWarning: Values in x were outside bounds during a minimize step, clipping to bounds
+[safe_mpc_controller-9]   warnings.warn("Values in x were outside bounds during a "
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[rviz2-7] [INFO] [1795315538.269654581] [rclcpp]: signal_handler(signum=2)
+[INFO] [safe_mpc_controller-9]: sending signal 'SIGINT' to process[safe_mpc_controller-9]
+[INFO] [python3-8]: sending signal 'SIGINT' to process[python3-8]
+[INFO] [rviz2-7]: sending signal 'SIGINT' to process[rviz2-7]
+[INFO] [obstacle_prediction-6]: sending signal 'SIGINT' to process[obstacle_prediction-6]
+[INFO] [odom_tf-5]: sending signal 'SIGINT' to process[odom_tf-5]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [gzclient-2]: sending signal 'SIGINT' to process[gzclient-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-3] [INFO] [1795315538.269658278] [rclcpp]: signal_handler(signum=2)
+[safe_mpc_controller-9] Process SpawnProcess-1:
+[safe_mpc_controller-9] Traceback (most recent call last):
+[safe_mpc_controller-9]   File "/usr/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+[safe_mpc_controller-9]     self.run()
+[safe_mpc_controller-9]   File "/usr/lib/python3.10/multiprocessing/process.py", line 108, in run
+[safe_mpc_controller-9]     self._target(*self._args, **self._kwargs)
+[safe_mpc_controller-9]   File "/tmp/sa_video_build/sa_srm_mpc_ros/sa_srm_mpc_ros/worker.py", line 104, in _child
+[safe_mpc_controller-9]     result = solver(request, root)
+[safe_mpc_controller-9]   File "/tmp/sa_video_build/sa_srm_mpc_ros/sa_srm_mpc_ros/worker.py", line 70, in stage4_solve
+[safe_mpc_controller-9]     out = engine.solve({'state': [s.x, s.y, s.yaw, s.v], 'stamp': s.stamp,
+[safe_mpc_controller-9]   File "/tmp/sa_video_build/sa_srm_mpc_ros/sa_srm_mpc_ros/srm_shadow.py", line 168, in solve
+[safe_mpc_controller-9]     result = self.solver.solve(state, request['goal'], request['previous'], predictions,
+[safe_mpc_controller-9]   File "/home/changes/科研/SA_SRM_MPC/results/23_mixed_fixed_video_20261122/config_root/integration/solver.py", line 116, in solve
+[safe_mpc_controller-9]     raw = minimize(lambda x: evaluate_for_solver(x)["objective"], x0, method="SLSQP",
+[safe_mpc_controller-9]   File "/usr/lib/python3/dist-packages/scipy/optimize/_minimize.py", line 690, in minimize
+[safe_mpc_controller-9]     res = _minimize_slsqp(fun, x0, args, jac, bounds,
+[safe_mpc_controller-9]   File "/usr/lib/python3/dist-packages/scipy/optimize/_slsqp_py.py", line 422, in _minimize_slsqp
+[safe_mpc_controller-9]     slsqp(m, meq, x, xl, xu, fx, c, g, a, acc, majiter, mode, w, jw,
+[safe_mpc_controller-9] KeyboardInterrupt
+[safe_mpc_controller-9] Traceback (most recent call last):
+[safe_mpc_controller-9]   File "/tmp/sa_video_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller", line 33, in <module>
+[safe_mpc_controller-9]     sys.exit(load_entry_point('sa-srm-mpc-ros', 'console_scripts', 'safe_mpc_controller')())
+[safe_mpc_controller-9]   File "/tmp/sa_video_build/sa_srm_mpc_ros/sa_srm_mpc_ros/node.py", line 765, in main
+[safe_mpc_controller-9]     node.destroy_node()
+[safe_mpc_controller-9]   File "/tmp/sa_video_build/sa_srm_mpc_ros/sa_srm_mpc_ros/node.py", line 752, in destroy_node
+[safe_mpc_controller-9]     super().destroy_node()
+[safe_mpc_controller-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1692, in destroy_node
+[safe_mpc_controller-9]     self.destroy_service(self._services[0])
+[safe_mpc_controller-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1616, in destroy_service
+[safe_mpc_controller-9]     service.destroy()
+[safe_mpc_controller-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[safe_mpc_controller-9]     self.__service.destroy_when_not_in_use()
+[safe_mpc_controller-9] KeyboardInterrupt
+[rviz2-7] [INFO] [1795315538.275570207] [rclcpp]: signal_handler(signum=2)
+[python3-8] Traceback (most recent call last):
+[python3-8]   File "/home/changes/科研/SA_SRM_MPC/results/23_mixed_fixed_video_20261122/config_root/sa_srm_mpc_ros/tools/r3_gazebo_obstacles.py", line 89, in main
+[python3-8]     rclpy.spin_once(node, timeout_sec=.1)
+[python3-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+[ERROR] [robot_state_publisher-3]: process has died [pid 23982, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_e7ni8vbn'].
+[python3-8]     executor.spin_once(timeout_sec=timeout_sec)
+[python3-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+[python3-8]     self._spin_once_impl(timeout_sec)
+[python3-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 740, in _spin_once_impl
+[python3-8]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[python3-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 723, in wait_for_ready_callbacks
+[python3-8]     return next(self._cb_iter)
+[python3-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 620, in _wait_for_ready_callbacks
+[python3-8]     wait_set.wait(timeout_nsec)
+[python3-8] KeyboardInterrupt
+[python3-8] 
+[python3-8] During handling of the above exception, another exception occurred:
+[python3-8] 
+[python3-8] Traceback (most recent call last):
+[python3-8]   File "/home/changes/科研/SA_SRM_MPC/results/23_mixed_fixed_video_20261122/config_root/sa_srm_mpc_ros/tools/r3_gazebo_obstacles.py", line 95, in <module>
+[python3-8]     if __name__ == '__main__': main()
+[python3-8]   File "/home/changes/科研/SA_SRM_MPC/results/23_mixed_fixed_video_20261122/config_root/sa_srm_mpc_ros/tools/r3_gazebo_obstacles.py", line 92, in main
+[python3-8]     node.destroy_node(); rclpy.try_shutdown()
+[python3-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1697, in destroy_node
+[python3-8]     self.__node.destroy_when_not_in_use()
+[python3-8] KeyboardInterrupt
+[ERROR] [odom_tf-5]: process has died [pid 23986, exit code -2, cmd '/tmp/sa_video_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_n7atyfa8'].
+[ERROR] [obstacle_prediction-6]: process has died [pid 23988, exit code -2, cmd '/tmp/sa_video_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/obstacle_prediction --ros-args -r __node:=r3_predictor_r3_a --params-file /tmp/launch_params_ko64i6l0'].
+[ERROR] [python3-8]: process has died [pid 24307, exit code -2, cmd '/usr/bin/python3 /home/changes/科研/SA_SRM_MPC/results/23_mixed_fixed_video_20261122/config_root/sa_srm_mpc_ros/tools/r3_gazebo_obstacles.py --scene crossing --seconds 3600 --physical-collision --static-cylinder 1.65 0.6 0.2'].
+[ERROR] [safe_mpc_controller-9]: process has died [pid 24406, exit code -2, cmd '/tmp/sa_video_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_drdtwvjy'].
+[INFO] [gzserver-1]: process has finished cleanly [pid 23978]
+[INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+[INFO] [rviz2-7]: process has finished cleanly [pid 23990]
+[ERROR] [gzclient-2]: process[gzclient-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [gzclient-2]: sending signal 'SIGTERM' to process[gzclient-2]
+[ERROR] [gzclient-2]: process has died [pid 23980, exit code -15, cmd 'gzclient --gui-client-plugin=libgazebo_ros_eol_gui.so'].

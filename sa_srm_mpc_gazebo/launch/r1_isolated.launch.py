@@ -72,7 +72,7 @@ def setup(context):
         SetEnvironmentVariable('GAZEBO_MODEL_DATABASE_URI', ''),
         SetEnvironmentVariable('GAZEBO_MODEL_PATH', '/usr/share/gazebo-11/models'),
         IncludeLaunchDescription(PythonLaunchDescriptionSource(str(gazebo / 'launch/gazebo.launch.py')),
-            launch_arguments={'world': str(world_path), 'gui': 'false',
+            launch_arguments={'world': str(world_path), 'gui': arg('gui'),
                               'server_required': 'true', 'params_file': str(ours / 'config/gazebo_clock.yaml')}.items()),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[{'robot_description': robot, 'use_sim_time': True}], output='screen'),
@@ -81,7 +81,7 @@ def setup(context):
         Node(package='sa_srm_mpc_ros', executable='odom_tf', parameters=[{'use_sim_time': True}], output='screen'),
         TimerAction(period=4., actions=[Node(package='sa_srm_mpc_ros', executable='safe_mpc_controller',
              parameters=[{'stage1_root': arg('stage1_root'), 'shadow_mode': shadow == 'true',
-                          'command_speed_limit': float(arg('speed_limit')), 'goal_x': float(arg('goal_x')),
+                          'command_speed_limit': float(arg('speed_limit')), 'solve_budget': float(arg('solve_budget')), 'goal_x': float(arg('goal_x')),
                           'position_tolerance': float(arg('position_tolerance')),
                           'goal_y': float(arg('goal_y')), 'odom_topic': arg('odom_topic'),
                           # Gazebo P3D publishes world-frame velocities despite the odom child frame.
@@ -95,6 +95,6 @@ def generate_launch_description():
     defaults = {'stage1_root': '', 'dry_run': 'true', 'shadow_mode': 'true',
                 'speed_limit': '0.12', 'goal_x': '0.2', 'goal_y': '0.0',
                 'spawn_yaw': '0.0', 'trace_path': '', 'odom_topic': '/ground_truth/odom',
-                'position_tolerance': '-1.0', 'observation_models': '', 'avoidance_topics': ''}
+                'position_tolerance': '-1.0', 'observation_models': '', 'avoidance_topics': '', 'gui': 'false', 'solve_budget': '0.1'}
     return LaunchDescription([*(DeclareLaunchArgument(k, default_value=v) for k, v in defaults.items()),
                               OpaqueFunction(function=setup)])
