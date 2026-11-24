@@ -30,6 +30,7 @@ class Request:
     prediction_deadline: float = None
     speed_limit: float = None
     integration_digest: str = ''
+    solve_budget: float = None
 
 
 @dataclass(frozen=True)
@@ -263,8 +264,9 @@ class Supervisor:
         """Retain only the exact active plan independently checked by the caller."""
         old, r, s = self.plan, result.request, self.state
         if not (old is not None and r.prediction_deadline is not None and
-                result.status == 8 and not result.success and not result.accepted and
-                result.fallback_reason == 'solver_failure' and
+                ((result.status == 8 and result.fallback_reason == 'solver_failure') or
+                 (result.status == 9 and result.fallback_reason in ('static_solve_budget', 'dynamic_solve_budget'))) and
+                not result.success and not result.accepted and
                 result.first_step_slack is not None and
                 finite(result.first_step_slack, slack_limit) and
                 0 <= result.first_step_slack <= slack_limit and

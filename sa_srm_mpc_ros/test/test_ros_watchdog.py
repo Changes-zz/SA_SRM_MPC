@@ -226,7 +226,7 @@ def test_retained_plan_is_stopped_on_new_or_malformed_observation(monkeypatch):
         h.r3_obstacles = {}
         monkeypatch.setattr(adapter.time, 'monotonic', lambda: 10.06)
         adapter.SafeMPC.on_obstacle(h, '/obstacle', SimpleNamespace(data=data))
-        assert h.supervisor.plan is None and h.recovery.active
+        assert h.supervisor.plan is None and h.recovery.active == (data == 'not json')
         assert h.lease_publisher.sent[-1][7:9] == [0., 0.]
 
 
@@ -313,6 +313,50 @@ def test_changed_safe_posterior_can_retain_but_new_near_posterior_stops(monkeypa
     assert any(event == 'retained_plan_recheck' for event, _ in h.trace.events)
     near = {**new_obs, 'stamp': 1.05, 'mean': [.52, 0., 0., 0.]}
     adapter.SafeMPC.on_obstacle(h, '/obstacle', SimpleNamespace(data=json.dumps(near)))
+    assert h.supervisor.plan is None and not h.recovery.active
+    assert h.lease_publisher.sent[-1][7:9] == [0., 0.]
+
+
+def test_future_observation_stops_retained_plan_without_revoking_inflight_result(monkeypatch):
+    import numpy as np
+    from integration.settings import load_config
+    h = Harness(1.06)
+    h.supervisor.plan_steps = 3
+    h.supervisor.set_state(State(1.05, 10.05, 0., 0., 0., .4))
+    obs = {'id': 'a', 'frame': 'world', 'stamp': 1.02, 'valid_until': 1.4,
+           'stamp_basis': 'gazebo_world_update', 'valid': True, 'acceleration_std': .05,
+           'forecast_dt': .1, 'mean': [3., 0., 0., 0.], 'covariance': (np.eye(4)*.0001).tolist()}
+    h.supervisor.plan = replace(h.supervisor.plan,
+        request=replace(h.supervisor.plan.request, obstacles=(obs,), prediction_deadline=1.3),
+        controls=((.6, .2),)*3)
+    h.supervisor.plan_retained = True
+    h.r3_config = load_config()
+    h.avoidance_topics = ('/obstacle',)
+    h.r3_obstacles = {'/obstacle': (obs, 10.05)}
+    h._obstacles_for_state = lambda *args: adapter.SafeMPC._obstacles_for_state(h, *args)
+    h._retained_plan_safe = lambda: adapter.SafeMPC._retained_plan_safe(h)
+    req = replace(h.supervisor.request(1.05, 10.05, (5., 3.)), obstacles=(obs,), prediction_deadline=1.4)
+    h.request_in_flight = True
+    monkeypatch.setattr(adapter.time, 'monotonic', lambda: 10.06)
+    adapter.SafeMPC.on_obstacle(h, '/obstacle', SimpleNamespace(data=json.dumps({**obs, 'stamp': 1.055})))
+    assert h.supervisor.plan is None and not h.recovery.active
+    assert h.supervisor.revoked < req.plan_id
+    assert h.lease_publisher.sent[-1][7:9] == [0., 0.]
+    h.worker = SimpleNamespace(poll=lambda: Result(req, True, True, .3, .1, .01, controls=((.3, .1),)*3))
+    adapter.SafeMPC.on_result(h)
+    assert h.supervisor.plan is not None and h.supervisor.plan.request.plan_id == req.plan_id
+    assert not h.recovery.active
+
+
+def test_retained_recheck_keeps_recovery_for_actually_stale_prediction(monkeypatch):
+    h = Harness(1.4)
+    h.supervisor.plan_retained = True
+    h.avoidance_topics = ('/obstacle',)
+    obs = {'id': 'a', 'valid': True, 'frame': 'world', 'stamp_basis': 'gazebo_world_update',
+           'stamp': 1.0, 'valid_until': 1.2}
+    h.r3_obstacles = {'/obstacle': (obs, 10.0)}
+    monkeypatch.setattr(adapter.time, 'monotonic', lambda: 10.4)
+    adapter.SafeMPC._stop_for_retained_recheck(h, 1.4, 10.4)
     assert h.supervisor.plan is None and h.recovery.active
     assert h.lease_publisher.sent[-1][7:9] == [0., 0.]
 
@@ -653,6 +697,30 @@ def test_submit_due_skips_doomed_prediction_window_without_burning_plan_id():
     h._obstacles_for_state = lambda *args: (obs_new,)
     adapter.SafeMPC._submit_due(h, 1.08, 10.08, True, True)
     assert len(submitted) == 1 and h.request_in_flight
+
+
+def test_submit_due_skips_same_deadline_until_new_prediction():
+    h = Harness(1.08)
+    submitted = []
+    h.worker = SimpleNamespace(submit=submitted.append)
+    h.goal = (1., 0.)
+    h.last_request_stamp = 1.0
+    h.avoidance_topics = ('/obstacle',)
+    h.integration_digest = 'd'
+    h._last_solve_elapsed = 0.
+    h.supervisor.plan_steps = 3
+    h.supervisor.set_state(State(1.07, 10.07, 0., 0., 0., .1))
+    h.supervisor.plan = replace(h.supervisor.plan, request=replace(h.supervisor.plan.request,
+                                 prediction_deadline=1.201))
+    obs = {'id': 'a', 'valid': True, 'frame': 'world', 'stamp_basis': 'gazebo_world_update',
+           'stamp': 1.001, 'valid_until': 1.201}
+    h._obstacles_for_state = lambda *args: (obs,)
+    before = h.supervisor.last_request
+    adapter.SafeMPC._submit_due(h, 1.08, 10.08, True, True)
+    assert not submitted and h.supervisor.last_request == before
+    h._obstacles_for_state = lambda *args: ({**obs, 'stamp': 1.06, 'valid_until': 1.301},)
+    adapter.SafeMPC._submit_due(h, 1.08, 10.08, True, True)
+    assert len(submitted) == 1
 
 
 def test_prediction_expiry_guard_with_live_inflight_replacement_stops_without_1s_lock(monkeypatch):

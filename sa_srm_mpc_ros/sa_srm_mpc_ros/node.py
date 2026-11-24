@@ -98,6 +98,7 @@ class SafeMPC(Node):
             raise ValueError('solve_budget must be in (0, 0.15] seconds')
         self.supervisor = Supervisor(dt=float(model['dt']), speed=(limits['speed'][0], speed_cap),
                                      acceleration=tuple(limits['acceleration']), yaw_rate=tuple(limits['yaw_rate']),
+                                     speed_error=max(.3, speed_cap + .05),
                                      expiry_margin=0., command_step=.05, plan_steps=3, solve_budget=solve_budget)
         self.odom_buffer = OdomBuffer()
         self.adapter = StateAdapter(self.get_parameter('frame').value, self.get_parameter('child_frame').value,
@@ -242,6 +243,32 @@ class SafeMPC(Node):
         kwargs = {'reason': reason} if reason is not None else {}
         self.trace.emit('prediction_recovery_started', ros=ros, steady=steady, **kwargs)
 
+    def _stop_for_retained_recheck(self, ros, steady):
+        """Stop an unverified old plan without revoking an in-flight replacement."""
+        try:
+            import numpy as np
+            from risk.monte_carlo import validate_prediction
+            for topic in getattr(self, 'avoidance_topics', ()):
+                item, received = self.r3_obstacles[topic]
+                stamp, until = float(item['stamp']), float(item['valid_until'])
+                if (item.get('valid') is not True or item.get('frame') != 'world' or
+                        item.get('stamp_basis') != 'gazebo_world_update' or
+                        not all(math.isfinite(x) for x in (stamp, until, received)) or
+                        not 0 <= steady-received < .3 or stamp > ros + .05 or ros >= until):
+                    raise ValueError('prediction stream invalid or stale')
+                mean = np.asarray(item['mean'], dtype=float).reshape(1, 4)
+                cov = np.asarray(item['covariance'], dtype=float).reshape(1, 4, 4)
+                validate_prediction({'mean_states': mean, 'cov_states': cov})
+        except (KeyError, TypeError, ValueError, ArithmeticError, LinAlgError):
+            SafeMPC._stop_for_prediction_fault(self, ros, steady, 'prediction stream invalid or stale')
+            return
+        SafeMPC._mark_plan_dirty(self)
+        self.supervisor.invalidate('retained plan recheck failed')
+        self.supervisor.stop_command(ros)
+        self._publish_command(ros)
+        self.trace.emit('retained_plan_stop', ros=ros, steady=steady,
+                        reason='retained plan recheck failed')
+
     def _ensure_retained_plan_safe(self, ros=None, steady=None):
         """Return True when the retained plan was already verified for the current inputs."""
         if getattr(self, '_plan_verified', False):
@@ -271,8 +298,8 @@ class SafeMPC(Node):
                     SafeMPC._stop_for_prediction_fault(
                         self, self.get_clock().now().nanoseconds * 1e-9, steady, 'obstacle prediction invalid')
                 elif getattr(self.supervisor, 'plan_retained', False) and not SafeMPC._ensure_retained_plan_safe(self):
-                    SafeMPC._stop_for_prediction_fault(
-                        self, self.get_clock().now().nanoseconds * 1e-9, steady, 'retained plan recheck failed')
+                    SafeMPC._stop_for_retained_recheck(
+                        self, self.get_clock().now().nanoseconds * 1e-9, steady)
         except (ValueError, TypeError):
             self.r3_obstacles.pop(topic, None)
             if getattr(self.supervisor, 'plan_retained', False):
@@ -469,8 +496,11 @@ class SafeMPC(Node):
                     return
                 solve_reserve = min(0.05, max(0.0, getattr(self, '_last_solve_elapsed', 0.0)))
                 active = self.supervisor.plan
-                if active is not None and prediction_deadline <= self.supervisor.plan_end(active) + 1e-9:
-                    solve_reserve = max(solve_reserve, 0.05)
+                if (active is not None and ros + .1 < self.supervisor.plan_end(active) and
+                        prediction_deadline <= self.supervisor.plan_end(active) + 1e-9):
+                    # A repeated prediction cannot extend the active lease.
+                    # Keep the worker available for the next observation.
+                    return
                 if ros + 0.1 + solve_reserve > prediction_deadline + 1e-10:
                     return
             request = self.supervisor.request(ros, steady, self.goal)
@@ -478,7 +508,8 @@ class SafeMPC(Node):
                 if getattr(self, 'avoidance_topics', ()):
                     request = replace(request, obstacles=obstacles,
                         prediction_deadline=prediction_deadline,
-                        speed_limit=self.supervisor.speed[1], integration_digest=self.integration_digest)
+                        speed_limit=self.supervisor.speed[1], integration_digest=self.integration_digest,
+                        solve_budget=self.supervisor.solve_budget)
                 self.worker.submit(request)
                 if hasattr(self, 'shadow_input'):
                     s = request.state
@@ -547,7 +578,7 @@ class SafeMPC(Node):
         # actual worker process faults (timeout/crash). Stop when there is no
         # verified retained plan, without starting or resetting a 1 s hold.
         if getattr(self, 'avoidance_topics', ()) and result.status >= 0:
-            if result.fallback_reason in ('solver_failure', 'static_solve_budget'):
+            if result.fallback_reason in ('solver_failure', 'static_solve_budget', 'dynamic_solve_budget'):
                 SafeMPC._mark_plan_dirty(self)
                 self.supervisor.invalidate('solver failure')
                 if was_nonzero:
@@ -689,7 +720,7 @@ class SafeMPC(Node):
         if result is None or (must_stop and unsafe):
             if (not must_stop and not unsafe and getattr(self.supervisor, 'plan_retained', False) and
                     not SafeMPC._ensure_retained_plan_safe(self, ros, steady)):
-                SafeMPC._stop_for_prediction_fault(self, ros, steady, 'retained plan recheck failed')
+                SafeMPC._stop_for_retained_recheck(self, ros, steady)
             self._submit_due(ros, steady, clock_ok, exclusive)
             return
         accepted = preaccepted if preaccepted is not None else self.supervisor.accept(result, ros, steady)
@@ -699,7 +730,7 @@ class SafeMPC(Node):
                 SafeMPC._publish_predicted_path(self, result)
         if not accepted and self.supervisor.reason == 'replacement too short for lease':
             if getattr(self.supervisor, 'plan_retained', False) and not SafeMPC._ensure_retained_plan_safe(self, ros, steady):
-                SafeMPC._stop_for_prediction_fault(self, ros, steady, 'retained plan recheck failed')
+                SafeMPC._stop_for_retained_recheck(self, ros, steady)
             self.trace.emit('replacement_skipped', ros=ros, steady=steady, plan_id=result.request.plan_id,
                             reason=self.supervisor.reason, prediction_deadline=result.request.prediction_deadline)
             self._submit_due(ros, steady, clock_ok, exclusive)
@@ -726,7 +757,7 @@ class SafeMPC(Node):
             if self.supervisor.watchdog(ros, steady, exclusive):
                 SafeMPC._maybe_trigger_prediction_recovery(self, ros, steady)
             elif not SafeMPC._ensure_retained_plan_safe(self, ros, steady):
-                SafeMPC._stop_for_prediction_fault(self, ros, steady, 'retained plan recheck failed')
+                SafeMPC._stop_for_retained_recheck(self, ros, steady)
                 return
         plan = self.supervisor.plan
         if (plan is not None and plan.request.prediction_deadline is not None and

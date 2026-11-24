@@ -14,6 +14,37 @@ class StaticSolveBudgetExceeded(RuntimeError):
     pass
 
 
+def escape_better_than_braking(states, braking_states, context, clearance, radius, gap, dt, steps=3):
+    """Compare modeled escape to braking without weakening the physical gap.
+
+    This is a mean-prediction check, not a tracking-error or collision guarantee.
+    """
+    means = context.mean_states[:, :, :2]
+    d = np.linalg.norm(states[None, 1:, :2] - means, axis=-1)
+    b = np.linalg.norm(braking_states[None, 1:, :2] - means, axis=-1)
+    if d.shape[1] < 5:
+        return False
+    # Check continuous relative-motion segments for the executable prefix.
+    # Mean at time zero follows from the first CV prediction.
+    first = means[:, 0] - context.mean_states[:, 0, 2:4] * dt
+    obstacle_path = np.concatenate((first[:, None, :], means), axis=1)
+    r0 = states[None, :steps, :2] - obstacle_path[:, :steps, :]
+    r1 = states[None, 1:steps+1, :2] - obstacle_path[:, 1:steps+1, :]
+    delta = r1-r0
+    den = np.sum(delta*delta, axis=-1)
+    fraction = np.clip(np.divide(-np.sum(r0*delta, axis=-1), den,
+                                out=np.zeros_like(den), where=den > 0), 0., 1.)
+    closest = np.linalg.norm(r0 + fraction[..., None]*delta, axis=-1)
+    if np.any(closest < radius + gap):
+        return False
+    # Do not improve one obstacle by worsening another. Require a tangible
+    # improvement in the largest predicted violation at steps 2-5.
+    debt = np.maximum(clearance[:, 1:5]-d[:, 1:5], 0.)
+    baseline = np.maximum(clearance[:, 1:5]-b[:, 1:5], 0.)
+    return bool(np.all(debt <= baseline + 1e-6) and
+                np.max(debt) + .005 <= np.max(baseline))
+
+
 def static_plan_violation(clearance, d_min, far_gap, plan_steps=3):
     """Executable segments retain d_min; later ones retain geometric gap."""
     clearance = np.asarray(clearance, dtype=float)
@@ -63,7 +94,7 @@ class IntegratedSolver:
                                     **{key: self.config["risk"][key] for key in ("theta_min", "theta_max", "sigma_ref")})
 
     def solve(self, robot_state, goal, previous_control, predictions, rng, *, allow_negative_initial=False,
-              allow_above_limit_initial=False, static_obstacles=()):
+              allow_above_limit_initial=False, static_obstacles=(), online_budget=None):
         state, goal, previous = (np.array(value, dtype=float, copy=True) for value in (robot_state, goal, previous_control))
         base, cfg = self.config["base"], self.config
         if state.shape != (4,) or goal.shape != (2,) or previous.shape != (2,) or not all(np.isfinite(x).all() for x in (state, goal, previous)):
@@ -123,17 +154,20 @@ class IntegratedSolver:
         reason = "solver_failure"
         def evaluate_for_solver(x):
             value = problem.evaluate(x)
-            if problem.nstatic and perf_counter() - start > cfg['solver'].get('static_solve_budget', .12):
-                raise StaticSolveBudgetExceeded('static solve time budget exceeded')
+            budget = cfg['solver'].get('static_solve_budget', .12) if problem.nstatic else None
+            if online_budget is not None:
+                budget = min(budget, online_budget) if budget is not None else online_budget
+            if budget is not None and perf_counter() - start > budget:
+                raise StaticSolveBudgetExceeded('solver time budget exceeded')
             return value
-        if problem.nstatic:
+        if problem.nstatic or online_budget is not None:
             constraints[-1] = {'type': 'ineq', 'fun': lambda x: evaluate_for_solver(x)['constraint'],
                                'jac': lambda x: evaluate_for_solver(x)['constraint_jac']}
         try:
             raw = minimize(lambda x: evaluate_for_solver(x)["objective"], x0, method="SLSQP",
                            jac=lambda x: evaluate_for_solver(x)["gradient"], bounds=bounds, constraints=constraints,
-                           options={"maxiter": min(cfg["solver"]["max_iterations"], 55) if problem.nstatic else cfg["solver"]["max_iterations"],
-                                    "ftol": cfg['solver'].get('static_ftol', 1e-4) if problem.nstatic else cfg["solver"]["ftol"]})
+                           options={"maxiter": min(cfg["solver"]["max_iterations"], 55) if (problem.nstatic or problem.no > 1) else cfg["solver"]["max_iterations"],
+                                    "ftol": cfg['solver'].get('static_ftol', 1e-4) if (problem.nstatic or problem.no > 1) else cfg["solver"]["ftol"]})
             success, status, message, iterations = bool(raw.success), int(raw.status), str(raw.message), int(raw.nit)
             if np.isfinite(raw.x).all() and np.isfinite(raw.fun):
                 raw_value = problem.evaluate(raw.x)
@@ -173,15 +207,22 @@ class IntegratedSolver:
                     elif status8_candidate and (value['objective'] > seed_value['objective'] or
                             self._violation(value, base, future_only) > cfg['solver']['constraint_tolerance']):
                         accepted, reason = False, 'status8_repair_guard'
-                    elif nd and np.max(slack[:, 0]) > cfg["safety"]["first_step_slack_limit"]:
-                        accepted, reason = False, "first_step_slack_guard"
                     elif nd and np.min(np.linalg.norm(repaired_states[1, :2]-context.mean_states[:, 0, :2], axis=-1)
                                        -cfg["loss"]["robot_radius"]-cfg["loss"]["obstacle_radius"]) < cfg["safety"]["first_step_min_surface_gap"]:
                         accepted, reason = False, "first_step_mean_gap_guard"
+                    elif nd and np.max(slack[:, 0]) > cfg["safety"]["first_step_slack_limit"]:
+                        brake = np.zeros((n, 2))
+                        brake[:, 0] = base.limits['acceleration'][0]
+                        brake = project_controls(brake, state[3], base)
+                        brake_states = rollout(state, brake, base.model['dt'])
+                        if not escape_better_than_braking(repaired_states, brake_states, context, problem.clearance,
+                                cfg['loss']['robot_radius'] + cfg['loss']['obstacle_radius'],
+                                cfg['safety']['first_step_min_surface_gap'], base.model['dt']):
+                            accepted, reason = False, "first_step_slack_guard"
             else:
                 reason = "nonfinite_solution"
         except StaticSolveBudgetExceeded as exc:
-            status, reason, message = 9, 'static_solve_budget', str(exc)
+            status, reason, message = 9, ('static_solve_budget' if problem.nstatic else 'dynamic_solve_budget'), str(exc)
         except (ValueError, FloatingPointError, RuntimeError, np.linalg.LinAlgError) as exc:
             message = f"{type(exc).__name__}: {exc}"
         if accepted:
@@ -201,7 +242,7 @@ class IntegratedSolver:
             # A timed-out solve may retry from the prior solver seed. This is
             # only an initialization, never an executable retained plan;
             # every subsequent result is projected and checked from current state.
-            if reason != 'static_solve_budget' or not warm:
+            if reason not in ('static_solve_budget', 'dynamic_solve_budget') or not warm:
                 self.seed_solver._last_controls, self.last_slack = None, None
         elapsed = perf_counter()-start
         continuous = static_segment_clearance(value['states'], problem.static_obstacles,

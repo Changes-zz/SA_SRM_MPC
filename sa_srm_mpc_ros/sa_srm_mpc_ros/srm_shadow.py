@@ -160,6 +160,9 @@ class ShadowEngine:
             self.solver.seed_solver._last_controls = None
             self.solver.last_slack = None
         self.config['base'].limits['speed'] = [lower, limit]
+        budget = request.get('solve_budget')
+        if budget is not None and (not math.isfinite(float(budget)) or float(budget) <= 0):
+            raise ValueError('invalid solve budget')
         self.last_speed_limit = limit
         predictions = [align_prediction(x, request['stamp'], self.config) for x in request['obstacles']]
         if not predictions:
@@ -168,6 +171,7 @@ class ShadowEngine:
         result = self.solver.solve(state, request['goal'], request['previous'], predictions,
                                    np.random.default_rng(seed), allow_negative_initial=True,
                                    allow_above_limit_initial=True,
+                                   online_budget=(.9*float(budget) if budget is not None else None),
                                    static_obstacles=self.config.get('static_obstacles', []))
         return {'request': request, 'predictions': [{k: v.tolist() for k, v in p.items()} for p in predictions],
                 'accepted': result.accepted, 'solver_success': result.solver_success,

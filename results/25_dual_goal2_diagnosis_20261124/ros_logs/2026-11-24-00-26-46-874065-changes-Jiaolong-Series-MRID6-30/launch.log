@@ -1,0 +1,22 @@
+1795451206.8747993 [INFO] [launch]: All log files can be found below /home/changes/科研/SA_SRM_MPC/results/25_dual_goal2_diagnosis_20261124/ros_logs/2026-11-24-00-26-46-874065-changes-Jiaolong-Series-MRID6-30
+1795451206.8748927 [INFO] [launch]: Default logging verbosity is set to INFO
+1795451207.1359272 [INFO] [gzserver-1]: process started with pid [41]
+1795451207.1362338 [INFO] [robot_state_publisher-2]: process started with pid [43]
+1795451207.1363080 [INFO] [spawn_entity.py-3]: process started with pid [45]
+1795451207.1363668 [INFO] [odom_tf-4]: process started with pid [47]
+1795451207.1364262 [INFO] [obstacle_prediction-5]: process started with pid [49]
+1795451207.1364799 [INFO] [obstacle_prediction-6]: process started with pid [51]
+1795451207.3502226 [gzserver-1] Error opening log file: "/home/changes/.gazebo/server-11450/gzserver.log"
+1795451207.3803031 [gzserver-1] getifaddres: Operation not permitted
+1795451207.4388423 [ERROR] [gzserver-1]: process has died [pid 41, exit code 255, cmd 'gzserver /tmp/sa_r1_isolated_fgpfrbud/stamped.world -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so --ros-args --params-file /tmp/sa_fix_install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/config/gazebo_clock.yaml --'].
+1795451207.4390497 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+1795451207.4409704 [INFO] [obstacle_prediction-6]: sending signal 'SIGINT' to process[obstacle_prediction-6]
+1795451207.4414115 [INFO] [obstacle_prediction-5]: sending signal 'SIGINT' to process[obstacle_prediction-5]
+1795451207.4418914 [INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+1795451207.4422953 [INFO] [spawn_entity.py-3]: sending signal 'SIGINT' to process[spawn_entity.py-3]
+1795451207.4427896 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1795451207.5160909 [ERROR] [spawn_entity.py-3]: process has died [pid 45, exit code -2, cmd '/opt/ros/humble/lib/gazebo_ros/spawn_entity.py -topic robot_description -entity fael_jackal -z 0.0655 -Y 0.0 --ros-args'].
+1795451207.5500789 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 43]
+1795451207.6087077 [INFO] [obstacle_prediction-6]: process has finished cleanly [pid 51]
+1795451207.6095667 [INFO] [odom_tf-4]: process has finished cleanly [pid 47]
+1795451207.6220686 [INFO] [obstacle_prediction-5]: process has finished cleanly [pid 49]

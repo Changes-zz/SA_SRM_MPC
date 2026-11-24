@@ -69,6 +69,7 @@ def stage4_solve(request, root):
     s = request.state
     out = engine.solve({'state': [s.x, s.y, s.yaw, s.v], 'stamp': s.stamp,
         'goal': request.goal, 'previous': request.previous, 'speed_limit': request.speed_limit,
+        'solve_budget': request.solve_budget,
         'obstacles': request.obstacles, 'seed': engine.config['simulation']['sampling_seed'] + request.plan_id})
     controls = tuple(tuple(float(x) for x in row) for row in out['controls'][:3])
     return Result(request, out['accepted'], out['solver_success'], controls[0][0], controls[0][1],
