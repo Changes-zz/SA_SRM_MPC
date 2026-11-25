@@ -1,0 +1,12 @@
+{
+  "expected_target_frames": 295,
+  "matched_samples": 295,
+  "missing_target_frames": 0,
+  "observed_samples": 294,
+  "coasting_samples": 1,
+  "resets": 0,
+  "nees_mean_matched": 4.243408342227191,
+  "nees_95_coverage_matched": 0.9932203389830508,
+  "nees_95_coverage_all_expected_missing_as_failure": 0.9932203389830508,
+  "limitations": "Offline replay uses recorded circles only; missing targets do not have a computable NEES and count as failures in the all-expected metric. UID hints and segments are not replayed."
+}

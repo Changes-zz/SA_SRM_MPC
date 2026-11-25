@@ -160,7 +160,7 @@ class IntegratedSolver:
             if budget is not None and perf_counter() - start > budget:
                 raise StaticSolveBudgetExceeded('solver time budget exceeded')
             return value
-        if problem.nstatic or online_budget is not None:
+        if ns and (problem.nstatic or online_budget is not None):
             constraints[-1] = {'type': 'ineq', 'fun': lambda x: evaluate_for_solver(x)['constraint'],
                                'jac': lambda x: evaluate_for_solver(x)['constraint_jac']}
         try:

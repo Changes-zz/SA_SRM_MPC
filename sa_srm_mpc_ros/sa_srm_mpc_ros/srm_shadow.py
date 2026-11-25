@@ -165,8 +165,6 @@ class ShadowEngine:
             raise ValueError('invalid solve budget')
         self.last_speed_limit = limit
         predictions = [align_prediction(x, request['stamp'], self.config) for x in request['obstacles']]
-        if not predictions:
-            raise ValueError('shadow solve requires an obstacle')
         seed = request['seed']
         result = self.solver.solve(state, request['goal'], request['previous'], predictions,
                                    np.random.default_rng(seed), allow_negative_initial=True,
@@ -181,5 +179,7 @@ class ShadowEngine:
                 'fallback_reason': result.fallback_reason, 'message': result.message,
                 'solve_seconds': result.solve_seconds, 'warm_started': result.warm_started,
                 'controls': result.controls.tolist(), 'states': result.states.tolist(),
-                'risk_cost': result.components['risk_cost'], 'theta': result.context.theta.tolist(),
-                'sigma': result.context.sigma.tolist(), 'violation': result.violation}
+                'risk_cost': result.components['risk_cost'],
+                'theta': result.context.theta.tolist() if result.context is not None else [],
+                'sigma': result.context.sigma.tolist() if result.context is not None else [],
+                'violation': result.violation}

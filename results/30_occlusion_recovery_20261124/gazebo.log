@@ -1,0 +1,37 @@
+[INFO] [launch]: All log files can be found below /tmp/sa_ros_logs/2026-11-24-23-07-41-451373-changes-Jiaolong-Series-MRID6-38712
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [38760]
+[INFO] [robot_state_publisher-2]: process started with pid [38762]
+[INFO] [spawn_entity.py-3]: process started with pid [38764]
+[INFO] [odom_tf-4]: process started with pid [38766]
+[robot_state_publisher-2] [WARN] [1795532861.709437739] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1795532861.709507530] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1795532861.709537335] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795532861.709541684] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1795532861.709545090] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1795532861.709548546] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1795532861.709551552] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1795532861.709554538] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1795532861.709557754] [robot_state_publisher]: got segment rear_right_wheel_link
+[spawn_entity.py-3] [INFO] [1795532861.967864214] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1795532861.968120784] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1795532861.969387423] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1795532861.980101814] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1795532861.980373202] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-3] [INFO] [1795532862.483188859] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1795532862.567203158] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1795532862.567683907] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1795532862.681830678] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1795532862.804279709] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1795532862.804311439] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1795532862.804319333] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1795532862.804324573] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1795532862.808378887] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=true
+[gzserver-1] [INFO] [1795532862.808685009] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 38764]
+[gzserver-1] [INFO] [1795532862.811546482] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1795532862.811562081] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [safe_mpc_controller-5]: process started with pid [38929]
+[safe_mpc_controller-5] [INFO] [1795532865.951317617] [safe_mpc_controller]: Stage 1 root: /tmp/sa_stage1; config SHA-256: 308130f02d5f80d6ee0b719cac003882ce4a9d074917e0ef3ff2e42b0dad1355
+[safe_mpc_controller-5] [INFO] [1795532866.034214648] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-5] [INFO] [1795532866.284066985] [safe_mpc_controller]: controller: active

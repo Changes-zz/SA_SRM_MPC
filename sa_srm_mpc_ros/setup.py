@@ -10,4 +10,4 @@ setup(name=package_name, version='0.1.0', packages=[package_name],
       install_requires=['setuptools'], zip_safe=True,
       maintainer='SA-SRM-MPC contributors', maintainer_email='maintainer@example.com',
       description='R0 isolated Stage 1 MPC ROS 2 safety adapter', license='Unspecified',
-      entry_points={'console_scripts': ['safe_mpc_controller = sa_srm_mpc_ros.node:main', 'odom_tf = sa_srm_mpc_ros.odom_tf:main', 'obstacle_prediction = sa_srm_mpc_ros.obstacle_prediction_node:main', 'srm_shadow = sa_srm_mpc_ros.srm_shadow_node:main']})
+      entry_points={'console_scripts': ['safe_mpc_controller = sa_srm_mpc_ros.node:main', 'odom_tf = sa_srm_mpc_ros.odom_tf:main', 'obstacle_prediction = sa_srm_mpc_ros.obstacle_prediction_node:main', 'lidar_obstacle_bridge = sa_srm_mpc_ros.lidar_obstacle_bridge:main', 'srm_shadow = sa_srm_mpc_ros.srm_shadow_node:main']})

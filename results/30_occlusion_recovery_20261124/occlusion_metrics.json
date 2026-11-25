@@ -1,0 +1,28 @@
+{
+  "target_frames": 572,
+  "rear_occlusion_start": 11.801,
+  "rear_occlusion_end": 14.601,
+  "visible_or_coasting": {
+    "expected": 549,
+    "matched": 549,
+    "match_rate": 1.0,
+    "position_rmse_m": 0.0674642678071041,
+    "nees_95_coverage_matched": 0.9726775956284153,
+    "coasting_samples": 6
+  },
+  "recovery": {
+    "clear_start": 14.701,
+    "raw_detection_delay_s": 0.0,
+    "active_track_delay_s": 0.0,
+    "stable_velocity_delay_s": 0.20000000000000107,
+    "criterion": "3 consecutive active frames, same local ID, velocity error < 0.15 m/s; truth velocity uses central 0.3 s",
+    "before_ids": [
+      "('lidar_2', 1)",
+      "('lidar_2', None)"
+    ],
+    "after_ids": [
+      "('lidar_2', 1)"
+    ],
+    "occlusion_incomplete_fraction": 1.0
+  }
+}

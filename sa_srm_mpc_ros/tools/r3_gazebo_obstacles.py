@@ -28,7 +28,7 @@ class Driver(Node):
     def tick(self):
         if self.start is None: return
         t = max(0., self.get_clock().now().nanoseconds*1e-9-self.start)
-        for name in (('r3_a', 'r3_b') if self.scene == 'dual' else ('r3_a',)):
+        for name in (('r3_a', 'r3_b') if self.scene in ('dual', 'occlusion_cross') else ('r3_a',)):
             old = self.pending.get(name)
             if old is not None:
                 if not old.done(): continue
@@ -42,7 +42,7 @@ class Driver(Node):
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument('--scene', choices=('fault','crossing','head_on','head_on_long','dual'), required=True)
+    p = argparse.ArgumentParser(); p.add_argument('--scene', choices=('fault','crossing','head_on','head_on_long','dual','occlusion_cross'), required=True)
     p.add_argument('--seconds', type=float, default=80.)
     p.add_argument('--physical-collision', action='store_true',
                    help='spawn kinematic cylinders with collision geometry (radius 0.2 m)')
@@ -55,7 +55,7 @@ def main():
     try:
         if not node.spawn.wait_for_service(timeout_sec=20) or not node.move.wait_for_service(timeout_sec=20):
             raise RuntimeError('Gazebo services unavailable')
-        for name in (('r3_a', 'r3_b') if args.scene == 'dual' else ('r3_a',)):
+        for name in (('r3_a', 'r3_b') if args.scene in ('dual', 'occlusion_cross') else ('r3_a',)):
             x, y = node.position(name, 0.)
             req = SpawnEntity.Request(); req.name = name
             req.xml = physical.format(name=name, radius=0.2, height=1.0, rgba='0.12 0.42 0.95 1') if physical else SDF

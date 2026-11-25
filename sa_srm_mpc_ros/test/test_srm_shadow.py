@@ -129,3 +129,15 @@ def test_integrated_shadow_retains_negative_initial_speed_and_warm_start():
     assert max(row[3] for row in above['states'][1:]) <= .25 + 1e-8
     with pytest.raises(ValueError):
         engine.solve({**data, 'state': [0., 0., 0., .36]})
+
+
+def test_integrated_shadow_empty_scene_keeps_speed_constraint():
+    engine = ShadowEngine(ROOT/'integration_config.yaml')
+    data = {'state': [0., 0., 0., 0.], 'goal': [2., 0.], 'previous': [0., 0.],
+            'stamp': 10., 'seed': 2026, 'speed_limit': .25,
+            'obstacles': [], 'solve_budget': .15}
+    result = engine.solve(data)
+    assert result['accepted']
+    assert result['risk_cost'] == 0.
+    assert result['theta'] == result['sigma'] == []
+    assert all(-1e-8 <= state[3] <= .25 + 1e-8 for state in result['states'][1:])

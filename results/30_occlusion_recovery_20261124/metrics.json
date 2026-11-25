@@ -1,0 +1,50 @@
+{
+  "truth_samples": {
+    "r3_a": 1456,
+    "r3_b": 1445
+  },
+  "raw_frames": 300,
+  "expected_targets": 574,
+  "matched_targets": 545,
+  "detection_rate": 0.9494773519163763,
+  "visibility_breakdown": {
+    "clear": {
+      "expected": 545,
+      "matched": 545
+    },
+    "partially_occluded_ideal_circles": {
+      "expected": 18,
+      "matched": 0
+    },
+    "fully_occluded_ideal_circles": {
+      "expected": 11,
+      "matched": 0
+    }
+  },
+  "unmatched_detections": 6,
+  "miss_run_count": 1,
+  "longest_miss_observed_s": 2.9000000000000004,
+  "raw_position_rmse_m": 0.06897511544364876,
+  "raw_error_bias_xy_m": [
+    -0.05051978512520201,
+    -0.027497241246770224
+  ],
+  "raw_error_std_xy_m": [
+    0.02595043464766112,
+    0.027900869760150777
+  ],
+  "raw_radius_bias_mean_m": -0.01416360476797199,
+  "scene_frames": 300,
+  "invalid_scene_frames": 0,
+  "nees_4d_samples": 551,
+  "nees_4d_mean": 4.850522354832368,
+  "nees_4d_95_percent_coverage": 0.9727767695099818,
+  "assumptions": {
+    "association_gate_m": 0.6,
+    "truth_velocity_window_s": 0.15,
+    "maximum_truth_gap_s": 0.12,
+    "nominal_radius_m": 0.2,
+    "visibility": "ideal circular cylinders only; excludes walls, robot body and ray discretization",
+    "nees": "empirical coverage, dependent samples; truth velocity is numerical differentiation"
+  }
+}

@@ -11,6 +11,8 @@ def obstacle_position(scene, name, elapsed):
     if scene == 'crossing': return (1.1, -1.5 + .12*elapsed)
     if scene == 'head_on': return (2.2 - .08*elapsed, 0.)
     if scene == 'head_on_long': return (4.0 - .08*elapsed, 0.)
+    if scene == 'occlusion_cross':
+        return (1.1, -0.9 + .22*elapsed) if name == 'r3_a' else (2.4, -.12 + .04*elapsed)
     if scene == 'dual':
         return ((1.1, -1.5+.12*elapsed) if name == 'r3_a'
                 else (max(DUAL_B_MIN_X, 2.4-.08*elapsed), .6 + .12*max(0., elapsed-8.75)))
