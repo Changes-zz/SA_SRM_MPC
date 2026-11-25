@@ -16,7 +16,7 @@ from obstacle_detector.msg import Obstacles
 from sensor_msgs.msg import LaserScan
 from nav_msgs.msg import Odometry
 from rclpy.qos import qos_profile_sensor_data
-from .lidar_scene_policy import scan_clears_point, threat_score, StaticClassifier
+from .lidar_scene_policy import scan_clears_point, select_scene_obstacles, StaticClassifier
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformException, TransformListener
 from scipy.optimize import linear_sum_assignment
@@ -184,12 +184,9 @@ class LidarObstacleBridge(Node):
             static.extend(classified_static)
             q = tf.transform.rotation
             yaw = math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
-            dynamic.sort(key=lambda o: threat_score(o, (tr.x,tr.y), self.robot_velocity, (math.cos(yaw),math.sin(yaw))))
-            nearby = [o for o in dynamic if distance(o['mean']) <= self.roi]
-            static = sorted((x for x in static if distance(x) <= self.roi), key=distance)
-            truncated = len(nearby)>self.max_dynamic or len(static)>self.max_static or len(nearby)!=len(dynamic)
-            scene['obstacles'] = nearby[:self.max_dynamic]
-            scene['static_obstacles'] = static[:self.max_static]
+            scene['obstacles'], scene['static_obstacles'], truncated = select_scene_obstacles(
+                dynamic, static, (tr.x,tr.y), self.robot_velocity, (math.cos(yaw),math.sin(yaw)),
+                self.roi, self.max_dynamic, self.max_static)
             scene['visibility_complete'] = scene['visibility_complete'] and not truncated and not (self.policy == 'ignore' and bool(world.segments))
             scene['diagnostics'] = {**self.counts, 'segment_count': len(world.segments),
                                     'segment_policy': self.policy, 'truncated': truncated,

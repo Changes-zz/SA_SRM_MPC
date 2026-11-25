@@ -1,0 +1,33 @@
+1795594688.5559893 [INFO] [launch]: All log files can be found below /tmp/sa3_validation/soft_escape/dual/ros_logs/2026-11-25-16-18-08-555252-changes-Jiaolong-Series-MRID6-31383
+1795594688.5560887 [INFO] [launch]: Default logging verbosity is set to INFO
+1795594688.8234491 [INFO] [gzserver-1]: process started with pid [31395]
+1795594688.8236401 [INFO] [robot_state_publisher-2]: process started with pid [31397]
+1795594688.8237264 [INFO] [spawn_entity.py-3]: process started with pid [31399]
+1795594688.8237762 [INFO] [odom_tf-4]: process started with pid [31401]
+1795594688.8238204 [INFO] [obstacle_extractor_node-5]: process started with pid [31403]
+1795594688.8238637 [INFO] [lidar_obstacle_bridge-6]: process started with pid [31405]
+1795594688.8239045 [INFO] [obstacle_tracker_node-7]: process started with pid [31407]
+1795594689.5588140 [gzserver-1] [INFO] [1795594689.558236547] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1795594689.5593712 [gzserver-1] [INFO] [1795594689.558837231] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1795594690.1904047 [gzserver-1] [INFO] [1795594690.189951568] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1795594690.1906810 [gzserver-1] [INFO] [1795594690.190018714] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1795594690.1907246 [gzserver-1] [INFO] [1795594690.190030676] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1795594690.1907485 [gzserver-1] [INFO] [1795594690.190037710] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1795594690.1999831 [gzserver-1] [INFO] [1795594690.199627189] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1795594690.2006180 [gzserver-1] [INFO] [1795594690.200355762] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1795594690.2062764 [gzserver-1] [INFO] [1795594690.206074761] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1795594690.2064328 [gzserver-1] [INFO] [1795594690.206108734] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1795594690.2778549 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 31399]
+1795594690.8266664 [INFO] [python3-8]: process started with pid [31568]
+1795594692.8275356 [INFO] [safe_mpc_controller-9]: process started with pid [31602]
+1795594719.1773152 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 31397]
+1795594719.1777964 [INFO] [obstacle_tracker_node-7]: process has finished cleanly [pid 31407]
+1795594719.1780443 [INFO] [obstacle_extractor_node-5]: process has finished cleanly [pid 31403]
+1795594719.2378824 [INFO] [python3-8]: process has finished cleanly [pid 31568]
+1795594719.2498953 [INFO] [odom_tf-4]: process has finished cleanly [pid 31401]
+1795594719.2620177 [INFO] [gzserver-1]: process has finished cleanly [pid 31395]
+1795594719.2623324 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+1795594719.2637727 [INFO] [safe_mpc_controller-9]: sending signal 'SIGINT' to process[safe_mpc_controller-9]
+1795594719.2643218 [INFO] [lidar_obstacle_bridge-6]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-6]
+1795594719.2726488 [INFO] [lidar_obstacle_bridge-6]: process has finished cleanly [pid 31405]
+1795594719.3366909 [ERROR] [safe_mpc_controller-9]: process has died [pid 31602, exit code -11, cmd '/tmp/sa3_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_zqzc1kya'].

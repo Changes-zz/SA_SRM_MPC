@@ -35,7 +35,7 @@ def escape_better_than_braking(states, braking_states, context, clearance, radiu
     fraction = np.clip(np.divide(-np.sum(r0*delta, axis=-1), den,
                                 out=np.zeros_like(den), where=den > 0), 0., 1.)
     closest = np.linalg.norm(r0 + fraction[..., None]*delta, axis=-1)
-    if np.any(closest < radius + gap):
+    if np.any(closest < np.asarray(radius).reshape(-1, 1) + gap):
         return False
     # Do not improve one obstacle by worsening another. Require a tangible
     # improvement in the largest predicted violation at steps 2-5.
@@ -54,6 +54,41 @@ def static_plan_violation(clearance, d_min, far_gap, plan_steps=3):
     far = (max(0., float(-clearance[:, plan_steps:].min()) - d_min + far_gap)
            if clearance.shape[1] > plan_steps else 0.)
     return max(near, far)
+
+
+def static_escape_violation(states, obstacles, robot_radius, d_min, hard_gap, plan_steps=3):
+    """Check continuous clearance and non-worsening escape from a soft-margin intrusion."""
+    obstacles = np.asarray(obstacles, dtype=float).reshape(-1, 3)
+    states = np.asarray(states, dtype=float)
+    clearance = static_segment_clearance(states, obstacles, robot_radius, d_min)
+    if not clearance.size:
+        return 0.
+    c0 = np.linalg.norm(states[0, :2]-obstacles[:, :2], axis=1)-robot_radius-obstacles[:, 2]-d_min
+    endpoint = np.linalg.norm(states[min(plan_steps, len(states)-1), :2]-obstacles[:, :2], axis=1)-robot_radius-obstacles[:, 2]-d_min
+    allowed = np.where(c0 >= 0., 0., np.maximum(c0-.002, hard_gap-d_min))
+    violations = [float(np.max(allowed[:, None]-clearance[:, :plan_steps])),
+                  float(np.max(hard_gap-d_min-c0))]
+    escaping = c0 < 0.
+    if np.any(escaping):
+        # A forward-only robot may first need to rotate in place.  Permit
+        # rotation only when it measurably points away from each nearby circle.
+        vec = states[0, :2]-obstacles[:, :2]
+        norms = np.linalg.norm(vec, axis=1)
+        away = vec / np.maximum(norms[:, None], 1e-12)
+        angle0 = states[0, 2]
+        angle1 = states[min(plan_steps, len(states)-1), 2]
+        improvement = away @ (np.array([np.cos(angle1), np.sin(angle1)])-
+                              np.array([np.cos(angle0), np.sin(angle0)]))
+        facing = away @ np.array([np.cos(angle0), np.sin(angle0)]) < 0.
+        turn_deficit = np.where(facing, .05-improvement, np.inf)
+        distance_deficit = c0+1e-5-endpoint
+        violations.append(float(np.max(np.minimum(distance_deficit[escaping], turn_deficit[escaping]))))
+        knots = np.linalg.norm(states[None, :min(plan_steps+1, len(states)), :2]-obstacles[:, None, :2], axis=2)
+        if knots.shape[1] > 1:
+            violations.append(float(np.max(-np.diff(knots[escaping], axis=1)-.002)))
+    if clearance.shape[1] > plan_steps:
+        violations.append(float(np.max(-clearance[:, plan_steps:]-d_min+hard_gap)))
+    return max(0., *violations)
 
 
 @dataclass
@@ -94,7 +129,8 @@ class IntegratedSolver:
                                     **{key: self.config["risk"][key] for key in ("theta_min", "theta_max", "sigma_ref")})
 
     def solve(self, robot_state, goal, previous_control, predictions, rng, *, allow_negative_initial=False,
-              allow_above_limit_initial=False, static_obstacles=(), online_budget=None):
+              allow_above_limit_initial=False, static_obstacles=(), online_budget=None, obstacle_radii=None,
+              static_escape=False):
         state, goal, previous = (np.array(value, dtype=float, copy=True) for value in (robot_state, goal, previous_control))
         base, cfg = self.config["base"], self.config
         if state.shape != (4,) or goal.shape != (2,) or previous.shape != (2,) or not all(np.isfinite(x).all() for x in (state, goal, previous)):
@@ -111,16 +147,49 @@ class IntegratedSolver:
                        (allow_above_limit_initial and state[3] > speed_max))
         start = perf_counter()
         context = self.prepare_context(predictions, rng)  # exactly once per control cycle
-        problem = CycleProblem(state, goal, previous, context, cfg, static_obstacles=static_obstacles)
+        problem = CycleProblem(state, goal, previous, context, cfg, static_obstacles=static_obstacles, obstacle_radii=obstacle_radii)
         n, nd = problem.n, problem.no*problem.n
         ns = nd + problem.nstatic*n
         seed, warm = self.seed_solver._initial_guess(state, goal)
         seed_states = rollout(state, seed, base.model["dt"])
+        static_seed_priority = False
+        if static_escape and problem.nstatic:
+            surface = np.linalg.norm(state[:2]-problem.static_obstacles[:, :2], axis=1)-cfg['loss']['robot_radius']-problem.static_obstacles[:, 2]
+            seed_gap = static_segment_clearance(seed_states, problem.static_obstacles, cfg['loss']['robot_radius'], 0.)
+            nearby = np.min(surface) < cfg['safety']['d_min'] + .15
+            if (nearby and (not warm or np.min(surface) < cfg['safety']['d_min']+.001)) or (seed_gap.size and np.min(seed_gap) < cfg['safety']['first_step_min_surface_gap']):
+                nearest = problem.static_obstacles[int(np.argmin(surface)), :2]
+                away_angle = np.arctan2(state[1]-nearest[1], state[0]-nearest[0])
+                diff = np.arctan2(np.sin(away_angle-state[2]), np.cos(away_angle-state[2]))
+                count = min(8, n)
+                seed[:count, 0] = base.limits['acceleration'][0]
+                seed[:count, 1] = base.limits['yaw_rate'][1] if diff >= 0 else base.limits['yaw_rate'][0]
+                seed = project_controls(seed, state[3], base)
+                seed_states = rollout(state, seed, base.model['dt'])
+                static_seed_priority = True
+        if static_escape and not static_seed_priority:
+            goal_vector = goal-state[:2]
+            goal_distance = float(np.linalg.norm(goal_vector))
+            goal_diff = np.arctan2(np.sin(np.arctan2(goal_vector[1], goal_vector[0])-state[2]),
+                                   np.cos(np.arctan2(goal_vector[1], goal_vector[0])-state[2]))
+            progress = goal_distance-float(np.linalg.norm(goal-seed_states[-1, :2]))
+            if goal_distance > .05 and state[3] < .05 and abs(goal_diff) > np.pi/2 and progress < .02:
+                dt = base.model['dt']
+                yaw = base.limits['yaw_rate'][1] if goal_diff > 0 else base.limits['yaw_rate'][0]
+                turn_steps = min(n, int(np.ceil(abs(goal_diff)/(abs(yaw)*dt))))
+                seed = np.zeros((n, 2))
+                seed[:turn_steps, 0] = base.limits['acceleration'][0]
+                seed[:turn_steps, 1] = yaw
+                if turn_steps < n:
+                    seed[turn_steps-1, 1] = (goal_diff - yaw*dt*(turn_steps-1))/dt
+                    seed[turn_steps:, 0] = base.limits['acceleration'][1]
+                seed = project_controls(seed, state[3], base)
+                seed_states = rollout(state, seed, dt)
         # Opt-in for offline evaluation. The production configuration does
         # not enable this until the complete asynchronous path is validated.
         if not warm and problem.no and cfg['solver'].get('directional_seed', False):
             distance = np.linalg.norm(seed_states[None, 1:, :2]-context.mean_states[..., :2], axis=-1)
-            risk_distance = cfg['loss']['robot_radius'] + cfg['loss']['obstacle_radius'] + cfg['loss']['d_safe']
+            risk_distance = cfg['loss']['robot_radius'] + problem.obstacle_radii[:, None] + cfg['loss']['d_safe']
             if np.any(distance < np.maximum(problem.clearance, risk_distance)):
                 seed[:min(10, n), 1] = np.clip(.5, *base.limits['yaw_rate'])
                 seed_states = rollout(state, seed, base.model['dt'])
@@ -133,15 +202,25 @@ class IntegratedSolver:
         static_depth = (cfg['loss']['robot_radius'] + problem.static_obstacles[:, None, 2] + cfg['safety']['d_min'] + cfg['safety'].get('static_knot_margin', .005) -
                         np.linalg.norm(seed_states[None, 1:, :2]-problem.static_obstacles[:, None, :2], axis=-1))
         static_seed_slack = np.maximum(static_depth, 0.)
-        x0 = np.r_[seed.ravel(), seed_slack.ravel(), static_seed_slack.ravel()]
-        seed_value = problem.evaluate(x0)
-        seed_risk = seed_value["risk_cost"]
         bounds = input_bounds(base)
         static_upper = np.full((problem.nstatic, n), np.inf)
         if problem.nstatic:
             # Keep executable knot slack inside the extra geometric margin;
             # the independent segment guard still validates the whole arc.
             static_upper[:, :3] = max(0., cfg['safety'].get('static_knot_margin', .005) - .001)
+            if static_escape:
+                surface = np.linalg.norm(state[:2]-problem.static_obstacles[:, :2], axis=1)-cfg['loss']['robot_radius']-problem.static_obstacles[:, 2]
+                depth0 = np.maximum(0., cfg['safety']['d_min']+cfg['safety'].get('static_knot_margin', .005)-surface)
+                eligible = (surface >= cfg['safety']['first_step_min_surface_gap']) & (depth0 > static_upper[:, 0])
+                step_allow = .002 + max(0., state[3])*base.model['dt']
+                hard_slack_cap = cfg['safety']['d_min']+cfg['safety'].get('static_knot_margin', .005)-cfg['safety']['first_step_min_surface_gap']
+                static_upper[eligible, :3] = np.maximum(static_upper[eligible, :3],
+                    np.minimum(depth0[eligible, None]+step_allow, hard_slack_cap))
+        if static_escape:
+            static_seed_slack = np.minimum(static_seed_slack, static_upper)
+        x0 = np.r_[seed.ravel(), seed_slack.ravel(), static_seed_slack.ravel()]
+        seed_value = problem.evaluate(x0)
+        seed_risk = seed_value["risk_cost"]
         bounds = Bounds(np.r_[bounds.lb, np.zeros(ns)],
                         np.r_[bounds.ub, np.full(nd, np.inf), static_upper.ravel()])
         velocity = velocity_constraint(state, base)
@@ -163,6 +242,25 @@ class IntegratedSolver:
         if ns and (problem.nstatic or online_budget is not None):
             constraints[-1] = {'type': 'ineq', 'fun': lambda x: evaluate_for_solver(x)['constraint'],
                                'jac': lambda x: evaluate_for_solver(x)['constraint_jac']}
+        if static_escape and problem.nstatic:
+            # Give SLSQP a differentiable knot-level version of the independent
+            # no-worsening guard, with a small allowance for segment interiors.
+            initial_distance = np.linalg.norm(state[:2]-problem.static_obstacles[:, :2], axis=1)
+            soft_invasion = surface < cfg['safety']['d_min']
+            if np.any(soft_invasion):
+                rows = np.flatnonzero(np.repeat(soft_invasion, min(3, n)))
+                def escape_constraints(x):
+                    val = evaluate_for_solver(x)
+                    pos = val['states'][1:min(3, n)+1, :2]
+                    distances = np.linalg.norm(pos[None, :, :]-problem.static_obstacles[:, None, :2], axis=2)
+                    return (distances-initial_distance[:, None]+.0018).ravel()[rows]
+                def escape_jac(x):
+                    val = evaluate_for_solver(x)
+                    offset = problem.no*n
+                    jac = val['constraint_jac'][offset:].reshape(problem.nstatic,n,-1)[:, :min(3,n), :].copy()
+                    jac[:, :, 2*n+nd:] = 0.
+                    return jac.reshape(-1, jac.shape[-1])[rows]
+                constraints.append({'type':'ineq', 'fun':escape_constraints, 'jac':escape_jac})
         try:
             raw = minimize(lambda x: evaluate_for_solver(x)["objective"], x0, method="SLSQP",
                            jac=lambda x: evaluate_for_solver(x)["gradient"], bounds=bounds, constraints=constraints,
@@ -198,17 +296,23 @@ class IntegratedSolver:
                     value = problem.evaluate(np.r_[controls.ravel(), slack.ravel(), static_slack.ravel()])
                     segment_clearance = static_segment_clearance(repaired_states, problem.static_obstacles,
                                                                  cfg['loss']['robot_radius'], cfg['safety']['d_min'])
-                    if (self._violation(value, base, future_only) > cfg['solver']['constraint_tolerance'] or
+                    hard_floor_failed = (static_escape and segment_clearance.size and
+                        np.min(segment_clearance) < cfg['safety']['first_step_min_surface_gap']-cfg['safety']['d_min']-1e-10)
+                    if hard_floor_failed:
+                        accepted, reason = False, 'static_hard_floor_guard'
+                    elif (self._violation(value, base, future_only) > cfg['solver']['constraint_tolerance'] or
                             np.any(static_slack > static_upper + cfg['solver']['constraint_tolerance'])):
                         accepted, reason = False, 'repaired_constraint_guard'
-                    elif static_plan_violation(segment_clearance, cfg['safety']['d_min'],
-                                               cfg['safety']['first_step_min_surface_gap']) > cfg['solver']['constraint_tolerance']:
+                    elif (static_escape_violation(repaired_states, problem.static_obstacles, cfg['loss']['robot_radius'],
+                                                  cfg['safety']['d_min'], cfg['safety']['first_step_min_surface_gap']) if static_escape else
+                          static_plan_violation(segment_clearance, cfg['safety']['d_min'],
+                                                cfg['safety']['first_step_min_surface_gap'])) > cfg['solver']['constraint_tolerance']:
                         accepted, reason = False, 'static_segment_guard'
                     elif status8_candidate and (value['objective'] > seed_value['objective'] or
                             self._violation(value, base, future_only) > cfg['solver']['constraint_tolerance']):
                         accepted, reason = False, 'status8_repair_guard'
                     elif nd and np.min(np.linalg.norm(repaired_states[1, :2]-context.mean_states[:, 0, :2], axis=-1)
-                                       -cfg["loss"]["robot_radius"]-cfg["loss"]["obstacle_radius"]) < cfg["safety"]["first_step_min_surface_gap"]:
+                                       -cfg["loss"]["robot_radius"]-problem.obstacle_radii) < cfg["safety"]["first_step_min_surface_gap"]:
                         accepted, reason = False, "first_step_mean_gap_guard"
                     elif nd and np.max(slack[:, 0]) > cfg["safety"]["first_step_slack_limit"]:
                         brake = np.zeros((n, 2))
@@ -216,7 +320,7 @@ class IntegratedSolver:
                         brake = project_controls(brake, state[3], base)
                         brake_states = rollout(state, brake, base.model['dt'])
                         if not escape_better_than_braking(repaired_states, brake_states, context, problem.clearance,
-                                cfg['loss']['robot_radius'] + cfg['loss']['obstacle_radius'],
+                                cfg['loss']['robot_radius'] + problem.obstacle_radii,
                                 cfg['safety']['first_step_min_surface_gap'], base.model['dt']):
                             accepted, reason = False, "first_step_slack_guard"
             else:
@@ -247,9 +351,10 @@ class IntegratedSolver:
         elapsed = perf_counter()-start
         continuous = static_segment_clearance(value['states'], problem.static_obstacles,
                                               cfg['loss']['robot_radius'], cfg['safety']['d_min'])
-        final_violation = max(self._violation(value, base, future_only),
-                              static_plan_violation(continuous, cfg['safety']['d_min'],
-                                                    cfg['safety']['first_step_min_surface_gap']))
+        final_static = (static_escape_violation(value['states'], problem.static_obstacles, cfg['loss']['robot_radius'],
+                                                cfg['safety']['d_min'], cfg['safety']['first_step_min_surface_gap']) if static_escape else
+                        static_plan_violation(continuous, cfg['safety']['d_min'], cfg['safety']['first_step_min_surface_gap']))
+        final_violation = max(self._violation(value, base, future_only), final_static)
         return IntegratedResult(controls.copy(), value["states"].copy(), slack.copy(), context, value,
                                 bool(accepted), success, status, message, reason, elapsed, iterations,
                                 problem.evaluations, warm, self.seed_solver._cold_restart, raw_violation,

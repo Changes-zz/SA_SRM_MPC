@@ -129,3 +129,92 @@ def test_static_plan_near_and_far_clearance_are_checked_separately():
     assert static_plan_violation([[.01, .02, .03, -.05]], .1, .02) == 0.
     assert static_plan_violation([[.01, -.001, .03, .1]], .1, .02) == pytest.approx(.001)
     assert static_plan_violation([[.01, .02, .03, -.09]], .1, .02) == pytest.approx(.01)
+
+
+def test_lidar_soft_margin_escape_and_hard_floor_rejection():
+    from integration.solver import IntegratedSolver, static_escape_violation
+    from sa_srm_mpc_ros.srm_shadow import static_remaining_plan_safe, recheck_remaining_plan
+    from sa_srm_mpc_ros.core import Supervisor, State, Result
+    from dataclasses import replace
+    cfg=load_config()
+    cfg['solver']['static_solve_budget']=None
+    obstacle=((.59,0.,.2),)
+    for seed in range(10):
+        result=IntegratedSolver(cfg).solve([0.,0.,np.pi,0.],[-2.,0.],[0.,0.],[],np.random.default_rng(seed),
+                                           static_obstacles=obstacle,static_escape=True)
+        assert result.accepted and result.solver_success and result.status == 0
+        gaps=np.linalg.norm(result.states[:4,:2]-np.array(obstacle[0][:2]),axis=1)-.5
+        assert np.all(np.diff(gaps)>=-1e-9) and gaps[-1]>gaps[0]
+        assert static_escape_violation(result.states,obstacle,.3,.1,.02) <= 1e-9
+    sup=Supervisor(plan_steps=3,state_age=.2,expiry_margin=0.)
+    sup.observe_clock(10.,20.); sup.set_state(State(10.,20.,0.,0.,np.pi,0.))
+    req=replace(sup.request(10.,20.,(-2.,0.)),static_obstacles=obstacle,prediction_deadline=10.3,stamp_basis='lidar_scan')
+    plan=Result(req,True,True,0.,0.,.01,controls=tuple(map(tuple,result.controls[:3])),predicted=tuple(map(tuple,result.states)))
+    assert static_remaining_plan_safe(plan,sup.state,10.01,sup.plan_end(plan),obstacle,cfg)
+    assert recheck_remaining_plan(plan,sup.state,10.01,sup.plan_end(plan),(),cfg,1.,allowed_stamp_basis='lidar_scan',static_obstacles=obstacle)['safe']
+    hard=((.515,0.,.2),)
+    rejected=IntegratedSolver(cfg).solve([0.,0.,np.pi,0.],[-2.,0.],[0.,0.],[],np.random.default_rng(1),
+                                           static_obstacles=hard,static_escape=True)
+    assert not rejected.accepted
+    assert not static_remaining_plan_safe(plan,sup.state,10.01,sup.plan_end(plan),hard,cfg)
+
+
+@pytest.mark.parametrize("angle", [45, 60, 65])
+def test_lidar_rotates_away_before_departure_from_soft_margin(angle):
+    from integration.solver import IntegratedSolver, static_escape_violation
+    from mpc.robot_dynamics import step
+    cfg=load_config(); cfg['solver']['static_solve_budget']=None
+    obstacle=((.59,0.,.2),)
+    solver=IntegratedSolver(cfg)
+    state=np.array([0.,0.,np.deg2rad(angle),0.])
+    gaps=[]
+    for cycle in range(12):
+        result=solver.solve(state,[-2.,1.],[0.,0.],[],np.random.default_rng(1),
+                            static_obstacles=obstacle,static_escape=True)
+        assert result.accepted and result.solver_success and result.status == 0
+        assert static_escape_violation(result.states,obstacle,.3,.1,.02) <= 1e-9
+        if cycle == 0:
+            assert np.min(np.linalg.norm(result.states[:4,:2]-np.array(obstacle[0][:2]),axis=1)) >= .59-.002-1e-6
+            assert result.states[3,2] > state[2]
+        gaps.append(np.linalg.norm(state[:2]-np.array(obstacle[0][:2]))-.5)
+        state=step(state,result.controls[0],.1)
+    assert min(gaps) >= .09-.002-1e-9
+    assert np.linalg.norm(state[:2]-np.array(obstacle[0][:2]))-.5 > .10
+
+
+def test_lidar_gap_at_soft_margin_and_rotation_guard():
+    from integration.solver import static_escape_violation
+    obs=np.array([[.59,0.,.2]])
+    # A stationary robot turning away is permitted; turning toward the obstacle is not.
+    turning=np.array([[0.,0.,angle,0.] for angle in (.8,.95,1.10,1.25)])
+    assert static_escape_violation(turning,obs,.3,.1,.02) == 0.
+    turning[:,2]=(.8,.65,.5,.35)
+    assert static_escape_violation(turning,obs,.3,.1,.02) > 0.
+    assert static_escape_violation(np.array([[0.,0.,.8,0.]]*4),np.array([[.515,0.,.2]]),.3,.1,.02) > 0.
+
+@pytest.mark.parametrize('surface_gap', [.100, .1005, .10099, .1011])
+def test_lidar_static_margin_seam_is_feasible(surface_gap):
+    from integration.solver import IntegratedSolver
+    cfg=load_config();cfg['solver']['static_solve_budget']=None
+    r=IntegratedSolver(cfg).solve([0.,0.,np.pi,0.],[-2.,0.],[0.,0.],[],np.random.default_rng(1),
+                                 static_obstacles=((.5+surface_gap,0.,.2),),static_escape=True)
+    assert r.solver_success and r.accepted
+
+
+def test_lidar_goal_saddle_turns_and_reaches_goal():
+    from integration.solver import IntegratedSolver
+    from mpc.robot_dynamics import step
+    cfg=load_config(); cfg['solver']['static_solve_budget']=None
+    state=np.array([0.,0.,np.deg2rad(150),0.]); goal=np.array([.12,0.])
+    solver=IntegratedSolver(cfg)
+    solver.seed_solver._last_controls=np.zeros((cfg['base'].model['horizon'],2))
+    for cycle in range(50):
+        result=solver.solve(state,goal,[0.,0.],[],np.random.default_rng(1),static_escape=True)
+        assert result.accepted and result.solver_success
+        if cycle == 0:
+            assert result.controls[0,1] < -.5
+        state=step(state,result.controls[0],.1)
+        if np.linalg.norm(state[:2]-goal) < .05:
+            break
+    else:
+        pytest.fail('goal not reached in 5 seconds')

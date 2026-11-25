@@ -31,6 +31,9 @@ class Request:
     speed_limit: float = None
     integration_digest: str = ''
     solve_budget: float = None
+    static_obstacles: tuple = None
+    stamp_basis: str = 'gazebo_world_update'
+    expected_acceleration_std: float = None
 
 
 @dataclass(frozen=True)
@@ -273,7 +276,7 @@ class Supervisor:
                 all(self._request_checks(result, ros, steady).values()) and
                 old.request.epoch == self.epoch and old.request.goal_revision == self.goal_revision and
                 0 <= ros-old.request.state.stamp and ros + self.expiry_margin < self.plan_end(old) and
-                current_obstacles and checked_plan is old and checked_state is s and
+                (current_obstacles or old.request.stamp_basis == 'lidar_scan') and checked_plan is old and checked_state is s and
                 checked_end == self.plan_end(old)):
             return False
         self.revoked = max(self.revoked, r.plan_id)

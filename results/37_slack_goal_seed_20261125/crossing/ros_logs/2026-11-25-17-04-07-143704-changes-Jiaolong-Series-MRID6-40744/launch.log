@@ -1,0 +1,34 @@
+1795597447.1443732 [INFO] [launch]: All log files can be found below /tmp/sa3_validation/slack_goal_seed/crossing/ros_logs/2026-11-25-17-04-07-143704-changes-Jiaolong-Series-MRID6-40744
+1795597447.1444631 [INFO] [launch]: Default logging verbosity is set to INFO
+1795597447.3622146 [INFO] [gzserver-1]: process started with pid [40756]
+1795597447.3623593 [INFO] [robot_state_publisher-2]: process started with pid [40758]
+1795597447.3624213 [INFO] [spawn_entity.py-3]: process started with pid [40760]
+1795597447.3624666 [INFO] [odom_tf-4]: process started with pid [40762]
+1795597447.3625100 [INFO] [obstacle_extractor_node-5]: process started with pid [40764]
+1795597447.3625538 [INFO] [lidar_obstacle_bridge-6]: process started with pid [40766]
+1795597447.3625939 [INFO] [obstacle_tracker_node-7]: process started with pid [40768]
+1795597448.4195533 [gzserver-1] [INFO] [1795597448.419292309] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1795597448.4198256 [gzserver-1] [INFO] [1795597448.419676529] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1795597448.8517110 [gzserver-1] [INFO] [1795597448.851496203] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1795597448.8518202 [gzserver-1] [INFO] [1795597448.851528273] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1795597448.8518486 [gzserver-1] [INFO] [1795597448.851537460] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1795597448.8518713 [gzserver-1] [INFO] [1795597448.851543311] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1795597448.8558931 [gzserver-1] [INFO] [1795597448.855790402] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1795597448.8561578 [gzserver-1] [INFO] [1795597448.856091226] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1795597448.8579240 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 40760]
+1795597448.8591492 [gzserver-1] [INFO] [1795597448.859065862] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1795597448.8591990 [gzserver-1] [INFO] [1795597448.859083044] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1795597449.3642516 [INFO] [python3-8]: process started with pid [40933]
+1795597451.3664117 [INFO] [safe_mpc_controller-9]: process started with pid [40949]
+1795597477.7539732 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 40758]
+1795597477.7543411 [INFO] [obstacle_extractor_node-5]: process has finished cleanly [pid 40764]
+1795597477.7544446 [INFO] [obstacle_tracker_node-7]: process has finished cleanly [pid 40768]
+1795597477.8160717 [ERROR] [odom_tf-4]: process has died [pid 40762, exit code 1, cmd '/tmp/sa3_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_6p64j14a'].
+1795597477.8164902 [INFO] [gzserver-1]: process has finished cleanly [pid 40756]
+1795597477.8166382 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+1795597477.8180573 [INFO] [safe_mpc_controller-9]: sending signal 'SIGINT' to process[safe_mpc_controller-9]
+1795597477.8186057 [INFO] [python3-8]: sending signal 'SIGINT' to process[python3-8]
+1795597477.8190835 [INFO] [lidar_obstacle_bridge-6]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-6]
+1795597477.8284447 [ERROR] [python3-8]: process has died [pid 40933, exit code 1, cmd '/usr/bin/python3 /tmp/sa_stage3/sa_srm_mpc_ros/tools/r3_gazebo_obstacles.py --scene crossing --seconds 3600 --physical-collision'].
+1795597477.8536935 [ERROR] [lidar_obstacle_bridge-6]: process has died [pid 40766, exit code 1, cmd '/tmp/sa3_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /tmp/launch_params__j1cje_1'].
+1795597477.8618627 [ERROR] [safe_mpc_controller-9]: process has died [pid 40949, exit code 1, cmd '/tmp/sa3_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_decy71p5'].

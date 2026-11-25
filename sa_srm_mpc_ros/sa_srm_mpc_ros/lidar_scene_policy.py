@@ -33,6 +33,18 @@ def threat_score(obstacle, robot_xy, robot_velocity=(0.,0.), heading=(1.,0.)):
     return (min(ttc,30.) + (0. if ahead else 2.), distance)
 
 
+def select_scene_obstacles(dynamic, static, robot_xy, robot_velocity, heading,
+                           roi_radius, max_dynamic, max_static):
+    """Select bounded inputs and report any omitted scene geometry."""
+    distance = lambda xy: math.hypot(xy[0]-robot_xy[0], xy[1]-robot_xy[1])
+    nearby = [o for o in dynamic if distance(o['mean']) <= roi_radius]
+    nearby.sort(key=lambda o: threat_score(o, robot_xy, robot_velocity, heading))
+    static_near = sorted((x for x in static if distance(x) <= roi_radius), key=distance)
+    truncated = (len(nearby) != len(dynamic) or len(static_near) != len(static) or
+                 len(nearby) > max_dynamic or len(static_near) > max_static)
+    return nearby[:max_dynamic], static_near[:max_static], truncated
+
+
 class StaticClassifier:
     """Classify tracks with observation-time entry dwell and immediate exits.
 
@@ -88,9 +100,11 @@ class StaticClassifier:
                 gap = None if state['last_stamp'] is None else stamp-state['last_stamp']
                 if gap is not None and (gap <= 0 or gap > self.max_gap):
                     state['points'].clear(); state['times'].clear(); state['entered'] = None; state['static'] = False
+                    state.pop('static_circle', None)
                 state['last_stamp'] = stamp
                 if obstacle.get('status') != 'active':
                     state['points'].clear(); state['times'].clear(); state['entered'] = None; state['static'] = False
+                    state.pop('static_circle', None)
                     dynamic.append(obstacle)
                     continue
                 state['points'].append(mean[:2].copy())
@@ -99,6 +113,7 @@ class StaticClassifier:
                 velocity = float(np.linalg.norm(mean[2:]))
                 if state['static'] and (velocity > self.exit_speed or spread > self.exit_displacement):
                     state['static'] = False; state['entered'] = None
+                    state.pop('static_circle', None)
                 zero_consistent = True
                 if self.zero_speed_test:
                     velocity_cov = cov[2:4, 2:4]
@@ -117,11 +132,20 @@ class StaticClassifier:
                         state['entered'] = None
                 if state['static']:
                     sigma_position = math.sqrt(max(0., float(np.linalg.eigvalsh(cov[:2, :2])[-1])))
-                    static.append([float(mean[0]), float(mean[1]), radius+self.radius_sigma*sigma_position])
+                    measured_radius = radius+self.radius_sigma*sigma_position
+                    circle = state.get('static_circle')
+                    if (circle is None or np.linalg.norm(mean[:2]-circle[:2]) >= .008 or
+                            abs(measured_radius-circle[2]) >= .004):
+                        circle = (float(mean[0]), float(mean[1]), measured_radius)
+                        state['static_circle'] = circle
+                    # Cover all centers and radii within the deadband, so holding
+                    # the circle never shrinks the latest measured disc.
+                    static.append([circle[0], circle[1], circle[2]+.008+.004])
                 else:
                     dynamic.append(obstacle)
             except (KeyError, ValueError, TypeError, ArithmeticError, np.linalg.LinAlgError):
                 state['points'].clear(); state['times'].clear(); state['entered'] = None; state['static'] = False
                 state['last_stamp'] = None
+                state.pop('static_circle', None)
                 dynamic.append(obstacle)
         return dynamic, static

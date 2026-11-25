@@ -60,7 +60,7 @@ def rollout_sensitivities(state, controls, dt):
     return states, sensitivity
 
 
-def batched_risk(states, context, parameters):
+def batched_risk(states, context, parameters, obstacle_radii=None):
     """Return total SRM, per-state derivatives (N,4), losses and risks."""
     n = len(states)-1
     if context is None:
@@ -88,7 +88,8 @@ def batched_risk(states, context, parameters):
     signed = -dot
     active = signed > 0
     closing = np.where(active, signed, 0.0)
-    gap = distance - (parameters["robot_radius"] + parameters["obstacle_radius"])
+    radii = parameters["obstacle_radius"] if obstacle_radii is None else np.asarray(obstacle_radii)[:, None, None]
+    gap = distance - (parameters["robot_radius"] + radii)
     inv_h = 1.0 / parameters["h"]
     proximity = expit((parameters["d_safe"] - gap) * inv_h)
     vref = parameters["v_ref"]
@@ -130,12 +131,13 @@ def batched_risk(states, context, parameters):
     return float(risks.sum()), gradient, losses, risks
 
 
-def required_clearance(context, config):
+def required_clearance(context, config, obstacle_radii=None):
     if context is None:
         return np.empty((0, config["base"].model["horizon"]))
     loss, safety = config["loss"], config["safety"]
     buffer = np.sqrt(chi2.ppf(1-safety["delta"], 2))*context.sigma
-    return loss["robot_radius"]+loss["obstacle_radius"]+safety["d_min"]+buffer
+    radius = loss["obstacle_radius"] if obstacle_radii is None else np.asarray(obstacle_radii)[:, None]
+    return loss["robot_radius"]+radius+safety["d_min"]+buffer
 
 
 def static_segment_clearance(states, obstacles, robot_radius, d_min):
@@ -154,11 +156,14 @@ def static_segment_clearance(states, obstacles, robot_radius, d_min):
 
 class CycleProblem:
     """Cache one evaluation for SLSQP fun/jac/constraint calls at the same point."""
-    def __init__(self, state, goal, previous_control, context, config, static_obstacles=()):
+    def __init__(self, state, goal, previous_control, context, config, static_obstacles=(), obstacle_radii=None):
         self.state, self.goal, self.previous = np.asarray(state), np.asarray(goal), np.asarray(previous_control)
         self.context, self.config = context, config
         self.n = config["base"].model["horizon"]
         self.no = 0 if context is None else context.samples.shape[0]
+        self.obstacle_radii = np.full(self.no, config["loss"]["obstacle_radius"], dtype=float) if obstacle_radii is None else np.asarray(obstacle_radii, dtype=float)
+        if self.obstacle_radii.shape != (self.no,) or not np.isfinite(self.obstacle_radii).all() or np.any(self.obstacle_radii <= 0):
+            raise ValueError("obstacle radii must be a positive finite value for each dynamic obstacle")
         self.static_obstacles = np.asarray(static_obstacles, dtype=float)
         if self.static_obstacles.size == 0:
             self.static_obstacles = np.empty((0, 3))
@@ -166,7 +171,7 @@ class CycleProblem:
                 not np.isfinite(self.static_obstacles).all() or np.any(self.static_obstacles[:, 2] <= 0)):
             raise ValueError('static obstacles must be finite (x, y, positive radius) rows')
         self.nstatic = len(self.static_obstacles)
-        self.clearance = required_clearance(context, config)
+        self.clearance = required_clearance(context, config, self.obstacle_radii)
         self._eye_ns = np.eye(self.no * self.n)
         self._eye_static = np.eye(self.nstatic * self.n)
         self._zeros_dynamic_static = np.zeros((self.no*self.n, self.nstatic*self.n))
@@ -192,7 +197,7 @@ class CycleProblem:
         changes[0] = controls[0] - self.previous
         changes[1:] = controls[1:] - controls[:-1]
         jc = float(np.sum((controls * controls) * self._control_diag + (changes * changes) * self._change_diag))
-        jr, risk_gradient, losses, risks = batched_risk(states, self.context, cfg["loss"])
+        jr, risk_gradient, losses, risks = batched_risk(states, self.context, cfg["loss"], self.obstacle_radii)
         js = float(cfg["safety"]["slack_weight"] * (np.sum(slack * slack) + np.sum(static_slack * static_slack)))
         state_gradient = cfg["risk"]["weight"] * risk_gradient
         state_gradient[:, :2] += (2.0 * base.cost["goal_weight"]) * goal_diff

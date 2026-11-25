@@ -1,0 +1,107 @@
+{
+  "goal_reached": false,
+  "goal_stamp": null,
+  "results": 503,
+  "accepted": 494,
+  "acceptance_fraction": 0.9821073558648111,
+  "solve_elapsed_p95_s": 0.0361156983001365,
+  "min_surface_gap_m": {
+    "r3_a": 0.4788741982238809,
+    "r3_static": 0.5509894854078856
+  },
+  "trace_events": {
+    "watchdog_tick": 4996,
+    "callback_timing": 6494,
+    "odom_received": 1469,
+    "state": 1468,
+    "tick": 999,
+    "request": 505,
+    "plan_handoff": 494,
+    "result": 503,
+    "retained_plan_recheck": 3,
+    "solver_failure_stop": 9,
+    "failed_replacement_retained": 2,
+    "trace_end": 1
+  },
+  "limitations": [
+    "piecewise-linear interpolation is an approximation and assumes obstacle radius .2 m and robot radius .3 m",
+    "unobserved periods, missed ground truth samples and intersample acceleration are not bounded",
+    "scene visibility incomplete is not treated as collision-free"
+  ],
+  "perception": {
+    "record_counts": {
+      "scene": 539,
+      "odom": 1581,
+      "raw_tf_failure": 1,
+      "raw": 537,
+      "truth": 7864,
+      "lease": 1916
+    },
+    "motion_span_s": [
+      4.474,
+      54.080000000000005
+    ],
+    "motion_duration_s": 49.60600000000001,
+    "net_displacement_m": 1.4707824567694359,
+    "scene_frames": 496,
+    "valid_scene_frames": 496,
+    "valid_fraction": 1.0,
+    "visibility_incomplete_frames": 346,
+    "raw_alignment_missing": 0,
+    "truncated_frames": 0,
+    "bridge_diagnostic_max": {
+      "tf_timeout": 1,
+      "queue_overflow": 0,
+      "clock_reset": 0
+    },
+    "bridge_diagnostic_delta_motion": {
+      "tf_timeout": 0,
+      "queue_overflow": 0,
+      "clock_reset": 0
+    },
+    "max_scene_stamp_gap_s": 0.10099999999999909,
+    "visible_or_coasting": {
+      "expected": 952,
+      "matched": 952,
+      "matching_fraction": 1.0,
+      "position_rmse_m": 0.07025003946857562,
+      "nees_samples": 952,
+      "nees_95_coverage": 0.976890756302521,
+      "coasting_samples": 19
+    },
+    "classification_matches": {
+      "r3_a": {
+        "dynamic": 495,
+        "after3_dynamic": 465
+      },
+      "r3_static": {
+        "static": 416,
+        "after3_static": 386,
+        "dynamic": 41,
+        "after3_dynamic": 41
+      }
+    },
+    "identity_matches": {
+      "r3_a": {
+        "('lidar_1', 0)": 495
+      },
+      "r3_static": {
+        "('lidar_2', 1)": 110,
+        "('lidar_3', None)": 2,
+        "('lidar_3', 4)": 345
+      }
+    },
+    "min_truth_center_distance_m": {
+      "r3_a": 0.9795550705282681,
+      "r3_static": 1.0540018811706249
+    },
+    "assumptions": {
+      "truth_velocity": "central 0.3 s difference; static ModelStates uses receipt clock",
+      "visibility": "ideal circular projection only",
+      "classification": "matching detections only, first 3 s also reported separately",
+      "nees": "matched samples only; missing targets separately counted",
+      "tf_timeout_counter": "bridge counter includes stale scan/source and TF timeout, not TF failures alone",
+      "ttc_topk": "three-object scenes do not force Top-K truncation; absence of truncation is not a stress test"
+    }
+  }
+}

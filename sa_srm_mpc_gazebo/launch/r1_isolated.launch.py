@@ -87,6 +87,10 @@ def setup(context):
                           # Gazebo P3D publishes world-frame velocities despite the odom child frame.
                           'odom_velocity_frame': 'world',
                           'trace_path': arg('trace_path'), 'avoidance_topics': arg('avoidance_topics'),
+                          'perception_mode': arg('perception_mode'), 'scene_topic': arg('scene_topic'),
+                          'lidar_acceleration_std': float(arg('lidar_acceleration_std')),
+                          'occluded_speed_limit': float(arg('occluded_speed_limit')),
+                          'occlusion_hold_seconds': float(arg('occlusion_hold_seconds')),
                           'use_sim_time': True}], output='screen')]),
     ] + predictors
 
@@ -95,6 +99,8 @@ def generate_launch_description():
     defaults = {'stage1_root': '', 'dry_run': 'true', 'shadow_mode': 'true',
                 'speed_limit': '0.12', 'goal_x': '0.2', 'goal_y': '0.0',
                 'spawn_yaw': '0.0', 'trace_path': '', 'odom_topic': '/ground_truth/odom',
-                'position_tolerance': '-1.0', 'observation_models': '', 'avoidance_topics': '', 'gui': 'false', 'solve_budget': '0.1'}
+                'position_tolerance': '-1.0', 'observation_models': '', 'avoidance_topics': '', 'gui': 'false', 'solve_budget': '0.1',
+                'perception_mode':'truth', 'scene_topic':'/sa_srm_mpc/perception/scene',
+                'lidar_acceleration_std':'0.4', 'occluded_speed_limit':'0.25', 'occlusion_hold_seconds':'0.5'}
     return LaunchDescription([*(DeclareLaunchArgument(k, default_value=v) for k, v in defaults.items()),
                               OpaqueFunction(function=setup)])

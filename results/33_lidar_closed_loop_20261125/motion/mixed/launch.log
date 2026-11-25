@@ -1,0 +1,752 @@
+[INFO] [launch]: All log files can be found below /tmp/sa3_validation/motion/mixed/ros_logs/2026-11-25-13-34-24-963245-changes-Jiaolong-Series-MRID6-16397
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [16410]
+[INFO] [robot_state_publisher-2]: process started with pid [16412]
+[INFO] [spawn_entity.py-3]: process started with pid [16414]
+[INFO] [odom_tf-4]: process started with pid [16416]
+[INFO] [obstacle_extractor_node-5]: process started with pid [16418]
+[INFO] [lidar_obstacle_bridge-6]: process started with pid [16420]
+[INFO] [obstacle_tracker_node-7]: process started with pid [16422]
+[obstacle_tracker_node-7] [INFO] [1795584865.200598357] [obstacle_tracker]: [Obstacle Tracker]: Initializing node
+[obstacle_extractor_node-5] [INFO] [1795584865.201569354] [obstacle_extractor]: [Obstacle Extractor]: Initializing node
+[robot_state_publisher-2] [WARN] [1795584865.202747028] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1795584865.202815907] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1795584865.202844029] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795584865.202848758] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1795584865.202852535] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1795584865.202856102] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1795584865.202859378] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1795584865.202862594] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1795584865.202865900] [robot_state_publisher]: got segment rear_right_wheel_link
+[obstacle_extractor_node-5] [INFO] [1795584865.204271340] [obstacle_extractor]: Using LaserScan topic
+[spawn_entity.py-3] [INFO] [1795584865.423370691] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1795584865.423607194] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1795584865.424916684] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1795584865.435521118] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1795584865.435728205] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] [INFO] [1795584865.750361140] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1795584865.750763172] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1795584865.939335892] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-3] [INFO] [1795584866.220789331] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1795584866.340818080] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1795584866.340852434] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1795584866.340861231] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1795584866.340866340] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1795584866.344934593] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+[gzserver-1] [INFO] [1795584866.345234344] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 16414]
+[gzserver-1] [INFO] [1795584866.348053058] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1795584866.348067245] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [python3-8]: process started with pid [16588]
+[INFO] [safe_mpc_controller-9]: process started with pid [16623]
+[safe_mpc_controller-9] [INFO] [1795584869.768293892] [safe_mpc_controller]: Stage 1 root: /tmp/sa_stage3; config SHA-256: 308130f02d5f80d6ee0b719cac003882ce4a9d074917e0ef3ff2e42b0dad1355
+[safe_mpc_controller-9] [INFO] [1795584870.241169622] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584870.391071770] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584870.741207097] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584870.791185157] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584870.841169909] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584870.891094829] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584870.941323187] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584870.991100290] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584871.041266471] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584871.091205017] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584871.241084363] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584871.291068574] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584871.341248221] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584871.391053477] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584871.441092640] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584871.491035063] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584871.541117758] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584871.641246510] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584871.691156713] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584871.741117710] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584871.791093435] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584871.841104807] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584871.941103586] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584871.991149663] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584872.041293042] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584872.091058814] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584872.441150489] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584872.491081951] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584872.541253723] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584872.591050223] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584872.641380321] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584872.691116498] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584872.741190497] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584872.791108975] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584872.841209493] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584872.891124926] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584872.941199776] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584872.991244581] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584873.041188376] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584873.091117454] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584873.191051922] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584873.241175494] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584873.341191285] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584873.391209419] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584873.441076861] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584873.491084306] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584873.541091159] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584873.641100247] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584873.691127118] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584873.741200065] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584873.791079340] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584874.141269639] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584874.191205690] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584874.241138164] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584874.291036675] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584874.541111096] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584874.591196797] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584874.641027300] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584874.691079328] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584874.741108443] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584874.791053872] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584874.841121940] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584874.891009790] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584874.941066787] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584875.041189688] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584875.091249541] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584875.141103117] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584875.191176114] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584875.241039589] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584875.341240617] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584875.391162441] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584875.441076801] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584875.491049190] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584875.841076825] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584875.891039325] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584875.941055806] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584875.991067158] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584876.041270018] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584876.091354677] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584876.141114338] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584876.191314072] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584876.241401216] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584876.291052023] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584876.341047434] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584876.391008582] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584876.441064888] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584876.491037728] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584876.541047076] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584876.591216052] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584876.641028552] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584876.741041006] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584876.791075130] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584876.841046117] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584876.891065093] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584876.941122110] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584877.041229942] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584877.091182704] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584877.141075254] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584877.191131009] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584877.541034090] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584877.591009395] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584877.641232673] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584877.691050883] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584877.741093654] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584877.791213198] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584877.841101289] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584877.891090219] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584877.941107031] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584877.991096641] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584878.041007425] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584878.091165471] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584878.140989392] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584878.191062189] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584878.240952524] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584878.291000334] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584878.341094020] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584878.391066108] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584878.440979296] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584878.491174602] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584878.541061821] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584878.591183760] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584878.641018581] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584878.691054288] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584878.740999446] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584878.791059669] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584878.841002583] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584878.891059210] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584879.241162265] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584879.290966479] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584879.340993090] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584879.391112273] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584879.441114237] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584879.491021124] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584879.541035020] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584879.590978875] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584879.640990437] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584879.690977454] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584879.740994947] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584879.790982143] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584879.840962727] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584879.891184022] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584879.941080088] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584879.990982906] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584880.040968029] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584880.090990571] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584880.141338703] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584880.191234619] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584880.241169207] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584880.291047229] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584880.341044534] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584880.391173997] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584880.441053422] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584880.491029407] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584880.541093979] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584880.591120489] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584880.641109709] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584880.691033607] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584880.741042995] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584880.791080556] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584880.840990277] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584880.990981231] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] /usr/lib/python3/dist-packages/scipy/optimize/_optimize.py:284: RuntimeWarning: Values in x were outside bounds during a minimize step, clipping to bounds
+[safe_mpc_controller-9]   warnings.warn("Values in x were outside bounds during a "
+[safe_mpc_controller-9] [INFO] [1795584882.140996539] [safe_mpc_controller]: controller: line search failed; retained prior plan
+[safe_mpc_controller-9] [INFO] [1795584882.190949822] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584885.441158498] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584885.941034128] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584886.441142424] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584886.490995099] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584886.540949164] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584886.591130403] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584886.640948102] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584886.691005150] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584889.141049899] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584889.191108139] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584889.241129649] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584889.291041525] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584889.341061703] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584889.391194552] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584889.540993236] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584889.591043450] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584889.640998176] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584889.690960316] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584889.740968782] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584889.791081964] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584889.840989541] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584889.891075723] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584889.941124464] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584889.990985444] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584890.041138922] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584890.091024057] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584890.140961300] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584890.190930863] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584890.240927317] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584890.290949509] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584890.741068244] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584890.791134338] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584891.240912876] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584891.290937502] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584891.341193572] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584891.391065452] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584891.440982698] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584891.491120526] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584891.540967550] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584891.591024677] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584891.640960808] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584891.691073629] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584891.740904152] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584891.790974004] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584891.841169059] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584891.891093237] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584891.941090202] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584891.991044517] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584892.441088391] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584892.490982133] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584892.940998977] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584892.990941079] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584893.040889973] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584893.090993207] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584893.140917275] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584893.190984151] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584893.241041037] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584893.290972429] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584893.340978511] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584893.390992137] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584893.440955839] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584893.490978892] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584893.540929390] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584893.591033395] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584893.641041680] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584893.691038555] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584894.141107717] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584894.190950222] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584894.640933794] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584894.690978358] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584894.741061483] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584894.790921391] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584894.840904079] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584894.891126886] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584894.941068608] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584894.991009397] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584895.040904561] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584895.091041989] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584895.140946750] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584895.191237064] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584895.240927305] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584895.290985664] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584895.341125646] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584895.390883113] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584895.441021231] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584895.490929280] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584895.540956701] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584895.590939369] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584895.641073580] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584895.690954408] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584895.740990495] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584895.791015462] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584895.841025001] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584895.890938729] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584896.340985579] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584896.390936698] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584896.540887757] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584896.590974209] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584896.640921040] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584896.691023462] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584896.740894220] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584896.790993306] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584896.840837334] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584896.890921943] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584896.940835842] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584896.990926201] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584897.040882710] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584897.090887539] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584897.140919880] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584897.190858635] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584897.240871039] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584897.290854959] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584897.340841133] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584897.390888021] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584897.440856984] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584897.490857635] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584897.540956029] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584897.590924761] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584898.040928801] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584898.090830367] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584898.140875181] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584898.190874129] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584898.240863048] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584898.290937418] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584898.340831390] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584898.391034800] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584898.440869301] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584898.490948529] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584898.540811393] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584898.590894789] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584898.640918484] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584898.690878710] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584898.741018902] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584898.790809811] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584898.840801446] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584898.890923885] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584898.940908486] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584898.991064449] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584899.040858062] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584899.091066132] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584899.140899460] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584899.190900442] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584899.240893470] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584899.290850349] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584899.740848367] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584899.790854950] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584899.840870459] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584899.890917728] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584899.940809014] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584899.990882191] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584900.140897972] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584900.191062580] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584900.240895898] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584900.290866082] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584900.340902982] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584900.390993231] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584900.440918251] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584900.490837189] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584900.541119407] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584900.590918091] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584900.640831669] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584900.690898985] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584900.740819787] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584900.790832361] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584900.840896702] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584900.890849934] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584900.940965341] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584900.990875573] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584901.340740471] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584901.390890913] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584901.440790034] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584901.490796717] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584901.540903607] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584901.590927773] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584901.640872780] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584901.690861539] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584901.840780087] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584901.890888490] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584901.940819331] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584901.990844819] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584902.040853605] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584902.090881207] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584902.140783735] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584902.190788304] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584902.240894593] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584902.290809975] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584902.340836524] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584902.390910152] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584902.440869517] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584902.490828099] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584902.540915733] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584902.590820235] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584902.640889675] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584902.690970276] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584903.040810468] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584903.090796322] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584903.140792364] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584903.190809667] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584903.240785251] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584903.290794699] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584903.340772909] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584903.391015122] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584903.440818955] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584903.490854853] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584903.540893445] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584903.590906960] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584903.640765686] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584903.690853450] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584903.740850836] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584903.790837922] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584903.840762591] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584903.891033889] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584903.940940204] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584903.990835989] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584904.040911871] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584904.090814579] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584904.140936998] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584904.190825590] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584904.240823977] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584904.291147593] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584904.340857560] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584904.390864894] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584904.740769467] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584904.790996261] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584904.840782020] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584904.890859455] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584904.941088153] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584904.990978859] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584905.040851591] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584905.090886867] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584905.140785057] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584905.190886256] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584905.240781430] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584905.290832837] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584905.340780539] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584905.390847224] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584905.440928005] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584905.491015178] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584905.540801579] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584905.590950528] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584905.640848767] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584905.690934808] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584905.740817489] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584905.790830283] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584906.140983811] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584906.190912037] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584906.240897049] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584906.290852075] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584906.440841586] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584906.490946673] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584906.540872554] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584906.590900517] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584906.640964256] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584906.690884266] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584906.740895718] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584906.790916437] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584906.840834764] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584906.890787125] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584906.940814066] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584906.990863568] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584907.040845294] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584907.090816180] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584907.140902121] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584907.190867606] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584907.240992991] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584907.290813225] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584907.840874441] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584907.890900309] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584907.940816583] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584907.990998493] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584908.140861347] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584908.190854564] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584908.240869943] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584908.290877878] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584908.340857961] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584908.391130541] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584908.440898888] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584908.490897004] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584908.541030785] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584908.590889901] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584908.640861097] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584908.690793401] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584908.740835750] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584908.790748507] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584908.840863112] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584908.890848614] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584908.941005989] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584908.990890102] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584909.540857713] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584909.590907817] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584909.641018083] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584909.690898960] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584909.740818189] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584909.790968310] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584909.840842575] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584909.890957159] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584909.940785538] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584909.990991995] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584910.040776261] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584910.090945728] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584910.140897919] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584910.190834931] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584910.240774218] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584910.290834200] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584910.340896527] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584910.390771453] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584910.441055584] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584910.490792382] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584910.540804956] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584910.590944787] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584910.640724926] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584910.690760523] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584911.240788165] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584911.290782635] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584911.340692907] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584911.390816619] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584911.440831537] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584911.490796672] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584911.540757538] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584911.590801250] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584911.640894855] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584911.690808754] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584911.740744765] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584911.790838801] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584911.840771405] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584911.890812953] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584911.940750676] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584911.990789509] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584912.040740577] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584912.090741168] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584912.140828933] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584912.190717554] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584912.240815738] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584912.290739265] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584912.340920945] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584912.390818474] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584912.940759464] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584912.990747151] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584913.040925525] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584913.090941595] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584913.140872575] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584913.190791915] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584913.240834524] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584913.290946805] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584913.340737293] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584913.390865503] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584913.440911188] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584913.491061650] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584913.540728136] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584913.590714320] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584913.640782908] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584913.690714681] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584913.741181945] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584913.790717045] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584913.840749235] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584913.890770896] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584913.940760887] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584913.990763943] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584914.040776597] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584914.090809328] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584914.640716194] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584914.690694554] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584914.740745389] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584914.791264631] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584914.840762160] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584914.890836169] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584914.940747493] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584914.990810300] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584915.040798028] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584915.090778741] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584915.140812515] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584915.190833444] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584915.240765016] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584915.290770997] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584915.340789953] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584915.390741752] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584915.440706677] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584915.490692180] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584915.540793659] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584915.590916069] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584915.641007720] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584915.690738707] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584915.740765878] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584915.790801985] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584916.240680719] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584916.290738427] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584916.340670028] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584916.390733096] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584916.440797928] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584916.490775837] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584916.540867228] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584916.590826892] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584916.640733587] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584916.690735141] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584916.740685518] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584916.790886594] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584916.840696969] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584916.890771318] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584916.940951736] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584916.990718900] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584917.040717487] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584917.090642657] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584917.140789021] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584917.190682392] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584917.240711937] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584917.290741683] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584917.340651785] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584917.390811714] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584917.440674427] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584917.490821542] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584917.540709182] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584917.590868520] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584918.040714291] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584918.090734730] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584918.140741923] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584918.190868851] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584918.240760007] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584918.290782790] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584918.340676210] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584918.390820370] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584918.440976833] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584918.490733998] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584918.540726104] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584918.590942589] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584918.640761319] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584918.690664999] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584918.740707920] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584918.790590319] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584918.840633911] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584918.890651233] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584918.940668616] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584918.990623752] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584919.090692791] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584919.140652215] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584919.190687481] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584919.340906902] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584919.390744057] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584919.640744317] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1795584919.690677402] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584919.740677763] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584919.790888968] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584919.840677713] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584919.890753735] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584919.940644971] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584919.990816322] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584920.040757602] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795584920.090771508] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795584920.140668916] [safe_mpc_controller]: controller: state stale
+[obstacle_tracker_node-7] [INFO] [1795584920.158328491] [rclcpp]: signal_handler(signum=2)
+[obstacle_extractor_node-5] [INFO] [1795584920.158336686] [rclcpp]: signal_handler(signum=2)
+[robot_state_publisher-2] [INFO] [1795584920.158348037] [rclcpp]: signal_handler(signum=2)
+[safe_mpc_controller-9] Process SpawnProcess-1:
+[safe_mpc_controller-9] Traceback (most recent call last):
+[safe_mpc_controller-9]   File "/usr/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+[safe_mpc_controller-9]     self.run()
+[safe_mpc_controller-9]   File "/usr/lib/python3.10/multiprocessing/process.py", line 108, in run
+[safe_mpc_controller-9]     self._target(*self._args, **self._kwargs)
+[safe_mpc_controller-9]   File "/tmp/sa_stage3/sa_srm_mpc_ros/sa_srm_mpc_ros/worker.py", line 99, in _child
+[safe_mpc_controller-9]     request = conn.recv()
+[safe_mpc_controller-9]   File "/usr/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+[safe_mpc_controller-9]     buf = self._recv_bytes()
+[safe_mpc_controller-9]   File "/usr/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+[safe_mpc_controller-9]     buf = self._recv(4)
+[safe_mpc_controller-9]   File "/usr/lib/python3.10/multiprocessing/connection.py", line 379, in _recv
+[safe_mpc_controller-9]     chunk = read(handle, remaining)
+[safe_mpc_controller-9] KeyboardInterrupt
+[lidar_obstacle_bridge-6] Traceback (most recent call last):
+[lidar_obstacle_bridge-6]   File "/tmp/sa3_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge", line 33, in <module>
+[lidar_obstacle_bridge-6]     sys.exit(load_entry_point('sa-srm-mpc-ros==0.1.0', 'console_scripts', 'lidar_obstacle_bridge')())
+[lidar_obstacle_bridge-6]   File "/tmp/sa_stage3/sa_srm_mpc_ros/sa_srm_mpc_ros/lidar_obstacle_bridge.py", line 203, in main
+[lidar_obstacle_bridge-6]     node = LidarObstacleBridge(); rclpy.spin(node)
+[lidar_obstacle_bridge-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[lidar_obstacle_bridge-6]     executor.spin_once()
+[lidar_obstacle_bridge-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+[lidar_obstacle_bridge-6]     self._spin_once_impl(timeout_sec)
+[lidar_obstacle_bridge-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 740, in _spin_once_impl
+[lidar_obstacle_bridge-6]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[lidar_obstacle_bridge-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 723, in wait_for_ready_callbacks
+[lidar_obstacle_bridge-6]     return next(self._cb_iter)
+[lidar_obstacle_bridge-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 624, in _wait_for_ready_callbacks
+[lidar_obstacle_bridge-6]     raise ExternalShutdownException()
+[lidar_obstacle_bridge-6] rclpy.executors.ExternalShutdownException
+[python3-8] Traceback (most recent call last):
+[python3-8]   File "/tmp/sa_stage3/sa_srm_mpc_ros/tools/r3_gazebo_obstacles.py", line 95, in <module>
+[python3-8]     if __name__ == '__main__': main()
+[python3-8]   File "/tmp/sa_stage3/sa_srm_mpc_ros/tools/r3_gazebo_obstacles.py", line 89, in main
+[python3-8]     rclpy.spin_once(node, timeout_sec=.1)
+[python3-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+[python3-8]     executor.spin_once(timeout_sec=timeout_sec)
+[python3-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+[python3-8]     self._spin_once_impl(timeout_sec)
+[python3-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 740, in _spin_once_impl
+[python3-8]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[python3-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 723, in wait_for_ready_callbacks
+[python3-8]     return next(self._cb_iter)
+[python3-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 624, in _wait_for_ready_callbacks
+[odom_tf-4] Traceback (most recent call last):
+[odom_tf-4]   File "/tmp/sa3_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf", line 33, in <module>
+[odom_tf-4]     sys.exit(load_entry_point('sa-srm-mpc-ros==0.1.0', 'console_scripts', 'odom_tf')())
+[odom_tf-4]   File "/tmp/sa_stage3/sa_srm_mpc_ros/sa_srm_mpc_ros/odom_tf.py", line 33, in main
+[odom_tf-4]     rclpy.spin(node)
+[odom_tf-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[odom_tf-4]     executor.spin_once()
+[odom_tf-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+[safe_mpc_controller-9] Traceback (most recent call last):
+[safe_mpc_controller-9]   File "/tmp/sa3_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller", line 33, in <module>
+[safe_mpc_controller-9]     sys.exit(load_entry_point('sa-srm-mpc-ros==0.1.0', 'console_scripts', 'safe_mpc_controller')())
+[safe_mpc_controller-9]   File "/tmp/sa_stage3/sa_srm_mpc_ros/sa_srm_mpc_ros/node.py", line 910, in main
+[python3-8]     raise ExternalShutdownException()
+[python3-8] rclpy.executors.ExternalShutdownException
+[odom_tf-4]     self._spin_once_impl(timeout_sec)
+[odom_tf-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 740, in _spin_once_impl
+[odom_tf-4]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[odom_tf-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 723, in wait_for_ready_callbacks
+[odom_tf-4]     return next(self._cb_iter)
+[odom_tf-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 624, in _wait_for_ready_callbacks
+[odom_tf-4]     raise ExternalShutdownException()
+[odom_tf-4] rclpy.executors.ExternalShutdownException
+[safe_mpc_controller-9]     rclpy.spin(node)
+[safe_mpc_controller-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[safe_mpc_controller-9]     executor.spin_once()
+[safe_mpc_controller-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+[safe_mpc_controller-9]     self._spin_once_impl(timeout_sec)
+[safe_mpc_controller-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 740, in _spin_once_impl
+[safe_mpc_controller-9]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[safe_mpc_controller-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 723, in wait_for_ready_callbacks
+[safe_mpc_controller-9]     return next(self._cb_iter)
+[safe_mpc_controller-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 624, in _wait_for_ready_callbacks
+[safe_mpc_controller-9]     raise ExternalShutdownException()
+[safe_mpc_controller-9] rclpy.executors.ExternalShutdownException
+[INFO] [obstacle_tracker_node-7]: process has finished cleanly [pid 16422]
+[INFO] [obstacle_extractor_node-5]: process has finished cleanly [pid 16418]
+[INFO] [gzserver-1]: process has finished cleanly [pid 16410]
+[INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+[INFO] [safe_mpc_controller-9]: sending signal 'SIGINT' to process[safe_mpc_controller-9]
+[INFO] [python3-8]: sending signal 'SIGINT' to process[python3-8]
+[INFO] [lidar_obstacle_bridge-6]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-6]
+[INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[safe_mpc_controller-9] [ERROR] [1795584920.335690089] [rclpy.signals]: rcl_trigger_guard_condition() failed: guard condition handle not from this implementation, at ./src/rmw_trigger_guard_condition.cpp:34, at ./src/rcl/guard_condition.c:161
+[ERROR] [odom_tf-4]: process has died [pid 16416, exit code 1, cmd '/tmp/sa3_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_otxk4fim'].
+[ERROR] [python3-8]: process has died [pid 16588, exit code 1, cmd '/usr/bin/python3 /tmp/sa_stage3/sa_srm_mpc_ros/tools/r3_gazebo_obstacles.py --scene crossing --seconds 3600 --physical-collision --static-cylinder 1.65 0.6 0.2'].
+[ERROR] [lidar_obstacle_bridge-6]: process has died [pid 16420, exit code 1, cmd '/tmp/sa3_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /tmp/launch_params_u3uyaqls'].
+[ERROR] [safe_mpc_controller-9]: process has died [pid 16623, exit code 1, cmd '/tmp/sa3_install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_q0gfnzs2'].
+[ERROR] [robot_state_publisher-2]: process has died [pid 16412, exit code -11, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_d7w323en'].

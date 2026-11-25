@@ -615,7 +615,7 @@ def test_retained_cache_is_rechecked_when_prediction_or_receipt_expires(ros, ste
     assert calls == [True] and not h._plan_verified
 
 
-@pytest.mark.parametrize('guard', ['first_step_slack_guard', 'first_step_mean_gap_guard', 'status8_repair_guard'])
+@pytest.mark.parametrize('guard', ['first_step_slack_guard', 'first_step_mean_gap_guard', 'status8_repair_guard', 'static_hard_floor_guard'])
 def test_safety_guard_rejection_stops_without_worker_recovery_hold(monkeypatch, guard):
     h = Harness(1.06)
     h.stop_on_plan_switch = False
@@ -812,3 +812,27 @@ def test_short_prediction_handoff_integrates_acceleration_across_deferred_ticks(
     lease3 = h.lease_publisher.sent[-1]
     assert lease3[7] == pytest.approx(0.16)
     assert h.supervisor.previous[0] == pytest.approx(1.0)
+
+@pytest.mark.parametrize('safe', [True, False])
+def test_lidar_result_rechecks_changed_static_geometry(monkeypatch, safe):
+    from unittest.mock import Mock
+    h=Harness(1.06)
+    h.perception_mode='lidar_scene'
+    h.supervisor.plan_steps=3
+    h.supervisor.set_state(State(1.05,10.05,0.,0.,0.,.4))
+    req=replace(h.supervisor.request(1.05,10.05,(5.,3.)),obstacles=(),
+                static_obstacles=((1.,1.,.2),),prediction_deadline=1.35, speed_limit=h.supervisor.speed[1])
+    result=Result(req,True,True,.3,.1,.01,controls=((.3,.1),)*3)
+    h.worker=SimpleNamespace(poll=lambda:result)
+    h._scene_for_state=lambda *args:((),((1.002,1.,.2),),1.35,True)
+    h.stop_on_plan_switch=False
+    monkeypatch.setattr(adapter.time,'monotonic',lambda:10.06)
+    monkeypatch.setattr(adapter.SafeMPC,'_lidar_stream_healthy',lambda *args:True)
+    check=Mock(return_value=safe)
+    monkeypatch.setattr(adapter.SafeMPC,'_static_plan_safe',check)
+    adapter.SafeMPC.on_result(h)
+    check.assert_called_once()
+    assert any(event=='scene_changed_stop' for event,_ in h.trace.events) is (not safe)
+    if not safe:
+        assert h.publisher.sent[-1] == (0.,0.)
+        assert h.supervisor.plan is None

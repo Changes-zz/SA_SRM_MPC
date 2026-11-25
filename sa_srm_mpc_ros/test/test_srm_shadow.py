@@ -141,3 +141,51 @@ def test_integrated_shadow_empty_scene_keeps_speed_constraint():
     assert result['risk_cost'] == 0.
     assert result['theta'] == result['sigma'] == []
     assert all(-1e-8 <= state[3] <= .25 + 1e-8 for state in result['states'][1:])
+
+
+def test_lidar_alignment_requires_matching_process_noise():
+    cfg=load_config(ROOT/'integration_config.yaml')
+    obs={**distribution(),'acceleration_std':.4}
+    assert align_prediction(obs,10.05,cfg,.4)['mean_states'].shape == (20,4)
+    with pytest.raises(ValueError): align_prediction(obs,10.05,cfg,.05)
+
+
+def test_lidar_recheck_empty_new_ids_and_per_obstacle_radius():
+    from dataclasses import replace
+    cfg=load_config(ROOT/'integration_config.yaml')
+    sup=Supervisor(plan_steps=3,state_age=.2,expiry_margin=0.)
+    sup.observe_clock(10.,20.);sup.set_state(State(10.,20.,0.,0.,0.,.1))
+    item={**distribution(),'id':'a','stamp_basis':'lidar_scan','acceleration_std':.4,
+          'mean':[1.,0.,0.,0.],'covariance':(np.eye(4)*.0001).tolist(),'radius':.2}
+    req=replace(sup.request(10.,20.,(4.,0.)),obstacles=(item,),prediction_deadline=10.3,
+                static_obstacles=(),stamp_basis='lidar_scan',expected_acceleration_std=.4)
+    plan=Result(req,True,True,0.,0.,.01,controls=((0.,0.),)*3)
+    state=State(10.14,20.14,.014,0.,0.,.1)
+    opts=dict(allowed_stamp_basis='lidar_scan',expected_acceleration_std=.4,static_obstacles=())
+    assert recheck_remaining_plan(plan,state,10.15,sup.plan_end(plan),(),cfg,.25,**opts)['safe']
+    assert recheck_remaining_plan(plan,state,10.15,sup.plan_end(plan),(item,),cfg,.25,**opts)['safe']
+    assert not recheck_remaining_plan(plan,state,10.15,sup.plan_end(plan),({**item,'radius':.8},),cfg,.25,**opts)['safe']
+    with pytest.raises(ValueError): recheck_remaining_plan(plan,state,10.15,sup.plan_end(plan),({**item,'id':'new'},),cfg,.25,**opts)
+    with pytest.raises(ValueError): recheck_remaining_plan(plan,state,10.15,sup.plan_end(plan),(item,),cfg,.25,**{**opts,'expected_acceleration_std':.05})
+    assert recheck_remaining_plan(plan,state,10.15,sup.plan_end(plan),(item,),cfg,.25,**{**opts,'static_obstacles':((1.,1.,.2),)})['safe']
+    assert not recheck_remaining_plan(plan,state,10.15,sup.plan_end(plan),(item,),cfg,.25,**{**opts,'static_obstacles':((.3,0.,.2),)})['safe']
+
+
+def test_static_checks_accept_jitter_and_reject_new_blocker():
+    from dataclasses import replace
+    from sa_srm_mpc_ros.srm_shadow import static_remaining_plan_safe, static_new_plan_safe
+    cfg=load_config(ROOT/'integration_config.yaml')
+    sup=Supervisor(plan_steps=3,state_age=.2,expiry_margin=0.)
+    sup.observe_clock(10.,20.); sup.set_state(State(10.,20.,0.,0.,0.,.1))
+    req=replace(sup.request(10.,20.,(4.,0.)),static_obstacles=((1.,1.,.2),))
+    predicted=tuple((i*.01,0.,0.,.1) for i in range(21))
+    plan=Result(req,True,True,0.,0.,.01,controls=((0.,0.),)*3,predicted=predicted)
+    state=State(10.14,20.14,.014,0.,0.,.1)
+    for x in (.998, 1.002):
+        assert static_remaining_plan_safe(plan,state,10.15,sup.plan_end(plan),((x,1.,.2),),cfg)
+        assert static_new_plan_safe(plan,state,10.15,sup.plan_end(plan),((x,1.,.2),),cfg)
+    blocker=((.3,0.,.2),)
+    assert not static_remaining_plan_safe(plan,state,10.15,sup.plan_end(plan),blocker,cfg)
+    assert not static_new_plan_safe(plan,state,10.15,sup.plan_end(plan),blocker,cfg)
+    with pytest.raises(ValueError):
+        static_remaining_plan_safe(plan,state,10.15,sup.plan_end(plan),((float('nan'),0.,.2),),cfg)
