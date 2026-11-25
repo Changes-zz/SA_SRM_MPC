@@ -71,3 +71,34 @@ def test_exiting_roi_does_not_set_occlusion_flag():
     tracker.update(1.,[(7.,0.,.2)], [1],(0.,0.),6.)
     scene=tracker.update(1.1,[], [],(0.,0.),6.)
     assert scene['visibility_complete'] and scene['occlusion_count']==0
+
+
+def test_expired_restoration_and_unmatched_reset_do_not_poison_following_scans():
+    tracker=LidarTracks(max_coast_age=.7)
+    ident=tracker.update(1.,[(2.,0.,.2)],[7])['obstacles'][0]['id']
+    tracker.tracks[ident]['tracker'].max_gap=.5
+    scene=tracker.update(1.6,[],[])
+    assert scene['valid'] and not scene['obstacles'] and ident in scene['expired_ids']
+    assert scene['visibility_complete'] is False
+    again=tracker.update(1.7,[(2.,0.,.2)],[7])
+    assert again['valid'] and again['obstacles'][0]['id'] != ident
+    assert tracker.update(1.8,[(2.,0.,.2)],[7])['valid']
+
+
+def test_old_lost_uid_past_tracker_gap_is_not_restored():
+    tracker=LidarTracks(max_coast_age=.7)
+    ident=tracker.update(1.,[(2.,0.,.2)],[7])['obstacles'][0]['id']
+    tracker.update(1.8,[],[])
+    tracker.lost_tracks[0]['stamp']=3.
+    fresh=tracker.update(6.1,[(2.,0.,.2)],[7])
+    assert fresh['valid'] and fresh['obstacles'][0]['id'] != ident
+    assert tracker.update(6.2,[(2.,0.,.2)],[7])['valid']
+
+
+def test_restored_uid_claims_its_observation_once():
+    tracker=LidarTracks(max_coast_age=.5,gate=1.)
+    ident=tracker.update(1.,[(2.,0.,.2)],[7])['obstacles'][0]['id']
+    tracker.update(1.6,[],[])
+    result=tracker.update(1.7,[(2.,0.,.2),(2.1,0.,.2)],[7,8])
+    assert result['valid'] and len(result['obstacles'])==2
+    assert next(x for x in result['obstacles'] if x['id']==ident)['upstream_uid']==7

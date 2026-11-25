@@ -1,6 +1,7 @@
 """Stage 4 single-shooting SLSQP with SRM and nonnegative safety slack."""
 from dataclasses import dataclass
 from time import perf_counter
+from types import SimpleNamespace
 import numpy as np
 from scipy.optimize import minimize, Bounds, LinearConstraint
 from mpc.mpc_solver import MPCSolver
@@ -173,7 +174,7 @@ class IntegratedSolver:
             goal_diff = np.arctan2(np.sin(np.arctan2(goal_vector[1], goal_vector[0])-state[2]),
                                    np.cos(np.arctan2(goal_vector[1], goal_vector[0])-state[2]))
             progress = goal_distance-float(np.linalg.norm(goal-seed_states[-1, :2]))
-            if goal_distance > .05 and state[3] < .05 and abs(goal_diff) > np.pi/2 and progress < .02:
+            if goal_distance > .05 and state[3] < .05 and abs(goal_diff) > np.pi/3 and progress < .02:
                 dt = base.model['dt']
                 yaw = base.limits['yaw_rate'][1] if goal_diff > 0 else base.limits['yaw_rate'][0]
                 turn_steps = min(n, int(np.ceil(abs(goal_diff)/(abs(yaw)*dt))))
@@ -231,9 +232,20 @@ class IntegratedSolver:
                                 "jac": lambda x: problem.evaluate(x)["constraint_jac"]})
         success, accepted, status, message, iterations, raw_violation = False, False, -1, "", 0, float("inf")
         reason = "solver_failure"
+        best = None
         def evaluate_for_solver(x):
+            nonlocal best
             value = problem.evaluate(x)
-            budget = cfg['solver'].get('static_solve_budget', .12) if problem.nstatic else None
+            if (static_escape and np.isfinite(x).all() and np.isfinite(value['objective']) and
+                    value['objective'] <= seed_value['objective'] and
+                    (best is None or value['objective'] < best[1]) and
+                    np.all(x >= bounds.lb-1e-9) and np.all(x <= bounds.ub+1e-9) and
+                    self._violation(value, base, future_only) <= max(cfg['solver']['constraint_tolerance'], 1e-4) and
+                    constraint_violation(value['states'][1:] if future_only else value['states'],
+                                         value['controls'], base) <= cfg['solver']['constraint_tolerance']):
+                best = (np.array(x, copy=True), value['objective'])
+            budget = ((.085 if static_escape else cfg['solver'].get('static_solve_budget', .12))
+                      if problem.nstatic else None)
             if online_budget is not None:
                 budget = min(budget, online_budget) if budget is not None else online_budget
             if budget is not None and perf_counter() - start > budget:
@@ -262,10 +274,18 @@ class IntegratedSolver:
                     return jac.reshape(-1, jac.shape[-1])[rows]
                 constraints.append({'type':'ineq', 'fun':escape_constraints, 'jac':escape_jac})
         try:
-            raw = minimize(lambda x: evaluate_for_solver(x)["objective"], x0, method="SLSQP",
-                           jac=lambda x: evaluate_for_solver(x)["gradient"], bounds=bounds, constraints=constraints,
-                           options={"maxiter": min(cfg["solver"]["max_iterations"], 55) if (problem.nstatic or problem.no > 1) else cfg["solver"]["max_iterations"],
-                                    "ftol": cfg['solver'].get('static_ftol', 1e-4) if (problem.nstatic or problem.no > 1) else cfg["solver"]["ftol"]})
+            budget_candidate = False
+            try:
+                raw = minimize(lambda x: evaluate_for_solver(x)["objective"], x0, method="SLSQP",
+                               jac=lambda x: evaluate_for_solver(x)["gradient"], bounds=bounds, constraints=constraints,
+                               options={"maxiter": min(cfg["solver"]["max_iterations"], 55) if (problem.nstatic or problem.no > 1) else cfg["solver"]["max_iterations"],
+                                        "ftol": (.0003 if static_escape and problem.nstatic else cfg['solver'].get('static_ftol', 1e-4)) if (problem.nstatic or problem.no > 1) else cfg["solver"]["ftol"]})
+            except StaticSolveBudgetExceeded:
+                if best is None:
+                    raise
+                budget_candidate = True
+                raw = SimpleNamespace(x=best[0], fun=best[1], success=True, status=9,
+                                      message='budget candidate; SLSQP did not converge', nit=0)
             success, status, message, iterations = bool(raw.success), int(raw.status), str(raw.message), int(raw.nit)
             if np.isfinite(raw.x).all() and np.isfinite(raw.fun):
                 raw_value = problem.evaluate(raw.x)
@@ -330,7 +350,9 @@ class IntegratedSolver:
         except (ValueError, FloatingPointError, RuntimeError, np.linalg.LinAlgError) as exc:
             message = f"{type(exc).__name__}: {exc}"
         if accepted:
-            reason = ""
+            reason = 'budget_candidate' if budget_candidate else ""
+            if budget_candidate:
+                success = False
             self.seed_solver._last_controls = controls.copy()
             self.last_slack = slack.copy()
         else:

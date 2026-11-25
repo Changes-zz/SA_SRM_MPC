@@ -73,12 +73,13 @@ def stage4_solve(request, root):
         'stamp_basis': request.stamp_basis, 'expected_acceleration_std': request.expected_acceleration_std,
         'obstacles': request.obstacles, 'seed': engine.config['simulation']['sampling_seed'] + request.plan_id})
     controls = tuple(tuple(float(x) for x in row) for row in out['controls'][:3])
-    return Result(request, out['accepted'], out['solver_success'], controls[0][0], controls[0][1],
+    usable = out['solver_success'] or (out['accepted'] and out['fallback_reason'] == 'budget_candidate')
+    return Result(request, out['accepted'], usable, controls[0][0], controls[0][1],
         time.monotonic()-started, status=out['status'], message=out['message'],
         predicted=tuple(tuple(float(x) for x in row) for row in out['states']), controls=controls,
         risk_cost=float(out['risk_cost']), theta=tuple(tuple(float(x) for x in row) for row in out['theta']),
         fallback_reason=out['fallback_reason'], raw_violation=out['raw_violation'],
-        first_step_slack=out['first_step_slack'], iterations=out['iterations'])
+        first_step_slack=out['first_step_slack'], iterations=out['iterations'], warm_started=out['warm_started'])
 
 
 def _child(conn, solver, root, config_digest, integration_digest=None, preload=False):

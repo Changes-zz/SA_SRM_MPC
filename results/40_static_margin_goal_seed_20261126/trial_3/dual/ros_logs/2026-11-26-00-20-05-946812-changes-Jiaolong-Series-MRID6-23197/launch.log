@@ -1,0 +1,34 @@
+1795623605.9474738 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/40_static_margin_goal_seed_20261126/trial_3/dual/ros_logs/2026-11-26-00-20-05-946812-changes-Jiaolong-Series-MRID6-23197
+1795623605.9475968 [INFO] [launch]: Default logging verbosity is set to INFO
+1795623606.1738431 [INFO] [gzserver-1]: process started with pid [23211]
+1795623606.1739955 [INFO] [robot_state_publisher-2]: process started with pid [23213]
+1795623606.1740716 [INFO] [spawn_entity.py-3]: process started with pid [23215]
+1795623606.1741230 [INFO] [odom_tf-4]: process started with pid [23217]
+1795623606.1741664 [INFO] [obstacle_extractor_node-5]: process started with pid [23219]
+1795623606.1742084 [INFO] [lidar_obstacle_bridge-6]: process started with pid [23221]
+1795623606.1742494 [INFO] [obstacle_tracker_node-7]: process started with pid [23223]
+1795623606.9426239 [gzserver-1] [INFO] [1795623606.942445437] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1795623606.9429100 [gzserver-1] [INFO] [1795623606.942823043] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1795623607.3771210 [gzserver-1] [INFO] [1795623607.376904884] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1795623607.3772340 [gzserver-1] [INFO] [1795623607.376945901] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1795623607.3772614 [gzserver-1] [INFO] [1795623607.376954767] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1795623607.3773348 [gzserver-1] [INFO] [1795623607.376960147] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1795623607.3811450 [gzserver-1] [INFO] [1795623607.381025261] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1795623607.3814116 [gzserver-1] [INFO] [1795623607.381343616] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1795623607.3851118 [gzserver-1] [INFO] [1795623607.384996899] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1795623607.3851802 [gzserver-1] [INFO] [1795623607.385013881] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1795623607.3871157 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 23215]
+1795623608.1766028 [INFO] [python3-8]: process started with pid [23388]
+1795623610.1779313 [INFO] [safe_mpc_controller-9]: process started with pid [23407]
+1795623636.0769460 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 23213]
+1795623636.0772674 [INFO] [obstacle_tracker_node-7]: process has finished cleanly [pid 23223]
+1795623636.0784369 [INFO] [obstacle_extractor_node-5]: process has finished cleanly [pid 23219]
+1795623636.1162934 [INFO] [odom_tf-4]: process has finished cleanly [pid 23217]
+1795623636.1490066 [INFO] [gzserver-1]: process has finished cleanly [pid 23211]
+1795623636.1493456 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+1795623636.1507316 [INFO] [safe_mpc_controller-9]: sending signal 'SIGINT' to process[safe_mpc_controller-9]
+1795623636.1512184 [INFO] [python3-8]: sending signal 'SIGINT' to process[python3-8]
+1795623636.1517999 [INFO] [lidar_obstacle_bridge-6]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-6]
+1795623636.1524346 [ERROR] [python3-8]: process has died [pid 23388, exit code 1, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/tools/r3_gazebo_obstacles.py --scene dual --seconds 3600 --physical-collision'].
+1795623636.1761518 [ERROR] [lidar_obstacle_bridge-6]: process has died [pid 23221, exit code 1, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /tmp/launch_params_d1nh_8di'].
+1795623636.1908913 [ERROR] [safe_mpc_controller-9]: process has died [pid 23407, exit code 1, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_jw_wf1hg'].

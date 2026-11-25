@@ -1,0 +1,34 @@
+1795623690.0566914 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/40_static_margin_goal_seed_20261126/trial_3/mixed/ros_logs/2026-11-26-00-21-30-055986-changes-Jiaolong-Series-MRID6-24320
+1795623690.0567892 [INFO] [launch]: Default logging verbosity is set to INFO
+1795623690.2785888 [INFO] [gzserver-1]: process started with pid [24332]
+1795623690.2787313 [INFO] [robot_state_publisher-2]: process started with pid [24334]
+1795623690.2787886 [INFO] [spawn_entity.py-3]: process started with pid [24336]
+1795623690.2788336 [INFO] [odom_tf-4]: process started with pid [24338]
+1795623690.2788751 [INFO] [obstacle_extractor_node-5]: process started with pid [24340]
+1795623690.2789159 [INFO] [lidar_obstacle_bridge-6]: process started with pid [24342]
+1795623690.2789552 [INFO] [obstacle_tracker_node-7]: process started with pid [24344]
+1795623690.8445146 [gzserver-1] [INFO] [1795623690.844237838] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1795623690.8447692 [gzserver-1] [INFO] [1795623690.844632125] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1795623691.4390199 [gzserver-1] [INFO] [1795623691.438730248] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1795623691.4391687 [gzserver-1] [INFO] [1795623691.438772958] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1795623691.4392116 [gzserver-1] [INFO] [1795623691.438783588] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1795623691.4392469 [gzserver-1] [INFO] [1795623691.438791302] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1795623691.4430747 [gzserver-1] [INFO] [1795623691.442902361] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1795623691.4433951 [gzserver-1] [INFO] [1795623691.443282101] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1795623691.4467492 [gzserver-1] [INFO] [1795623691.446604876] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1795623691.4468057 [gzserver-1] [INFO] [1795623691.446620806] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1795623691.4469097 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 24336]
+1795623692.2810178 [INFO] [python3-8]: process started with pid [24510]
+1795623694.2823894 [INFO] [safe_mpc_controller-9]: process started with pid [24527]
+1795623714.1409631 [INFO] [obstacle_tracker_node-7]: process has finished cleanly [pid 24344]
+1795623714.1414330 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 24334]
+1795623714.1415949 [INFO] [obstacle_extractor_node-5]: process has finished cleanly [pid 24340]
+1795623714.2104318 [ERROR] [python3-8]: process has died [pid 24510, exit code 1, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/tools/r3_gazebo_obstacles.py --scene crossing --seconds 3600 --physical-collision --static-cylinder 1.65 0.6 0.2'].
+1795623714.2116508 [INFO] [gzserver-1]: process has finished cleanly [pid 24332]
+1795623714.2117887 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+1795623714.2132266 [INFO] [safe_mpc_controller-9]: sending signal 'SIGINT' to process[safe_mpc_controller-9]
+1795623714.2138538 [INFO] [lidar_obstacle_bridge-6]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-6]
+1795623714.2143841 [INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+1795623714.2150366 [INFO] [lidar_obstacle_bridge-6]: process has finished cleanly [pid 24342]
+1795623714.2862093 [ERROR] [safe_mpc_controller-9]: process has died [pid 24527, exit code -11, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_mkxly47y'].
+1795623714.2959838 [ERROR] [odom_tf-4]: process has died [pid 24338, exit code -11, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_r7q4ki5i'].

@@ -37,3 +37,10 @@ def test_speed_hold():
     assert p.update(False,1)==.25
     assert p.update(True,1.49)==.25
     assert p.update(True,1.5)==.4
+
+
+def test_speed_limit_ramp_is_dynamically_reachable_and_hits_target():
+    from sa_srm_mpc_ros.lidar_scene import reachable_speed_limit
+    assert reachable_speed_limit(.25,.4,.38,-1.,.1) == pytest.approx(.285)
+    assert reachable_speed_limit(.25,.4,.28,-1.,.1) == pytest.approx(.25)
+    assert reachable_speed_limit(.25,.4,.40,-1.,.1) == pytest.approx(.305)

@@ -59,6 +59,7 @@ class Result:
     raw_violation: float = None
     first_step_slack: float = None
     iterations: int = 0
+    warm_started: bool = None
 
 
 class StateAdapter:

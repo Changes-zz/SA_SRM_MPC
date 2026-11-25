@@ -14,7 +14,7 @@ extractor:
   max_circle_radius: 0.45
   radius_enlargement: 0.05
 bridge:
-  measurement_std: 0.08
+  measurement_std: 0.10
   acceleration_std: 0.4
   max_observation_age: 0.3
   max_coast_age: 0.7
@@ -33,7 +33,7 @@ bridge:
   static_enter_displacement: 0.08
   static_exit_displacement: 0.12
   static_max_gap: 0.25
-  static_radius_sigma: 1.5
+  static_radius_sigma: 0.3
   static_zero_speed_test: false
 tracker:
   loop_rate: 10.0

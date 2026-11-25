@@ -48,6 +48,13 @@ class LidarTracks:
         for ident, track in list(self.tracks.items()):
             tracker = track['tracker']
             mean = tracker.predictor.filter.mean
+            if tracker.stamp is None or tracker.last_observation is None:
+                expired.append(ident)
+                if np.isfinite(mean).all():
+                    self.lost_tracks.append({'position': mean[:2].copy(), 'velocity': mean[2:].copy(),
+                                             'stamp': stamp, 'uid': track.get('upstream_uid'), 'id': ident, 'track': None})
+                del self.tracks[ident]
+                continue
             projected = mean[:2] + mean[2:] * (stamp-tracker.stamp)
             outside = sensor_xy is not None and np.linalg.norm(projected-sensor_xy) > roi_radius
             if outside or stamp-tracker.last_observation > self.max_coast_age:
@@ -70,14 +77,19 @@ class LidarTracks:
             raise ValueError('upstream IDs must match observation count')
         # Restore a recently lost posterior only when a unique, consistent
         # upstream UID and predicted position both support the match.
+        restored = {}
         for i, circle in enumerate(obs):
             candidates = [lost for lost in self.lost_tracks
-                          if upstream_ids[i] is not None and lost['uid'] == upstream_ids[i]
+                          if lost.get('track') is not None and upstream_ids[i] is not None and lost['uid'] == upstream_ids[i]
+                          and lost['track']['tracker'].last_observation is not None
+                          and stamp-lost['track']['tracker'].last_observation <= lost['track']['tracker'].max_gap
                           and stamp-lost['stamp'] <= 4.
                           and np.linalg.norm(lost['position'] + lost['velocity']*(stamp-lost['stamp']) - np.asarray(circle[:2])) <= self.gate]
-            if len(candidates) == 1:
+            active_uid = any(t.get('upstream_uid') == upstream_ids[i] for t in self.tracks.values())
+            if len(candidates) == 1 and not active_uid:
                 lost = candidates[0]
                 self.tracks[lost['id']] = lost['track']
+                restored[lost['id']] = i
                 self.lost_tracks = [item for item in self.lost_tracks if item is not lost]
         ids = list(self.tracks)
         cost = np.full((len(ids), len(obs)), 1e6)
@@ -93,6 +105,11 @@ class LidarTracks:
                 if distance <= self.gate:
                     cost[i, j] = distance
         matched, used = {}, set()
+        for ident, index in restored.items():
+            matched[ident] = index
+            used.add(index)
+            cost[ids.index(ident), :] = 1e6
+            cost[:, index] = 1e6
         if cost.size:
             for i, j in zip(*linear_sum_assignment(cost)):
                 if cost[i, j] < 1e6:
@@ -105,7 +122,16 @@ class LidarTracks:
                 track['radii'].append(obs[index][2])
                 if upstream_ids[index] is not None:
                     track['upstream_uid'] = upstream_ids[index]
-            track['result'] = track['tracker'].step(stamp, obs[index][:2] if index is not None else None)
+            previous_mean = track['tracker'].predictor.filter.mean.copy()
+            result = track['tracker'].step(stamp, obs[index][:2] if index is not None else None)
+            if result is None or track['tracker'].stamp is None or track['tracker'].last_observation is None:
+                expired.append(ident)
+                if np.isfinite(previous_mean).all():
+                    self.lost_tracks.append({'position': previous_mean[:2].copy(), 'velocity': previous_mean[2:].copy(),
+                                             'stamp': stamp, 'uid': track.get('upstream_uid'), 'id': ident, 'track': None})
+                del self.tracks[ident]
+                continue
+            track['result'] = result
             track['status'] = 'active' if index is not None else 'coasting'
         for index, circle in enumerate(obs):
             if index in used:

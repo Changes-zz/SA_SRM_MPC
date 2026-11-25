@@ -217,7 +217,8 @@ class SafeMPC(Node):
                 raise ValueError('out-of-order scene')
             self.lidar_scene = (value, steady)
             previous = self.supervisor.speed[1]
-            limit = self.occlusion_policy.update(visible, steady)
+            target_limit = self.occlusion_policy.update(visible, steady)
+            limit = SafeMPC._reachable_lidar_limit(self, target_limit)
             self.supervisor.speed = (self.supervisor.speed[0], limit)
             SafeMPC._mark_plan_dirty(self)
             plan = self.supervisor.plan
@@ -244,6 +245,14 @@ class SafeMPC(Node):
         if self.lidar_scene is None: raise ValueError('scene unavailable')
         value, received = self.lidar_scene
         return scene_for_state(value, received, stamp, ros, steady, self.lidar_acceleration_std)
+
+    def _reachable_lidar_limit(self, target):
+        from .lidar_scene import reachable_speed_limit
+        state = getattr(self.supervisor, 'state', None)
+        if state is None:
+            return target
+        return reachable_speed_limit(target, self.occlusion_policy.base_limit, state.v,
+                                     self.supervisor.acceleration[0], self.supervisor.dt)
 
     def _static_plan_safe(self, plan, static, ros, steady, *, new_plan=False):
         from .srm_shadow import static_remaining_plan_safe, static_new_plan_safe
@@ -586,7 +595,8 @@ class SafeMPC(Node):
                 try:
                     if getattr(self, 'perception_mode', 'truth') == 'lidar_scene':
                         obstacles, static_obstacles, prediction_deadline, visible = self._scene_for_state(state.stamp, ros, steady)
-                        limit = self.occlusion_policy.update(visible, steady)
+                        target_limit = self.occlusion_policy.update(visible, steady)
+                        limit = SafeMPC._reachable_lidar_limit(self, target_limit)
                         self.supervisor.speed = (self.supervisor.speed[0], limit)
                     else:
                         obstacles = self._obstacles_for_state(state.stamp, ros, steady)
@@ -753,7 +763,7 @@ class SafeMPC(Node):
                         status=result.status, nfev=result.nfev, njev=result.njev, message=result.message, reason=self.supervisor.reason,
                         risk_cost=result.risk_cost, theta=result.theta, fallback_reason=result.fallback_reason,
                         raw_violation=result.raw_violation, first_step_slack=result.first_step_slack,
-                        iterations=result.iterations,
+                        iterations=result.iterations, warm_started=result.warm_started,
                         a=result.a if math.isfinite(result.a) else None,
                         omega=result.omega if math.isfinite(result.omega) else None,
                         predicted=result.predicted if all(all(math.isfinite(v) for v in row) for row in result.predicted) else ())

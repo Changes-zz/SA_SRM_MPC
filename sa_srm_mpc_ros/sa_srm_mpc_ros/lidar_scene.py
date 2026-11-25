@@ -53,3 +53,11 @@ class OcclusionSpeedPolicy:
         restricted=self.restricted_until is not None and steady < self.restricted_until
         if visible and not restricted:self.restricted_until=None
         return min(self.base_limit,self.occluded_limit) if restricted else self.base_limit
+
+
+def reachable_speed_limit(target, base, speed, acceleration_min, dt):
+    """Limit may temporarily exceed the target only by reachable braking distance."""
+    values = (target, base, speed, acceleration_min, dt)
+    if not all(math.isfinite(v) for v in values) or not 0 < target <= base or acceleration_min >= 0 or dt <= 0:
+        raise ValueError('invalid speed ramp inputs')
+    return max(target, min(base, speed + acceleration_min*dt + .005))

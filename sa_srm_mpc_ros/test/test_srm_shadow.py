@@ -189,3 +189,16 @@ def test_static_checks_accept_jitter_and_reject_new_blocker():
     assert not static_new_plan_safe(plan,state,10.15,sup.plan_end(plan),blocker,cfg)
     with pytest.raises(ValueError):
         static_remaining_plan_safe(plan,state,10.15,sup.plan_end(plan),((float('nan'),0.,.2),),cfg)
+
+
+def test_lidar_speed_change_preserves_and_projects_warm_seed():
+    cfg = load_config(ROOT/'integration_config.yaml')
+    engine = ShadowEngine(ROOT/'integration_config.yaml')
+    n = cfg['base'].model['horizon']
+    engine.solver.seed_solver._last_controls = np.tile([.5, 0.], (n, 1))
+    engine.solver.last_slack = np.empty((0,n))
+    engine.last_speed_limit = .4
+    request = {'state':[0.,0.,0.,.3], 'stamp':10., 'goal':(2.,0.), 'previous':(0.,0.), 'speed_limit':.25, 'obstacles':(), 'static_obstacles':(), 'stamp_basis':'lidar_scan', 'seed':1}
+    result=engine.solve(request)
+    assert result['warm_started']
+    assert result['states'][1][3] <= .25+1e-8

@@ -221,7 +221,8 @@ class ShadowEngine:
         lower = self.config['base'].limits['speed'][0]
         if not math.isfinite(limit) or not lower < limit <= self.maximum_speed:
             raise ValueError('invalid controller speed limit')
-        if self.last_speed_limit is not None and limit != self.last_speed_limit:
+        if (self.last_speed_limit is not None and limit != self.last_speed_limit and
+                request.get('stamp_basis') != 'lidar_scan'):
             self.solver.seed_solver._last_controls = None
             self.solver.last_slack = None
         self.config['base'].limits['speed'] = [lower, limit]
