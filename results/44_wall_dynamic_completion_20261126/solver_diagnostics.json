@@ -1,0 +1,38 @@
+{
+  "final": {
+    "results": 3013,
+    "accepted": 2610,
+    "budget_candidates": 139,
+    "budget_candidates_adopted": 128,
+    "rejected_budget_candidate": 11,
+    "rejected_static_solve_budget": 321,
+    "rejected_solver_failure": 40,
+    "rejected_result rejected: prediction_expired": 7,
+    "rejected_result rejected: solver_failed,control_sequence": 19,
+    "rejected_repaired_constraint_guard": 1,
+    "rejected_result rejected: superseded_or_revoked": 1,
+    "rejected_static_hard_floor_guard": 1,
+    "rejected_result rejected: solve_timeout": 2
+  },
+  "impaired": {
+    "results": 1043,
+    "accepted": 977,
+    "rejected_static_segment_guard": 1,
+    "budget_candidates": 52,
+    "budget_candidates_adopted": 48,
+    "rejected_solver_failure": 26,
+    "rejected_static_solve_budget": 30,
+    "rejected_static_hard_floor_guard": 1,
+    "rejected_budget_candidate": 4,
+    "rejected_first_step_slack_guard": 2,
+    "rejected_result rejected: prediction_expired": 2
+  },
+  "restored": {
+    "results": 511,
+    "accepted": 505,
+    "rejected_solver_failure": 4,
+    "budget_candidates": 17,
+    "budget_candidates_adopted": 15,
+    "rejected_budget_candidate": 2
+  }
+}

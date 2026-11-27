@@ -1,0 +1,43 @@
+1795755705.4983511 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/46_wall_confirmation_20261127/comparison/min5/noisy_shadow/ros_logs/2026-11-27-13-01-45-497741-changes-Jiaolong-Series-MRID6-11895
+1795755705.4984388 [INFO] [launch]: Default logging verbosity is set to INFO
+1795755705.7804945 [INFO] [gzserver-1]: process started with pid [11906]
+1795755705.7806494 [INFO] [robot_state_publisher-2]: process started with pid [11908]
+1795755705.7807121 [INFO] [spawn_entity.py-3]: process started with pid [11910]
+1795755705.7807612 [INFO] [odom_tf-4]: process started with pid [11912]
+1795755705.7808070 [INFO] [python3-5]: process started with pid [11914]
+1795755705.7808492 [INFO] [obstacle_extractor_node-6]: process started with pid [11916]
+1795755705.7808909 [INFO] [lidar_obstacle_bridge-7]: process started with pid [11918]
+1795755705.7809310 [INFO] [obstacle_tracker_node-8]: process started with pid [11920]
+1795755706.6269138 [gzserver-1] [INFO] [1795755706.626617946] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1795755706.6272576 [gzserver-1] [INFO] [1795755706.627048724] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1795755707.1294985 [gzserver-1] [INFO] [1795755707.129279979] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1795755707.1296077 [gzserver-1] [INFO] [1795755707.129311738] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1795755707.1296437 [gzserver-1] [INFO] [1795755707.129319853] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1795755707.1296678 [gzserver-1] [INFO] [1795755707.129324863] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1795755707.1335256 [gzserver-1] [INFO] [1795755707.133372705] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=true
+1795755707.1337807 [gzserver-1] [INFO] [1795755707.133681167] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1795755707.1349971 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 11910]
+1795755707.1365309 [gzserver-1] [INFO] [1795755707.136433638] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1795755707.1365912 [gzserver-1] [INFO] [1795755707.136448155] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1795755707.7828066 [INFO] [python3-9]: process started with pid [12225]
+1795755709.7841942 [INFO] [safe_mpc_controller-10]: process started with pid [12317]
+1795755733.4235027 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795755733.4298961 [INFO] [safe_mpc_controller-10]: sending signal 'SIGINT' to process[safe_mpc_controller-10]
+1795755733.4307492 [INFO] [python3-9]: sending signal 'SIGINT' to process[python3-9]
+1795755733.4316008 [INFO] [obstacle_tracker_node-8]: sending signal 'SIGINT' to process[obstacle_tracker_node-8]
+1795755733.4322450 [INFO] [lidar_obstacle_bridge-7]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-7]
+1795755733.4329224 [INFO] [obstacle_extractor_node-6]: sending signal 'SIGINT' to process[obstacle_extractor_node-6]
+1795755733.4335868 [INFO] [python3-5]: sending signal 'SIGINT' to process[python3-5]
+1795755733.4342859 [INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+1795755733.4348843 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1795755733.4355292 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1795755733.4356570 [ERROR] [obstacle_tracker_node-8]: process has died [pid 11920, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_tracker_node --ros-args -r __node:=obstacle_tracker --params-file /tmp/launch_params_u6gfi9w3 -r raw_obstacles:=/sa_srm_mpc/perception/world_raw_obstacles'].
+1795755733.4363139 [ERROR] [obstacle_extractor_node-6]: process has died [pid 11916, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_extractor_node --ros-args -r __node:=obstacle_extractor --params-file /tmp/launch_params_z9_g4w3r -r scan:=/sa_srm_mpc/validation/scan'].
+1795755733.4369979 [ERROR] [robot_state_publisher-2]: process has died [pid 11908, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_n74t2k78'].
+1795755733.4382951 [ERROR] [python3-5]: process has died [pid 11914, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/tools/scan_impairment.py --input /jackal/velodyne/scan --output /sa_srm_mpc/validation/scan --noise-std 0.01 --delay 0.0 --seed 4501 --ros-args -p use_sim_time:=true'].
+1795755733.4390759 [ERROR] [odom_tf-4]: process has died [pid 11912, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_d_8pn23z'].
+1795755733.4397435 [ERROR] [lidar_obstacle_bridge-7]: process has died [pid 11918, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /tmp/launch_params_w4wvbnbc'].
+1795755733.4726355 [ERROR] [python3-9]: process has died [pid 12225, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/tools/scene1_obstacles.py --scene mixed'].
+1795755733.5057981 [ERROR] [safe_mpc_controller-10]: process has died [pid 12317, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_bq85jtb0'].
+1795755733.6010780 [INFO] [gzserver-1]: process has finished cleanly [pid 11906]
+1795755733.6013432 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system

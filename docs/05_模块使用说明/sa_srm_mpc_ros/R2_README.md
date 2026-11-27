@@ -1,3 +1,5 @@
+> 阶段说明：以下保留该适配阶段的实现与实验边界。当前使用入口见[项目首页](../../../README.md)、[项目状态](../../PROJECT_STATUS.md)和[Gazebo 操作说明](../sa_srm_mpc_gazebo/README.md)。
+
 # R2 单障碍物预测（实验性）
 
 ## 数据流和限制

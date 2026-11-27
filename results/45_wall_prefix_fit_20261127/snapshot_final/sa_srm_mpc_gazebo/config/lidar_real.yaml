@@ -1,0 +1,53 @@
+# Template only: measure actual sensor parameters and calibration before use.
+scan_topic: /scan
+sensor_template:
+  laser_frame: laser
+  angle_increment_rad: 0.0174533
+  range_min_m: 0.30
+  range_max_m: 12.0
+  measurement_std_m: 0.08
+  base_to_laser_xyz_m: [0.0, 0.0, 0.0]
+  base_to_laser_rpy_rad: [0.0, 0.0, 0.0]
+extractor:
+  use_scan: true
+  use_pcl: false
+  use_pcl2: false
+  transform_coordinates: false
+  use_split_and_merge: true
+  circles_from_visibles: true
+  discard_converted_segments: true
+  min_group_points: 3
+  max_group_distance: 0.15
+  max_split_distance: 0.2
+  distance_proportion: 0.0175
+  max_circle_radius: 0.45
+  radius_enlargement: 0.05
+bridge:
+  measurement_std: 0.08
+  acceleration_std: 0.4
+  max_observation_age: 0.3
+  max_coast_age: 0.7
+  association_gate: 0.35
+  min_radius: 0.2
+  segment_policy: discretize_static
+  segment_spacing: 0.25
+  roi_radius: 6.0
+  max_dynamic: 4
+  max_static: 12
+  static_window: 12
+  static_min_active_frames: 10
+  static_enter_duration: 1.0
+  static_enter_speed: 0.07
+  static_exit_speed: 0.12
+  static_enter_displacement: 0.08
+  static_exit_displacement: 0.12
+  static_max_gap: 0.25
+  static_radius_sigma: 2.0
+  static_zero_speed_test: false
+  odom_topic: /odom
+  odom_velocity_frame: child
+tracker:
+  loop_rate: 10.0
+  sensor_rate: 10.0
+  tracking_duration: 0.7
+  frame_id: world

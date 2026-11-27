@@ -24,6 +24,10 @@ def setup(context):
     if shadow == 'true' and dry == 'false':
         raise ValueError('shadow runs must keep the wheel dry-run enabled')
     share = Path(get_package_share_directory('dynamic_obstacles_sim'))
+    world_path = Path(arg('world')).expanduser() if arg('world') else share / 'gazebo/dynamic_obstacles_empty.world'
+    world_path = world_path.resolve(strict=True)
+    if not world_path.is_file():
+        raise ValueError(f'world must be a file: {world_path}')
     gazebo = Path(get_package_share_directory('gazebo_ros'))
     ours = Path(get_package_share_directory('sa_srm_mpc_ros'))
     plugin = str(Path(get_package_prefix('sa_srm_mpc_gazebo')) / 'lib') + os.pathsep + os.environ.get('GAZEBO_PLUGIN_PATH', '')
@@ -37,7 +41,6 @@ def setup(context):
     if robot.count(old) != 1:
         raise RuntimeError('expected one Jackal drive')
     robot = robot.replace(old, f'filename="libsa_lease_diff_drive.so"><lease_dry_run>{dry}</lease_dry_run>')
-    world_path = share / 'gazebo/dynamic_obstacles_empty.world'
     models = [name.strip() for name in arg('observation_models').split(',') if name.strip()]
     if models:
         if len(set(models)) != len(models) or any(not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', n) for n in models):
@@ -77,7 +80,9 @@ def setup(context):
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[{'robot_description': robot, 'use_sim_time': True}], output='screen'),
         Node(package='gazebo_ros', executable='spawn_entity.py',
-             arguments=['-topic', 'robot_description', '-entity', 'fael_jackal', '-z', '0.0655', '-Y', arg('spawn_yaw')], output='screen'),
+             arguments=['-topic', 'robot_description', '-entity', 'fael_jackal',
+                        '-x', arg('spawn_x'), '-y', arg('spawn_y'),
+                        '-z', '0.0655', '-Y', arg('spawn_yaw')], output='screen'),
         Node(package='sa_srm_mpc_ros', executable='odom_tf', parameters=[{'use_sim_time': True}], output='screen'),
         TimerAction(period=4., actions=[Node(package='sa_srm_mpc_ros', executable='safe_mpc_controller',
              parameters=[{'stage1_root': arg('stage1_root'), 'shadow_mode': shadow == 'true',
@@ -98,6 +103,7 @@ def setup(context):
 def generate_launch_description():
     defaults = {'stage1_root': '', 'dry_run': 'true', 'shadow_mode': 'true',
                 'speed_limit': '0.12', 'goal_x': '0.2', 'goal_y': '0.0',
+                'world': '', 'spawn_x': '0.0', 'spawn_y': '0.0',
                 'spawn_yaw': '0.0', 'trace_path': '', 'odom_topic': '/ground_truth/odom',
                 'position_tolerance': '-1.0', 'observation_models': '', 'avoidance_topics': '', 'gui': 'false', 'solve_budget': '0.1',
                 'perception_mode':'truth', 'scene_topic':'/sa_srm_mpc/perception/scene',

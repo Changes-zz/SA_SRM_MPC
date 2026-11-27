@@ -1,6 +1,6 @@
 # SA-SRM-MPC 最终验收与核心机制验证报告
 
-日期：2026-11-02（Asia/Shanghai）。依据：[算法实现任务书](/home/changes/科研/SA_SRM_MPC/docs/01_任务书与总体设计/SA_SRM_MPC_算法实现任务书.md) 第七节 Stage 1–5、第九节 Level 1–3，以及本轮两组对照要求。
+日期：2026-11-02（Asia/Shanghai）。依据：[算法实现任务书](../01_任务书与总体设计/SA_SRM_MPC_算法实现任务书.md) 第七节 Stage 1–5、第九节 Level 1–3，以及本轮两组对照要求。
 
 ## 1. 验收结论与适用范围
 
@@ -14,7 +14,7 @@
 
 这里的“通过”限于任务书要求的基础数值正确性、开放环境动态避障和初步运行检查。不包含硬实时、全局最优、任意环境零碰撞或相对对照组全面优越的结论。
 
-总状态见 [final_gate.json](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/final_gate.json)，测试见 [final_tests.txt](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/final_tests.txt)。
+总状态见 [final_gate.json](../../results/final_acceptance_20261102/final_gate.json)，测试见 [final_tests.txt](../../results/final_acceptance_20261102/final_tests.txt)。
 
 ## 2. 任务书完成度核查表
 
@@ -22,31 +22,31 @@
 
 | 对应要求 | 实际实现与验证证据 | 状态及边界 |
 |---|---|---|
-| Stage 1：四维 Unicycle、二维控制 | [robot_dynamics.py](/home/changes/科研/SA_SRM_MPC/mpc/robot_dynamics.py)；手算步进、旧速度/航向更新位置、整段 rollout 和本轮逐执行步/全部预测步重算 | 已数值验证 |
-| Stage 1：Goal/Control Cost、无 Terminal Cost | [mpc_objective.py](/home/changes/科研/SA_SRM_MPC/mpc/mpc_objective.py)；τ=1…N、R/D 对角权重及首个 Δu 相对上一实际输入的测试；本轮逐周期重算 | 已数值验证；没有附加终端或速度代价 |
-| Stage 1：SLSQP、滚动执行、速度/输入限制 | [constraints.py](/home/changes/科研/SA_SRM_MPC/mpc/constraints.py)、[mpc_solver.py](/home/changes/科研/SA_SRM_MPC/mpc/mpc_solver.py)；线性累积加速度速度约束、输入边界，实际仅执行第一步 | 已数值验证 |
-| Stage 1：不同初始朝向及目标到达 | [test_simulation.py](/home/changes/科研/SA_SRM_MPC/tests/test_simulation.py)；8 个保存场景重核验；到达同时要求误差≤0.1 m、速度≤0.05 m/s | 已数值验证；有限初值集合 |
-| Stage 2：CV 真值与位置观测分离 | [dynamic_obstacle.py](/home/changes/科研/SA_SRM_MPC/environment/dynamic_obstacle.py)；观测仅二维位置，速度通过滤波估计 | 已数值验证；真实过程严格匀速 |
-| Stage 2：A/H、Kalman Gain、Joseph 更新 | [kalman_filter.py](/home/changes/科研/SA_SRM_MPC/prediction/kalman_filter.py)；手算、Gaussian conditioning 独立公式和 1000 次小 R 更新检查 | 已数值验证 |
-| Stage 2：N 步联合预测及协方差 | [obstacle_predictor.py](/home/changes/科研/SA_SRM_MPC/prediction/obstacle_predictor.py)；完整四维均值/协方差及位置、速度子量；闭式传播、时间对齐、非破坏性测试 | 已数值验证 |
-| Stage 2：对称、半正定及噪声影响 | [Stage 2 报告](/home/changes/科研/SA_SRM_MPC/docs/02_阶段说明与报告/STAGE2_REPORT.md)；9 组 Q/R、真值/观测/估计/未来预测、噪声曲线及本轮重核验 | 已数值验证；没有概率覆盖率或非匀速鲁棒性结论 |
-| Stage 3：Random Loss | [random_loss.py](/home/changes/科研/SA_SRM_MPC/risk/random_loss.py)；距离、接近速度、远离运动、有界性 A–D、重合与溢出保护测试 | 已数值验证；ε 方向正则化沿用原实现 |
-| Stage 3：σ 与 Adaptive θ | [adaptive_theta.py](/home/changes/科研/SA_SRM_MPC/risk/adaptive_theta.py)；σ=√λmax(Σ)、仅由 σ 线性增长并饱和、旋转不变性和规定例子 | 已数值验证；自适应优越性不足 |
-| Stage 3：谱函数、权重和排序 SRM | [spectral_risk.py](/home/changes/科研/SA_SRM_MPC/risk/spectral_risk.py)；精确区间积分、θ=0 极限、非负/归一化/非递减、常数损失、范围与四损失样例 | 已数值验证 |
-| Stage 3：四维联合采样 | [monte_carlo.py](/home/changes/科研/SA_SRM_MPC/risk/monte_carlo.py)；50,000 样本恢复均值、完整协方差及位置—速度相关项；零/秩亏协方差 | 已数值验证；各预测时刻分别采边际分布，不声称跨时刻联合随机轨迹 |
+| Stage 1：四维 Unicycle、二维控制 | [robot_dynamics.py](../../mpc/robot_dynamics.py)；手算步进、旧速度/航向更新位置、整段 rollout 和本轮逐执行步/全部预测步重算 | 已数值验证 |
+| Stage 1：Goal/Control Cost、无 Terminal Cost | [mpc_objective.py](../../mpc/mpc_objective.py)；τ=1…N、R/D 对角权重及首个 Δu 相对上一实际输入的测试；本轮逐周期重算 | 已数值验证；没有附加终端或速度代价 |
+| Stage 1：SLSQP、滚动执行、速度/输入限制 | [constraints.py](../../mpc/constraints.py)、[mpc_solver.py](../../mpc/mpc_solver.py)；线性累积加速度速度约束、输入边界，实际仅执行第一步 | 已数值验证 |
+| Stage 1：不同初始朝向及目标到达 | [test_simulation.py](../../tests/test_simulation.py)；8 个保存场景重核验；到达同时要求误差≤0.1 m、速度≤0.05 m/s | 已数值验证；有限初值集合 |
+| Stage 2：CV 真值与位置观测分离 | [dynamic_obstacle.py](../../environment/dynamic_obstacle.py)；观测仅二维位置，速度通过滤波估计 | 已数值验证；真实过程严格匀速 |
+| Stage 2：A/H、Kalman Gain、Joseph 更新 | [kalman_filter.py](../../prediction/kalman_filter.py)；手算、Gaussian conditioning 独立公式和 1000 次小 R 更新检查 | 已数值验证 |
+| Stage 2：N 步联合预测及协方差 | [obstacle_predictor.py](../../prediction/obstacle_predictor.py)；完整四维均值/协方差及位置、速度子量；闭式传播、时间对齐、非破坏性测试 | 已数值验证 |
+| Stage 2：对称、半正定及噪声影响 | [Stage 2 报告](../02_阶段说明与报告/STAGE2_REPORT.md)；9 组 Q/R、真值/观测/估计/未来预测、噪声曲线及本轮重核验 | 已数值验证；没有概率覆盖率或非匀速鲁棒性结论 |
+| Stage 3：Random Loss | [random_loss.py](../../risk/random_loss.py)；距离、接近速度、远离运动、有界性 A–D、重合与溢出保护测试 | 已数值验证；ε 方向正则化沿用原实现 |
+| Stage 3：σ 与 Adaptive θ | [adaptive_theta.py](../../risk/adaptive_theta.py)；σ=√λmax(Σ)、仅由 σ 线性增长并饱和、旋转不变性和规定例子 | 已数值验证；自适应优越性不足 |
+| Stage 3：谱函数、权重和排序 SRM | [spectral_risk.py](../../risk/spectral_risk.py)；精确区间积分、θ=0 极限、非负/归一化/非递减、常数损失、范围与四损失样例 | 已数值验证 |
+| Stage 3：四维联合采样 | [monte_carlo.py](../../risk/monte_carlo.py)；50,000 样本恢复均值、完整协方差及位置—速度相关项；零/秩亏协方差 | 已数值验证；各预测时刻分别采边际分布，不声称跨时刻联合随机轨迹 |
 | Stage 3/5：单次 MPC 内固定样本 | 同一只读 context 供目标、梯度及约束复用；本轮逐次拦截实际求解器评价，检查样本/θ/权重字节和 RNG 状态不变 | 已数值验证；每周期准备一次、周期间更新 |
-| Stage 4：完整目标与风险影响控制 | [evaluation.py](/home/changes/科研/SA_SRM_MPC/integration/evaluation.py)；原 SRM 与批量适配对比、中心差分验证导数、逐周期完整目标重算、既有 λ_R=0/20 单次优化测试和本轮 A 对照 | 已数值验证；分段导数测试不构成所有非光滑点的可微性证明 |
+| Stage 4：完整目标与风险影响控制 | [evaluation.py](../../integration/evaluation.py)；原 SRM 与批量适配对比、中心差分验证导数、逐周期完整目标重算、既有 λ_R=0/20 单次优化测试和本轮 A 对照 | 已数值验证；分段导数测试不构成所有非光滑点的可微性证明 |
 | Stage 4：动态几何约束与 Slack | 同一文件使用 χ² 安全裕量、每障碍物/每预测步非负 s、λ_sΣs²；独立重算残差与代价；首步保护测试 | 已数值验证；非零 Slack 不能保留原严格概率解释 |
-| Stage 4：闭环及真值隔离 | [simulation.py](/home/changes/科研/SA_SRM_MPC/integration/simulation.py)；观测→KF→预测→固定风险输入→SLSQP→执行；求解器不接收真实未来轨迹 | 已数值验证；真值仅生成观测及离线碰撞评分 |
+| Stage 4：闭环及真值隔离 | [simulation.py](../../integration/simulation.py)；观测→KF→预测→固定风险输入→SLSQP→执行；求解器不接收真实未来轨迹 | 已数值验证；真值仅生成观测及离线碰撞评分 |
 | Stage 4：避障后到达、振荡、失败频率 | 原 2 场景、本轮 6 次闭环与历史 5 次种子验证；到达、实际区间间距、回退率和符号翻转统计 | 已数值验证；同向场景绕圈、局部角速度突变仍存在 |
-| Stage 5：Warm Start | [solver.py](/home/changes/科研/SA_SRM_MPC/integration/solver.py)；控制/Slack 移位并用当前预测修复，本轮捕获 SLSQP 初猜逐元素核验；回退后清缓存 | 已数值验证；未比较 Warm Start 的性能收益 |
+| Stage 5：Warm Start | [solver.py](../../integration/solver.py)；控制/Slack 移位并用当前预测修复，本轮捕获 SLSQP 初猜逐元素核验；回退后清缓存 | 已数值验证；未比较 Warm Start 的性能收益 |
 | Stage 5：求解失败与安全回退 | 状态失败、非有限解、异常注入；成功解的首步 Slack/均值间距保护；可行最大制动和零角速度；下一次 Δu 使用实际回退输入 | 已数值验证；制动不保证避免物理上已不可避免的碰撞 |
-| Stage 5：接口/参数 | [test_stability_stage5.py](/home/changes/科研/SA_SRM_MPC/tests/test_stability_stage5.py)；Δt=0.2、N=12、M=24 传递；多障碍物风险求和及约束/Slack 维度 | 已局部数值验证；多障碍物完整闭环仅有代码路径，尚未验收 |
+| Stage 5：接口/参数 | [test_stability_stage5.py](../../tests/test_stability_stage5.py)；Δt=0.2、N=12、M=24 传递；多障碍物风险求和及约束/Slack 维度 | 已局部数值验证；多障碍物完整闭环仅有代码路径，尚未验收 |
 | Stage 5：初步计算效率 | 本轮重新测量完整组流水线、求解均值/P95/最大值及超 100 ms 周期 | 初步门槛通过；硬实时不足，见第 6 节 |
 | §5.8 圆形静态障碍物 | 当前验证环境无静态障碍物，没有实现静态地图约束和静态避障实验 | 未实现；任务书允许初期开放环境，属于可选后续完善 |
 | 复杂场景、传感故障与模型失配 | 未开展非匀速、遮挡、漏帧、不规则时间戳、复杂地图/硬件闭环 | 不足/未开展；不计作本次必需核心公式完成证据 |
 
-阶段入口保持原状：[main.py](/home/changes/科研/SA_SRM_MPC/main.py) 是 Stage 1；完整集成入口为新增的 [integrated_main.py](/home/changes/科研/SA_SRM_MPC/integrated_main.py)。本轮对照入口为 [final_validate.py](/home/changes/科研/SA_SRM_MPC/final_validate.py)，没有重构旧入口。
+阶段入口保持原状：[main.py](../../main.py) 是 Stage 1；完整集成入口为新增的 [integrated_main.py](../../integrated_main.py)。本轮对照入口为 [final_validate.py](../../final_validate.py)，没有重构旧入口。
 
 ## 3. 核心数值证据
 
@@ -70,17 +70,17 @@ Stage 2 既有默认结果重核验：位置测量 RMSE 0.21546 m，KF 估计 RM
 | 每步 SRM | 7.77e-16 |
 | 总目标及分项代价 | 5.68e-14 |
 
-所有保存后验/未来协方差最大不对称量为 0，最小特征值约 1.0244e-4；松弛后几何约束最小残差 -4.44e-16，属于浮点级误差，远小于原 1e-6 容差。见 [numerical_audits.json](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/numerical_audits.json)。
+所有保存后验/未来协方差最大不对称量为 0，最小特征值约 1.0244e-4；松弛后几何约束最小残差 -4.44e-16，属于浮点级误差，远小于原 1e-6 容差。见 [numerical_audits.json](../../results/final_acceptance_20261102/numerical_audits.json)。
 
 ### 3.2 Loss、谱风险与样本生命周期
 
 本轮重核验原四损失例子 [0,0.1,0.3,1]：ρ₀=0.35，ρ₅=0.785973717136；独立数值积分验证权重。原 20,000 随机状态损失均在 [0,2] 内；原联合采样实验最大协方差误差约 9.25e-4。完整闭环逐周期重新用独立 Loss 公式、直接指数差权重、排序和加权重算风险，没有只检查“程序运行无报错”。
 
-新增 [test_final_validation.py](/home/changes/科研/SA_SRM_MPC/tests/test_final_validation.py) 的 9 项测试覆盖：机制配置隔离；固定 θ 保留样本/RNG/安全裕量；非法固定 θ；实际求解每次评价的只读样本和 RNG 不变；控制变化/失败计数口径；公平性错误检测和工厂恢复；控制及 Slack 的 Warm Start 移位/修复。
+新增 [test_final_validation.py](../../tests/test_final_validation.py) 的 9 项测试覆盖：机制配置隔离；固定 θ 保留样本/RNG/安全裕量；非法固定 θ；实际求解每次评价的只读样本和 RNG 不变；控制变化/失败计数口径；公平性错误检测和工厂恢复；控制及 Slack 的 Warm Start 移位/修复。
 
 ## 4. 两组对照的公平性与协议
 
-协议见 [protocol.json](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/protocol.json)。固定 θ=2.5 在运行前取原 [0,5] 中点，没有看结果后选择 θ。没有权重扫描或种子筛选。
+协议见 [protocol.json](../../results/final_acceptance_20261102/protocol.json)。固定 θ=2.5 在运行前取原 [0,5] 中点，没有看结果后选择 θ。没有权重扫描或种子筛选。
 
 | 配置 | λ_R | θ | 其余模型/代价/约束/回退 |
 |---|---:|---|---|
@@ -92,11 +92,11 @@ Stage 2 既有默认结果重核验：位置测量 RMSE 0.21546 m，KF 估计 RM
 
 固定 θ 通过验收工具的局部适配器替换 context 的 θ/权重，完整 Gaussian 采样和 σ 不变；不修改原自适应函数，也不把 θ_min=θ_max 伪装成合法的自适应参数。
 
-公平性核验共同比较周期为横穿 A/B 各 73、同向 A 为 110、B 为 133；所有外生输入误差为 0。各控制器独立到达后终止，没有将不同长度数组补零，见 [fairness.json](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/fairness.json)。
+公平性核验共同比较周期为横穿 A/B 各 73、同向 A 为 110、B 为 133；所有外生输入误差为 0。各控制器独立到达后终止，没有将不同长度数组补零，见 [fairness.json](../../results/final_acceptance_20261102/fairness.json)。
 
 ## 5. 闭环对照结果
 
-最小间距为圆形实体的真实表面间距，含采样帧之间的执行线段最近点；到达同时要求位置和速度条件。控制总变化 TV_a=Σ|Δa|、TV_ω=Σ|Δω|，包含相对初始上一实际输入的第一项，两个不同单位分别报告。全量数据及 Δu 平方和见 [metrics.csv](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/metrics.csv)。
+最小间距为圆形实体的真实表面间距，含采样帧之间的执行线段最近点；到达同时要求位置和速度条件。控制总变化 TV_a=Σ|Δa|、TV_ω=Σ|Δω|，包含相对初始上一实际输入的第一项，两个不同单位分别报告。全量数据及 Δu 平方和见 [metrics.csv](../../results/final_acceptance_20261102/metrics.csv)。
 
 | 场景 | 配置 | 到达 s | 路径 m | 最小间距 m | 碰撞 | TV_a (m/s²) | TV_ω (rad/s) | 求解失败 / 保护拒绝 / 总回退 |
 |---|---|---:|---:|---:|---|---:|---:|---|
@@ -117,7 +117,7 @@ Stage 2 既有默认结果重核验：位置测量 RMSE 0.21546 m，KF 估计 RM
 
 可视化发现两组同向轨迹都发生目标附近回转/绕圈，full 圈更大。这是本轮保留的问题，没有为得到预期结果调参或改变公式。当前证据支持风险项改变控制取舍，不支持其全面提高导航效率。
 
-![A：同向场景轨迹对比](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/A_moving_ahead_trajectory.png)
+![A：同向场景轨迹对比](../../results/final_acceptance_20261102/A_moving_ahead_trajectory.png)
 
 ### 5.2 B：自适应与固定 θ 的闭环差异较小
 
@@ -125,7 +125,7 @@ Stage 2 既有默认结果重核验：位置测量 RMSE 0.21546 m，KF 估计 RM
 
 θ 本身确实不同：完整组整个运行的 θ 范围约 [0.195,5]，固定组恒为 2.5。但在真实间距≤原 d_safe=0.5 m 的交互周期，预测 σ 约 0.0195–0.0623 m，自适应 θ 约 0.195–0.622；滤波已将不确定性明显收缩。
 
-为解释差异小的问题，对**完全相同的 full 计划和相同样本**仅替换谱权重离线重评分：交互期间固定 θ 的累计预测 SRM 相对自适应平均增加约 **2.59%（横穿）/3.28%（同向）**，平均每个预测损失集合的样本标准差分别约 0.0228/0.0348。说明即使 θ 数值差异明显，当前损失分布下风险分数变化仍较小。见 [mechanism_diagnostics.json](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/mechanism_diagnostics.json)。
+为解释差异小的问题，对**完全相同的 full 计划和相同样本**仅替换谱权重离线重评分：交互期间固定 θ 的累计预测 SRM 相对自适应平均增加约 **2.59%（横穿）/3.28%（同向）**，平均每个预测损失集合的样本标准差分别约 0.0228/0.0348。说明即使 θ 数值差异明显，当前损失分布下风险分数变化仍较小。见 [mechanism_diagnostics.json](../../results/final_acceptance_20261102/mechanism_diagnostics.json)。
 
 保持不变的动态安全约束也能使 λ_R=0 避障，不能把所有安全行为归功于 SRM。松弛后几何约束的平均活跃比例，横穿 full/λ_R=0 约为 10.6%/14.1%，同向约为 8.7%/39.8%，与约束参与决策的解释一致，但不构成“约束是唯一主因”的证明。
 
@@ -133,7 +133,7 @@ Stage 2 既有默认结果重核验：位置测量 RMSE 0.21546 m，KF 估计 RM
 
 **因此，自适应 θ 的计算及接入正确已验证；它相对固定 θ 的导航优势仍未证实。** 当前场景匀速、低噪声且较快收敛，不提供持续高不确定性的对照证据。本轮按要求未增加场景、噪声级别或其他对照。
 
-![B：横穿场景轨迹对比](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/B_crossing_trajectory.png)
+![B：横穿场景轨迹对比](../../results/final_acceptance_20261102/B_crossing_trajectory.png)
 
 ### 5.3 图表与逐周期数据
 
@@ -141,10 +141,10 @@ Stage 2 既有默认结果重核验：位置测量 RMSE 0.21546 m，KF 估计 RM
 
 | 对照/场景 | 轨迹 | 九项曲线 |
 |---|---|---|
-| A 横穿 | [轨迹](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/A_crossing_trajectory.png) | [曲线](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/A_crossing_curves.png) |
-| A 同向 | [轨迹](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/A_moving_ahead_trajectory.png) | [曲线](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/A_moving_ahead_curves.png) |
-| B 横穿 | [轨迹](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/B_crossing_trajectory.png) | [曲线](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/B_crossing_curves.png) |
-| B 同向 | [轨迹](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/B_moving_ahead_trajectory.png) | [曲线](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/B_moving_ahead_curves.png) |
+| A 横穿 | [轨迹](../../results/final_acceptance_20261102/A_crossing_trajectory.png) | [曲线](../../results/final_acceptance_20261102/A_crossing_curves.png) |
+| A 同向 | [轨迹](../../results/final_acceptance_20261102/A_moving_ahead_trajectory.png) | [曲线](../../results/final_acceptance_20261102/A_moving_ahead_curves.png) |
+| B 横穿 | [轨迹](../../results/final_acceptance_20261102/B_crossing_trajectory.png) | [曲线](../../results/final_acceptance_20261102/B_crossing_curves.png) |
+| B 同向 | [轨迹](../../results/final_acceptance_20261102/B_moving_ahead_trajectory.png) | [曲线](../../results/final_acceptance_20261102/B_moving_ahead_curves.png) |
 
 公共风险评分使用完整组的相同时刻自适应权重，离线重算两组已保存计划；不直接混比两个不同 θ 风险定义的数值。该评分不是碰撞概率，也不是在同一机器人状态下重求解的反事实最优值。
 
@@ -181,11 +181,11 @@ Stage 2 既有默认结果重核验：位置测量 RMSE 0.21546 m，KF 估计 RM
 
 ## 8. 交付、复现与停止
 
-- [运行与指标说明](/home/changes/科研/SA_SRM_MPC/docs/05_模块使用说明/final_validation/README.md)：协议、固定 θ 适配、完整复现命令、时间与控制变化口径。
-- [metrics.json](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/metrics.json)、[metrics.csv](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/metrics.csv)：六次完整结果。
-- [comparisons](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/comparisons)：各场景/配置的全部真值、观测、KF 均值/协方差、样本、θ、权重、计划、输入、Slack、风险、日志及配置快照。
-- [archive_audit/summary.json](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/archive_audit/summary.json)：既有 Stage 1–5 结果的本轮重核验。
-- [preservation_manifest.json](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/preservation_manifest.json)、[validation_provenance.json](/home/changes/科研/SA_SRM_MPC/results/final_acceptance_20261102/validation_provenance.json)：旧文件保护和新工具版本记录。
+- [运行与指标说明](../05_模块使用说明/final_validation/README.md)：协议、固定 θ 适配、完整复现命令、时间与控制变化口径。
+- [metrics.json](../../results/final_acceptance_20261102/metrics.json)、[metrics.csv](../../results/final_acceptance_20261102/metrics.csv)：六次完整结果。
+- [comparisons](../../results/final_acceptance_20261102/comparisons)：各场景/配置的全部真值、观测、KF 均值/协方差、样本、θ、权重、计划、输入、Slack、风险、日志及配置快照。
+- [archive_audit/summary.json](../../results/final_acceptance_20261102/archive_audit/summary.json)：既有 Stage 1–5 结果的本轮重核验。
+- [preservation_manifest.json](../../results/final_acceptance_20261102/preservation_manifest.json)、[validation_provenance.json](../../results/final_acceptance_20261102/validation_provenance.json)：旧文件保护和新工具版本记录。
 
 本轮没有开展大规模消融、其他规划算法、Gazebo 或核心模块重构。最新额度查询剩余约 90%（5 小时窗口）/91%（周窗口），未触发不足 7% 的停止条件。
 本轮验收、两组最小机制验证和报告完成后停止，等待用户确认下一步。

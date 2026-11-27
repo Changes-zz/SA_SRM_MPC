@@ -1,0 +1,50 @@
+{
+  "trial": "scene1",
+  "mode": "shadow",
+  "goal_reached": false,
+  "goal_stamp": null,
+  "last_goal_distance_m": 1.9990103050714703,
+  "odom_duration_sim_s": 14.178,
+  "motion_span_sim_s": null,
+  "odom_samples": 418,
+  "raw_frames": 142,
+  "scene_frames": 144,
+  "valid_scene_fraction": 0.9861111111111112,
+  "valid_scene_fraction_motion": null,
+  "invalid_reasons": {
+    "source_timeout": 1,
+    "source or TF timeout": 1
+  },
+  "static_count_p50": 4.0,
+  "static_count_max": 4,
+  "dynamic_count_max": 0,
+  "static_roi_omitted_max": 32,
+  "static_capacity_omitted_max": 0,
+  "truncated_fraction_valid": 1.0,
+  "visibility_complete_fraction_valid": 0.0,
+  "segment_map_residual_p95_m": 0.198789829164002,
+  "segment_map_residual_max_m": 0.3635403161049826,
+  "minimum_wall_gap_estimate_m": 1.7000042069334886,
+  "solve_results": 108,
+  "acceptance_fraction": 1.0,
+  "solve_p95_s": 0.01576318339912177,
+  "solve_max_s": 0.016590601999268983,
+  "events": {
+    "watchdog_tick": 1088,
+    "callback_timing": 1414,
+    "odom_received": 320,
+    "state": 320,
+    "tick": 217,
+    "request": 109,
+    "plan_handoff": 108,
+    "result": 108,
+    "trace_end": 1
+  },
+  "limitations": [
+    "Static wall-only profile disables circle conversion; it does not validate dynamic classification.",
+    "Clearance uses a 0.3 m robot disc and piecewise-linear sampled odometry against ideal grid boxes.",
+    "No contact sensor, pose uncertainty or intersample acceleration bound is included.",
+    "Segment residual is distance to exposed grid edges; it does not establish all walls were detected.",
+    "Visibility stays incomplete when any geometry is outside the configured local ROI."
+  ]
+}

@@ -77,15 +77,20 @@ class Recorder(Node):
             return
         self.queue.popleft()
         tr, q = tf.transform.translation, tf.transform.rotation
+        def world_point(p):
+            x, y, z = p.x, p.y, p.z
+            tx, ty, tz = 2*(q.y*z-q.z*y), 2*(q.z*x-q.x*z), 2*(q.x*y-q.y*x)
+            return (x+q.w*tx+q.y*tz-q.z*ty+tr.x,
+                    y+q.w*ty+q.z*tx-q.x*tz+tr.y)
         circles = []
         for c in msg.circles:
-            x, y, z = c.center.x, c.center.y, c.center.z
-            tx, ty, tz = 2*(q.y*z-q.z*y), 2*(q.z*x-q.x*z), 2*(q.x*y-q.y*x)
-            cx, cy = x+q.w*tx+q.y*tz-q.z*ty+tr.x, y+q.w*ty+q.z*tx-q.x*tz+tr.y
+            cx, cy = world_point(c.center)
             if all(math.isfinite(v) for v in (cx, cy, c.radius, c.true_radius)):
                 circles.append([cx, cy, c.radius, c.true_radius])
         self.write({'type': 'raw', 'stamp': stamp.nanoseconds*1e-9,
                     'circles': circles, 'segments': len(msg.segments),
+                    'segment_endpoints': [[world_point(segment.first_point), world_point(segment.last_point)]
+                                          for segment in msg.segments],
                     'sensor_world': [tr.x, tr.y]})
 
     def scene(self, msg):

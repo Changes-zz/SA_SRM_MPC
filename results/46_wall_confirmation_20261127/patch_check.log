@@ -1,0 +1,21 @@
+{
+  "patches": [
+    "first_point",
+    "circle_curvature",
+    "circle_residual",
+    "circle_duplicates",
+    "sparse_circle"
+  ],
+  "matches_runtime": {
+    "src/obstacle_extractor.cpp": true,
+    "include/obstacle_detector/obstacle_extractor.h": true
+  },
+  "all_match": true,
+  "logs": [
+    "patching file src/obstacle_extractor.cpp\n",
+    "patching file src/obstacle_extractor.cpp\npatching file include/obstacle_detector/obstacle_extractor.h\n",
+    "patching file src/obstacle_extractor.cpp\npatching file include/obstacle_detector/obstacle_extractor.h\n",
+    "patching file src/obstacle_extractor.cpp\n",
+    "patching file src/obstacle_extractor.cpp\npatching file include/obstacle_detector/obstacle_extractor.h\n"
+  ]
+}

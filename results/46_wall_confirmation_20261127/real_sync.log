@@ -1,0 +1,57 @@
+{
+  "sealed": true,
+  "scope": "scene1 normal wall/cylinder simulation, 0.4 m/s requested cap, 12 nominal + 4 light impairment; user criteria 2026-11-27",
+  "checks": {
+    "final_complete": true,
+    "final_hard_pass": true,
+    "final_source_consistent": true,
+    "final_config_consistent": true,
+    "final_library_consistent": true,
+    "impaired_complete": true,
+    "impaired_hard_pass": true,
+    "impaired_source_consistent": true,
+    "impaired_config_consistent": true,
+    "impaired_library_consistent": true,
+    "selected_shadow_hard_pass": true,
+    "same_source_across_16": true,
+    "same_config_across_16": true,
+    "same_library_across_16": true,
+    "current_controller_matches_trials": true,
+    "current_profile_matches_trials": true,
+    "selected_shadow_matches_formal": true,
+    "solver_exactly_results43": true,
+    "regressions_passed": true,
+    "frozen_control_resources_unchanged": true
+  },
+  "unit_tests": {
+    "tests": 468,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "selected_min_circle_fit_points": 4,
+  "acceptance_is_diagnostic_only": true,
+  "failed_trials": {
+    "final": {},
+    "impaired": {}
+  },
+  "real_sync": {
+    "source_profile": "sa_srm_mpc_gazebo/config/lidar_wall_dynamic.yaml",
+    "target_profile": "sa_srm_mpc_gazebo/config/lidar_real.yaml",
+    "old_sha256": "79571e8f99166c1b3b923720329b907d2f55d67b5c19c918dff01c1d2d7b6a5e",
+    "new_sha256": "df036854276a57aef47fc34b9acc25112193f52d42f0b43e465c82a4010196dd",
+    "algorithm_blocks_synced": [
+      "extractor",
+      "bridge",
+      "tracker"
+    ],
+    "input_mappings_preserved": {
+      "scan_topic": "/scan",
+      "odom_topic": "/odom",
+      "odom_velocity_frame": "child"
+    },
+    "measurement_std_m_provisional": 0.1,
+    "hardware_dry_run_performed": false
+  },
+  "hardware_dry_run_performed": false
+}

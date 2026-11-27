@@ -217,9 +217,7 @@ class SafeMPC(Node):
                 raise ValueError('out-of-order scene')
             self.lidar_scene = (value, steady)
             previous = self.supervisor.speed[1]
-            target_limit = self.occlusion_policy.update(visible, steady)
-            limit = SafeMPC._reachable_lidar_limit(self, target_limit)
-            self.supervisor.speed = (self.supervisor.speed[0], limit)
+            limit = SafeMPC._update_lidar_speed_limit(self, visible, ros, steady)
             SafeMPC._mark_plan_dirty(self)
             plan = self.supervisor.plan
             changed = (plan is not None and
@@ -239,6 +237,21 @@ class SafeMPC(Node):
         except (KeyError, ValueError, TypeError, ArithmeticError, LinAlgError):
             self.lidar_scene = None
             SafeMPC._stop_for_prediction_fault(self, ros, steady, 'lidar scene invalid')
+
+    def _update_lidar_speed_limit(self, visible, ros, steady):
+        previous = self.supervisor.speed[1]
+        target = self.occlusion_policy.update(visible, steady)
+        limit = SafeMPC._reachable_lidar_limit(self, target)
+        self.supervisor.speed = (self.supervisor.speed[0], limit)
+        if abs(limit-previous) > 1e-9:
+            value = self.lidar_scene[0] if self.lidar_scene is not None else {}
+            diagnostics = value.get('diagnostics', {})
+            self.trace.emit('lidar_speed_limit', ros=ros, steady=steady,
+                            visible=visible, target_limit=target, applied_limit=limit,
+                            coasting_count=diagnostics.get('coasting_count',0),
+                            lost_count=value.get('occlusion_count',0),
+                            static_capacity_omitted=diagnostics.get('static_capacity_omitted',0))
+        return limit
 
     def _scene_for_state(self, stamp, ros, steady):
         from .lidar_scene import scene_for_state
@@ -595,9 +608,7 @@ class SafeMPC(Node):
                 try:
                     if getattr(self, 'perception_mode', 'truth') == 'lidar_scene':
                         obstacles, static_obstacles, prediction_deadline, visible = self._scene_for_state(state.stamp, ros, steady)
-                        target_limit = self.occlusion_policy.update(visible, steady)
-                        limit = SafeMPC._reachable_lidar_limit(self, target_limit)
-                        self.supervisor.speed = (self.supervisor.speed[0], limit)
+                        SafeMPC._update_lidar_speed_limit(self, visible, ros, steady)
                     else:
                         obstacles = self._obstacles_for_state(state.stamp, ros, steady)
                         prediction_deadline = min(o['valid_until'] for o in obstacles)

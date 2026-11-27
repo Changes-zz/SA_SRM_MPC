@@ -1,3 +1,5 @@
+> 阶段说明：以下保留该适配阶段的实现与实验边界。当前使用入口见[项目首页](../../../README.md)、[项目状态](../../PROJECT_STATUS.md)和[Gazebo 操作说明](../sa_srm_mpc_gazebo/README.md)。
+
 # SA-SRM-MPC ROS 2 适配：R0
 
 本包是独立的 ROS 2 Humble Python 包。它接收 `/ground_truth/odom`，用子进程调用原 Stage 1 求解器，通过单一监督节点以稳态时钟 20 Hz 向 `/jackal/cmd_vel` 发布速度请求。R0 没有启动 Gazebo、机器人、旧导航栈，也没有进行机器人运动验证。

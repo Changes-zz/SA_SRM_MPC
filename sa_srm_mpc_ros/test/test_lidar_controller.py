@@ -26,11 +26,12 @@ def test_occlusion_limits_active_plan_and_clears_it():
     plan=N(request=N(obstacles=(),static_obstacles=()))
     sup=N(speed=(0.,.4),plan=plan,invalidate=Mock(),stop_command=Mock())
     fake=N(lidar_acceleration_std=.4,lidar_scene=None,get_clock=lambda:N(now=lambda:N(nanoseconds=int(10.1e9))),
-           supervisor=sup,occlusion_policy=OcclusionSpeedPolicy(.4,.25,.5),_publish_command=Mock())
+           supervisor=sup,occlusion_policy=OcclusionSpeedPolicy(.4,.25,.5),_publish_command=Mock(),trace=N(emit=Mock()))
     SafeMPC.on_scene.__wrapped__(fake,message(False))
     assert sup.speed[1]==.25
     sup.invalidate.assert_called_once_with('occlusion speed limit',True)
     fake._publish_command.assert_called_once()
+    assert fake.trace.emit.call_args.kwargs['target_limit']==.25
 
 
 def test_new_dynamic_target_revokes_old_plan():
@@ -68,3 +69,12 @@ def test_changed_static_scene_checks_geometry_before_stopping(safe):
     assert sup.invalidate.called is (not safe)
     assert fake._publish_command.called is (not safe)
     assert fake.trace.emit.called is (not safe)
+
+
+def test_control_cycle_speed_recovery_is_traced_after_visibility_hold():
+    fake=N(supervisor=N(speed=(0.,.4),state=None),lidar_scene=None,
+           occlusion_policy=OcclusionSpeedPolicy(.4,.25,.5),trace=N(emit=Mock()))
+    assert SafeMPC._update_lidar_speed_limit(fake,False,10.,1.)==.25
+    assert SafeMPC._update_lidar_speed_limit(fake,True,10.2,1.2)==.25
+    assert SafeMPC._update_lidar_speed_limit(fake,True,10.6,1.6)==.4
+    assert [c.kwargs['target_limit'] for c in fake.trace.emit.call_args_list]==[.25,.4]

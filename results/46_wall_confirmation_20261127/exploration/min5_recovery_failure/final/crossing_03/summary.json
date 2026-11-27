@@ -1,0 +1,118 @@
+{
+  "trial": "scene1",
+  "mode": "motion",
+  "goal_reached": true,
+  "goal_stamp": 33.84,
+  "last_goal_distance_m": 0.002165607243813398,
+  "odom_duration_sim_s": 33.558,
+  "motion_span_sim_s": 29.988,
+  "odom_samples": 988,
+  "raw_frames": 335,
+  "scene_frames": 337,
+  "valid_scene_fraction": 0.9940652818991098,
+  "valid_scene_fraction_motion": 1.0,
+  "invalid_reasons": {
+    "source_timeout": 1,
+    "source or TF timeout": 1
+  },
+  "static_count_p50": 4.0,
+  "static_count_max": 7,
+  "dynamic_count_max": 1,
+  "static_roi_omitted_max": 34,
+  "static_capacity_omitted_max": 0,
+  "truncated_fraction_valid": 0.0,
+  "visibility_complete_fraction_valid": 0.9970149253731343,
+  "segment_map_residual_p95_m": 0.008906723385543991,
+  "segment_map_residual_max_m": 1.733489374843904,
+  "minimum_wall_gap_estimate_m": 0.5424000244139775,
+  "solve_results": 289,
+  "acceptance_fraction": 0.7093425605536332,
+  "solve_p95_s": 0.10697806660004971,
+  "solve_max_s": 0.12948288499978844,
+  "events": {
+    "odom_received": 892,
+    "watchdog_tick": 3032,
+    "callback_timing": 3941,
+    "state": 892,
+    "tick": 567,
+    "request": 300,
+    "scene_changed_stop": 17,
+    "plan_handoff": 205,
+    "result": 289,
+    "lease_refresh_deferred": 39,
+    "solver_failure_stop": 73,
+    "safety_guard_stop": 9,
+    "retained_plan_recheck_rejected": 1,
+    "watchdog_stop": 3,
+    "goal_reached": 1,
+    "trace_end": 1
+  },
+  "limitations": [
+    "Clearance uses a 0.3 m robot disc and piecewise-linear sampled odometry against ideal grid boxes.",
+    "No contact sensor, pose uncertainty or intersample acceleration bound is included.",
+    "Segment residual is distance to exposed grid edges; it does not establish all walls were detected.",
+    "Visibility eligibility approximates 2D walls and other 0.2 m discs with three target rays; partial visibility can still prevent a circle fit.",
+    "NEES and classification proportions apply only to gated matched samples; misses, splits and unmatched dynamics are reported separately.",
+    "A matched radius includes the extractor enlargement; true cylinder radius is 0.2 m.",
+    "Capacity sums count obstacle-frame omissions, not unique objects.",
+    "Normal static ROI exclusion does not set the visibility flag; complete means no known local omission/coasting, not omniscient visibility behind walls."
+  ],
+  "scenario": "crossing",
+  "speed_limit_mps": 0.4,
+  "dynamic_gap_estimate_m": {
+    "r3_a": 0.20329702195786814
+  },
+  "perception_counts": {
+    "settled_frames": 297,
+    "unmatched_dynamic_samples": 0,
+    "frames_with_unmatched_dynamic": 0,
+    "static_capacity_omitted": 0,
+    "dynamic_capacity_omitted": 0,
+    "visible_truth_samples": 297,
+    "visible_matched": 297,
+    "visible_raw_single": 297,
+    "visible_raw_split": 0,
+    "truth_incomplete_frames": 1
+  },
+  "classification_matches": {
+    "r3_a": {
+      "dynamic": 265,
+      "static": 32,
+      "moving_as_static": 32
+    }
+  },
+  "fitted_radius_p50_m": 0.2435898142018033,
+  "fitted_radius_p95_m": 0.2547529740698559,
+  "matched_position_rmse_m": 0.0116805229212452,
+  "matched_nees_samples": 297,
+  "matched_nees_95_coverage": 1.0,
+  "wall_visibility_transitions": [],
+  "speed_limit_events": [],
+  "first_dynamic_match_stamp": 1.4740000000000002,
+  "coasting_frames": 0,
+  "active_after_coast": 0,
+  "reacquired_after_missing": 0,
+  "commanded_speed_max_mps": 0.4,
+  "measured_speed_max_mps": 0.4579964414887479,
+  "rejection_reasons": {
+    "solver failure": 73,
+    "safety guard: static_segment_guard": 9,
+    "result rejected: prediction_expired": 1,
+    "result rejected: superseded_or_revoked": 1
+  },
+  "successful_status_rejected_with_raw_violation": 0,
+  "truth_position_ranges": {
+    "r3_a": {
+      "min_xy": [
+        -1.0999972784717036,
+        1.2
+      ],
+      "max_xy": [
+        1.7968484061573275,
+        1.2
+      ]
+    }
+  },
+  "last_target_speed_limit_mps": 0.4,
+  "speed_limit_recovery_events": 0
+}

@@ -1,0 +1,49 @@
+{
+  "trial": "demo_rectangular",
+  "mode": "shadow",
+  "goal_reached": false,
+  "goal_stamp": null,
+  "last_goal_distance_m": 2.9985877128628315,
+  "odom_duration_sim_s": 20.332,
+  "motion_span_sim_s": null,
+  "odom_samples": 599,
+  "raw_frames": 203,
+  "scene_frames": 205,
+  "valid_scene_fraction": 0.9902439024390244,
+  "invalid_reasons": {
+    "source_timeout": 1,
+    "source or TF timeout": 1
+  },
+  "static_count_p50": 14.0,
+  "static_count_max": 15,
+  "dynamic_count_max": 0,
+  "truncated_fraction_valid": 1.0,
+  "visibility_complete_fraction_valid": 0.0,
+  "segment_map_residual_p95_m": 0.5296941146589385,
+  "segment_map_residual_max_m": 0.7686534400643736,
+  "minimum_wall_gap_estimate_m": 0.6995926406811654,
+  "solve_results": 165,
+  "acceptance_fraction": 1.0,
+  "solve_p95_s": 0.08691172399885545,
+  "solve_max_s": 0.08833550499912235,
+  "events": {
+    "watchdog_tick": 1690,
+    "callback_timing": 2197,
+    "odom_received": 497,
+    "state": 497,
+    "request": 169,
+    "tick": 301,
+    "plan_handoff": 165,
+    "result": 165,
+    "lease_refresh_deferred": 37,
+    "scene_changed_stop": 3,
+    "trace_end": 1
+  },
+  "limitations": [
+    "Static wall-only profile disables circle conversion; it does not validate dynamic classification.",
+    "Clearance uses a 0.3 m robot disc and piecewise-linear sampled odometry against ideal grid boxes.",
+    "No contact sensor, pose uncertainty or intersample acceleration bound is included.",
+    "Segment residual is distance to exposed grid edges; it does not establish all walls were detected.",
+    "ROI omissions and capacity truncation are reported together by the existing bridge."
+  ]
+}

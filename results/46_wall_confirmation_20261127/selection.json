@@ -1,0 +1,38 @@
+{
+  "selected_min_circle_fit_points": 4,
+  "candidates": {
+    "5": {
+      "hard_pass": false,
+      "maximum_capture_s": 0.6999999999999957,
+      "maximum_recovery_s": 1.2479999999999976,
+      "near_wall_unmatched": 0,
+      "unmatched_dynamic": 0,
+      "static_as_dynamic": 0,
+      "raw_splits": 0,
+      "score": [
+        0,
+        0,
+        0,
+        0,
+        -5
+      ]
+    },
+    "4": {
+      "hard_pass": true,
+      "maximum_capture_s": 0.4000000000000057,
+      "maximum_recovery_s": 0.9480000000000004,
+      "near_wall_unmatched": 0,
+      "unmatched_dynamic": 0,
+      "static_as_dynamic": 0,
+      "raw_splits": 0,
+      "score": [
+        0,
+        0,
+        0,
+        0,
+        -4
+      ]
+    }
+  },
+  "selection_rule": "enforce both capture and actual cap recovery <=1 s, including a second reduction after reveal; then minimize false dynamics/splits, with a stricter fit as tie-break"
+}

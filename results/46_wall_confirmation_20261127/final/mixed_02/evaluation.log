@@ -1,0 +1,224 @@
+{
+  "trial": "scene1",
+  "mode": "motion",
+  "goal_reached": true,
+  "goal_stamp": 41.03,
+  "last_goal_distance_m": 0.0212541012644963,
+  "odom_duration_sim_s": 40.902,
+  "motion_span_sim_s": 37.298,
+  "odom_samples": 1204,
+  "raw_frames": 409,
+  "scene_frames": 411,
+  "valid_scene_fraction": 0.9951338199513382,
+  "valid_scene_fraction_motion": 1.0,
+  "invalid_reasons": {
+    "source_timeout": 1,
+    "source or TF timeout": 1
+  },
+  "static_count_p50": 5.0,
+  "static_count_max": 8,
+  "dynamic_count_max": 3,
+  "static_roi_omitted_max": 36,
+  "static_capacity_omitted_max": 0,
+  "truncated_fraction_valid": 0.0,
+  "visibility_complete_fraction_valid": 0.8190709046454768,
+  "segment_map_residual_p95_m": 0.008799031461195473,
+  "segment_map_residual_max_m": 2.0781616196326382,
+  "minimum_wall_gap_estimate_m": 0.5374672013043005,
+  "solve_results": 340,
+  "acceptance_fraction": 0.7294117647058823,
+  "solve_p95_s": 0.10727040085014324,
+  "solve_max_s": 0.5015567899999951,
+  "events": {
+    "watchdog_tick": 3765,
+    "callback_timing": 4895,
+    "odom_received": 1107,
+    "state": 1107,
+    "request": 364,
+    "tick": 726,
+    "plan_handoff": 248,
+    "result": 340,
+    "lease_refresh_deferred": 27,
+    "lidar_speed_limit": 8,
+    "scene_changed_stop": 27,
+    "solver_failure_stop": 88,
+    "watchdog_stop": 8,
+    "safety_guard_stop": 1,
+    "goal_reached": 1,
+    "trace_end": 1
+  },
+  "limitations": [
+    "Clearance uses a 0.3 m robot disc and piecewise-linear sampled odometry against ideal grid boxes.",
+    "No contact sensor, pose uncertainty or intersample acceleration bound is included.",
+    "Segment residual is distance to exposed grid edges; it does not establish all walls were detected.",
+    "Visibility eligibility approximates 2D walls and other 0.2 m discs with three target rays; partial visibility can still prevent a circle fit.",
+    "NEES and classification proportions apply only to gated matched samples; misses, splits and unmatched dynamics are reported separately.",
+    "A matched radius includes the extractor enlargement; true cylinder radius is 0.2 m.",
+    "Capacity sums count obstacle-frame omissions, not unique objects.",
+    "Normal static ROI exclusion does not set the visibility flag; complete means no known local omission/coasting, not omniscient visibility behind walls."
+  ],
+  "scenario": "mixed",
+  "speed_limit_mps": 0.4,
+  "dynamic_gap_estimate_m": {
+    "r3_a": 0.15176907605965195,
+    "r3_static": 0.9633787876985043
+  },
+  "perception_counts": {
+    "settled_frames": 370,
+    "unmatched_dynamic_samples": 24,
+    "frames_with_unmatched_dynamic": 15,
+    "static_capacity_omitted": 0,
+    "dynamic_capacity_omitted": 0,
+    "visible_truth_samples": 736,
+    "visible_matched": 733,
+    "visible_raw_single": 725,
+    "visible_raw_split": 2,
+    "unmatched_dynamic_near_wall_samples": 0,
+    "truth_incomplete_frames": 2
+  },
+  "classification_matches": {
+    "r3_a": {
+      "dynamic": 314,
+      "coasting": 5,
+      "static": 56,
+      "moving_as_static": 56
+    },
+    "r3_static": {
+      "static": 357,
+      "dynamic": 6,
+      "coasting": 6
+    }
+  },
+  "fitted_radius_p50_m": 0.24455724522573757,
+  "fitted_radius_p95_m": 0.2575386434456383,
+  "matched_position_rmse_m": 0.012217771147044393,
+  "matched_nees_samples": 733,
+  "matched_nees_95_coverage": 1.0,
+  "wall_visibility_transitions": [],
+  "speed_limit_events": [
+    {
+      "event": "lidar_speed_limit",
+      "ros": 9.48,
+      "steady": 2293.844029562,
+      "visible": false,
+      "target_limit": 0.25,
+      "applied_limit": 0.25,
+      "coasting_count": 0,
+      "lost_count": 0,
+      "static_capacity_omitted": 0
+    },
+    {
+      "event": "lidar_speed_limit",
+      "ros": 12.66,
+      "steady": 2297.030910957,
+      "visible": true,
+      "target_limit": 0.4,
+      "applied_limit": 0.4,
+      "coasting_count": 0,
+      "lost_count": 0,
+      "static_capacity_omitted": 0
+    },
+    {
+      "event": "lidar_speed_limit",
+      "ros": 18.790000000000003,
+      "steady": 2303.163614207,
+      "visible": false,
+      "target_limit": 0.25,
+      "applied_limit": 0.25,
+      "coasting_count": 0,
+      "lost_count": 0,
+      "static_capacity_omitted": 0
+    },
+    {
+      "event": "lidar_speed_limit",
+      "ros": 21.790000000000003,
+      "steady": 2306.163050188,
+      "visible": true,
+      "target_limit": 0.4,
+      "applied_limit": 0.4,
+      "coasting_count": 0,
+      "lost_count": 0,
+      "static_capacity_omitted": 0
+    },
+    {
+      "event": "lidar_speed_limit",
+      "ros": 29.78,
+      "steady": 2314.155299171,
+      "visible": false,
+      "target_limit": 0.25,
+      "applied_limit": 0.3039999980217809,
+      "coasting_count": 0,
+      "lost_count": 0,
+      "static_capacity_omitted": 0
+    },
+    {
+      "event": "lidar_speed_limit",
+      "ros": 29.85,
+      "steady": 2314.22113386,
+      "visible": false,
+      "target_limit": 0.25,
+      "applied_limit": 0.25,
+      "coasting_count": 0,
+      "lost_count": 0,
+      "static_capacity_omitted": 0
+    },
+    {
+      "event": "lidar_speed_limit",
+      "ros": 31.12,
+      "steady": 2315.491348374,
+      "visible": true,
+      "target_limit": 0.4,
+      "applied_limit": 0.4,
+      "coasting_count": 0,
+      "lost_count": 0,
+      "static_capacity_omitted": 0
+    },
+    {
+      "event": "lidar_speed_limit",
+      "ros": 39.78,
+      "steady": 2324.155841067,
+      "visible": false,
+      "target_limit": 0.25,
+      "applied_limit": 0.25,
+      "coasting_count": 1,
+      "lost_count": 0,
+      "static_capacity_omitted": 0
+    }
+  ],
+  "first_dynamic_match_stamp": 1.4640000000000002,
+  "coasting_frames": 5,
+  "active_after_coast": 2,
+  "reacquired_after_missing": 0,
+  "commanded_speed_max_mps": 0.4,
+  "measured_speed_max_mps": 0.4179052155930792,
+  "rejection_reasons": {
+    "solver failure": 88,
+    "safety guard: static_segment_guard": 1,
+    "result rejected: prediction_expired": 3
+  },
+  "successful_status_rejected_with_raw_violation": 0,
+  "truth_position_ranges": {
+    "r3_a": {
+      "min_xy": [
+        -1.099999967001379,
+        1.2
+      ],
+      "max_xy": [
+        1.7999891138970305,
+        1.2
+      ]
+    },
+    "r3_static": {
+      "min_xy": [
+        1.4,
+        0.0
+      ],
+      "max_xy": [
+        1.4,
+        0.0
+      ]
+    }
+  },
+  "last_target_speed_limit_mps": 0.25,
+  "speed_limit_recovery_events": 3
+}

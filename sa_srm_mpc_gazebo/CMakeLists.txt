@@ -24,6 +24,7 @@ install(TARGETS sa_lease_diff_drive sa_stamped_observations LIBRARY DESTINATION 
 install(DIRECTORY include/ DESTINATION include)
 install(DIRECTORY launch/ DESTINATION share/${PROJECT_NAME}/launch)
 install(DIRECTORY config/ DESTINATION share/${PROJECT_NAME}/config)
+install(DIRECTORY maps worlds DESTINATION share/${PROJECT_NAME})
 if(BUILD_TESTING)
   enable_testing()
   add_executable(lease_gate_test test/lease_gate_test.cpp)

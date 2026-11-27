@@ -1,0 +1,517 @@
+[0.000000] (-) TimerEvent: {}
+[0.000155] (obstacle_detector) JobQueued: {'identifier': 'obstacle_detector', 'dependencies': OrderedDict()}
+[0.000279] (obstacle_detector) JobStarted: {'identifier': 'obstacle_detector'}
+[0.005953] (obstacle_detector) JobProgress: {'identifier': 'obstacle_detector', 'progress': 'cmake'}
+[0.006330] (obstacle_detector) JobProgress: {'identifier': 'obstacle_detector', 'progress': 'build'}
+[0.006726] (obstacle_detector) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/changes/Research/SA_SRM_MPC/runtime_ros/build/obstacle_detector', '--', '-j16', '-l16'], 'cwd': '/home/changes/Research/SA_SRM_MPC/runtime_ros/build/obstacle_detector', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('CODEX_CI', '1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'changes'), ('LC_TIME', 'zh_CN.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('XDG_SESSION_TYPE', 'x11'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/changes/dev_ws/install/learning_interface/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('CODEX_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('HOME', '/home/changes'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('MANAGERPID', '1681'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/74947b69-823f-4820-a97f-816fa9727780.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '1983'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3214'), ('COLCON_PREFIX_PATH', '/home/changes/Research/perception_ws/install:/home/changes/dev_ws/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-b501c824-71ec-4cd9-9573-f3133e6e0deb'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'changes'), ('JOURNAL_STREAM', '8:11212'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'changes'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/home/changes/.codex/tmp/arg0-linux/codex-arg0iOOGee:/home/changes/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/changes/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/changes-Jiaolong-Series-MRID6:@/tmp/.ICE-unix/1956,unix/changes-Jiaolong-Series-MRID6:/tmp/.ICE-unix/1956'), ('CODEX_VERSION', '0.163.0-alpha.11'), ('CODEX_SESSION_ID', '01a21658-be44-74d1-9f47-fd39662a6395'), ('INVOCATION_ID', 'c2dec8f77af7407f8e612ae9324e2d01'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GDK_BACKEND', 'x11'), ('DISPLAY', ':1'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAeKmyE/JU2f9eQ4p7wTiWXvV3c9mAYMY8m8WTRpYd/Pk='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a21658-be44-74d1-9f47-fd39662a6395'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAeKmyE/JU2f9eQ4p7wTiWXvV3c9mAYMY8m8WTRpYd/Pk='), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/changes/Research/SA_SRM_MPC/runtime_ros/build/obstacle_detector'), ('LC_ALL', 'en_US.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/changes/dev_ws/install/learning_urdf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_topic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_tf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_service/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_qos/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_pkg_python/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_parameter/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_node/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_launch/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_action/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_interface/local/lib/python3.10/dist-packages:/home/changes/dev_ws/install/learning_gazebo_harmonic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_gazebo/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_cv/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages:/home/changes/ros2_ws/src/venv/lib/python3.10/site-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble')]), 'shell': False}
+[0.045042] (obstacle_detector) StdoutLine: {'line': b'[  1%] Built target obstacle_detector__cpp\n'}
+[0.045741] (obstacle_detector) StdoutLine: {'line': b'[ 10%] Built target obstacle_detector__rosidl_generator_c\n'}
+[0.052586] (obstacle_detector) StdoutLine: {'line': b'[ 10%] Built target ament_cmake_python_copy_obstacle_detector\n'}
+[0.061277] (obstacle_detector) StdoutLine: {'line': b'[ 18%] Built target obstacle_detector__rosidl_typesupport_c\n'}
+[0.061479] (obstacle_detector) StdoutLine: {'line': b'[ 27%] Built target obstacle_detector__rosidl_typesupport_fastrtps_cpp\n'}
+[0.061601] (obstacle_detector) StdoutLine: {'line': b'[ 35%] Built target obstacle_detector__rosidl_typesupport_cpp\n'}
+[0.061752] (obstacle_detector) StdoutLine: {'line': b'[ 44%] Built target obstacle_detector__rosidl_typesupport_introspection_cpp\n'}
+[0.062051] (obstacle_detector) StdoutLine: {'line': b'[ 52%] Built target obstacle_detector__rosidl_typesupport_introspection_c\n'}
+[0.063699] (obstacle_detector) StdoutLine: {'line': b'[ 61%] Built target obstacle_detector__rosidl_typesupport_fastrtps_c\n'}
+[0.077314] (obstacle_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target obstacle_extractor\n'}
+[0.077965] (obstacle_detector) StdoutLine: {'line': b'[ 61%] Built target obstacle_detector\n'}
+[0.080471] (obstacle_detector) StdoutLine: {'line': b'[ 64%] Built target obstacle_publisher\n'}
+[0.084235] (obstacle_detector) StdoutLine: {'line': b'[ 67%] Built target obstacle_tracker\n'}
+[0.089983] (obstacle_detector) StdoutLine: {'line': b'[ 69%] Building CXX object CMakeFiles/obstacle_extractor.dir/src/obstacle_extractor.cpp.o\n'}
+[0.092647] (obstacle_detector) StdoutLine: {'line': b'[ 71%] Built target obstacle_detector__py\n'}
+[0.099814] (-) TimerEvent: {}
+[0.100447] (obstacle_detector) StdoutLine: {'line': b'[ 74%] Built target obstacle_publisher_node\n'}
+[0.108637] (obstacle_detector) StdoutLine: {'line': b'[ 77%] Built target obstacle_tracker_node\n'}
+[0.110919] (obstacle_detector) StdoutLine: {'line': b'[ 84%] Built target obstacle_detector__rosidl_generator_py\n'}
+[0.128039] (obstacle_detector) StdoutLine: {'line': b'[ 93%] Built target obstacle_detector__rosidl_typesupport_c__pyext\n'}
+[0.128198] (obstacle_detector) StdoutLine: {'line': b'[ 93%] Built target obstacle_detector__rosidl_typesupport_fastrtps_c__pyext\n'}
+[0.128240] (obstacle_detector) StdoutLine: {'line': b'[ 94%] Built target obstacle_detector__rosidl_typesupport_introspection_c__pyext\n'}
+[0.199895] (-) TimerEvent: {}
+[0.222758] (obstacle_detector) StdoutLine: {'line': b'running egg_info\n'}
+[0.223035] (obstacle_detector) StdoutLine: {'line': b'writing obstacle_detector.egg-info/PKG-INFO\n'}
+[0.223161] (obstacle_detector) StdoutLine: {'line': b'writing dependency_links to obstacle_detector.egg-info/dependency_links.txt\n'}
+[0.223256] (obstacle_detector) StdoutLine: {'line': b'writing top-level names to obstacle_detector.egg-info/top_level.txt\n'}
+[0.224659] (obstacle_detector) StdoutLine: {'line': b"reading manifest file 'obstacle_detector.egg-info/SOURCES.txt'\n"}
+[0.225041] (obstacle_detector) StdoutLine: {'line': b"writing manifest file 'obstacle_detector.egg-info/SOURCES.txt'\n"}
+[0.248418] (obstacle_detector) StdoutLine: {'line': b'[ 94%] Built target ament_cmake_python_build_obstacle_detector_egg\n'}
+[0.300013] (-) TimerEvent: {}
+[0.400132] (-) TimerEvent: {}
+[0.500339] (-) TimerEvent: {}
+[0.600551] (-) TimerEvent: {}
+[0.700737] (-) TimerEvent: {}
+[0.800925] (-) TimerEvent: {}
+[0.901119] (-) TimerEvent: {}
+[1.001394] (-) TimerEvent: {}
+[1.101597] (-) TimerEvent: {}
+[1.201818] (-) TimerEvent: {}
+[1.301978] (-) TimerEvent: {}
+[1.402119] (-) TimerEvent: {}
+[1.502356] (-) TimerEvent: {}
+[1.602528] (-) TimerEvent: {}
+[1.702698] (-) TimerEvent: {}
+[1.802967] (-) TimerEvent: {}
+[1.903131] (-) TimerEvent: {}
+[2.003293] (-) TimerEvent: {}
+[2.103489] (-) TimerEvent: {}
+[2.203659] (-) TimerEvent: {}
+[2.303885] (-) TimerEvent: {}
+[2.404083] (-) TimerEvent: {}
+[2.504274] (-) TimerEvent: {}
+[2.604451] (-) TimerEvent: {}
+[2.704614] (-) TimerEvent: {}
+[2.804782] (-) TimerEvent: {}
+[2.904979] (-) TimerEvent: {}
+[3.005186] (-) TimerEvent: {}
+[3.105364] (-) TimerEvent: {}
+[3.205529] (-) TimerEvent: {}
+[3.305803] (-) TimerEvent: {}
+[3.405982] (-) TimerEvent: {}
+[3.506235] (-) TimerEvent: {}
+[3.606444] (-) TimerEvent: {}
+[3.706639] (-) TimerEvent: {}
+[3.806822] (-) TimerEvent: {}
+[3.906986] (-) TimerEvent: {}
+[4.007119] (-) TimerEvent: {}
+[4.107280] (-) TimerEvent: {}
+[4.207443] (-) TimerEvent: {}
+[4.307698] (-) TimerEvent: {}
+[4.407915] (-) TimerEvent: {}
+[4.508081] (-) TimerEvent: {}
+[4.608244] (-) TimerEvent: {}
+[4.708418] (-) TimerEvent: {}
+[4.808581] (-) TimerEvent: {}
+[4.908766] (-) TimerEvent: {}
+[5.008950] (-) TimerEvent: {}
+[5.109219] (-) TimerEvent: {}
+[5.209428] (-) TimerEvent: {}
+[5.309628] (-) TimerEvent: {}
+[5.409942] (-) TimerEvent: {}
+[5.510132] (-) TimerEvent: {}
+[5.610319] (-) TimerEvent: {}
+[5.710471] (-) TimerEvent: {}
+[5.810648] (-) TimerEvent: {}
+[5.910854] (-) TimerEvent: {}
+[6.011023] (-) TimerEvent: {}
+[6.111261] (-) TimerEvent: {}
+[6.211416] (-) TimerEvent: {}
+[6.311605] (-) TimerEvent: {}
+[6.411794] (-) TimerEvent: {}
+[6.511986] (-) TimerEvent: {}
+[6.612161] (-) TimerEvent: {}
+[6.712332] (-) TimerEvent: {}
+[6.812509] (-) TimerEvent: {}
+[6.912766] (-) TimerEvent: {}
+[7.012921] (-) TimerEvent: {}
+[7.113117] (-) TimerEvent: {}
+[7.213254] (-) TimerEvent: {}
+[7.313525] (-) TimerEvent: {}
+[7.413695] (-) TimerEvent: {}
+[7.513871] (-) TimerEvent: {}
+[7.614048] (-) TimerEvent: {}
+[7.714225] (-) TimerEvent: {}
+[7.814392] (-) TimerEvent: {}
+[7.914584] (-) TimerEvent: {}
+[8.014759] (-) TimerEvent: {}
+[8.114965] (-) TimerEvent: {}
+[8.215170] (-) TimerEvent: {}
+[8.315359] (-) TimerEvent: {}
+[8.415531] (-) TimerEvent: {}
+[8.515711] (-) TimerEvent: {}
+[8.615880] (-) TimerEvent: {}
+[8.716066] (-) TimerEvent: {}
+[8.816368] (-) TimerEvent: {}
+[8.916550] (-) TimerEvent: {}
+[9.016713] (-) TimerEvent: {}
+[9.116881] (-) TimerEvent: {}
+[9.217038] (-) TimerEvent: {}
+[9.317261] (-) TimerEvent: {}
+[9.417480] (-) TimerEvent: {}
+[9.517751] (-) TimerEvent: {}
+[9.617933] (-) TimerEvent: {}
+[9.718096] (-) TimerEvent: {}
+[9.818266] (-) TimerEvent: {}
+[9.918443] (-) TimerEvent: {}
+[10.018657] (-) TimerEvent: {}
+[10.118834] (-) TimerEvent: {}
+[10.218991] (-) TimerEvent: {}
+[10.319152] (-) TimerEvent: {}
+[10.419300] (-) TimerEvent: {}
+[10.519463] (-) TimerEvent: {}
+[10.619628] (-) TimerEvent: {}
+[10.719762] (-) TimerEvent: {}
+[10.819918] (-) TimerEvent: {}
+[10.920093] (-) TimerEvent: {}
+[11.020262] (-) TimerEvent: {}
+[11.120432] (-) TimerEvent: {}
+[11.220593] (-) TimerEvent: {}
+[11.320742] (-) TimerEvent: {}
+[11.420906] (-) TimerEvent: {}
+[11.521100] (-) TimerEvent: {}
+[11.621314] (-) TimerEvent: {}
+[11.721538] (-) TimerEvent: {}
+[11.821739] (-) TimerEvent: {}
+[11.921939] (-) TimerEvent: {}
+[12.022147] (-) TimerEvent: {}
+[12.122371] (-) TimerEvent: {}
+[12.222568] (-) TimerEvent: {}
+[12.322796] (-) TimerEvent: {}
+[12.422983] (-) TimerEvent: {}
+[12.523233] (-) TimerEvent: {}
+[12.623471] (-) TimerEvent: {}
+[12.723649] (-) TimerEvent: {}
+[12.823832] (-) TimerEvent: {}
+[12.924014] (-) TimerEvent: {}
+[13.024217] (-) TimerEvent: {}
+[13.124405] (-) TimerEvent: {}
+[13.224675] (-) TimerEvent: {}
+[13.324886] (-) TimerEvent: {}
+[13.425046] (-) TimerEvent: {}
+[13.525208] (-) TimerEvent: {}
+[13.625369] (-) TimerEvent: {}
+[13.725588] (-) TimerEvent: {}
+[13.825795] (-) TimerEvent: {}
+[13.925981] (-) TimerEvent: {}
+[14.026149] (-) TimerEvent: {}
+[14.126375] (-) TimerEvent: {}
+[14.226568] (-) TimerEvent: {}
+[14.326763] (-) TimerEvent: {}
+[14.426949] (-) TimerEvent: {}
+[14.527151] (-) TimerEvent: {}
+[14.627360] (-) TimerEvent: {}
+[14.727546] (-) TimerEvent: {}
+[14.824777] (obstacle_detector) StdoutLine: {'line': b'[ 96%] Linking CXX shared library libobstacle_extractor.so\n'}
+[14.827596] (-) TimerEvent: {}
+[14.927719] (-) TimerEvent: {}
+[14.970387] (obstacle_detector) StdoutLine: {'line': b'[ 96%] Built target obstacle_extractor\n'}
+[14.981972] (obstacle_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target obstacle_extractor_node\n'}
+[14.992309] (obstacle_detector) StdoutLine: {'line': b'[ 98%] Building CXX object CMakeFiles/obstacle_extractor_node.dir/src/nodes/obstacle_extractor_node.cpp.o\n'}
+[15.027800] (-) TimerEvent: {}
+[15.127961] (-) TimerEvent: {}
+[15.228137] (-) TimerEvent: {}
+[15.328323] (-) TimerEvent: {}
+[15.428498] (-) TimerEvent: {}
+[15.528671] (-) TimerEvent: {}
+[15.628848] (-) TimerEvent: {}
+[15.729015] (-) TimerEvent: {}
+[15.829168] (-) TimerEvent: {}
+[15.929312] (-) TimerEvent: {}
+[16.029464] (-) TimerEvent: {}
+[16.129640] (-) TimerEvent: {}
+[16.229794] (-) TimerEvent: {}
+[16.330004] (-) TimerEvent: {}
+[16.430325] (-) TimerEvent: {}
+[16.530555] (-) TimerEvent: {}
+[16.630711] (-) TimerEvent: {}
+[16.730864] (-) TimerEvent: {}
+[16.831016] (-) TimerEvent: {}
+[16.931179] (-) TimerEvent: {}
+[17.031323] (-) TimerEvent: {}
+[17.131485] (-) TimerEvent: {}
+[17.231647] (-) TimerEvent: {}
+[17.292907] (obstacle_detector) StdoutLine: {'line': b'[100%] Linking CXX executable obstacle_extractor_node\n'}
+[17.331760] (-) TimerEvent: {}
+[17.391417] (obstacle_detector) StdoutLine: {'line': b'[100%] Built target obstacle_extractor_node\n'}
+[17.400694] (obstacle_detector) CommandEnded: {'returncode': 0}
+[17.401209] (obstacle_detector) JobProgress: {'identifier': 'obstacle_detector', 'progress': 'install'}
+[17.407454] (obstacle_detector) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/changes/Research/SA_SRM_MPC/runtime_ros/build/obstacle_detector'], 'cwd': '/home/changes/Research/SA_SRM_MPC/runtime_ros/build/obstacle_detector', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('CODEX_CI', '1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'changes'), ('LC_TIME', 'zh_CN.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('XDG_SESSION_TYPE', 'x11'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/changes/dev_ws/install/learning_interface/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('CODEX_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('HOME', '/home/changes'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('MANAGERPID', '1681'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/74947b69-823f-4820-a97f-816fa9727780.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '1983'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3214'), ('COLCON_PREFIX_PATH', '/home/changes/Research/perception_ws/install:/home/changes/dev_ws/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-b501c824-71ec-4cd9-9573-f3133e6e0deb'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'changes'), ('JOURNAL_STREAM', '8:11212'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'changes'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/home/changes/.codex/tmp/arg0-linux/codex-arg0iOOGee:/home/changes/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/changes/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/changes-Jiaolong-Series-MRID6:@/tmp/.ICE-unix/1956,unix/changes-Jiaolong-Series-MRID6:/tmp/.ICE-unix/1956'), ('CODEX_VERSION', '0.163.0-alpha.11'), ('CODEX_SESSION_ID', '01a21658-be44-74d1-9f47-fd39662a6395'), ('INVOCATION_ID', 'c2dec8f77af7407f8e612ae9324e2d01'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GDK_BACKEND', 'x11'), ('DISPLAY', ':1'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAeKmyE/JU2f9eQ4p7wTiWXvV3c9mAYMY8m8WTRpYd/Pk='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a21658-be44-74d1-9f47-fd39662a6395'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAeKmyE/JU2f9eQ4p7wTiWXvV3c9mAYMY8m8WTRpYd/Pk='), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/changes/Research/SA_SRM_MPC/runtime_ros/build/obstacle_detector'), ('LC_ALL', 'en_US.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/changes/dev_ws/install/learning_urdf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_topic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_tf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_service/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_qos/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_pkg_python/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_parameter/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_node/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_launch/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_action/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_interface/local/lib/python3.10/dist-packages:/home/changes/dev_ws/install/learning_gazebo_harmonic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_gazebo/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_cv/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages:/home/changes/ros2_ws/src/venv/lib/python3.10/site-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble')]), 'shell': False}
+[17.412947] (obstacle_detector) StdoutLine: {'line': b'-- Install configuration: "Release"\n'}
+[17.413139] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/ament_index/resource_index/rosidl_interfaces/obstacle_detector\n'}
+[17.413256] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector\n'}
+[17.413341] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg\n'}
+[17.413429] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/segment_obstacle.h\n'}
+[17.413484] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/circle_obstacle.h\n'}
+[17.413518] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail\n'}
+[17.413556] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__struct.h\n'}
+[17.413601] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__type_support.h\n'}
+[17.413630] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__type_support.h\n'}
+[17.413659] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__functions.c\n'}
+[17.413713] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__functions.h\n'}
+[17.413786] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__functions.c\n'}
+[17.413844] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__type_support.h\n'}
+[17.413881] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__functions.h\n'}
+[17.413912] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__functions.h\n'}
+[17.413939] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__struct.h\n'}
+[17.413966] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__functions.c\n'}
+[17.413994] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__struct.h\n'}
+[17.414021] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/rosidl_generator_c__visibility_control.h\n'}
+[17.414056] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/obstacles.h\n'}
+[17.414125] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/environment/library_path.sh\n'}
+[17.414224] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/environment/library_path.dsv\n'}
+[17.414253] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/libobstacle_detector__rosidl_generator_c.so\n'}
+[17.414281] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector\n'}
+[17.414309] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg\n'}
+[17.414336] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail\n'}
+[17.414364] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__rosidl_typesupport_fastrtps_c.h\n'}
+[17.414391] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__rosidl_typesupport_fastrtps_c.h\n'}
+[17.414419] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__rosidl_typesupport_fastrtps_c.h\n'}
+[17.414446] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/rosidl_typesupport_fastrtps_c__visibility_control.h\n'}
+[17.414473] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/libobstacle_detector__rosidl_typesupport_fastrtps_c.so\n'}
+[17.414500] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector\n'}
+[17.414528] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg\n'}
+[17.414617] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/segment_obstacle.hpp\n'}
+[17.414642] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/obstacles.hpp\n'}
+[17.414674] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail\n'}
+[17.414711] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__type_support.hpp\n'}
+[17.414741] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__builder.hpp\n'}
+[17.414768] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__type_support.hpp\n'}
+[17.414828] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__struct.hpp\n'}
+[17.414856] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__traits.hpp\n'}
+[17.414883] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__struct.hpp\n'}
+[17.414912] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__struct.hpp\n'}
+[17.414940] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__traits.hpp\n'}
+[17.414980] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__traits.hpp\n'}
+[17.415008] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__builder.hpp\n'}
+[17.415036] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__builder.hpp\n'}
+[17.415063] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__type_support.hpp\n'}
+[17.415140] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/rosidl_generator_cpp__visibility_control.hpp\n'}
+[17.415167] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/circle_obstacle.hpp\n'}
+[17.415192] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector\n'}
+[17.415220] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg\n'}
+[17.415247] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h\n'}
+[17.415275] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail\n'}
+[17.415303] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[17.415330] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[17.415358] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/dds_fastrtps\n'}
+[17.415385] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[17.415412] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/libobstacle_detector__rosidl_typesupport_fastrtps_cpp.so\n'}
+[17.415439] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector\n'}
+[17.415466] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg\n'}
+[17.415493] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail\n'}
+[17.415520] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__rosidl_typesupport_introspection_c.h\n'}
+[17.415547] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__rosidl_typesupport_introspection_c.h\n'}
+[17.415614] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__type_support.c\n'}
+[17.415642] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__rosidl_typesupport_introspection_c.h\n'}
+[17.415670] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__type_support.c\n'}
+[17.415712] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__type_support.c\n'}
+[17.415737] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/rosidl_typesupport_introspection_c__visibility_control.h\n'}
+[17.415767] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/libobstacle_detector__rosidl_typesupport_introspection_c.so\n'}
+[17.415794] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/libobstacle_detector__rosidl_typesupport_c.so\n'}
+[17.415822] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector\n'}
+[17.415849] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg\n'}
+[17.415877] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail\n'}
+[17.415904] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__rosidl_typesupport_introspection_cpp.hpp\n'}
+[17.415931] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__rosidl_typesupport_introspection_cpp.hpp\n'}
+[17.415959] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__type_support.cpp\n'}
+[17.415986] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/obstacles__type_support.cpp\n'}
+[17.416013] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/circle_obstacle__rosidl_typesupport_introspection_cpp.hpp\n'}
+[17.416040] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/include/obstacle_detector/obstacle_detector/msg/detail/segment_obstacle__type_support.cpp\n'}
+[17.416067] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/libobstacle_detector__rosidl_typesupport_introspection_cpp.so\n'}
+[17.416133] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/libobstacle_detector__rosidl_typesupport_cpp.so\n'}
+[17.416159] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/environment/pythonpath.sh\n'}
+[17.416183] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/environment/pythonpath.dsv\n'}
+[17.416208] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector-1.0.0-py3.10.egg-info\n'}
+[17.416233] (obstacle_detector) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector-1.0.0-py3.10.egg-info/top_level.txt\n'}
+[17.416258] (obstacle_detector) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector-1.0.0-py3.10.egg-info/SOURCES.txt\n'}
+[17.416316] (obstacle_detector) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector-1.0.0-py3.10.egg-info/PKG-INFO\n'}
+[17.416381] (obstacle_detector) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector-1.0.0-py3.10.egg-info/dependency_links.txt\n'}
+[17.416501] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector\n'}
+[17.416548] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/__init__.py\n'}
+[17.416613] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/obstacle_detector_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[17.416642] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/obstacle_detector_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[17.416670] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/_obstacle_detector_s.ep.rosidl_typesupport_introspection_c.c\n'}
+[17.416734] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/libobstacle_detector__rosidl_generator_py.so\n'}
+[17.416763] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/obstacle_detector_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[17.416791] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/msg\n'}
+[17.416823] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/msg/_circle_obstacle_s.c\n'}
+[17.416850] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/msg/__init__.py\n'}
+[17.416877] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/msg/_circle_obstacle.py\n'}
+[17.416974] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/msg/_obstacles.py\n'}
+[17.417000] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/msg/_segment_obstacle_s.c\n'}
+[17.417026] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/msg/_obstacles_s.c\n'}
+[17.417051] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/msg/_segment_obstacle.py\n'}
+[17.417080] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/_obstacle_detector_s.ep.rosidl_typesupport_c.c\n'}
+[17.417114] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/_obstacle_detector_s.ep.rosidl_typesupport_fastrtps_c.c\n'}
+[17.431814] (-) TimerEvent: {}
+[17.439664] (obstacle_detector) StdoutLine: {'line': b"Listing '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector'...\n"}
+[17.439740] (obstacle_detector) StdoutLine: {'line': b"Listing '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/msg'...\n"}
+[17.442166] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/obstacle_detector_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[17.442350] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/obstacle_detector_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[17.442523] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages/obstacle_detector/obstacle_detector_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[17.442707] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/libobstacle_detector__rosidl_generator_py.so\n'}
+[17.442812] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/msg/CircleObstacle.idl\n'}
+[17.442884] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/msg/Obstacles.idl\n'}
+[17.442917] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/msg/SegmentObstacle.idl\n'}
+[17.442982] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/msg/CircleObstacle.msg\n'}
+[17.443010] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/msg/Obstacles.msg\n'}
+[17.443035] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/msg/SegmentObstacle.msg\n'}
+[17.443088] (obstacle_detector) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/libobstacle_extractor.so\n'}
+[17.445430] (obstacle_detector) StdoutLine: {'line': b'-- Set runtime path of "/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/libobstacle_extractor.so" to ""\n'}
+[17.445515] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/libobstacle_tracker.so\n'}
+[17.445702] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/libobstacle_publisher.so\n'}
+[17.445890] (obstacle_detector) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_extractor_node\n'}
+[17.446188] (obstacle_detector) StdoutLine: {'line': b'-- Set runtime path of "/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_extractor_node" to ""\n'}
+[17.446297] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_tracker_node\n'}
+[17.446482] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_publisher_node\n'}
+[17.446582] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector//launch\n'}
+[17.446649] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector//launch/obstacle_extractor.launch\n'}
+[17.446678] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector//launch/obstacle_publisher.launch\n'}
+[17.446747] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector//launch/demo.launch\n'}
+[17.446777] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector//launch/obstacle_extractor_and_tracker.launch\n'}
+[17.446804] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector//launch/nodes.launch\n'}
+[17.446831] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/ament_index/resource_index/package_run_dependencies/obstacle_detector\n'}
+[17.446875] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/ament_index/resource_index/parent_prefix_path/obstacle_detector\n'}
+[17.446959] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/environment/ament_prefix_path.sh\n'}
+[17.446987] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/environment/ament_prefix_path.dsv\n'}
+[17.447014] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/environment/path.sh\n'}
+[17.447041] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/environment/path.dsv\n'}
+[17.447068] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/local_setup.bash\n'}
+[17.447134] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/local_setup.sh\n'}
+[17.447180] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/local_setup.zsh\n'}
+[17.447206] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/local_setup.dsv\n'}
+[17.447241] (obstacle_detector) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/package.dsv\n'}
+[17.447269] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/ament_index/resource_index/packages/obstacle_detector\n'}
+[17.447296] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/export_obstacle_detector__rosidl_generator_cExport.cmake\n'}
+[17.447339] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/export_obstacle_detector__rosidl_generator_cExport-release.cmake\n'}
+[17.447388] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/export_obstacle_detector__rosidl_typesupport_fastrtps_cExport.cmake\n'}
+[17.447415] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/export_obstacle_detector__rosidl_typesupport_fastrtps_cExport-release.cmake\n'}
+[17.447468] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/export_obstacle_detector__rosidl_generator_cppExport.cmake\n'}
+[17.447496] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/export_obstacle_detector__rosidl_typesupport_fastrtps_cppExport.cmake\n'}
+[17.447553] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/export_obstacle_detector__rosidl_typesupport_fastrtps_cppExport-release.cmake\n'}
+[17.447580] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/obstacle_detector__rosidl_typesupport_introspection_cExport.cmake\n'}
+[17.447623] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/obstacle_detector__rosidl_typesupport_introspection_cExport-release.cmake\n'}
+[17.447679] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/obstacle_detector__rosidl_typesupport_cExport.cmake\n'}
+[17.447713] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/obstacle_detector__rosidl_typesupport_cExport-release.cmake\n'}
+[17.447756] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/obstacle_detector__rosidl_typesupport_introspection_cppExport.cmake\n'}
+[17.447814] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/obstacle_detector__rosidl_typesupport_introspection_cppExport-release.cmake\n'}
+[17.447842] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/obstacle_detector__rosidl_typesupport_cppExport.cmake\n'}
+[17.447913] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/obstacle_detector__rosidl_typesupport_cppExport-release.cmake\n'}
+[17.447946] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/export_obstacle_detector__rosidl_generator_pyExport.cmake\n'}
+[17.447974] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/export_obstacle_detector__rosidl_generator_pyExport-release.cmake\n'}
+[17.448016] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/rosidl_cmake-extras.cmake\n'}
+[17.448077] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[17.448137] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[17.448165] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[17.448192] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/ament_cmake_export_targets-extras.cmake\n'}
+[17.448250] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake\n'}
+[17.448275] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake\n'}
+[17.448299] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/obstacle_detectorConfig.cmake\n'}
+[17.448323] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/cmake/obstacle_detectorConfig-version.cmake\n'}
+[17.448348] (obstacle_detector) StdoutLine: {'line': b'-- Up-to-date: /home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/share/obstacle_detector/package.xml\n'}
+[17.531900] (-) TimerEvent: {}
+[17.632040] (-) TimerEvent: {}
+[17.732193] (-) TimerEvent: {}
+[17.832347] (-) TimerEvent: {}
+[17.932444] (-) TimerEvent: {}
+[18.032531] (-) TimerEvent: {}
+[18.132679] (-) TimerEvent: {}
+[18.232818] (-) TimerEvent: {}
+[18.333010] (-) TimerEvent: {}
+[18.433229] (-) TimerEvent: {}
+[18.533403] (-) TimerEvent: {}
+[18.633564] (-) TimerEvent: {}
+[18.733707] (-) TimerEvent: {}
+[18.833834] (-) TimerEvent: {}
+[18.933953] (-) TimerEvent: {}
+[19.034096] (-) TimerEvent: {}
+[19.134228] (-) TimerEvent: {}
+[19.234371] (-) TimerEvent: {}
+[19.334543] (-) TimerEvent: {}
+[19.434727] (-) TimerEvent: {}
+[19.534900] (-) TimerEvent: {}
+[19.635055] (-) TimerEvent: {}
+[19.735193] (-) TimerEvent: {}
+[19.835314] (-) TimerEvent: {}
+[19.935427] (-) TimerEvent: {}
+[20.035549] (-) TimerEvent: {}
+[20.135685] (-) TimerEvent: {}
+[20.235861] (-) TimerEvent: {}
+[20.336034] (-) TimerEvent: {}
+[20.436182] (-) TimerEvent: {}
+[20.536354] (-) TimerEvent: {}
+[20.636511] (-) TimerEvent: {}
+[20.736649] (-) TimerEvent: {}
+[20.836748] (-) TimerEvent: {}
+[20.936828] (-) TimerEvent: {}
+[21.036938] (-) TimerEvent: {}
+[21.137090] (-) TimerEvent: {}
+[21.237248] (-) TimerEvent: {}
+[21.337361] (-) TimerEvent: {}
+[21.437494] (-) TimerEvent: {}
+[21.537669] (-) TimerEvent: {}
+[21.637852] (-) TimerEvent: {}
+[21.738003] (-) TimerEvent: {}
+[21.838131] (-) TimerEvent: {}
+[21.938243] (-) TimerEvent: {}
+[22.038365] (-) TimerEvent: {}
+[22.138493] (-) TimerEvent: {}
+[22.238624] (-) TimerEvent: {}
+[22.338763] (-) TimerEvent: {}
+[22.438910] (-) TimerEvent: {}
+[22.539091] (-) TimerEvent: {}
+[22.639262] (-) TimerEvent: {}
+[22.739428] (-) TimerEvent: {}
+[22.839577] (-) TimerEvent: {}
+[22.939720] (-) TimerEvent: {}
+[23.039878] (-) TimerEvent: {}
+[23.140038] (-) TimerEvent: {}
+[23.240193] (-) TimerEvent: {}
+[23.340347] (-) TimerEvent: {}
+[23.440494] (-) TimerEvent: {}
+[23.540623] (-) TimerEvent: {}
+[23.640823] (-) TimerEvent: {}
+[23.740984] (-) TimerEvent: {}
+[23.841211] (-) TimerEvent: {}
+[23.941342] (-) TimerEvent: {}
+[24.041447] (-) TimerEvent: {}
+[24.141564] (-) TimerEvent: {}
+[24.241737] (-) TimerEvent: {}
+[24.341895] (-) TimerEvent: {}
+[24.442012] (-) TimerEvent: {}
+[24.542161] (-) TimerEvent: {}
+[24.642366] (-) TimerEvent: {}
+[24.742576] (-) TimerEvent: {}
+[24.842743] (-) TimerEvent: {}
+[24.942903] (-) TimerEvent: {}
+[25.043069] (-) TimerEvent: {}
+[25.143244] (-) TimerEvent: {}
+[25.243401] (-) TimerEvent: {}
+[25.343515] (-) TimerEvent: {}
+[25.443651] (-) TimerEvent: {}
+[25.543790] (-) TimerEvent: {}
+[25.643959] (-) TimerEvent: {}
+[25.744131] (-) TimerEvent: {}
+[25.844333] (-) TimerEvent: {}
+[25.944514] (-) TimerEvent: {}
+[26.044673] (-) TimerEvent: {}
+[26.144858] (-) TimerEvent: {}
+[26.245010] (-) TimerEvent: {}
+[26.345169] (-) TimerEvent: {}
+[26.445259] (-) TimerEvent: {}
+[26.545339] (-) TimerEvent: {}
+[26.645478] (-) TimerEvent: {}
+[26.745660] (-) TimerEvent: {}
+[26.845848] (-) TimerEvent: {}
+[26.946013] (-) TimerEvent: {}
+[27.046145] (-) TimerEvent: {}
+[27.146277] (-) TimerEvent: {}
+[27.246419] (-) TimerEvent: {}
+[27.346510] (-) TimerEvent: {}
+[27.446611] (-) TimerEvent: {}
+[27.546756] (-) TimerEvent: {}
+[27.646899] (-) TimerEvent: {}
+[27.747049] (-) TimerEvent: {}
+[27.847222] (-) TimerEvent: {}
+[27.947406] (-) TimerEvent: {}
+[28.047630] (-) TimerEvent: {}
+[28.147854] (-) TimerEvent: {}
+[28.248043] (-) TimerEvent: {}
+[28.348215] (-) TimerEvent: {}
+[28.448327] (-) TimerEvent: {}
+[28.548485] (-) TimerEvent: {}
+[28.648600] (-) TimerEvent: {}
+[28.748721] (-) TimerEvent: {}
+[28.848869] (-) TimerEvent: {}
+[28.949032] (-) TimerEvent: {}
+[29.049165] (-) TimerEvent: {}
+[29.149300] (-) TimerEvent: {}
+[29.249473] (-) TimerEvent: {}
+[29.349642] (-) TimerEvent: {}
+[29.449851] (-) TimerEvent: {}
+[29.550030] (-) TimerEvent: {}
+[29.650144] (-) TimerEvent: {}
+[29.750267] (-) TimerEvent: {}
+[29.850396] (-) TimerEvent: {}
+[29.950568] (-) TimerEvent: {}
+[30.013366] (obstacle_detector) CommandEnded: {'returncode': 0}
+[30.026737] (obstacle_detector) JobEnded: {'identifier': 'obstacle_detector', 'rc': 0}
+[30.027110] (-) EventReactorShutdown: {}

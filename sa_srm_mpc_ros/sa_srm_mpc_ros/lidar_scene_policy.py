@@ -34,15 +34,53 @@ def threat_score(obstacle, robot_xy, robot_velocity=(0.,0.), heading=(1.,0.)):
 
 
 def select_scene_obstacles(dynamic, static, robot_xy, robot_velocity, heading,
-                           roi_radius, max_dynamic, max_static):
-    """Select bounded inputs and report any omitted scene geometry."""
+                           roi_radius, max_dynamic, max_static, *, static_roi_radius=None):
+    """Bound dynamic and static inputs independently.
+
+    The positional roi_radius remains the dynamic ROI for older callers.
+    Ordinary exclusion outside the local static ROI is not an occlusion;
+    dynamic omissions and either capacity overflow still restrict visibility.
+    """
+    static_roi_radius = roi_radius if static_roi_radius is None else static_roi_radius
+    if not all(math.isfinite(v) and v > 0 for v in (roi_radius, static_roi_radius)):
+        raise ValueError('invalid scene ROI')
     distance = lambda xy: math.hypot(xy[0]-robot_xy[0], xy[1]-robot_xy[1])
     nearby = [o for o in dynamic if distance(o['mean']) <= roi_radius]
     nearby.sort(key=lambda o: threat_score(o, robot_xy, robot_velocity, heading))
-    static_near = sorted((x for x in static if distance(x) <= roi_radius), key=distance)
-    truncated = (len(nearby) != len(dynamic) or len(static_near) != len(static) or
-                 len(nearby) > max_dynamic or len(static_near) > max_static)
+    static_near = sorted((x for x in static if distance(x) <= static_roi_radius), key=distance)
+    truncated = (len(nearby) != len(dynamic) or len(nearby) > max_dynamic or
+                 len(static_near) > max_static)
     return nearby[:max_dynamic], static_near[:max_static], truncated
+
+
+def scene_visibility_complete(tracking_complete, dynamic, truncated, ignored_segments=False):
+    """Known coasting/lost tracks and actual omissions restrict speed."""
+    return (bool(tracking_complete) and not truncated and not ignored_segments and
+            not any(o.get('status') == 'coasting' for o in dynamic))
+
+
+def wall_supported_circle_indices(circles, segments, sensor_xy, tolerance=.03, min_length=.7):
+    """Find circle fits overlapping the back of an observed long wall segment.
+
+    A cylinder on the sensor side stays dynamic. Both the finite segment and
+    the opaque-wall side test are required; an infinite line is insufficient.
+    Returned discs must be retained as static geometry, never discarded.
+    """
+    sensor=np.asarray(sensor_xy,dtype=float);supported=[]
+    for i,circle in enumerate(circles):
+        center=np.asarray(circle[:2],dtype=float);radius=float(circle[2])
+        for first,last in segments:
+            a,b=np.asarray(first,dtype=float),np.asarray(last,dtype=float);v=b-a
+            length=float(np.linalg.norm(v))
+            if length < min_length:continue
+            cross=lambda p:float(v[0]*(p[1]-a[1])-v[1]*(p[0]-a[0]))/length
+            side=cross(sensor);candidate=cross(center)
+            behind=(candidate*np.sign(side) <= tolerance)
+            fraction=np.clip(float((center-a)@v)/(length*length),0.,1.)
+            distance=float(np.linalg.norm(center-(a+fraction*v)))
+            if abs(side)>tolerance and behind and distance<=radius+tolerance:
+                supported.append(i);break
+    return supported
 
 
 class StaticClassifier:

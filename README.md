@@ -1,117 +1,137 @@
-# Stage 1：普通 Goal-Oriented MPC
+# SA-SRM-MPC
 
-> 文档入口：[文档总目录](docs/README.md) · [R1 报告与实验索引](docs/R1_INDEX.md)。本 README 下文保留 Stage 1 阶段的历史描述；项目当前状态请查阅索引中的最新报告。
+基于不确定性预测和谱风险度量的移动机器人局部避障研究项目。核心流程是位置观测 → Kalman 预测 → 自适应谱风险 → 带约束 MPC；提供离线仿真、ROS 2 Humble 适配和 Gazebo Classic 实验环境。
 
-Stage 3 的独立风险模块已完成，见 [Stage 3 使用说明](docs/02_阶段说明与报告/STAGE3_README.md) 和 [验收报告](docs/02_阶段说明与报告/STAGE3_REPORT.md)。
-当前尚未将风险接入 MPC，Stage 4 未开发。
+**当前状态：scene1 墙体动态已按本轮硬门槛完成仿真封板。** 已恢复 results/43 的全时域动态余量，加入新生轨迹两帧确认，确认前缺测不再进入 coasting/lost。ftol、预算和变量结构保持不变。
 
-本文件保留 Stage 1 的运行与设计说明。Stage 2 已作为独立预测模块完成，见
-[Stage 2 使用说明](docs/02_阶段说明与报告/STAGE2_README.md) 和 [Stage 2 验收报告](docs/02_阶段说明与报告/STAGE2_REPORT.md)。
-Stage 1 控制器、配置及原测试保持不变；下述“本轮”指 Stage 1 开发记录。
+同版本 12 轮无噪声 + 4 轮轻扰动，16/16 到达；最小净距估计 0.097 m，各轮 P95 最大 108.8 ms，匹配 NEES95 覆盖最低 100.0%，容量遗漏 0。选定 4 点拟合，固定视角重复遮挡最大 active 捕获延迟 0.4 s；468 项回归通过。采纳率按停车等待与运动期分别报告，作为诊断项；仍有未匹配动态与拆圆样本，完整保留在报告中。见[最新报告](docs/04_实验报告与记录/07_墙体场景/scene1_wall_seal_20261127/REPORT.md)和[运行指南](docs/06_场景验证/墙体与动态验证.md)。
 
-实现依据为[算法实现任务书](docs/01_任务书与总体设计/SA_SRM_MPC_算法实现任务书.md)第 5.2、5.4、5.5、5.9 和第七节 Stage 1。
-本轮范围为无障碍物、无噪声、无参考路径的闭环导航。未实现 Stage 2–5。
+`lidar_real.yaml` 已同步本轮算法参数，保留真机输入映射；实际话题、TF、时钟、外参和噪声仍需标定。尚未执行真实硬件 dry-run，见[无驱动接入准备](docs/06_场景验证/真机无驱动准备.md)。
 
-## 运行
+## 从哪里开始
 
-Python 3.10 或以上。当前环境已经安装运行依赖；新环境可执行：
+| 需求 | 入口 |
+|---|---|
+| 查看已有能力、实验结论和待办 | [项目状态](docs/PROJECT_STATUS.md) |
+| 启动 scene1 / 小房间地图 | [场景验证指南](docs/06_场景验证/README.md) |
+| 墙体 + 动态圆柱、真实 L 墙遮挡 | [动态场景指南](docs/06_场景验证/墙体与动态验证.md) |
+| 查找任务书、模块说明和历史报告 | [文档总目录](docs/README.md) |
+| 复现完整离线算法 | [Stage 4–5 说明](docs/02_阶段说明与报告/STAGE45_README.md) |
+| 查 ROS / Gazebo 启动参数 | [Gazebo 包说明](docs/05_模块使用说明/sa_srm_mpc_gazebo/README.md) |
+| 查日志、轨迹和实验数据 | [结果目录说明](docs/结果目录说明.md) |
+
+## 实现范围与验证边界
+
+- `mpc/`：目标导航、运动学、输入/速度约束、Warm Start 和失败回退。
+- `prediction/`、`risk/`：位置 KF、未来联合 Gaussian、Monte Carlo 损失、随不确定性变化的谱风险。
+- `integration/`：预测、风险和优化闭环，动态障碍约束、静态圆约束及求解诊断。
+- `sa_srm_mpc_ros/`：里程计适配、异步求解、计划复核、雷达场景桥接、静动态分类与 ROS 可视化。
+- `sa_srm_mpc_gazebo/`：租约驱动插件、隔离 launch、雷达实验配置和栅格地图 world。
+
+Stage 1–5 已有实现与历史验收材料；ROS/Gazebo 和雷达链路已继续开展单动态、双动态及混合实验。[2026-11-26 雷达复测](docs/04_实验报告与记录/06_雷达接入/40_static_margin_goal_seed_20261126/REPORT.md)记录三类场景共 9/9 到达，但部分采纳率和全录制区间感知有效率仍未满足既定封板条件。该结果来自原有圆柱场景，不能作为 scene1 墙体场景的验收结论。
+
+本项目使用局部目标控制，目前没有接入供该控制器使用的全局路径规划；测试目标应放在局部可达的连通区域。仿真净距、求解耗时和到达结果均应连同对应报告的测量范围一起解读。
+
+## 离线快速运行
+
+Python 3.10 或以上。在仓库根目录执行；下面的虚拟环境用于离线算法，ROS 命令另用匹配 Humble 的系统 Python 环境。
 
 ```bash
-cd /home/changes/科研/SA_SRM_MPC
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
-```
 
-运行默认场景，导出静态图、GIF 动画和可独立打开的 HTML 回放：
-
-```bash
+# 基础目标导航
 python3 main.py --animate
+
+# 完整预测 + 风险 + MPC；只运行 crossing
+python3 integrated_main.py --scene crossing --animate
 ```
 
-输出默认使用上海时区时间戳目录。已有非空输出目录会被拒绝覆盖。
-`results/stage1_validated/default/replay.html` 包含播放、暂停、逐帧和倍速控制；GIF 可直接预览。
-回放包含完整运动轨迹、当前朝向、目标及容差圆、当前周期 MPC 预测轨迹，以及同步的输入/误差/速度/求解时间曲线。
-图中时刻 k 对应状态 ξ_k；预测从 ξ_k 开始，末帧保留最后一次求解的预测。
-输入曲线使用执行区间起点的时间，状态曲线使用状态时间。
+默认输出到 `results/` 下带时间戳的新目录；两个入口均拒绝覆盖非空实验目录。完整集成运行可去掉 `--scene crossing`。独立模块入口为 `prediction_main.py`、`risk_main.py`。
 
-有桌面 GUI 时可观察真实闭环计算中的更新：
+| 入口/配置 | 用途 |
+|---|---|
+| `main.py` / `config.yaml` | Stage 1 基础 MPC |
+| `prediction_main.py` / `prediction_config.yaml` | Stage 2 预测 |
+| `risk_main.py` / `risk_config.yaml` | Stage 3 风险计算 |
+| `integrated_main.py` / `integration_config.yaml` | Stage 4 集成闭环 |
+| `stage5_validate.py` / `stage5_config.yaml` | Stage 5 重复性与性能验证 |
+| `final_validate.py` / `final_validation_config.yaml` | 历史归档核验与机制对照 |
+
+Stage 5 和最终审计依赖既有 gate、测试记录及冻结源码清单；按[阶段说明](docs/02_阶段说明与报告/STAGE45_README.md)准备输入，不能仅用程序启动成功代替验收。
+
+## ROS 2 / Gazebo 快速入口
+
+依赖 ROS 2 Humble、Gazebo Classic 11、`gazebo_ros`、外部 `dynamic_obstacles_sim`；雷达链路还需要 `obstacle_detector`。依赖不包含在本仓库中。
+
+本机已有运行工作空间时，在新的终端执行：
 
 ```bash
-MPLBACKEND=TkAgg python3 main.py --live
-python3 main.py --initial-state 0 0 3.141592653589793 0 --goal 5 0 --animate
+cd /home/changes/Research/SA_SRM_MPC
+source /opt/ros/humble/setup.bash
+source /home/changes/Research/perception_ws/install/setup.bash
+source runtime_ros/install/setup.bash
+
+# 修改包资源或 launch 后重建
+colcon --log-base runtime_ros/log build \
+  --base-paths sa_srm_mpc_ros sa_srm_mpc_gazebo \
+  --packages-select sa_srm_mpc_ros sa_srm_mpc_gazebo \
+  --build-base runtime_ros/build --install-base runtime_ros/install --symlink-install
+source runtime_ros/install/setup.bash
+
+# 查看 scene1：默认禁用车轮并启用影子控制
+export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=231
+export GAZEBO_MASTER_URI=http://127.0.0.1:11451
+export ROS_LOG_DIR="$PWD/runtime_ros/log/scene1_preview"
+ros2 launch sa_srm_mpc_gazebo r1_isolated.launch.py \
+  stage1_root:="$PWD" world:="$PWD/sa_srm_mpc_gazebo/worlds/scene1.world" \
+  spawn_x:=0.0 spawn_y:=0.0 gui:=true
 ```
 
-`--live` 需要可用的 GUI 后端；无显示器的本环境采用离线动画验收。
-仿真用固定 Δt 推进，在线窗口尽量按 Δt 刷新；求解超时不会改变动力学步长。
+无图形环境使用 `gui:=false`。首次构建依赖、重新生成 world、雷达启动及参数表见[场景验证指南](docs/06_场景验证/README.md)。`lidar_closed_loop.launch.py` 和 `r3_demo.launch.py` 也可传入 `world`、`spawn_x`、`spawn_y`、`spawn_yaw`；切换地图后须重新核对其预设障碍轨迹。
 
-## 测试与复现
+墙体专用启动和自动记录入口：
 
 ```bash
-python3 -m pytest -q
-python3 main.py --suite --animate --output results/my_stage1_run
-python3 tools/verify_results.py results/my_stage1_run
+/usr/bin/python3 sa_srm_mpc_ros/tools/run_wall_smoke.py \
+  --scene scene1 --mode shadow --seconds 20 --output results/my_scene1_shadow
 ```
 
-`--suite` 包含默认/朝北/朝南/精确背向目标/已有背向速度/目标点仍在运动/偏移起点/已到达八个场景。
-若任一场景未到达、发生求解失败或违反约束，主程序保存诊断数据后返回非零退出码。
-完整测试记录位于 `results/stage1_validated/test_results.xml` 和 `test_output.txt`。
-验收汇总见 `results/stage1_validated/acceptance.md`，开发说明见 [Stage 1 报告](docs/02_阶段说明与报告/STAGE1_REPORT.md)。
+需要先加载提取器修补 overlay；[场景指南](docs/06_场景验证/README.md)包含构建方法、运动及审计命令。[本轮报告](docs/04_实验报告与记录/07_墙体场景/scene1_static_smoke_20261126/REPORT.md)保存全部探索和最终结果。墙体 profile 禁用圆转换，仅用于纯静态测试。
 
-## 模块组织
+墙体与动态圆柱使用独立的 `lidar_wall_dynamic.yaml` 及 `wall_dynamic.launch.py`，包含分离的动态/静态 ROI、原始点圆拟合与真实 L 墙路径。完整构建、运行和审计命令见[动态场景指南](docs/06_场景验证/墙体与动态验证.md)。
+
+## 检查与结果
+
+```bash
+# 离线算法回归
+python3 -m pytest -q tests
+
+# ROS 适配与感知测试：在已 source 的 ROS 环境中执行
+PYTHONPATH="$PWD/sa_srm_mpc_ros:$PWD:${PYTHONPATH:-}" \
+  /usr/bin/python3 -m pytest -q sa_srm_mpc_ros/test
+
+# 检查 world 的 SDF 格式
+gz sdf -k sa_srm_mpc_gazebo/worlds/scene1.world
+gz sdf -k sa_srm_mpc_gazebo/worlds/demo_rectangular.world
+```
+
+离线结果通常包含 `summary.json`、逐周期记录、轨迹数组和图表；ROS 实验可用 `trace_path` 指定控制器 JSONL。感知录制、评估与批次汇总工具位于 `sa_srm_mpc_ros/tools/`。正式比较应保存实际配置、随机种子、原始记录和统计口径，使用新输出目录。
+
+## 仓库布局与维护
 
 ```text
-main.py                    CLI / 场景入口
-config.yaml                全部算法及初始试验参数
-settings.py                配置读取与校验
-environment/robot.py        机器人状态与单步执行
-environment/simulation.py   仅执行首输入的闭环、到达判定及日志
-mpc/robot_dynamics.py       原式 Euler Unicycle Model / rollout / 速度向量
-mpc/mpc_objective.py        Goal Cost + Control Cost
-mpc/constraints.py          输入边界、预测速度线性约束、初猜可行化
-mpc/mpc_solver.py           SLSQP、Warm Start、停滞重试、失败制动
-visualization/plots.py      实时窗口、静态图、GIF 和 HTML 回放
-prediction/  risk/         仅 README 预留，未提前实现后续阶段
-tests/                     运动模型、数学代价、求解、闭环及保存数据测试
-tools/verify_results.py     独立检查保存的轨迹与数值结果
-results/                   仿真、参数、版本、测试记录
+SA_SRM_MPC/
+├── mpc/ environment/ visualization/  基础控制与离线仿真
+├── prediction/ risk/ integration/    预测、谱风险和集成求解
+├── final_validation/                审计与对照工具
+├── sa_srm_mpc_ros/                  ROS 节点、测试与实验工具
+├── sa_srm_mpc_gazebo/               插件、launch、config、maps、worlds
+├── tests/ tools/                    算法回归与验证脚本
+├── docs/                           使用说明、阶段报告和实验索引
+├── results/                        原始实验数据与历史快照
+└── runtime_ros/                     本机 build/install/log，Git 忽略
 ```
 
-动力学、代价、约束、求解器和仿真相互分离。`MPCSolver.solve(robot_state, goal, previous_control)`
-返回控制序列、预测状态和求解诊断。后续可扩展求解接口传入障碍物预测和固定采样；不需要改写运动模型或现有 Goal/Control Cost。
-
-## 数学对应与实施选择
-
-状态为 `[x,y,ψ,v]`，输入为 `[a,ω]`。严格采用任务书的显式 Euler 更新；不在模型内部截断速度或归一化航向。
-`rollout` 返回 `(N+1,4)`，第 0 行为当前状态。Goal Cost 对第 1 至 N 行位置误差求平方和并乘 q_g。
-Control Cost 为 `Σ(uᵀRu + ΔuᵀDΔu)`；R、D 在初版取非负对角阵。
-首个 Δu 相对于上一周期实际执行输入计算，包括失败回退输入。
-没有额外的 Terminal Cost、目标速度代价、风险代价或末端约束。
-
-任务书给定：Δt=0.1 s、N=20、v∈[0,1] m/s、a∈[-1,1] m/s²、ω∈[-1.5,1.5] rad/s。
-Monte Carlo 64 属于后续阶段，本轮不启用采样。
-
-任务书未给定而本轮采用的初始试验值均集中在 `config.yaml`：
-
-- q_g=1；R=diag(0.1,0.001)，D=diag(0.2,0.002)。对加速度保留平滑惩罚，较小的转向权重避免近目标转向收益被代价淹没。初版 R、D 各自两通道同量级导致近目标停滞，详见报告。
-- 到达要求同时满足距离≤0.1 m、|v|≤0.05 m/s；不限制最终朝向。最大 400 步，防止无限仿真。
-- SLSQP 使用有限差分、最多 100 次迭代、ftol=1e-6；解还必须成功、目标值有限且最大约束违反≤1e-7。
-- Warm Start 左移上一周期的完整控制序列，末输入重复一次，再修复与当前速度不相容的初猜。
-- 冷启动按目标方位生成有界转向初猜；角误差≤1.2 rad 后允许加速，期望速度用简单制动距离估计。它只用于初始化，执行输入仍由 SLSQP 决定。
-- 若未到达且当前速度<0.05 m/s、上一计划首加速度绝对值<1e-4 m/s²，则丢弃停滞 Warm Start 重试冷初猜。未添加路径跟踪或新代价。
-- 对接受解仅修复≤1e-7 的浮点约束残差；原始最大违反量和修复后的最大违反量均记录。动力学本身始终使用原式。
-- 求解失败/非有限结果/不可行结果触发最大可行减速、ω=0，记录原因并清除 Warm Start。下一周期使用实际回退输入计算 Δu；初始状态本身非法时直接拒绝运行。
-
-## 输出约定
-
-每场景包含：
-
-- `trajectory.npz`：`states(T+1,4)`、`controls(T,2)`、`predictions(T,N+1,4)`、goal、dt。
-- `states.csv`：时间、状态、目标距离；`controls_solver.csv`：控制及逐周期诊断（零步场景无控制 CSV）。
-- `solver_records.json`：求解状态、失败信息、已执行计划目标值及两项分量、初猜目标值、耗时、迭代数、约束残差、Warm Start/冷重试标志。无穷诊断残差在 JSON 中写为 null，CSV 保留文本。
-- `summary.json`：到达结果、误差、末速度、路径长度、失败数、耗时统计及超周期次数。
-- `config_snapshot.json`、`provenance.json`：完整实际配置、依赖版本与运行代码 SHA-256。
-- `overview.png`：轨迹及数值曲线。默认场景可另含 `motion.gif`、`replay.html`。
-
-到达判定后仿真结束，不强行把末速度置零；末速度应低于已配置的到达阈值。
-非凸有限时域 MPC 不保证任意初值的全局收敛，也不保证硬实时；八个开放环境场景用于本轮功能验收。
+文档按“当前操作 → 阶段说明 → 按主题归档的实验报告”查阅。新报告统一放进 `docs/04_实验报告与记录/<主题>/<实验名>/`，数据放进 `results/<实验名>/`，并在报告中链接原始数据。历史报告保留当时的结论，不用旧文档中的“当前状态”覆盖较新的证据。Stage 1 原始首页已保存在[历史使用说明](docs/02_阶段说明与报告/STAGE1_README.md)。

@@ -1,0 +1,58 @@
+{
+  "groups": {
+    "final": {
+      "completed": 12,
+      "expected": 12,
+      "source_consistent": true,
+      "config_consistent": true,
+      "detector_library_consistent": true
+    },
+    "impaired": {
+      "completed": 4,
+      "expected": 4,
+      "source_consistent": true,
+      "config_consistent": true,
+      "detector_library_consistent": true
+    }
+  },
+  "same_source_across_16": true,
+  "same_config_across_16": true,
+  "same_detector_across_16": true,
+  "frozen_files": 104,
+  "current_files_changed_from_snapshot": [],
+  "unit_tests": {
+    "tests": 457,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "hard_failures": {
+    "final/dual_02": [
+      "clearance"
+    ]
+  },
+  "acceptance_below_90": [
+    "final/crossing_01",
+    "final/crossing_02",
+    "final/crossing_03",
+    "final/dual_02",
+    "final/dual_03",
+    "final/mixed_01",
+    "final/mixed_02",
+    "final/mixed_03",
+    "impaired/crossing_01",
+    "impaired/dual_01",
+    "impaired/mixed_01"
+  ],
+  "sealed": false,
+  "hardware_dry_run": "not_performed_no_accessible_hardware_inputs",
+  "note": "Current workspace retains this explicitly experimental candidate. Failed simulation data are not a release or hardware-motion authorization.",
+  "process_cleanup": {
+    "remaining_experiment_processes": []
+  },
+  "documentation_links": {
+    "checked": 686,
+    "missing": 0
+  },
+  "patch_rebuild_matches_runtime": true
+}

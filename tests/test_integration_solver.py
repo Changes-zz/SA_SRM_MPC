@@ -150,3 +150,87 @@ def test_experimental_directional_seed_only_for_cold_near_obstacle():
         return initial[0][:2*n].reshape(n, 2)
     assert np.allclose(observed_seed(.9)[:10, 1], .5)
     assert np.allclose(observed_seed(4.)[:, 1], 0.)
+
+
+def test_wall_and_dynamic_solver_convergence_respects_residual_repair_limit():
+    cfg,context,_,_=setup_problem()
+    prediction={'mean_states':context.mean_states[0],'cov_states':context.cov_states[0]}
+    options=[]
+    def capture(*args,**kwargs):
+        options.append(kwargs['options'])
+        raise RuntimeError('capture')
+    with patch('integration.solver.minimize',side_effect=capture):
+        IntegratedSolver(cfg).solve([0.,0.,0.,.2],[4.,0.],[0.,0.],
+            [prediction],np.random.default_rng(2),static_obstacles=[[0.,2.,.5]],static_escape=True)
+    assert options[0]['ftol']<=1e-5
+
+
+def test_stopped_crossing_seed_can_leave_future_collision_path_without_bypassing_guards():
+    cfg=load_config();cfg['base'].limits['speed'][1]=.4
+    n=cfg['model']['horizon'];predictions=[]
+    for q in ([-.9,1.2,.25,0.],[1.6,3.3,-.25,0.]):
+        means=np.tile(q,(n,1));means[:,:2]+=np.arange(1,n+1)[:,None]*.1*np.asarray(q[2:])
+        predictions.append({'mean_states':means,'cov_states':np.tile(np.eye(4)*.003,(n,1,1))})
+    # A replay of a stopped vehicle below a returning crossing cylinder.
+    captured=[]
+    def capture(fun,x0,**kwargs):
+        captured.append(x0.copy())
+        raise RuntimeError('inspect seed')
+    with patch('integration.solver.minimize',side_effect=capture):
+        out=IntegratedSolver(cfg).solve([-.14,.738,.295,0.],[0.,4.],[0.,0.],
+            predictions,np.random.default_rng(2),static_escape=True,static_obstacles=[[-2.,0.,.5]])
+    from mpc.robot_dynamics import rollout
+    seed=captured[0][:2*n].reshape(n,2)
+    path=rollout(np.array([-.14,.738,.295,0.]),seed,.1)
+    assert np.linalg.norm(path[-1,:2]-path[0,:2])>.3
+    assert not out.accepted and out.fallback_reason=='solver_failure'
+    # Seed selection never makes an exceptional/failed solve executable.
+    np.testing.assert_allclose(out.controls[0],[0.,0.])
+
+
+def test_lidar_safety_slack_cannot_hide_future_nominal_collision():
+    cfg=load_config();cfg['base'].limits['speed'][1]=.4;n=cfg['model']['horizon']
+    pred={'mean_states':np.tile([.7,0.,0.,0.],(n,1)),
+          'cov_states':np.tile(np.eye(4)*.003,(n,1,1))}
+    from mpc.robot_dynamics import rollout
+    def collision(fun,x0,**kwargs):
+        x=x0.copy();u=np.zeros((n,2));u[:4,0]=1.;x[:2*n]=u.ravel()
+        path=rollout(np.array([0.,0.,0.,0.]),u,.1)
+        # Overfill the slack bounds, as a buggy optimizer might. Constraint
+        # residual is small, but this candidate crosses the mean target.
+        x[2*n:]=np.maximum(.9-np.linalg.norm(path[1:,:2]-[.7,0.],axis=1),0.)
+        return SimpleNamespace(x=x,fun=fun(x),success=True,status=0,message='fixture',nit=1)
+    with patch('integration.solver.minimize',side_effect=collision):
+        out=IntegratedSolver(cfg).solve([0.,0.,0.,0.],[4.,0.],[0.,0.],
+            [pred],np.random.default_rng(2),static_escape=True)
+    assert not out.accepted
+    assert out.fallback_reason=='repaired_constraint_guard'
+
+
+def test_low_covariance_does_not_remove_executable_relative_motion_reserve():
+    cfg=load_config();cfg['base'].limits['speed'][1]=.4;n=cfg['model']['horizon']
+    means=np.tile([.7,0.,.25,0.],(n,1));means[:,0]+=.25*.1*np.arange(1,n+1)
+    pred={'mean_states':means,'cov_states':np.tile(np.eye(4)*1e-10,(n,1,1))}
+    def unchanged(fun,x0,**kwargs):
+        return SimpleNamespace(x=x0.copy(),fun=fun(x0),success=True,status=0,message='fixture',nit=1)
+    with patch('integration.solver.minimize',side_effect=unchanged):
+        out=IntegratedSolver(cfg).solve([0.,0.,0.,0.],[-4.,0.],[0.,0.],
+            [pred],np.random.default_rng(2),static_escape=True)
+    assert not out.accepted
+    assert out.raw_violation>.02
+
+def test_full_horizon_reserve_rejects_far_future_intrusion():
+    cfg=load_config();cfg['base'].limits['speed'][1]=.4;n=cfg['model']['horizon']
+    # The target approaches a stationary robot only beyond the executable
+    # prefix. Its later .25 m surface gap exceeds the .1 m nominal floor,
+    # but not the old whole-horizon .1 + .3*(.4+.25) reserve.
+    means=np.tile([.75,0.,-.25,0.],(n,1));means[:3,0]=2.
+    pred={'mean_states':means,'cov_states':np.tile(np.eye(4)*1e-10,(n,1,1))}
+    def waiting(fun,x0,**kwargs):
+        x=x0.copy();x[:2*n]=0.
+        return SimpleNamespace(x=x,fun=fun(x),success=True,status=0,message='fixture',nit=1)
+    with patch('integration.solver.minimize',side_effect=waiting):
+        out=IntegratedSolver(cfg).solve([0.,0.,0.,0.],[-4.,0.],[0.,0.],
+            [pred],np.random.default_rng(2),static_escape=True)
+    assert not out.accepted
+    assert out.raw_violation > .02

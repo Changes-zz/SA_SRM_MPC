@@ -46,6 +46,8 @@ def setup(context):
         IncludeLaunchDescription(PythonLaunchDescriptionSource(str(share / 'launch/r1_isolated.launch.py')),
             launch_arguments={'stage1_root': str(root), 'dry_run': 'false', 'shadow_mode': 'false',
                               'gui': arg('gui'), 'goal_x': arg('goal_x'), 'goal_y': arg('goal_y'),
+                              'world': arg('world'), 'spawn_x': arg('spawn_x'),
+                              'spawn_y': arg('spawn_y'), 'spawn_yaw': arg('spawn_yaw'),
                               'trace_path': arg('trace_path'),
                               'solve_budget': arg('solve_budget'),
                               'speed_limit': arg('speed_limit'), 'observation_models': ','.join(models),
@@ -58,6 +60,10 @@ def setup(context):
 
 def generate_launch_description():
     return LaunchDescription([DeclareLaunchArgument('stage1_root'),
+                              DeclareLaunchArgument('world', default_value=''),
+                              DeclareLaunchArgument('spawn_x', default_value='0.0'),
+                              DeclareLaunchArgument('spawn_y', default_value='0.0'),
+                              DeclareLaunchArgument('spawn_yaw', default_value='0.0'),
                               DeclareLaunchArgument('goal_x', default_value='4.0'),
                               DeclareLaunchArgument('goal_y', default_value='0.0'),
                               DeclareLaunchArgument('trace_path', default_value=''),

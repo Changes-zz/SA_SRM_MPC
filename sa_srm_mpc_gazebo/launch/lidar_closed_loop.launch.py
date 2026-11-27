@@ -26,7 +26,8 @@ def setup(context):
     if scene=='mixed':cmd.extend(['--static-cylinder','1.65','0.6','0.2'])
     return [IncludeLaunchDescription(PythonLaunchDescriptionSource(str(share/'launch/r1_isolated.launch.py')),
                 launch_arguments={'stage1_root':str(root),'dry_run':arg('dry_run'),'shadow_mode':arg('shadow_mode'),
-                'gui':arg('gui'),'goal_x':arg('goal_x'),'goal_y':'0.0','speed_limit':arg('speed_limit'),
+                'gui':arg('gui'),'goal_x':arg('goal_x'),'goal_y':arg('goal_y'),'speed_limit':arg('speed_limit'),
+                'world':arg('world'),'spawn_x':arg('spawn_x'),'spawn_y':arg('spawn_y'),'spawn_yaw':arg('spawn_yaw'),
                 'solve_budget':arg('solve_budget'),'trace_path':arg('trace_path'),
                 'observation_models':','.join(models),'avoidance_topics':'','perception_mode':'lidar_scene'}.items()),
             IncludeLaunchDescription(PythonLaunchDescriptionSource(str(share/'launch/lidar_detection.launch.py')),
@@ -38,5 +39,6 @@ def setup(context):
 
 def generate_launch_description():
     defaults={'stage1_root':'','scene':'crossing','dry_run':'true','shadow_mode':'true','gui':'false','rviz':'false',
-              'goal_x':'2.0','speed_limit':'0.4','solve_budget':'0.15','trace_path':''}
+              'world':'','spawn_x':'0.0','spawn_y':'0.0','spawn_yaw':'0.0',
+              'goal_x':'2.0','goal_y':'0.0','speed_limit':'0.4','solve_budget':'0.15','trace_path':''}
     return LaunchDescription([*(DeclareLaunchArgument(k,default_value=v) for k,v in defaults.items()),OpaqueFunction(function=setup)])

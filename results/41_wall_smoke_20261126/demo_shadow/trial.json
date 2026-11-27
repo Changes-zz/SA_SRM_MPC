@@ -1,0 +1,28 @@
+{
+  "scene": "demo_rectangular",
+  "mode": "shadow",
+  "spawn": [
+    -4.0,
+    -1.0
+  ],
+  "goal": [
+    -1.0,
+    -1.0
+  ],
+  "yaw": 0.0,
+  "seconds_limit_wall": 22.0,
+  "speed_limit_mps": 0.2,
+  "solve_budget_s": 0.15,
+  "robot_radius_m": 0.3,
+  "ros_domain": 231,
+  "gazebo_port": 11451,
+  "sha256": {
+    "sa_srm_mpc_gazebo/config/lidar_walls.yaml": "1e7c884a0c99a260ccb789679513e6320b615d332a090047c67a1d35ccfee3c8",
+    "sa_srm_mpc_gazebo/worlds/demo_rectangular.world": "1cdf524777eb25c23543bc5ff1e55cb9842195f3eff4c02a820b340c61d19c3a",
+    "sa_srm_mpc_gazebo/maps/demo_rectangular.txt": "c4b57a164d725be71719f1838fa30d57950d301a68c8f19ab20e96aa1614f802",
+    "sa_srm_mpc_gazebo/launch/wall_smoke.launch.py": "441b1431c29dfeb66497b700d40d39f9e742e17c90d32b88c2e56db11e643b32",
+    "sa_srm_mpc_gazebo/launch/r1_isolated.launch.py": "9f62cd2108a50f90eaaad37b97b75da272efe2bb07ea3eb2e401f8a05898b1b5",
+    "sa_srm_mpc_ros/tools/run_wall_smoke.py": "2ff89feb35425cb015be8b39a135af08ea69a934ac928bab67d446b4f322187d",
+    "sa_srm_mpc_ros/tools/moving_lidar_record.py": "20c0529775d79f8354773a6f272bf2ab2bb3724518c298938a027e3313858773"
+  }
+}

@@ -1,43 +1,41 @@
-# 文档索引
+# 文档总目录
 
-从这里按主题查找任务书、算法报告、运行说明和实验记录。文档已集中归档，实验图、日志和数据仍位于项目的 `results/` 中；报告里的数据链接已经更新。
+[返回项目首页](../README.md)
 
-| 目录 | 内容 |
+## 当前先看
+
+- [2026-11-27 全时域余量与两帧确认最终复测](04_实验报告与记录/07_墙体场景/scene1_wall_seal_20261127/REPORT.md)：scene1 墙体动态已按本轮硬门槛完成仿真封板，16/16 到达，最小净距 0.097 m；采纳率分停车/运动诊断。
+
+- [2026-11-27 前缀硬余量与稀疏圆拟合复测](04_实验报告与记录/07_墙体场景/scene1_wall_prefix_fit_20261127/REPORT.md)：16/16 到达，遮挡捕获 0.1–0.4 s；仍有负净距、低采纳率和运动感知残留，未封板。
+
+- [2026-11-27 求解候选失败、回退与 L 墙复验](04_实验报告与记录/07_墙体场景/scene1_wall_completion_20261126/REPORT.md)：负净距、未达标采纳率、反复遮挡与全部剩余问题。
+
+- [scene1 墙体动态与真实遮挡复测](04_实验报告与记录/07_墙体场景/scene1_wall_dynamic_20261126/REPORT.md)：历史结果、修复和保留问题；[运行指南](06_场景验证/墙体与动态验证.md)。
+
+- [项目状态与下一步](PROJECT_STATUS.md)：现有能力、证据范围和未完成项。
+- [scene1 / demo_rectangular 场景指南](06_场景验证/README.md)：地图生成、构建、launch 参数和墙体验证步骤。
+- [最新雷达复测：2026-11-26](04_实验报告与记录/06_雷达接入/40_static_margin_goal_seed_20261126/REPORT.md)：9/9 到达与仍未满足的封板条件。
+
+- [墙体静态冒烟（2026-11-26）](04_实验报告与记录/07_墙体场景/scene1_static_smoke_20261126/REPORT.md)：配置、提取器计数修补、独立重复与原始数据。
+
+## 按用途查阅
+
+| 目录 | 内容与入口 |
 |---|---|
-| [01 任务书与总体设计](01_任务书与总体设计/) | 算法任务书、ROS/Gazebo 设计 |
-| [02 阶段说明与报告](02_阶段说明与报告/) | Stage 1–5 使用说明和报告 |
-| [03 项目验收与性能](03_项目验收与性能/) | 最终验收和性能优化报告 |
-| [04 实验报告与记录](04_实验报告与记录/) | R1、诊断、实验条件和工作日志 |
-| [05 模块使用说明](05_模块使用说明/) | MPC、ROS、Gazebo 等模块说明 |
+| [01 任务书与总体设计](01_任务书与总体设计/) | [算法任务书](01_任务书与总体设计/SA_SRM_MPC_算法实现任务书.md)、[ROS/Gazebo 初始设计](01_任务书与总体设计/ROS2_GAZEBO_INTEGRATION_DESIGN_20261113.md) |
+| [02 阶段说明与报告](02_阶段说明与报告/) | [Stage 1 历史说明](02_阶段说明与报告/STAGE1_README.md)与[报告](02_阶段说明与报告/STAGE1_REPORT.md)；[Stage 2](02_阶段说明与报告/STAGE2_README.md)、[Stage 3](02_阶段说明与报告/STAGE3_README.md)、[Stage 4–5](02_阶段说明与报告/STAGE45_README.md) |
+| [03 项目验收与性能](03_项目验收与性能/) | [算法最终验收](03_项目验收与性能/FINAL_ACCEPTANCE_REPORT.md)、[性能优化](03_项目验收与性能/PERFORMANCE_OPTIMIZATION_REPORT_20261113.md) |
+| [04 实验报告与记录](04_实验报告与记录/README.md) | 按 R1 / R2 / R3 / 算法性能 / 环境 / 雷达 / 墙体分类，包含完整历史报告列表 |
+| [05 模块使用说明](05_模块使用说明/) | [ROS 早期适配](05_模块使用说明/sa_srm_mpc_ros/README.md)、[R1](05_模块使用说明/sa_srm_mpc_ros/R1_README.md)、[R2](05_模块使用说明/sa_srm_mpc_ros/R2_README.md)、[Gazebo 当前入口](05_模块使用说明/sa_srm_mpc_gazebo/README.md) |
+| [06 场景验证](06_场景验证/README.md) | 地图操作、纯静态及动态/遮挡验证 |
+| [99 归档与迁移](99_归档与迁移/README.md) | 整理前备份、历史和本次文件迁移清单 |
 
-[实验数据目录说明](结果目录说明.md)介绍 `results/` 的分类及兼容旧路径的方式。整理前原始文档保存在 [备份包](99_整理前文档备份.tar.gz)；[文档迁移清单](文档迁移清单.json)列出旧位置与新位置。实验生成的验收记录与历史源码快照保留在相应数据集内。
+Stage 2 / 3 / 4 / 5 详细报告：[Stage 2](02_阶段说明与报告/STAGE2_REPORT.md)、[Stage 3](02_阶段说明与报告/STAGE3_REPORT.md)、[Stage 4](02_阶段说明与报告/STAGE4_REPORT.md)、[Stage 5](02_阶段说明与报告/STAGE5_REPORT.md)。独立模块说明：[预测](05_模块使用说明/prediction/README.md)、[风险](05_模块使用说明/risk/README.md)、[最终审计](05_模块使用说明/final_validation/README.md)。
 
-**当前 R1：**负速度适配后，90°、180° 和 0.2 m 实验到达并停车；1 m 实验因观察中断而停止，停顿根因尚未确认，R1 未完成验收。详见 [R1 按主题与时间索引](R1_INDEX.md) 和 [最新调查](04_实验报告与记录/r1_environment_stall_20261117/REPORT.md)。旧报告描述的是其各自实验时点，不代表当前状态。
+## 数据与历史
 
-## 任务与总体说明
+[结果目录说明](结果目录说明.md)介绍数据位置；原始轨迹、日志、图片、生成的验收文件及源码快照保留在 `results/`。从结果目录迁入的报告在原位置保留相对符号链接，正文集中维护一份。
 
-- [算法实现任务书](01_任务书与总体设计/SA_SRM_MPC_算法实现任务书.md)
-- [项目说明](../README.md)
-- [最终验收报告](03_项目验收与性能/FINAL_ACCEPTANCE_REPORT.md)
+[R1 专题索引](R1_INDEX.md)用于追查执行与时序问题。历史报告中的“当前”“尚未完成”等表述均属于记录当时；阅读现状先看[项目状态](PROJECT_STATUS.md)，再顺着报告检查证据。
 
-## 阶段文档
-
-- Stage 1：[报告](02_阶段说明与报告/STAGE1_REPORT.md)
-- Stage 2：[说明](02_阶段说明与报告/STAGE2_README.md)、[报告](02_阶段说明与报告/STAGE2_REPORT.md)
-- Stage 3：[说明](02_阶段说明与报告/STAGE3_README.md)、[报告](02_阶段说明与报告/STAGE3_REPORT.md)
-- Stage 4–5：[说明](02_阶段说明与报告/STAGE45_README.md)、[Stage 4 报告](02_阶段说明与报告/STAGE4_REPORT.md)、[Stage 5 报告](02_阶段说明与报告/STAGE5_REPORT.md)
-
-## ROS / Gazebo 与性能
-
-- [ROS 2 / Gazebo 集成设计（调查与计划）](01_任务书与总体设计/ROS2_GAZEBO_INTEGRATION_DESIGN_20261113.md)
-- [R0 适配包说明与运行方法](05_模块使用说明/sa_srm_mpc_ros/README.md)
-- [R1 启动方法](05_模块使用说明/sa_srm_mpc_ros/R1_README.md)、[Gazebo 测试包](05_模块使用说明/sa_srm_mpc_gazebo/README.md)与 [R1 报告索引](R1_INDEX.md)
-- [性能优化报告](03_项目验收与性能/PERFORMANCE_OPTIMIZATION_REPORT_20261113.md)
-- [2026-11-14 Stage 1 性能修复与 R1 验证报告](04_实验报告与记录/stage1_r1_optimization_20261114/REPORT.md)
-
-## 结果和审计
-
-- [最终验收数据与工作日志](04_实验报告与记录/final_acceptance_20261102/WORK_LOG.md)
-- [性能优化工作日志](04_实验报告与记录/performance_optimization_20261113/WORK_LOG.md)
-- [展示图说明](04_实验报告与记录/presentation_figures_20261103/README_图表说明.md)
-- [风险对比图说明](04_实验报告与记录/presentation_risk_comparison_20261103/README.md)
+新增操作说明放入对应模块或场景目录；实验报告放入 `04_实验报告与记录/<主题>/<实验名>/`，并链接数据。目录移动后同时修复相对链接，避免复制多份相互矛盾的当前说明。

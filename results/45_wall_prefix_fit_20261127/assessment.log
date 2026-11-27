@@ -1,0 +1,1205 @@
+{
+  "mixed_shadow": {
+    "count": 1,
+    "source_consistent": true,
+    "config_consistent": true,
+    "runs": {
+      "mixed_shadow": {
+        "outcome": null,
+        "arrival": false,
+        "acceptance": 1.0,
+        "acceptance_target_met": true,
+        "needs_acceptance_review": false,
+        "dynamic_gaps": {
+          "r3_a": 1.698391511484738,
+          "r3_static": 1.21899963208558
+        },
+        "wall_gap": 1.7000168636400337,
+        "p95": 0.09129039974741318,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 222,
+          "unmatched_dynamic_samples": 0,
+          "frames_with_unmatched_dynamic": 0,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 444,
+          "visible_matched": 444,
+          "visible_raw_single": 444,
+          "visible_raw_split": 0,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 190,
+            "static": 32,
+            "moving_as_static": 32
+          },
+          "r3_static": {
+            "static": 222
+          }
+        },
+        "radii": [
+          0.2447317262075333,
+          0.2568357612273984
+        ],
+        "raw_missing_approx": 0,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 0,
+          "lost_reconciled": 0
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [],
+        "rejections": {}
+      }
+    }
+  },
+  "restored_occlusion_shadow": {
+    "count": 1,
+    "source_consistent": true,
+    "config_consistent": true,
+    "runs": {
+      "restored_occlusion_shadow": {
+        "outcome": null,
+        "arrival": false,
+        "acceptance": 1.0,
+        "acceptance_target_met": true,
+        "needs_acceptance_review": false,
+        "dynamic_gaps": {
+          "r3_a": 3.880520174402733
+        },
+        "wall_gap": 1.7000168636400337,
+        "p95": 0.0488234876993374,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 443,
+          "unmatched_dynamic_samples": 0,
+          "frames_with_unmatched_dynamic": 0,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 283,
+          "visible_matched": 242,
+          "visible_raw_single": 211,
+          "visible_raw_split": 0,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 243,
+            "coasting": 32
+          }
+        },
+        "radii": [
+          0.2484551886893544,
+          0.2747338432168088
+        ],
+        "raw_missing_approx": 72,
+        "reappearances": [
+          {
+            "is_reappearance": false,
+            "had_prior_active": false,
+            "wall_reappearance_stamp": 3.446,
+            "active_latency_s": 0.10000000000000009,
+            "cap_already_base": true,
+            "cap_recovery_latency_s": 0.0
+          },
+          {
+            "is_reappearance": true,
+            "had_prior_active": true,
+            "wall_reappearance_stamp": 11.846,
+            "active_latency_s": 0.10000000000000142,
+            "cap_already_base": true,
+            "cap_recovery_latency_s": 0.0
+          },
+          {
+            "is_reappearance": true,
+            "had_prior_active": true,
+            "wall_reappearance_stamp": 20.146,
+            "active_latency_s": 0.1999999999999993,
+            "cap_already_base": true,
+            "cap_recovery_latency_s": 0.0
+          },
+          {
+            "is_reappearance": true,
+            "had_prior_active": true,
+            "wall_reappearance_stamp": 28.546000000000003,
+            "active_latency_s": 0.3999999999999986,
+            "cap_already_base": true,
+            "cap_recovery_latency_s": 0.0
+          },
+          {
+            "is_reappearance": true,
+            "had_prior_active": true,
+            "wall_reappearance_stamp": 36.946000000000005,
+            "active_latency_s": 0.29999999999999716,
+            "cap_already_base": true,
+            "cap_recovery_latency_s": 0.0
+          },
+          {
+            "is_reappearance": true,
+            "had_prior_active": true,
+            "wall_reappearance_stamp": 45.346000000000004,
+            "active_latency_s": 0.29999999999999716,
+            "cap_already_base": true,
+            "cap_recovery_latency_s": 0.0
+          }
+        ],
+        "lost_counts": {
+          "lost_aged_out": 5,
+          "lost_reconciled": 0
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [],
+        "rejections": {}
+      }
+    }
+  },
+  "noisy_shadow": {
+    "count": 1,
+    "source_consistent": true,
+    "config_consistent": true,
+    "runs": {
+      "noisy_shadow": {
+        "outcome": null,
+        "arrival": false,
+        "acceptance": 1.0,
+        "acceptance_target_met": true,
+        "needs_acceptance_review": false,
+        "dynamic_gaps": {
+          "r3_a": 1.698370412980565,
+          "r3_static": 1.2189947122659857
+        },
+        "wall_gap": 1.7000168636400337,
+        "p95": 0.09107778620018507,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 220,
+          "unmatched_dynamic_samples": 0,
+          "frames_with_unmatched_dynamic": 0,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 440,
+          "visible_matched": 440,
+          "visible_raw_single": 440,
+          "visible_raw_split": 0,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 189,
+            "static": 31,
+            "moving_as_static": 31
+          },
+          "r3_static": {
+            "static": 220
+          }
+        },
+        "radii": [
+          0.23816853147677797,
+          0.25443405501759986
+        ],
+        "raw_missing_approx": 0,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 0,
+          "lost_reconciled": 0
+        },
+        "scan_transport": {
+          "input": "/jackal/velodyne/scan",
+          "output": "/sa_srm_mpc/validation/scan",
+          "noise_std": 0.01,
+          "delay": 0.0,
+          "seed": 4501,
+          "received": 260,
+          "published": 260,
+          "delivery_age_min_s": 0.0009999999999976694,
+          "delivery_age_max_s": 0.011000000000001009,
+          "dropped": 0
+        },
+        "hard_failures": [],
+        "perception_failures": [],
+        "rejections": {}
+      }
+    }
+  },
+  "final": {
+    "count": 12,
+    "source_consistent": true,
+    "config_consistent": true,
+    "runs": {
+      "final/crossing_01": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.6606683804627249,
+        "acceptance_target_met": false,
+        "needs_acceptance_review": true,
+        "dynamic_gaps": {
+          "r3_a": 0.07839267859145682
+        },
+        "wall_gap": 0.4972703415760356,
+        "p95": 0.10922526780195767,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 415,
+          "unmatched_dynamic_samples": 38,
+          "frames_with_unmatched_dynamic": 38,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 415,
+          "visible_matched": 415,
+          "visible_raw_single": 414,
+          "visible_raw_split": 0,
+          "unmatched_dynamic_near_wall_samples": 38,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 347,
+            "coasting": 1,
+            "static": 68,
+            "moving_as_static": 68
+          }
+        },
+        "radii": [
+          0.24307007727695876,
+          0.2562007010094609
+        ],
+        "raw_missing_approx": 1,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 1,
+          "lost_reconciled": 1
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [
+          "unmatched_dynamic_near_wall_samples"
+        ],
+        "rejections": {
+          "safety guard: static_hard_floor_guard": 12,
+          "solver failure": 120
+        }
+      },
+      "final/crossing_02": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.7330960854092526,
+        "acceptance_target_met": false,
+        "needs_acceptance_review": true,
+        "dynamic_gaps": {
+          "r3_a": 0.2091539864127474
+        },
+        "wall_gap": 0.5320215364242176,
+        "p95": 0.10976181799924234,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 286,
+          "unmatched_dynamic_samples": 0,
+          "frames_with_unmatched_dynamic": 0,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 286,
+          "visible_matched": 286,
+          "visible_raw_single": 286,
+          "visible_raw_split": 0,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 254,
+            "static": 32,
+            "moving_as_static": 32
+          }
+        },
+        "radii": [
+          0.24381284230142625,
+          0.25353820643733316
+        ],
+        "raw_missing_approx": 0,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 0,
+          "lost_reconciled": 0
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [],
+        "rejections": {
+          "solver failure": 69,
+          "safety guard: static_segment_guard": 6
+        }
+      },
+      "final/crossing_03": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.6993243243243243,
+        "acceptance_target_met": false,
+        "needs_acceptance_review": true,
+        "dynamic_gaps": {
+          "r3_a": 0.09705752843717297
+        },
+        "wall_gap": 0.5380455976782803,
+        "p95": 0.11541498424867314,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 314,
+          "unmatched_dynamic_samples": 0,
+          "frames_with_unmatched_dynamic": 0,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 314,
+          "visible_matched": 314,
+          "visible_raw_single": 311,
+          "visible_raw_split": 0,
+          "truth_incomplete_frames": 2
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 286,
+            "coasting": 3,
+            "static": 28,
+            "moving_as_static": 28
+          }
+        },
+        "radii": [
+          0.2417268910502114,
+          0.25196746281782323
+        ],
+        "raw_missing_approx": 3,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 0,
+          "lost_reconciled": 0
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [],
+        "rejections": {
+          "safety guard: static_hard_floor_guard": 1,
+          "solver failure": 87,
+          "safety guard: repaired_constraint_guard": 1
+        }
+      },
+      "final/dual_01": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.9783950617283951,
+        "acceptance_target_met": true,
+        "needs_acceptance_review": false,
+        "dynamic_gaps": {
+          "r3_a": 0.41409750743284934,
+          "r3_b": 0.7095041108627831
+        },
+        "wall_gap": 1.4101733199248734,
+        "p95": 0.09274859020024451,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 320,
+          "unmatched_dynamic_samples": 22,
+          "frames_with_unmatched_dynamic": 22,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 625,
+          "visible_matched": 617,
+          "visible_raw_single": 612,
+          "visible_raw_split": 0,
+          "unmatched_dynamic_near_wall_samples": 22,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 262,
+            "static": 53,
+            "moving_as_static": 53,
+            "coasting": 6
+          },
+          "r3_b": {
+            "dynamic": 254,
+            "coasting": 6,
+            "static": 55,
+            "moving_as_static": 55
+          }
+        },
+        "radii": [
+          0.2449789975231935,
+          0.25887794377029166
+        ],
+        "raw_missing_approx": 13,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 1,
+          "lost_reconciled": 1
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [
+          "unmatched_dynamic_near_wall_samples"
+        ],
+        "rejections": {
+          "result rejected: solve_timeout,prediction_expired": 1,
+          "solver failure": 6
+        }
+      },
+      "final/dual_02": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.7763578274760383,
+        "acceptance_target_met": false,
+        "needs_acceptance_review": true,
+        "dynamic_gaps": {
+          "r3_a": -0.017866312347392888,
+          "r3_b": 0.40112703922418613
+        },
+        "wall_gap": 1.0649156054737137,
+        "p95": 0.10416366559875313,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 331,
+          "unmatched_dynamic_samples": 7,
+          "frames_with_unmatched_dynamic": 7,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 651,
+          "visible_matched": 649,
+          "visible_raw_single": 645,
+          "visible_raw_split": 0,
+          "unmatched_dynamic_near_wall_samples": 7,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 274,
+            "static": 57,
+            "moving_as_static": 57,
+            "coasting": 1
+          },
+          "r3_b": {
+            "dynamic": 265,
+            "coasting": 7,
+            "static": 57,
+            "moving_as_static": 57
+          }
+        },
+        "radii": [
+          0.24434649802918623,
+          0.2560256603478835
+        ],
+        "raw_missing_approx": 6,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 1,
+          "lost_reconciled": 1
+        },
+        "scan_transport": null,
+        "hard_failures": [
+          "clearance"
+        ],
+        "perception_failures": [
+          "unmatched_dynamic_near_wall_samples"
+        ],
+        "rejections": {
+          "solver failure": 69,
+          "result rejected: prediction_expired": 1
+        }
+      },
+      "final/dual_03": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.7827102803738317,
+        "acceptance_target_met": false,
+        "needs_acceptance_review": true,
+        "dynamic_gaps": {
+          "r3_a": 0.1567751748256323,
+          "r3_b": 0.38055695683871604
+        },
+        "wall_gap": 0.5457193559007798,
+        "p95": 0.11511787994950282,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 474,
+          "unmatched_dynamic_samples": 43,
+          "frames_with_unmatched_dynamic": 37,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 913,
+          "visible_matched": 907,
+          "visible_raw_single": 903,
+          "visible_raw_split": 1,
+          "unmatched_dynamic_near_wall_samples": 24,
+          "truth_incomplete_frames": 2
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 411,
+            "coasting": 3,
+            "static": 63,
+            "moving_as_static": 63
+          },
+          "r3_b": {
+            "dynamic": 378,
+            "coasting": 13,
+            "static": 65,
+            "moving_as_static": 65
+          }
+        },
+        "radii": [
+          0.24447138845495633,
+          0.257693534418657
+        ],
+        "raw_missing_approx": 9,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 4,
+          "lost_reconciled": 2
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [
+          "unmatched_dynamic_near_wall_samples",
+          "visible_raw_split"
+        ],
+        "rejections": {
+          "result rejected: solve_timeout,request_state_stale,solver_failed,plan_expired,prediction_expired,control_sequence": 1,
+          "solver failure": 81,
+          "safety guard: static_segment_guard": 4,
+          "result rejected: prediction_expired": 7
+        }
+      },
+      "final/mixed_01": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.7377049180327869,
+        "acceptance_target_met": false,
+        "needs_acceptance_review": true,
+        "dynamic_gaps": {
+          "r3_a": 0.24563513400180326,
+          "r3_static": 0.9723790768913725
+        },
+        "wall_gap": 0.5635136903458322,
+        "p95": 0.10374255079877912,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 305,
+          "unmatched_dynamic_samples": 8,
+          "frames_with_unmatched_dynamic": 8,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 610,
+          "visible_matched": 610,
+          "visible_raw_single": 610,
+          "visible_raw_split": 0,
+          "unmatched_dynamic_near_wall_samples": 8,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 266,
+            "static": 39,
+            "moving_as_static": 39
+          },
+          "r3_static": {
+            "static": 305
+          }
+        },
+        "radii": [
+          0.2448896052711905,
+          0.2582068147645783
+        ],
+        "raw_missing_approx": 0,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 1,
+          "lost_reconciled": 0
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [
+          "unmatched_dynamic_near_wall_samples"
+        ],
+        "rejections": {
+          "solver failure": 56,
+          "result rejected: prediction_expired": 1,
+          "safety guard: static_segment_guard": 21,
+          "safety guard: static_hard_floor_guard": 1,
+          "result rejected: superseded_or_revoked": 1
+        }
+      },
+      "final/mixed_02": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.7128712871287128,
+        "acceptance_target_met": false,
+        "needs_acceptance_review": true,
+        "dynamic_gaps": {
+          "r3_a": 0.19337493733095568,
+          "r3_static": 0.9705430698666262
+        },
+        "wall_gap": 0.5249992788955273,
+        "p95": 0.10727944300124362,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 309,
+          "unmatched_dynamic_samples": 8,
+          "frames_with_unmatched_dynamic": 8,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 618,
+          "visible_matched": 618,
+          "visible_raw_single": 618,
+          "visible_raw_split": 0,
+          "unmatched_dynamic_near_wall_samples": 8,
+          "truth_incomplete_frames": 2
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 273,
+            "static": 36,
+            "moving_as_static": 36
+          },
+          "r3_static": {
+            "static": 309
+          }
+        },
+        "radii": [
+          0.24502547459881957,
+          0.2568325789404887
+        ],
+        "raw_missing_approx": 0,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 1,
+          "lost_reconciled": 0
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [
+          "unmatched_dynamic_near_wall_samples"
+        ],
+        "rejections": {
+          "safety guard: static_hard_floor_guard": 1,
+          "solver failure": 70,
+          "safety guard: static_segment_guard": 15,
+          "result rejected: superseded_or_revoked": 1
+        }
+      },
+      "final/mixed_03": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.6887417218543046,
+        "acceptance_target_met": false,
+        "needs_acceptance_review": true,
+        "dynamic_gaps": {
+          "r3_a": 0.1521321009502581,
+          "r3_static": 0.9688674400715653
+        },
+        "wall_gap": 0.8464822370801701,
+        "p95": 0.12674333104878313,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 312,
+          "unmatched_dynamic_samples": 8,
+          "frames_with_unmatched_dynamic": 8,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 624,
+          "visible_matched": 624,
+          "visible_raw_single": 623,
+          "visible_raw_split": 0,
+          "unmatched_dynamic_near_wall_samples": 8,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 272,
+            "static": 40,
+            "moving_as_static": 40
+          },
+          "r3_static": {
+            "static": 301,
+            "dynamic": 11,
+            "coasting": 1,
+            "active_static_as_dynamic": 10
+          }
+        },
+        "radii": [
+          0.24387319051577339,
+          0.258194453009849
+        ],
+        "raw_missing_approx": 1,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 1,
+          "lost_reconciled": 0
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [
+          "unmatched_dynamic_near_wall_samples"
+        ],
+        "rejections": {
+          "solver failure": 89,
+          "safety guard: static_segment_guard": 1,
+          "result rejected: prediction_expired": 4
+        }
+      },
+      "final/occlusion_01": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.9934640522875817,
+        "acceptance_target_met": true,
+        "needs_acceptance_review": false,
+        "dynamic_gaps": {
+          "r3_a": 1.558991389691831
+        },
+        "wall_gap": 1.6667776462973332,
+        "p95": 0.044353575800050754,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 232,
+          "unmatched_dynamic_samples": 7,
+          "frames_with_unmatched_dynamic": 7,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 232,
+          "visible_matched": 232,
+          "visible_raw_single": 232,
+          "visible_raw_split": 0,
+          "unmatched_dynamic_near_wall_samples": 7,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 232
+          }
+        },
+        "radii": [
+          0.24690256927177218,
+          0.26255340742796823
+        ],
+        "raw_missing_approx": 0,
+        "reappearances": [
+          {
+            "is_reappearance": false,
+            "had_prior_active": false,
+            "wall_reappearance_stamp": 3.398,
+            "active_latency_s": 0.10000000000000009,
+            "cap_already_base": true,
+            "cap_recovery_latency_s": 0.0
+          }
+        ],
+        "lost_counts": {
+          "lost_aged_out": 1,
+          "lost_reconciled": 0
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [
+          "unmatched_dynamic_near_wall_samples"
+        ],
+        "rejections": {
+          "solver failure": 1
+        }
+      },
+      "final/occlusion_02": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 1.0,
+        "acceptance_target_met": true,
+        "needs_acceptance_review": false,
+        "dynamic_gaps": {
+          "r3_a": 1.5786092384879176
+        },
+        "wall_gap": 1.6757366176522794,
+        "p95": 0.056798509599320736,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 234,
+          "unmatched_dynamic_samples": 7,
+          "frames_with_unmatched_dynamic": 7,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 234,
+          "visible_matched": 234,
+          "visible_raw_single": 234,
+          "visible_raw_split": 0,
+          "unmatched_dynamic_near_wall_samples": 7,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 234
+          }
+        },
+        "radii": [
+          0.24606915707135327,
+          0.25935698234107224
+        ],
+        "raw_missing_approx": 0,
+        "reappearances": [
+          {
+            "is_reappearance": false,
+            "had_prior_active": false,
+            "wall_reappearance_stamp": 3.4560000000000004,
+            "active_latency_s": 0.09999999999999964,
+            "cap_already_base": true,
+            "cap_recovery_latency_s": 0.0
+          }
+        ],
+        "lost_counts": {
+          "lost_aged_out": 1,
+          "lost_reconciled": 0
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [
+          "unmatched_dynamic_near_wall_samples"
+        ],
+        "rejections": {}
+      },
+      "final/occlusion_03": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.9936708860759493,
+        "acceptance_target_met": true,
+        "needs_acceptance_review": false,
+        "dynamic_gaps": {
+          "r3_a": 1.6221212655133592
+        },
+        "wall_gap": 1.6803599785388526,
+        "p95": 0.062076696049734904,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 234,
+          "unmatched_dynamic_samples": 8,
+          "frames_with_unmatched_dynamic": 8,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 234,
+          "visible_matched": 234,
+          "visible_raw_single": 234,
+          "visible_raw_split": 0,
+          "unmatched_dynamic_near_wall_samples": 8,
+          "truth_incomplete_frames": 2
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 234
+          }
+        },
+        "radii": [
+          0.24678178512808183,
+          0.2664022795332866
+        ],
+        "raw_missing_approx": 0,
+        "reappearances": [
+          {
+            "is_reappearance": false,
+            "had_prior_active": false,
+            "wall_reappearance_stamp": 3.4530000000000003,
+            "active_latency_s": 0.10000000000000009,
+            "cap_already_base": true,
+            "cap_recovery_latency_s": 0.0
+          }
+        ],
+        "lost_counts": {
+          "lost_aged_out": 1,
+          "lost_reconciled": 0
+        },
+        "scan_transport": null,
+        "hard_failures": [],
+        "perception_failures": [
+          "unmatched_dynamic_near_wall_samples"
+        ],
+        "rejections": {
+          "solver failure": 1
+        }
+      }
+    }
+  },
+  "impaired": {
+    "count": 4,
+    "source_consistent": true,
+    "config_consistent": true,
+    "runs": {
+      "impaired/crossing_01": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.7428571428571429,
+        "acceptance_target_met": false,
+        "needs_acceptance_review": true,
+        "dynamic_gaps": {
+          "r3_a": 0.2512053282905179
+        },
+        "wall_gap": 0.529258592147553,
+        "p95": 0.10366109255010089,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 289,
+          "unmatched_dynamic_samples": 7,
+          "frames_with_unmatched_dynamic": 7,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 289,
+          "visible_matched": 289,
+          "visible_raw_single": 288,
+          "visible_raw_split": 1,
+          "unmatched_dynamic_near_wall_samples": 0,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 256,
+            "static": 33,
+            "moving_as_static": 33
+          }
+        },
+        "radii": [
+          0.2350165509232961,
+          0.25176105714992864
+        ],
+        "raw_missing_approx": 0,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 1,
+          "lost_reconciled": 0
+        },
+        "scan_transport": {
+          "input": "/jackal/velodyne/scan",
+          "output": "/sa_srm_mpc/validation/scan",
+          "noise_std": 0.01,
+          "delay": 0.05,
+          "seed": 4401,
+          "received": 329,
+          "published": 328,
+          "delivery_age_min_s": 0.04899999999999949,
+          "delivery_age_max_s": 0.06000000000000005,
+          "dropped": 0
+        },
+        "hard_failures": [],
+        "perception_failures": [
+          "visible_raw_split"
+        ],
+        "rejections": {
+          "solver failure": 49,
+          "result rejected: prediction_expired": 12,
+          "safety guard: static_segment_guard": 11
+        }
+      },
+      "impaired/dual_01": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.7894736842105263,
+        "acceptance_target_met": false,
+        "needs_acceptance_review": true,
+        "dynamic_gaps": {
+          "r3_a": 0.22640695630132446,
+          "r3_b": 0.40824294657229576
+        },
+        "wall_gap": 0.5756983658035066,
+        "p95": 0.10673193799957509,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 335,
+          "unmatched_dynamic_samples": 0,
+          "frames_with_unmatched_dynamic": 0,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 639,
+          "visible_matched": 633,
+          "visible_raw_single": 628,
+          "visible_raw_split": 0,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 271,
+            "static": 64,
+            "moving_as_static": 64
+          },
+          "r3_b": {
+            "dynamic": 246,
+            "coasting": 12,
+            "static": 59,
+            "moving_as_static": 59
+          }
+        },
+        "radii": [
+          0.23608526449468362,
+          0.2610786211069767
+        ],
+        "raw_missing_approx": 11,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 0,
+          "lost_reconciled": 2
+        },
+        "scan_transport": {
+          "input": "/jackal/velodyne/scan",
+          "output": "/sa_srm_mpc/validation/scan",
+          "noise_std": 0.01,
+          "delay": 0.05,
+          "seed": 4501,
+          "received": 374,
+          "published": 374,
+          "delivery_age_min_s": 0.041999999999999815,
+          "delivery_age_max_s": 0.052000000000003155,
+          "dropped": 0
+        },
+        "hard_failures": [],
+        "perception_failures": [],
+        "rejections": {
+          "safety guard: static_segment_guard": 8,
+          "solver failure": 51,
+          "result rejected: prediction_expired": 7,
+          "safety guard: static_hard_floor_guard": 1,
+          "result rejected: solve_timeout,prediction_expired": 1
+        }
+      },
+      "impaired/mixed_01": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.7321937321937322,
+        "acceptance_target_met": false,
+        "needs_acceptance_review": true,
+        "dynamic_gaps": {
+          "r3_a": 0.1853805756848491,
+          "r3_static": 0.9693493757087861
+        },
+        "wall_gap": 0.5056303931031942,
+        "p95": 0.11472039850013971,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 372,
+          "unmatched_dynamic_samples": 39,
+          "frames_with_unmatched_dynamic": 39,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 738,
+          "visible_matched": 736,
+          "visible_raw_single": 729,
+          "visible_raw_split": 0,
+          "unmatched_dynamic_near_wall_samples": 39,
+          "truth_incomplete_frames": 1
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 311,
+            "static": 61,
+            "moving_as_static": 61
+          },
+          "r3_static": {
+            "static": 356,
+            "dynamic": 8,
+            "coasting": 7,
+            "active_static_as_dynamic": 1
+          }
+        },
+        "radii": [
+          0.23852031303597004,
+          0.2566989830272621
+        ],
+        "raw_missing_approx": 9,
+        "reappearances": [],
+        "lost_counts": {
+          "lost_aged_out": 1,
+          "lost_reconciled": 0
+        },
+        "scan_transport": {
+          "input": "/jackal/velodyne/scan",
+          "output": "/sa_srm_mpc/validation/scan",
+          "noise_std": 0.01,
+          "delay": 0.05,
+          "seed": 4601,
+          "received": 413,
+          "published": 413,
+          "delivery_age_min_s": 0.04100000000000392,
+          "delivery_age_max_s": 0.052000000000003155,
+          "dropped": 0
+        },
+        "hard_failures": [],
+        "perception_failures": [
+          "unmatched_dynamic_near_wall_samples"
+        ],
+        "rejections": {
+          "safety guard: static_hard_floor_guard": 1,
+          "solver failure": 72,
+          "result rejected: prediction_expired": 18,
+          "result rejected: superseded_or_revoked": 3
+        }
+      },
+      "impaired/occlusion_01": {
+        "outcome": null,
+        "arrival": true,
+        "acceptance": 0.9611650485436893,
+        "acceptance_target_met": true,
+        "needs_acceptance_review": false,
+        "dynamic_gaps": {
+          "r3_a": 1.5943828194161078
+        },
+        "wall_gap": 1.6606086126182995,
+        "p95": 0.08945141725052963,
+        "nees": 1.0,
+        "counts": {
+          "settled_frames": 281,
+          "unmatched_dynamic_samples": 37,
+          "frames_with_unmatched_dynamic": 37,
+          "static_capacity_omitted": 0,
+          "dynamic_capacity_omitted": 0,
+          "visible_truth_samples": 281,
+          "visible_matched": 281,
+          "visible_raw_single": 281,
+          "visible_raw_split": 0,
+          "unmatched_dynamic_near_wall_samples": 37,
+          "truth_incomplete_frames": 2
+        },
+        "classification": {
+          "r3_a": {
+            "dynamic": 281
+          }
+        },
+        "radii": [
+          0.24155534027756032,
+          0.2661041603558814
+        ],
+        "raw_missing_approx": 0,
+        "reappearances": [
+          {
+            "is_reappearance": false,
+            "had_prior_active": false,
+            "wall_reappearance_stamp": 3.3000000000000003,
+            "active_latency_s": 0.19999999999999973,
+            "cap_already_base": true,
+            "cap_recovery_latency_s": 0.0
+          }
+        ],
+        "lost_counts": {
+          "lost_aged_out": 1,
+          "lost_reconciled": 4
+        },
+        "scan_transport": {
+          "input": "/jackal/velodyne/scan",
+          "output": "/sa_srm_mpc/validation/scan",
+          "noise_std": 0.01,
+          "delay": 0.05,
+          "seed": 4701,
+          "received": 319,
+          "published": 319,
+          "delivery_age_min_s": 0.04899999999999949,
+          "delivery_age_max_s": 0.060000000000002274,
+          "dropped": 0
+        },
+        "hard_failures": [],
+        "perception_failures": [
+          "unmatched_dynamic_near_wall_samples"
+        ],
+        "rejections": {
+          "result rejected: prediction_expired": 5,
+          "solver failure": 3
+        }
+      }
+    }
+  }
+}

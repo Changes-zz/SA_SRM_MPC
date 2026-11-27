@@ -1,0 +1,88 @@
+[INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/43_wall_dynamic_fix_20261126/mixed_shadow_final/ros_logs/2026-11-26-18-54-16-643766-changes-Jiaolong-Series-MRID6-77476
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [77487]
+[INFO] [robot_state_publisher-2]: process started with pid [77489]
+[INFO] [spawn_entity.py-3]: process started with pid [77491]
+[INFO] [odom_tf-4]: process started with pid [77493]
+[INFO] [obstacle_extractor_node-5]: process started with pid [77495]
+[INFO] [lidar_obstacle_bridge-6]: process started with pid [77497]
+[INFO] [obstacle_tracker_node-7]: process started with pid [77499]
+[obstacle_tracker_node-7] [INFO] [1795690456.940259273] [obstacle_tracker]: [Obstacle Tracker]: Initializing node
+[obstacle_extractor_node-5] [INFO] [1795690456.940695390] [obstacle_extractor]: [Obstacle Extractor]: Initializing node
+[robot_state_publisher-2] [WARN] [1795690456.942635326] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1795690456.942702912] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1795690456.942732848] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795690456.942738960] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1795690456.942744560] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1795690456.942753778] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1795690456.942758426] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1795690456.942762915] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1795690456.942767593] [robot_state_publisher]: got segment rear_right_wheel_link
+[obstacle_extractor_node-5] [INFO] [1795690456.943246842] [obstacle_extractor]: Using LaserScan topic
+[spawn_entity.py-3] [INFO] [1795690457.167059622] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1795690457.167361809] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1795690457.168693114] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1795690457.179239649] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1795690457.179523391] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] [INFO] [1795690457.723475736] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1795690457.723899941] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1795690457.932966025] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-3] [INFO] [1795690458.106982355] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1795690458.226244120] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1795690458.226282041] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1795690458.226292340] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1795690458.226299523] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1795690458.230306292] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=true
+[gzserver-1] [INFO] [1795690458.230679432] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[gzserver-1] [INFO] [1795690458.233506360] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1795690458.233522510] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 77491]
+[INFO] [python3-8]: process started with pid [77743]
+[INFO] [safe_mpc_controller-9]: process started with pid [77823]
+[safe_mpc_controller-9] [INFO] [1795690461.165646614] [safe_mpc_controller]: Stage 1 root: /home/changes/Research/SA_SRM_MPC; config SHA-256: 308130f02d5f80d6ee0b719cac003882ce4a9d074917e0ef3ff2e42b0dad1355
+[safe_mpc_controller-9] [INFO] [1795690461.620120652] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795690461.720108066] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795690473.620097529] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795690473.720122034] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795690477.420213252] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795690477.519965386] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1795690480.119938935] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1795690480.219900582] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] /usr/lib/python3/dist-packages/scipy/optimize/_optimize.py:284: RuntimeWarning: Values in x were outside bounds during a minimize step, clipping to bounds
+[safe_mpc_controller-9]   warnings.warn("Values in x were outside bounds during a "
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[obstacle_extractor_node-5] [INFO] [1795690484.569861535] [rclcpp]: signal_handler(signum=2)
+[robot_state_publisher-2] [INFO] [1795690484.569863539] [rclcpp]: signal_handler(signum=2)
+[obstacle_tracker_node-7] [INFO] [1795690484.569890520] [rclcpp]: signal_handler(signum=2)
+[INFO] [safe_mpc_controller-9]: sending signal 'SIGINT' to process[safe_mpc_controller-9]
+[INFO] [python3-8]: sending signal 'SIGINT' to process[python3-8]
+[INFO] [obstacle_tracker_node-7]: sending signal 'SIGINT' to process[obstacle_tracker_node-7]
+[INFO] [lidar_obstacle_bridge-6]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-6]
+[INFO] [obstacle_extractor_node-5]: sending signal 'SIGINT' to process[obstacle_extractor_node-5]
+[INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[ERROR] [obstacle_tracker_node-7]: process has died [pid 77499, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_tracker_node --ros-args -r __node:=obstacle_tracker --params-file /tmp/launch_params_3lgh3ewk -r raw_obstacles:=/sa_srm_mpc/perception/world_raw_obstacles'].
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[safe_mpc_controller-9] Process SpawnProcess-1:
+[ERROR] [obstacle_extractor_node-5]: process has died [pid 77495, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_extractor_node --ros-args -r __node:=obstacle_extractor --params-file /tmp/launch_params_oayaw5k9 -r scan:=/jackal/velodyne/scan'].
+[ERROR] [python3-8]: process has died [pid 77743, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/tools/scene1_obstacles.py --scene mixed'].
+[safe_mpc_controller-9] Traceback (most recent call last):
+[safe_mpc_controller-9]   File "/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller", line 33, in <module>
+[safe_mpc_controller-9]     sys.exit(load_entry_point('sa-srm-mpc-ros', 'console_scripts', 'safe_mpc_controller')())
+[safe_mpc_controller-9]   File "/home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/sa_srm_mpc_ros/node.py", line 958, in main
+[safe_mpc_controller-9]     node.destroy_node()
+[safe_mpc_controller-9]   File "/home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/sa_srm_mpc_ros/node.py", line 945, in destroy_node
+[safe_mpc_controller-9]     super().destroy_node()
+[safe_mpc_controller-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1692, in destroy_node
+[safe_mpc_controller-9]     self.destroy_service(self._services[0])
+[safe_mpc_controller-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1616, in destroy_service
+[safe_mpc_controller-9]     service.destroy()
+[safe_mpc_controller-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[safe_mpc_controller-9]     self.__service.destroy_when_not_in_use()
+[safe_mpc_controller-9] KeyboardInterrupt
+[ERROR] [robot_state_publisher-2]: process has died [pid 77489, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_6ncmscnv'].
+[ERROR] [odom_tf-4]: process has died [pid 77493, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_yh7rufn1'].
+[ERROR] [lidar_obstacle_bridge-6]: process has died [pid 77497, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /tmp/launch_params_jkw8_06s'].
+[ERROR] [safe_mpc_controller-9]: process has died [pid 77823, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_ijyb904_'].
+[INFO] [gzserver-1]: process has finished cleanly [pid 77487]
+[INFO] [launch]: process[gzserver-1] was required: shutting down launched system
