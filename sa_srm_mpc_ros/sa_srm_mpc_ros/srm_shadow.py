@@ -9,14 +9,14 @@ from risk.monte_carlo import validate_prediction
 from mpc.robot_dynamics import step
 
 
-def align_prediction(distribution, robot_stamp, config, expected_acceleration_std=None):
+def align_prediction(distribution, robot_stamp, config, expected_acceleration_std=None, fixed_frame='world'):
     """Advance a valid posterior to robot time, then forecast Stage 4 steps."""
     stamp = distribution['stamp']
     end = distribution['valid_until']
     q = distribution['acceleration_std']
     dt = config['model']['dt']
     expected_q = config['filter']['acceleration_std'] if expected_acceleration_std is None else float(expected_acceleration_std)
-    if (not math.isfinite(expected_q) or expected_q < 0 or not math.isfinite(float(distribution['forecast_dt'])) or not distribution['valid'] or distribution['frame'] != 'world' or
+    if (not math.isfinite(expected_q) or expected_q < 0 or not math.isfinite(float(distribution['forecast_dt'])) or not distribution['valid'] or distribution['frame'] != fixed_frame or
             not all(math.isfinite(float(x)) for x in (stamp, end, q, robot_stamp)) or
             robot_stamp < stamp or robot_stamp >= end or q < 0 or
             abs(q - expected_q) > 1e-12 or
@@ -44,7 +44,7 @@ def align_prediction(distribution, robot_stamp, config, expected_acceleration_st
 
 def recheck_remaining_plan(plan, state, now, end, obstacles, config, speed_limit, *,
                            allowed_stamp_basis='gazebo_world_update', expected_acceleration_std=None,
-                           static_obstacles=None):
+                           static_obstacles=None, fixed_frame='world'):
     """Conservative zero-slack recheck of the parent's actual remaining plan.
 
     This checks the CV posterior and piecewise Euler model, including the
@@ -81,7 +81,7 @@ def recheck_remaining_plan(plan, state, now, end, obstacles, config, speed_limit
     for o in obstacles:
         stamp, until, q, forecast_dt = (float(o['stamp']), float(o['valid_until']),
                                         float(o['acceleration_std']), float(o['forecast_dt']))
-        if (o['valid'] is not True or o['frame'] != 'world' or o.get('stamp_basis') != allowed_stamp_basis or
+        if (o['valid'] is not True or o['frame'] != fixed_frame or o.get('stamp_basis') != allowed_stamp_basis or
                 not all(math.isfinite(v) for v in (stamp, until, q, forecast_dt)) or not stamp <= start < until or
                 end > until + 1e-10 or abs(q-expected_q) > 1e-12 or
                 abs(forecast_dt-dt) > 1e-12):
@@ -230,7 +230,7 @@ class ShadowEngine:
         if budget is not None and (not math.isfinite(float(budget)) or float(budget) <= 0):
             raise ValueError('invalid solve budget')
         self.last_speed_limit = limit
-        predictions = [align_prediction(x, request['stamp'], self.config, request.get('expected_acceleration_std')) for x in request['obstacles']]
+        predictions = [align_prediction(x, request['stamp'], self.config, request.get('expected_acceleration_std'), request.get('fixed_frame', 'world')) for x in request['obstacles']]
         radii = [float(x.get('radius', self.config['loss']['obstacle_radius'])) for x in request['obstacles']]
         static = self.config.get('static_obstacles', []) if request.get('static_obstacles') is None else request['static_obstacles']
         seed = request['seed']

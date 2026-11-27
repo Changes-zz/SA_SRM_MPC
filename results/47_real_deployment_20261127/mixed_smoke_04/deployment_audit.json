@@ -1,0 +1,57 @@
+{
+  "controller_goal_latched": true,
+  "physical_goal_distance_m": 4.281164832579311,
+  "physical_goal_within_0_1m": false,
+  "minimum_dynamic_gap_m": -0.10380439063718527,
+  "minimum_wall_gap_m": 0.9166183279787925,
+  "all_physical_gaps_at_least_0_02m": false,
+  "physical_closed_loop_pass": false,
+  "localization_error_p50_m": 1.2075265622521216,
+  "localization_error_p95_m": 4.495980013787651,
+  "localization_error_max_m": 4.527471029684857,
+  "physical_final_position_world": [
+    -0.609915596484158,
+    -0.23749634676883336
+  ],
+  "encoder_final_position_odom": [
+    5.096334600738011,
+    -0.01668091827208463
+  ],
+  "solve_p95_s": 0.11586828680010511,
+  "command_speed_max_mps": 0.3,
+  "measured_body_speed_max_mps": 1.865086110476844,
+  "state_invalid_reasons": {},
+  "scene_frames": [
+    "odom"
+  ],
+  "odom_frames": [
+    [
+      "odom",
+      "base_link"
+    ]
+  ],
+  "capacity_omissions": {
+    "static_capacity_omitted": 0,
+    "dynamic_capacity_omitted": 0
+  },
+  "acceptance_split_at_abs_v_0_05": {
+    "stationary": {
+      "count": 315,
+      "control_acceptance": 0.41904761904761906,
+      "solver_acceptance": 0.41904761904761906,
+      "safe_hold": 1
+    },
+    "moving": {
+      "count": 230,
+      "control_acceptance": 0.9782608695652174,
+      "solver_acceptance": 0.9782608695652174,
+      "safe_hold": 0
+    }
+  },
+  "safe_hold_is_solver_convergence": false,
+  "limitations": [
+    "Encoder pose is mapped by the initial known fixture transform only. Drift is intentionally not corrected with ground truth.",
+    "A goal event in encoder odom does not establish physical arrival. Physics truth is used only for this offline audit.",
+    "Command application feedback acknowledges published Twist, not motor execution."
+  ]
+}

@@ -1,0 +1,100 @@
+[INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/47_real_deployment_20261127/mixed_smoke_02/ros_logs/2026-11-27-18-02-38-461651-changes-Jiaolong-Series-MRID6-97689
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [97700]
+[INFO] [robot_state_publisher-2]: process started with pid [97702]
+[INFO] [spawn_entity.py-3]: process started with pid [97704]
+[INFO] [static_transform_publisher-4]: process started with pid [97706]
+[INFO] [ros2-5]: process started with pid [97708]
+[static_transform_publisher-4] [INFO] [1795773758.747163119] [static_transform_publisher_L3LXWsSHd6hXU6gD]: Spinning until stopped - publishing transform
+[static_transform_publisher-4] translation: ('0.000000', '-1.000000', '0.000000')
+[static_transform_publisher-4] rotation: ('0.000000', '0.000000', '0.707107', '0.707107')
+[static_transform_publisher-4] from 'world' to 'odom'
+[robot_state_publisher-2] [WARN] [1795773758.750303512] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1795773758.750359180] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1795773758.750386103] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795773758.750390161] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1795773758.750393568] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1795773758.750396934] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1795773758.750399800] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1795773758.750402725] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1795773758.750405501] [robot_state_publisher]: got segment rear_right_wheel_link
+[ERROR] [gzserver-1]: process has died [pid 97700, exit code 255, cmd 'gzserver /tmp/sa_standard_drive_a5oe3f6g/world.sdf -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so --ros-args --params-file /home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/config/gazebo_clock.yaml --'].
+[INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+[INFO] [ros2-5]: sending signal 'SIGINT' to process[ros2-5]
+[INFO] [static_transform_publisher-4]: sending signal 'SIGINT' to process[static_transform_publisher-4]
+[INFO] [spawn_entity.py-3]: sending signal 'SIGINT' to process[spawn_entity.py-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[static_transform_publisher-4] [INFO] [1795773758.908299303] [rclcpp]: signal_handler(signum=2)
+[ros2-5] Traceback (most recent call last):
+[ros2-5]   File "/opt/ros/humble/bin/ros2", line 33, in <module>
+[ros2-5]     sys.exit(load_entry_point('ros2cli==0.18.14', 'console_scripts', 'ros2')())
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/cli.py", line 52, in main
+[ros2-5]     add_subparsers_on_demand(
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/command/__init__.py", line 250, in add_subparsers_on_demand
+[ros2-5]     extension.add_arguments(
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2topic/command/topic.py", line 29, in add_arguments
+[ros2-5]     add_subparsers_on_demand(
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/command/__init__.py", line 235, in add_subparsers_on_demand
+[ros2-5]     command_extensions = get_command_extensions(
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/command/__init__.py", line 57, in get_command_extensions
+[ros2-5]     extensions = instantiate_extensions(
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/plugin_system.py", line 40, in instantiate_extensions
+[ros2-5]     extension_types = load_entry_points(
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/entry_points.py", line 91, in load_entry_points
+[ros2-5]     extension_type = entry_point.load()
+[ros2-5]   File "/usr/lib/python3.10/importlib/metadata/__init__.py", line 171, in load
+[ros2-5]     module = import_module(match.group('module'))
+[ros2-5]   File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+[ros2-5]     return _bootstrap._gcd_import(name[level:], package, level)
+[ros2-5]   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+[ros2-5]   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+[ros2-5]   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+[ros2-5]   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+[ros2-5]   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+[spawn_entity.py-3] Traceback (most recent call last):
+[spawn_entity.py-3]   File "/opt/ros/humble/lib/gazebo_ros/spawn_entity.py", line 33, in <module>
+[spawn_entity.py-3]     from rclpy.node import Node
+[spawn_entity.py-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 75, in <module>
+[spawn_entity.py-3]     from rclpy.time_source import TimeSource
+[spawn_entity.py-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/time_source.py", line 24, in <module>
+[spawn_entity.py-3]     import rosgraph_msgs.msg
+[spawn_entity.py-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rosgraph_msgs/msg/__init__.py", line 1, in <module>
+[spawn_entity.py-3]     from rosgraph_msgs.msg._clock import Clock  # noqa: F401
+[spawn_entity.py-3]   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+[robot_state_publisher-2] [INFO] [1795773758.908950255] [rclcpp]: signal_handler(signum=2)
+[spawn_entity.py-3]   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+[spawn_entity.py-3]   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+[ros2-5]   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2topic/verb/pub.py", line 33, in <module>
+[spawn_entity.py-3]   File "<frozen importlib._bootstrap_external>", line 879, in exec_module
+[ros2-5]     from ros2topic.api import profile_configure_short_keys
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2topic/api/__init__.py", line 24, in <module>
+[ros2-5]     from ros2cli.node.strategy import NodeStrategy
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/node/strategy.py", line 15, in <module>
+[ros2-5]     from ros2cli.node.daemon import add_arguments as add_daemon_node_arguments
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/node/daemon.py", line 23, in <module>
+[ros2-5]     import ros2cli.daemon as daemon
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/daemon/__init__.py", line 29, in <module>
+[ros2-5]     from ros2cli.xmlrpc.local_server import LocalXMLRPCServer
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/xmlrpc/local_server.py", line 18, in <module>
+[ros2-5]     from xmlrpc.server import SimpleXMLRPCRequestHandler  # noqa
+[ros2-5]   File "/usr/lib/python3.10/xmlrpc/server.py", line 108, in <module>
+[spawn_entity.py-3]   File "<frozen importlib._bootstrap_external>", line 1026, in get_code
+[spawn_entity.py-3]   File "<frozen importlib._bootstrap_external>", line 689, in _code_to_timestamp_pyc
+[spawn_entity.py-3] KeyboardInterrupt
+[ros2-5]     from http.server import BaseHTTPRequestHandler
+[ros2-5]   File "/usr/lib/python3.10/http/server.py", line 93, in <module>
+[ros2-5]     import html
+[ros2-5]   File "/usr/lib/python3.10/html/__init__.py", line 6, in <module>
+[ros2-5]     from html.entities import html5 as _html5
+[ros2-5]   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+[ros2-5]   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+[ros2-5]   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+[ros2-5]   File "<frozen importlib._bootstrap_external>", line 879, in exec_module
+[ros2-5]   File "<frozen importlib._bootstrap_external>", line 1012, in get_code
+[ros2-5]   File "<frozen importlib._bootstrap_external>", line 672, in _compile_bytecode
+[ros2-5] KeyboardInterrupt
+[ERROR] [spawn_entity.py-3]: process has died [pid 97704, exit code -2, cmd '/opt/ros/humble/lib/gazebo_ros/spawn_entity.py -topic robot_description -entity fael_jackal -z 0.0655 -x 0.0 -y -1.0 -Y 1.5707963267948966 --ros-args'].
+[ERROR] [ros2-5]: process has died [pid 97708, exit code -2, cmd 'ros2 topic pub -r 20 /emergency_stop std_msgs/msg/Bool {data: false}'].
+[INFO] [static_transform_publisher-4]: process has finished cleanly [pid 97706]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 97702]

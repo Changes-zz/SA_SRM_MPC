@@ -10,7 +10,7 @@ from sa_srm_mpc_ros.lidar_obstacle_bridge import LidarObstacleBridge as Bridge
 
 
 def fake(now=10.):
-    f=N(pending=deque(),last_ros=now,last_receipt=100.,max_age=.3,stream_fault=False,
+    f=N(fixed_frame='world',pending=deque(),last_ros=now,last_receipt=100.,max_age=.3,stream_fault=False,
         counts={'queue_overflow':0,'tf_timeout':0,'clock_reset':0},scans={},tracks=N(reset=Mock()),classifier=N(reset=Mock()),
         invalid=Mock(),get_clock=lambda:N(now=lambda:N(nanoseconds=int(now*1e9))))
     return f
@@ -49,7 +49,7 @@ def test_queue_overflow_marks_invalid(monkeypatch):
 
 def test_fault_message_is_fail_closed():
     import json
-    f=N(counts={'queue_overflow':0,'tf_timeout':0,'clock_reset':0},publisher=N(publish=Mock()))
+    f=N(fixed_frame='world',counts={'queue_overflow':0,'tf_timeout':0,'clock_reset':0},publisher=N(publish=Mock()))
     Bridge.invalid(f,10.,'source_timeout')
     payload=json.loads(f.publisher.publish.call_args.args[0].data)
     assert payload['valid'] is False and payload['visibility_complete'] is False

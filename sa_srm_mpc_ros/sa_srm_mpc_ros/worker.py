@@ -38,10 +38,10 @@ def _preload_stage4(root, integration_digest=None):
     """Import, construct, and warm up Stage 4 ShadowEngine inside the child process."""
     global _srm_engine
     root = Path(root).resolve(strict=True)
-    digest = hashlib.sha256((root/'integration_config.yaml').read_bytes()).hexdigest()
-    if integration_digest is not None and digest != integration_digest:
-        raise ValueError('Stage 4 configuration changed; restart required')
     if _srm_engine is None:
+        digest = hashlib.sha256((root/'integration_config.yaml').read_bytes()).hexdigest()
+        if integration_digest is not None and digest != integration_digest:
+            raise ValueError('Stage 4 configuration changed; restart required')
         sys.path.insert(0, str(root))
         from .srm_shadow import ShadowEngine
         _srm_engine = ShadowEngine(root/'integration_config.yaml')
@@ -71,7 +71,7 @@ def stage4_solve(request, root):
         'goal': request.goal, 'previous': request.previous, 'speed_limit': request.speed_limit,
         'solve_budget': request.solve_budget, 'static_obstacles': request.static_obstacles,
         'stamp_basis': request.stamp_basis, 'expected_acceleration_std': request.expected_acceleration_std,
-        'obstacles': request.obstacles, 'seed': engine.config['simulation']['sampling_seed'] + request.plan_id})
+        'fixed_frame': request.fixed_frame, 'obstacles': request.obstacles, 'seed': engine.config['simulation']['sampling_seed'] + request.plan_id})
     controls = tuple(tuple(float(x) for x in row) for row in out['controls'][:3])
     usable = out['solver_success'] or (out['accepted'] and out['fallback_reason'] == 'budget_candidate')
     return Result(request, out['accepted'], usable, controls[0][0], controls[0][1],
@@ -96,14 +96,17 @@ def _child(conn, solver, root, config_digest, integration_digest=None, preload=F
             except Exception as exc:
                 conn.send(('ready', False, str(exc)))
                 return
+        startup_error = None
+        if not preload and config_digest is not None:
+            current = hashlib.sha256((Path(root) / 'config.yaml').read_bytes()).hexdigest()
+            if current != config_digest:
+                startup_error = 'Stage 1 configuration changed; restart required'
         while True:
             request = conn.recv()
             start = time.monotonic()
             try:
-                if config_digest is not None:
-                    current = hashlib.sha256((Path(root) / 'config.yaml').read_bytes()).hexdigest()
-                    if current != config_digest:
-                        raise ValueError('Stage 1 configuration changed; restart required')
+                if startup_error:
+                    raise ValueError(startup_error)
                 result = solver(request, root)
             except Exception as exc:
                 result = Result(request, False, False, 0., 0., time.monotonic()-start, -1, str(exc))

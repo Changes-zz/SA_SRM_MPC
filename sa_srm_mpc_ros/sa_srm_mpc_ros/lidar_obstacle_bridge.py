@@ -16,6 +16,7 @@ from obstacle_detector.msg import Obstacles
 from sensor_msgs.msg import LaserScan
 from nav_msgs.msg import Odometry
 from rclpy.qos import qos_profile_sensor_data
+from .core import velocity_in_fixed_frame
 from .lidar_scene_policy import (scan_clears_point, select_scene_obstacles, scene_visibility_complete,
                                 wall_supported_circle_indices, StaticClassifier)
 from std_msgs.msg import String
@@ -55,7 +56,7 @@ def discretize_segments(segments, spacing):
 class LidarObstacleBridge(Node):
     def __init__(self):
         super().__init__('lidar_obstacle_bridge')
-        defaults = {'stage2_root': '', 'measurement_std': .15, 'acceleration_std': .05,
+        defaults = {'fixed_frame': 'world', 'stage2_root': '', 'measurement_std': .15, 'acceleration_std': .05,
                     'sample_period': .1, 'horizon': 20, 'max_observation_age': .3,
                     'max_coast_age': .7, 'max_lost_age': 2.5, 'v_turn_allowance': .5, 'association_gate': .35, 'min_radius': .2,
                     'segment_policy': 'ignore', 'segment_spacing': .25,
@@ -68,6 +69,7 @@ class LidarObstacleBridge(Node):
                     'static_zero_speed_test': False}
         for key, value in defaults.items(): self.declare_parameter(key, value)
         p = lambda key: self.get_parameter(key).value
+        self.fixed_frame = p('fixed_frame')
         root = Path(p('stage2_root')).resolve()
         if not (root/'prediction/obstacle_predictor.py').is_file():
             raise ValueError('stage2_root must point to the project root')
@@ -76,7 +78,7 @@ class LidarObstacleBridge(Node):
         self.tracks = LidarTracks(p('sample_period'), p('horizon'), p('measurement_std'),
                                   p('acceleration_std'), p('max_observation_age'),
                                   p('association_gate'), p('min_radius'), p('max_coast_age'),
-                                  max_lost_age=p('max_lost_age'), v_turn_allowance=p('v_turn_allowance'))
+                                  max_lost_age=p('max_lost_age'), v_turn_allowance=p('v_turn_allowance'), fixed_frame=self.fixed_frame)
         self.max_age, self.policy, self.spacing = p('max_observation_age'), p('segment_policy'), p('segment_spacing')
         self.roi, self.max_dynamic, self.max_static = p('roi_radius'), p('max_dynamic'), p('max_static')
         self.dynamic_roi = self.roi if p('dynamic_roi_radius') == -1. else p('dynamic_roi_radius')
@@ -109,7 +111,7 @@ class LidarObstacleBridge(Node):
         self.create_timer(.01, self.process_pending, clock=Clock(clock_type=ClockType.STEADY_TIME))
 
     def invalid(self, stamp, reason):
-        scene = {'frame': 'world', 'stamp': stamp, 'valid_until': stamp,
+        scene = {'frame': self.fixed_frame, 'stamp': stamp, 'valid_until': stamp,
                  'stamp_basis': 'lidar_scan', 'valid': False, 'obstacles': [],
                  'static_obstacles': [], 'visibility_complete': False, 'reason': reason,
                  'diagnostics': dict(self.counts)}
@@ -122,12 +124,15 @@ class LidarObstacleBridge(Node):
             self.scans.pop(next(iter(self.scans)))
 
     def on_odom(self, msg):
-        # Odometry twist is specified in the child frame. Rotate to world.
-        q = msg.pose.pose.orientation
-        yaw = math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
-        v = msg.twist.twist.linear
-        self.robot_velocity = ((v.x, v.y) if self.odom_velocity_frame == 'world' else
-                               (v.x*math.cos(yaw)-v.y*math.sin(yaw), v.x*math.sin(yaw)+v.y*math.cos(yaw)))
+        if msg.header.frame_id != self.fixed_frame:
+            self.robot_velocity = (0., 0.)
+            return
+        q, v = msg.pose.pose.orientation, msg.twist.twist.linear
+        try:
+            self.robot_velocity = velocity_in_fixed_frame(v.x, v.y, q.x, q.y, q.z, q.w,
+                                                         self.odom_velocity_frame)
+        except ValueError:
+            self.robot_velocity = (0., 0.)
 
     def on_upstream(self, msg):
         # Tracker republishes at timer time; this timestamp is diagnostic only.
@@ -158,9 +163,9 @@ class LidarObstacleBridge(Node):
                 self.counts['tf_timeout'] += 1
                 raise ValueError('source or TF timeout')
             if now < sec: return
-            try: tf = self.buffer.lookup_transform('world', msg.header.frame_id, stamp, timeout=Duration(seconds=0.))
+            try: tf = self.buffer.lookup_transform(self.fixed_frame, msg.header.frame_id, stamp, timeout=Duration(seconds=0.))
             except TransformException: return
-            world = deepcopy(msg); world.header.frame_id = 'world'
+            world = deepcopy(msg); world.header.frame_id = self.fixed_frame
             for c in world.circles:
                 c.center.x, c.center.y, c.center.z = transformed_point(c.center, tf)
                 if not all(math.isfinite(v) and v > 0 for v in (c.radius, c.true_radius)):
@@ -182,7 +187,7 @@ class LidarObstacleBridge(Node):
             if self.latest_upstream and time.monotonic()-self.latest_upstream[1] < self.max_age:
                 upstream = self.latest_upstream[0]
                 upstream_stamp = Time.from_msg(upstream.header.stamp).nanoseconds*1e-9
-                if upstream.header.frame_id == 'world' and 0 <= sec-upstream_stamp < self.max_age and circles and upstream.circles:
+                if upstream.header.frame_id == self.fixed_frame and 0 <= sec-upstream_stamp < self.max_age and circles and upstream.circles:
                     cost = np.array([[math.hypot(c[0]-u.center.x, c[1]-u.center.y)
                                       for u in upstream.circles] for c in circles])
                     for i, j in zip(*linear_sum_assignment(cost)):

@@ -17,15 +17,16 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy
 from rcl_interfaces.msg import SetParametersResult
 from geometry_msgs.msg import Twist, PoseStamped
 from nav_msgs.msg import Odometry, Path as RosPath
-from std_msgs.msg import Float64MultiArray, String
+from std_msgs.msg import Float64MultiArray, String, Bool
 from visualization_msgs.msg import Marker
 import yaml
 from numpy.linalg import LinAlgError
 
-from .core import OdomBuffer, StateAdapter, Supervisor, WorkerRecovery, goal_reached
+from .core import velocity_in_fixed_frame, OdomBuffer, StateAdapter, Supervisor, WorkerRecovery, goal_reached
 from .worker import SolverWorker, stage4_solve
 from .trace import Trace
 from .lease_protocol import ShadowLeaseEncoder
+from .deployment import require_deployment
 
 
 def seconds(stamp):
@@ -70,7 +71,15 @@ class SafeMPC(Node):
         self.declare_parameter('goal_x', 5.0)
         self.declare_parameter('goal_y', 3.0)
         self.declare_parameter('odom_topic', '/ground_truth/odom')
-        self.declare_parameter('frame', 'world')
+        self.declare_parameter('fixed_frame', 'world')
+        self.declare_parameter('frame', '')  # Legacy alias.
+        self.declare_parameter('deployment', 'sim')
+        self.declare_parameter('operator_confirmed', False)
+        self.declare_parameter('estop_available', False)
+        self.declare_parameter('estop_topic', '/emergency_stop')
+        self.declare_parameter('cmd_topic', '/jackal/cmd_vel')
+        self.declare_parameter('lease_topic', '/sa_srm_mpc/leased_cmd')
+        self.declare_parameter('drive_event_topic', '/sa_srm_mpc/lease_events')
         self.declare_parameter('child_frame', 'base_link')
         self.declare_parameter('odom_velocity_frame', 'difference')
         self.declare_parameter('trace_path', '')
@@ -106,11 +115,14 @@ class SafeMPC(Node):
                                      speed_error=max(.3, speed_cap + .05),
                                      expiry_margin=0., command_step=.05, plan_steps=3, solve_budget=solve_budget)
         self.odom_buffer = OdomBuffer()
-        self.adapter = StateAdapter(self.get_parameter('frame').value, self.get_parameter('child_frame').value,
+        self.fixed_frame = self.get_parameter('frame').value or self.get_parameter('fixed_frame').value
+        if not self.fixed_frame or self.fixed_frame.startswith('/'):
+            raise ValueError('invalid fixed_frame')
+        self.adapter = StateAdapter(self.fixed_frame, self.get_parameter('child_frame').value,
                                     limits['speed'][1])
         self.odom_velocity_frame = self.get_parameter('odom_velocity_frame').value
-        if self.odom_velocity_frame not in ('world', 'difference'):
-            raise ValueError('odom_velocity_frame must be world or difference')
+        if self.odom_velocity_frame not in ('world', 'child', 'difference'):
+            raise ValueError('odom_velocity_frame must be world, child or difference')
         self.goal = (float(self.get_parameter('goal_x').value), float(self.get_parameter('goal_y').value))
         self.position_tolerance = float(config['simulation']['position_tolerance'])
         requested_tolerance = float(self.get_parameter('position_tolerance').value)
@@ -123,7 +135,14 @@ class SafeMPC(Node):
         if not all(math.isfinite(x) for x in self.goal):
             raise ValueError('goal must be finite')
         self.shadow_mode = self.get_parameter('shadow_mode').value
-        require_isolated_simulation(self.shadow_mode, self.get_parameter('use_sim_time').value, os.environ)
+        self.deployment = self.get_parameter('deployment').value
+        require_deployment(self.deployment, self.shadow_mode, self.get_parameter('use_sim_time').value,
+                           speed_cap, self.get_parameter('operator_confirmed').value,
+                           self.get_parameter('estop_available').value, os.environ)
+        self.estop_received = None
+        self.estop_active = True
+        if self.deployment == 'real':
+            self.create_subscription(Bool, self.get_parameter('estop_topic').value, self.on_estop, 1)
         self.trace = Trace(self.get_parameter('trace_path').value)
         topics = [x.strip() for x in self.get_parameter('avoidance_topics').value.split(',') if x.strip()]
         if len(topics) != len(set(topics)) or any(not x.startswith('/') for x in topics):
@@ -132,6 +151,8 @@ class SafeMPC(Node):
         self.perception_mode = self.get_parameter('perception_mode').value
         if self.perception_mode not in ('truth', 'lidar_scene') or (self.perception_mode == 'lidar_scene' and topics):
             raise ValueError('invalid perception mode or conflicting truth topics')
+        if self.deployment == 'real' and self.perception_mode != 'lidar_scene':
+            raise ValueError('real deployment requires lidar_scene perception')
         self.scene_topic = self.get_parameter('scene_topic').value
         self.lidar_acceleration_std = float(self.get_parameter('lidar_acceleration_std').value)
         if not self.scene_topic.startswith('/') or not math.isfinite(self.lidar_acceleration_std) or self.lidar_acceleration_std < 0:
@@ -167,13 +188,13 @@ class SafeMPC(Node):
         self.recovery = WorkerRecovery()
         self.planar_speed = None
         self.planar_speed_stamp = None
-        self.create_subscription(String, '/sa_srm_mpc/lease_events', self.on_drive_event,
+        self.create_subscription(String, self.get_parameter('drive_event_topic').value, self.on_drive_event,
             QoSProfile(depth=1000, reliability=ReliabilityPolicy.BEST_EFFORT))
-        self.publisher = self.create_publisher(Twist, '/jackal/cmd_vel', 10)
+        self.publisher = self.create_publisher(Twist, self.get_parameter('cmd_topic').value, 10)
         self.plan_publisher = self.create_publisher(RosPath, '/sa_srm_mpc/predicted_path', 10)
         self.risk_publisher = self.create_publisher(Marker, '/sa_srm_mpc/risk_marker', 10)
         self.goal_subscription = self.create_subscription(PoseStamped, '/goal_pose', self.on_goal, 10)
-        self.lease_publisher = self.create_publisher(Float64MultiArray, '/sa_srm_mpc/leased_cmd', 1)
+        self.lease_publisher = self.create_publisher(Float64MultiArray, self.get_parameter('lease_topic').value, 1)
         self.shadow_input = self.create_publisher(String, '/sa_srm_mpc/shadow_input', 10)
         self.lease_encoder = ShadowLeaseEncoder()
         self.lease_armed = False
@@ -194,13 +215,38 @@ class SafeMPC(Node):
         self._verified_obstacles = None
         self._verified_until = None
         self._verified_steady_until = None
+        self._ownership_ok = False
+        self._ownership_next = 0.
+        SafeMPC._command_ownership_ok(self, time.monotonic())
         self.add_on_set_parameters_callback(self.on_parameters)
 
     def on_parameters(self, parameters):
-        fixed = {'stage1_root', 'goal_x', 'goal_y', 'odom_topic', 'frame', 'child_frame', 'odom_velocity_frame', 'use_sim_time', 'trace_path', 'shadow_mode', 'command_speed_limit', 'position_tolerance', 'avoidance_topics', 'solve_budget', 'perception_mode', 'scene_topic', 'lidar_acceleration_std', 'occluded_speed_limit', 'occlusion_hold_seconds'}
+        fixed = {'fixed_frame', 'deployment', 'operator_confirmed', 'estop_available', 'estop_topic', 'cmd_topic', 'lease_topic', 'drive_event_topic', 'stage1_root', 'goal_x', 'goal_y', 'odom_topic', 'frame', 'child_frame', 'odom_velocity_frame', 'use_sim_time', 'trace_path', 'shadow_mode', 'command_speed_limit', 'position_tolerance', 'avoidance_topics', 'solve_budget', 'perception_mode', 'scene_topic', 'lidar_acceleration_std', 'occluded_speed_limit', 'occlusion_hold_seconds'}
         if any(param.name in fixed for param in parameters):
             return SetParametersResult(successful=False, reason='R0 parameters are fixed at startup')
         return SetParametersResult(successful=True)
+
+    def on_estop(self, msg):
+        self.estop_active, self.estop_received = bool(msg.data), time.monotonic()
+        if self.estop_active:
+            self.supervisor.invalidate('emergency stop')
+            self._publish_command(self.get_clock().now().nanoseconds*1e-9)
+
+    def _fixed_frame(self):
+        return getattr(getattr(self, 'adapter', None), 'frame', 'world')
+
+    def _command_ownership_ok(self, steady):
+        # Cache DDS graph queries for one second, while continuing deadline and
+        # state checks on every tick. A competing publisher is latched unsafe.
+        if getattr(self, 'deployment', 'sim') == 'sim' or steady >= getattr(self, '_ownership_next', 0.):
+            param = lambda name, default: self.get_parameter(name).value if hasattr(self, 'get_parameter') else default
+            topics = (param('cmd_topic', '/jackal/cmd_vel'), param('lease_topic', '/sa_srm_mpc/leased_cmd'))
+            ok = all(self.count_publishers(t) <= 1 for t in topics)
+            self._ownership_ok = ok and (getattr(self, 'deployment', 'sim') == 'sim' or not getattr(self, '_ownership_fault', False))
+            self._ownership_fault = not self._ownership_ok
+            self._feedback_owner_ok = self.count_publishers(param('drive_event_topic', '/sa_srm_mpc/lease_events')) == 1
+            self._ownership_next = steady+1.
+        return self._ownership_ok
 
     def _srm_enabled(self):
         return getattr(self, 'perception_mode', 'truth') == 'lidar_scene' or bool(getattr(self, 'avoidance_topics', ()))
@@ -212,7 +258,7 @@ class SafeMPC(Node):
         ros = self.get_clock().now().nanoseconds*1e-9
         try:
             value = json.loads(msg.data)
-            incoming, static, _, visible = validate_scene(value, self.lidar_acceleration_std)
+            incoming, static, _, visible = validate_scene(value, self.lidar_acceleration_std, SafeMPC._fixed_frame(self))
             if self.lidar_scene is not None and value['stamp'] <= self.lidar_scene[0]['stamp']:
                 raise ValueError('out-of-order scene')
             self.lidar_scene = (value, steady)
@@ -222,7 +268,7 @@ class SafeMPC(Node):
             plan = self.supervisor.plan
             changed = (plan is not None and
                        not {o['id'] for o in incoming}.issubset({o['id'] for o in plan.request.obstacles}))
-            if plan is not None and (limit < previous or changed):
+            if plan is not None and (changed or (limit < previous and getattr(self, 'deployment', 'sim') == 'sim')):
                 self.supervisor.invalidate('occlusion speed limit' if limit < previous else 'scene changed', True)
                 self.supervisor.stop_command(ros); self._publish_command(ros)
             elif plan is not None and static != plan.request.static_obstacles:
@@ -257,7 +303,7 @@ class SafeMPC(Node):
         from .lidar_scene import scene_for_state
         if self.lidar_scene is None: raise ValueError('scene unavailable')
         value, received = self.lidar_scene
-        return scene_for_state(value, received, stamp, ros, steady, self.lidar_acceleration_std)
+        return scene_for_state(value, received, stamp, ros, steady, self.lidar_acceleration_std, SafeMPC._fixed_frame(self))
 
     def _reachable_lidar_limit(self, target):
         from .lidar_scene import reachable_speed_limit
@@ -282,7 +328,7 @@ class SafeMPC(Node):
         from .lidar_scene import validate_scene
         try:
             value, received = self.lidar_scene
-            _, _, deadline, _ = validate_scene(value, self.lidar_acceleration_std)
+            _, _, deadline, _ = validate_scene(value, self.lidar_acceleration_std, SafeMPC._fixed_frame(self))
             return 0 <= steady-received < .3 and value['stamp'] <= ros+.05 and ros < deadline
         except (KeyError, ValueError, TypeError, ArithmeticError, LinAlgError):
             return False
@@ -358,7 +404,7 @@ class SafeMPC(Node):
             for topic in getattr(self, 'avoidance_topics', ()):
                 item, received = self.r3_obstacles[topic]
                 stamp, until = float(item['stamp']), float(item['valid_until'])
-                if (item.get('valid') is not True or item.get('frame') != 'world' or
+                if (item.get('valid') is not True or item.get('frame') != SafeMPC._fixed_frame(self) or
                         item.get('stamp_basis') != 'gazebo_world_update' or
                         not all(math.isfinite(x) for x in (stamp, until, received)) or
                         not 0 <= steady-received < .3 or stamp > ros + .05 or ros >= until):
@@ -419,7 +465,7 @@ class SafeMPC(Node):
         values = []
         for topic in self.avoidance_topics:
             item, received = self.r3_obstacles[topic]
-            if (not item['valid'] or item['frame'] != 'world' or item.get('stamp_basis') != 'gazebo_world_update' or
+            if (not item['valid'] or item['frame'] != SafeMPC._fixed_frame(self) or item.get('stamp_basis') != 'gazebo_world_update' or
                 not 0 <= steady-received < .3 or not item['stamp'] <= stamp < item['valid_until'] or
                 ros + .1 > item['valid_until'] or not math.isfinite(item['valid_until'])):
                 raise ValueError('obstacle data unavailable or stale')
@@ -446,7 +492,7 @@ class SafeMPC(Node):
             scene_data = self._scene_for_state(state.stamp, ros, steady) if lidar else None
             outcome = recheck_remaining_plan(plan, state, ros, end, obstacles, self.r3_config, sup.speed[1],
                 **({'allowed_stamp_basis':'lidar_scan', 'expected_acceleration_std':self.lidar_acceleration_std,
-                    'static_obstacles':scene_data[1]} if lidar else {}))
+                    'static_obstacles':scene_data[1], 'fixed_frame':SafeMPC._fixed_frame(self)} if lidar else {}))
             # Validation may take time. Re-read the clock and all identities;
             # the existing plan and prediction deadlines never move forward.
             checked_ros = self.get_clock().now().nanoseconds * 1e-9
@@ -515,8 +561,9 @@ class SafeMPC(Node):
         for msg, steady in self.odom_buffer.ready(now):
             p, q = msg.pose.pose.position, msg.pose.pose.orientation
             try:
-                velocity = ((msg.twist.twist.linear.x, msg.twist.twist.linear.y)
-                            if self.odom_velocity_frame == 'world' else (None, None))
+                velocity = (velocity_in_fixed_frame(msg.twist.twist.linear.x, msg.twist.twist.linear.y,
+                            q.x, q.y, q.z, q.w, self.odom_velocity_frame)
+                            if self.odom_velocity_frame != 'difference' else (None, None))
                 state = self.adapter.update(seconds(msg.header.stamp), steady, msg.header.frame_id,
                                             msg.child_frame_id, p.x, p.y, q.x, q.y, q.z, q.w, *velocity)
                 if state is None:
@@ -569,6 +616,12 @@ class SafeMPC(Node):
         actual_ros = self.get_clock().now().nanoseconds * 1e-9
         if self.shadow_mode:
             v = omega = 0.
+        if getattr(self, 'deployment', 'sim') == 'real' and (
+                self.estop_active or self.estop_received is None or
+                not 0 <= time.monotonic()-self.estop_received < .3):
+            self.supervisor.stop_command(actual_ros)
+            v = omega = 0.
+        v = min(v, self.supervisor.speed[1])
         if (v != 0. or omega != 0.) and not getattr(self, 'lease_armed', True):
             self.supervisor.stop_command(actual_ros)
             v = omega = 0.
@@ -626,7 +679,7 @@ class SafeMPC(Node):
             request = self.supervisor.request(ros, steady, self.goal)
             if request is not None:
                 if SafeMPC._srm_enabled(self):
-                    request = replace(request, obstacles=obstacles,
+                    request = replace(request, fixed_frame=SafeMPC._fixed_frame(self), obstacles=obstacles,
                         prediction_deadline=prediction_deadline,
                         speed_limit=self.supervisor.speed[1], integration_digest=self.integration_digest,
                         solve_budget=self.supervisor.solve_budget, static_obstacles=static_obstacles,
@@ -674,7 +727,50 @@ class SafeMPC(Node):
             self.recovery.trigger()
             self.trace.emit('prediction_recovery_started', ros=ros, steady=steady)
 
+    def _stationary_hold_safe(self, ros, steady):
+        """Admit only a zero-output hold, using fresh current scene geometry.
+
+        This does not accept the optimizer's failed trajectory, install a motion
+        plan, refresh an old deadline, or claim that the solver converged.
+        """
+        from .core import Request, Result
+        from .srm_shadow import recheck_remaining_plan
+        sup = self.supervisor
+        state = sup.state
+        if (state is None or abs(state.v) >= .05 or abs(sup.sent_v) > 1e-9 or
+                abs(sup.previous[1]) > 1e-9 or not sup.fresh(ros, steady)):
+            return False
+        try:
+            obstacles, static, deadline, _ = self._scene_for_state(state.stamp, ros, steady)
+            end = min(state.stamp+sup.plan_steps*sup.dt, deadline)
+            if ros+.1 > end:
+                return False
+            request = replace(Request(sup.last_request, sup.epoch, sup.goal_revision, state, self.goal, (0.,0.), steady), state=replace(state, v=0.),
+                obstacles=obstacles, prediction_deadline=deadline, static_obstacles=static,
+                fixed_frame=SafeMPC._fixed_frame(self), stamp_basis='lidar_scan')
+            hold = Result(request, True, True, 0., 0., 0., controls=((0.,0.),)*3)
+            # Enclose residual measured translation while the zero target brakes.
+            inflated = tuple((x,y,r+abs(state.v)*(end-state.stamp)) for x,y,r in static)
+            outcome = recheck_remaining_plan(hold, request.state, ros, end, obstacles,
+                self.r3_config, sup.speed[1], allowed_stamp_basis='lidar_scan',
+                expected_acceleration_std=self.lidar_acceleration_std,
+                static_obstacles=inflated, fixed_frame=SafeMPC._fixed_frame(self))
+            return outcome['safe']
+        except (ValueError, KeyError, TypeError, AttributeError, ArithmeticError, LinAlgError):
+            return False
+
     def _handle_failed_result(self, result, old, ros, steady, clock_ok, exclusive, must_stop, was_nonzero):
+        if (getattr(self, 'deployment', 'sim') == 'real' and
+                getattr(self, 'perception_mode', 'truth') == 'lidar_scene' and
+                result.status >= 0 and clock_ok and exclusive and not self.recovery.active and
+                not self.goal_latched and SafeMPC._stationary_hold_safe(self, ros, steady)):
+            self.supervisor.invalidate('safe stationary hold')
+            self.supervisor.stop_command(ros)
+            self._publish_command(ros)
+            self.trace.emit('safe_hold', ros=ros, steady=steady, plan_id=result.request.plan_id,
+                            solver_fallback=result.fallback_reason)
+            SafeMPC._emit_result_trace(self, result, ros, steady, True, held_zero=True)
+            return True
         # Only the parent's active plan can be rechecked; never substitute
         # the worker's warm start or reset the original deadline.
         if (SafeMPC._srm_enabled(self) and not self.recovery.active and
@@ -763,12 +859,13 @@ class SafeMPC(Node):
                             plan_id=result.request.plan_id, v=v, omega=omega,
                             expires=self.supervisor.plan_end(result))
 
-    def _emit_result_trace(self, result, ros, steady, accepted):
+    def _emit_result_trace(self, result, ros, steady, accepted, held_zero=False):
         self.trace.emit('result', ros=ros, steady=steady, plan_id=result.request.plan_id,
                         state_stamp=result.request.state.stamp, submitted=result.request.submitted,
                         elapsed=result.elapsed, end_to_end=steady-result.request.submitted,
                         expires=self.supervisor.plan_end(result), controls=result.controls,
                         success=result.success, solver_accepted=result.accepted, accepted=accepted,
+                        held_zero=held_zero, control_outcome='safe_hold' if held_zero else 'motion_plan' if accepted else 'rejected',
                         worker_started=result.worker_started, worker_finished=result.worker_finished,
                         parent_received=result.parent_received, state_received=result.request.state.received,
                         status=result.status, nfev=result.nfev, njev=result.njev, message=result.message, reason=self.supervisor.reason,
@@ -787,8 +884,7 @@ class SafeMPC(Node):
         self.trace.emit('watchdog_tick', ros=ros, steady=steady)
         was_nonzero = self.supervisor.sent_v != 0. or self.supervisor.previous[1] != 0.
         clock_ok = self._update_clock(ros, steady)
-        exclusive = (self.count_publishers('/jackal/cmd_vel') <= 1 and
-                     self.count_publishers('/sa_srm_mpc/leased_cmd') <= 1)
+        exclusive = SafeMPC._command_ownership_ok(self, steady)
         if (getattr(self, 'perception_mode', 'truth') == 'lidar_scene' and
                 not SafeMPC._lidar_stream_healthy(self, ros, steady) and
                 (self.supervisor.plan is not None or self.request_in_flight) and not self.recovery.active):
@@ -803,8 +899,10 @@ class SafeMPC(Node):
                 if (static != result.request.static_obstacles and result.accepted and result.success and
                         not SafeMPC._static_plan_safe(self, result, static, ros, steady, new_plan=True)):
                     raise ValueError('unsafe static obstacles while solving')
-                if result.request.speed_limit != self.supervisor.speed[1]:
-                    raise ValueError('speed limit changed while solving')
+                if (result.request.speed_limit is not None and
+                        (result.request.speed_limit != self.supervisor.speed[1] if getattr(self, 'deployment', 'sim') == 'sim'
+                         else self.supervisor.speed[1] > result.request.speed_limit + 1e-9)):
+                    raise ValueError('speed limit increased while solving')
             except (AttributeError, KeyError, TypeError, ValueError) as exc:
                 self.supervisor.invalidate('scene changed while solving', True)
                 self.supervisor.stop_command(ros); self._publish_command(ros)
@@ -847,14 +945,13 @@ class SafeMPC(Node):
                 next_ros = self.get_clock().now().nanoseconds * 1e-9
                 next_steady = time.monotonic()
                 next_clock_ok = self._update_clock(next_ros, next_steady)
-                next_exclusive = (self.count_publishers('/jackal/cmd_vel') <= 1 and
-                                  self.count_publishers('/sa_srm_mpc/leased_cmd') <= 1)
+                next_exclusive = SafeMPC._command_ownership_ok(self, next_steady)
                 self._submit_due(next_ros, next_steady, next_clock_ok, next_exclusive)
                 return
             was_nonzero = False
         ready = self.recovery.ready(steady, self.supervisor.fresh(ros, steady) and
                                     self.supervisor.state is not None and
-                                    self.count_publishers('/sa_srm_mpc/lease_events') == 1 and
+                                    getattr(self, '_feedback_owner_ok', False) and
                                     self.planar_speed_stamp == self.supervisor.state.stamp, self.planar_speed)
         if result is not None and result.accepted and result.success and self.recovery.active and not ready:
             self.trace.emit('worker_recovery_wait', ros=ros, steady=steady, plan_id=result.request.plan_id)
@@ -897,8 +994,7 @@ class SafeMPC(Node):
         ros, steady = self.get_clock().now().nanoseconds * 1e-9, time.monotonic()
         clock_ok = self._update_clock(ros, steady)
         # DDS cannot enforce ownership; a detected competing writer forces stop.
-        exclusive = (self.count_publishers('/jackal/cmd_vel') <= 1 and
-                     self.count_publishers('/sa_srm_mpc/leased_cmd') <= 1)
+        exclusive = SafeMPC._command_ownership_ok(self, steady)
         if not clock_ok or not exclusive:
             self.supervisor.invalidate('clock or command ownership invalid', True)
         if getattr(self.supervisor, 'plan_retained', False):

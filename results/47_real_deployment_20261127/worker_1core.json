@@ -1,0 +1,578 @@
+{
+  "cpu_affinity": [
+    0
+  ],
+  "requests": 80,
+  "sample_count": 64,
+  "horizon": 20,
+  "solve_p50_s": 0.08877604650115245,
+  "solve_p95_s": 0.11877223124938606,
+  "solve_max_s": 0.16746955000053276,
+  "p95_under_150ms": true,
+  "results": [
+    {
+      "plan_id": 1,
+      "seconds": 0.005023081997933332,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 3
+    },
+    {
+      "plan_id": 8,
+      "seconds": 0.09098093600186985,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 3
+    },
+    {
+      "plan_id": 15,
+      "seconds": 0.0910281649994431,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 3
+    },
+    {
+      "plan_id": 23,
+      "seconds": 0.09004157899835263,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 2
+    },
+    {
+      "plan_id": 30,
+      "seconds": 0.08862236800268875,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 2
+    },
+    {
+      "plan_id": 38,
+      "seconds": 0.09078306300216354,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 3
+    },
+    {
+      "plan_id": 45,
+      "seconds": 0.09285674000057043,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 3
+    },
+    {
+      "plan_id": 53,
+      "seconds": 0.08679618099995423,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 5
+    },
+    {
+      "plan_id": 60,
+      "seconds": 0.08930250699995668,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 67,
+      "seconds": 0.08863681499860832,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 5
+    },
+    {
+      "plan_id": 75,
+      "seconds": 0.09366248199876281,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 5
+    },
+    {
+      "plan_id": 82,
+      "seconds": 0.08875022800202714,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 90,
+      "seconds": 0.09109254599752603,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 97,
+      "seconds": 0.0938115930002823,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 105,
+      "seconds": 0.08880186500027776,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 112,
+      "seconds": 0.09172879300240311,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 119,
+      "seconds": 0.08659894999800599,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 127,
+      "seconds": 0.07890656300151022,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 4
+    },
+    {
+      "plan_id": 134,
+      "seconds": 0.08787496100194403,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 142,
+      "seconds": 0.03844516200115322,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 3
+    },
+    {
+      "plan_id": 149,
+      "seconds": 0.10438490600063233,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 4
+    },
+    {
+      "plan_id": 157,
+      "seconds": 0.09107951300029526,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 2
+    },
+    {
+      "plan_id": 164,
+      "seconds": 0.08671747200060054,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 6
+    },
+    {
+      "plan_id": 171,
+      "seconds": 0.09522354300133884,
+      "accepted": false,
+      "fallback": "solver_failure",
+      "static_count": 2
+    },
+    {
+      "plan_id": 179,
+      "seconds": 0.0873312870025984,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 1
+    },
+    {
+      "plan_id": 186,
+      "seconds": 0.09040834899860783,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 1
+    },
+    {
+      "plan_id": 194,
+      "seconds": 0.08964900000137277,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 1
+    },
+    {
+      "plan_id": 201,
+      "seconds": 0.0931309030020202,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 1
+    },
+    {
+      "plan_id": 209,
+      "seconds": 0.09058240699960152,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 2
+    },
+    {
+      "plan_id": 216,
+      "seconds": 0.09083651499895495,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 3
+    },
+    {
+      "plan_id": 223,
+      "seconds": 0.09504187200218439,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 3
+    },
+    {
+      "plan_id": 231,
+      "seconds": 0.08683588500207406,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 3
+    },
+    {
+      "plan_id": 238,
+      "seconds": 0.08110442500037607,
+      "accepted": false,
+      "fallback": "solver_failure",
+      "static_count": 3
+    },
+    {
+      "plan_id": 246,
+      "seconds": 0.13298862499868846,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 7
+    },
+    {
+      "plan_id": 253,
+      "seconds": 0.13377109700013534,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 7
+    },
+    {
+      "plan_id": 261,
+      "seconds": 0.10723779000181821,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 3
+    },
+    {
+      "plan_id": 268,
+      "seconds": 0.09099260899893125,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 3
+    },
+    {
+      "plan_id": 275,
+      "seconds": 0.09637491099783801,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 4
+    },
+    {
+      "plan_id": 283,
+      "seconds": 0.08975879900026484,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 4
+    },
+    {
+      "plan_id": 290,
+      "seconds": 0.091093709001143,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 298,
+      "seconds": 0.0871935469986056,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 3
+    },
+    {
+      "plan_id": 305,
+      "seconds": 0.08833184999821242,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 3
+    },
+    {
+      "plan_id": 313,
+      "seconds": 0.09868743700280902,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 3
+    },
+    {
+      "plan_id": 320,
+      "seconds": 0.13805011300064507,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 7
+    },
+    {
+      "plan_id": 327,
+      "seconds": 0.16746955000053276,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 7
+    },
+    {
+      "plan_id": 335,
+      "seconds": 0.11802399999942281,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 7
+    },
+    {
+      "plan_id": 342,
+      "seconds": 0.09040105500025675,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 3
+    },
+    {
+      "plan_id": 350,
+      "seconds": 0.08668719400156988,
+      "accepted": false,
+      "fallback": "static_solve_budget",
+      "static_count": 4
+    },
+    {
+      "plan_id": 357,
+      "seconds": 0.04871823699795641,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 4
+    },
+    {
+      "plan_id": 365,
+      "seconds": 0.0886929490006878,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 3
+    },
+    {
+      "plan_id": 372,
+      "seconds": 0.08950434700091137,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 3
+    },
+    {
+      "plan_id": 379,
+      "seconds": 0.09162605199890095,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 3
+    },
+    {
+      "plan_id": 387,
+      "seconds": 0.08909621799830347,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 2
+    },
+    {
+      "plan_id": 394,
+      "seconds": 0.07387184300023364,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 3
+    },
+    {
+      "plan_id": 402,
+      "seconds": 0.030089053998381132,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 1
+    },
+    {
+      "plan_id": 409,
+      "seconds": 0.02136106100078905,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 0
+    },
+    {
+      "plan_id": 417,
+      "seconds": 0.008254792999650817,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 0
+    },
+    {
+      "plan_id": 424,
+      "seconds": 0.038908770999114495,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 2
+    },
+    {
+      "plan_id": 431,
+      "seconds": 0.04651997200198821,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 3
+    },
+    {
+      "plan_id": 439,
+      "seconds": 0.04351827000209596,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 3
+    },
+    {
+      "plan_id": 446,
+      "seconds": 0.032005422999645816,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 4
+    },
+    {
+      "plan_id": 454,
+      "seconds": 0.07341440099844476,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 4
+    },
+    {
+      "plan_id": 461,
+      "seconds": 0.08759076400019694,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 5
+    },
+    {
+      "plan_id": 469,
+      "seconds": 0.08977464600320673,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 476,
+      "seconds": 0.09233441299875267,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 483,
+      "seconds": 0.08674929900007555,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 491,
+      "seconds": 0.01893559700329206,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 4
+    },
+    {
+      "plan_id": 498,
+      "seconds": 0.015988617997209076,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 4
+    },
+    {
+      "plan_id": 506,
+      "seconds": 0.033238993000850314,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 4
+    },
+    {
+      "plan_id": 513,
+      "seconds": 0.02513639499738929,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 5
+    },
+    {
+      "plan_id": 521,
+      "seconds": 0.01947616600227775,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 5
+    },
+    {
+      "plan_id": 528,
+      "seconds": 0.019121908997476567,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 5
+    },
+    {
+      "plan_id": 535,
+      "seconds": 0.08985881400076323,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 543,
+      "seconds": 0.0892925979969732,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 550,
+      "seconds": 0.08653349299856927,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 558,
+      "seconds": 0.08711477700126125,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 565,
+      "seconds": 0.08642708100160235,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 573,
+      "seconds": 0.0861946139993961,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 5
+    },
+    {
+      "plan_id": 580,
+      "seconds": 0.08992021000085515,
+      "accepted": true,
+      "fallback": "budget_candidate",
+      "static_count": 4
+    },
+    {
+      "plan_id": 588,
+      "seconds": 0.02979870499984827,
+      "accepted": true,
+      "fallback": "",
+      "static_count": 4
+    }
+  ],
+  "limitations": [
+    "CPU affinity limits available cores; it does not emulate Jetson clock speed, architecture, memory or thermal throttling.",
+    "Offline recorded-input replay excludes ROS transport, closed-loop timing, and physical vehicle execution."
+  ]
+}

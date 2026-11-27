@@ -129,9 +129,6 @@ class ShadowNode(Node):
                 raise ValueError('duplicate obstacle ID')
             if not self.process.is_alive():
                 raise ValueError('shadow worker exited')
-            if any(hashlib.sha256((self.root/name).read_bytes()).hexdigest() != digest
-                   for name, digest in self.digest.items()):
-                raise ValueError('configuration changed; restart shadow worker')
             self.sequence += 1
             request = {**data, 'obstacles': obstacles, 'seed': self.sampling_seed + self.sequence}
             self.conn.send(request)

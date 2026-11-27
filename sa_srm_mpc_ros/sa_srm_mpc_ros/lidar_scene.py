@@ -4,8 +4,8 @@ import numpy as np
 from risk.monte_carlo import validate_prediction
 
 
-def validate_scene(scene, expected_q):
-    if not isinstance(scene, dict) or scene.get('valid') is not True or scene.get('frame') != 'world' or scene.get('stamp_basis') != 'lidar_scan' or type(scene.get('visibility_complete')) is not bool:
+def validate_scene(scene, expected_q, fixed_frame='world'):
+    if not isinstance(scene, dict) or scene.get('valid') is not True or scene.get('frame') != fixed_frame or scene.get('stamp_basis') != 'lidar_scan' or type(scene.get('visibility_complete')) is not bool:
         raise ValueError('invalid scene health, frame or basis')
     stamp, until = float(scene['stamp']), float(scene['valid_until'])
     if not all(math.isfinite(x) for x in (stamp, until, expected_q)) or stamp <= 0 or until <= stamp or expected_q < 0:
@@ -22,7 +22,7 @@ def validate_scene(scene, expected_q):
             raise ValueError('invalid or duplicate obstacle ID')
         ids.add(o['id'])
         t, end, q, dt, radius = (float(o[k]) for k in ('stamp','valid_until','acceleration_std','forecast_dt','radius'))
-        if (o.get('valid') is not True or o.get('frame') != 'world' or o.get('stamp_basis') != 'lidar_scan' or
+        if (o.get('valid') is not True or o.get('frame') != fixed_frame or o.get('stamp_basis') != 'lidar_scan' or
             not all(math.isfinite(x) for x in (t,end,q,dt,radius)) or t != stamp or end <= t or end > until + 1e-9 or
             abs(q-expected_q) > 1e-12 or dt <= 0 or radius <= 0):
             raise ValueError('invalid dynamic obstacle metadata')
@@ -32,8 +32,8 @@ def validate_scene(scene, expected_q):
     return tuple(obstacles), tuple(tuple(float(x) for x in row) for row in statics), min([until]+[float(o['valid_until']) for o in obstacles]), scene['visibility_complete']
 
 
-def scene_for_state(scene, received, state_stamp, ros, steady, expected_q):
-    obstacles, statics, deadline, visible=validate_scene(scene,expected_q)
+def scene_for_state(scene, received, state_stamp, ros, steady, expected_q, fixed_frame='world'):
+    obstacles, statics, deadline, visible=validate_scene(scene,expected_q,fixed_frame)
     stamp=float(scene['stamp'])
     if not all(math.isfinite(float(x)) for x in (received,state_stamp,ros,steady)) or not 0 <= steady-received < .3 or not stamp <= state_stamp < deadline or ros+.1 > deadline:
         raise ValueError('scene missing, future or stale')

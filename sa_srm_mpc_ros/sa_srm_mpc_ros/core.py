@@ -34,6 +34,7 @@ class Request:
     static_obstacles: tuple = None
     stamp_basis: str = 'gazebo_world_update'
     expected_acceleration_std: float = None
+    fixed_frame: str = 'world'
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,20 @@ class Result:
     first_step_slack: float = None
     iterations: int = 0
     warm_started: bool = None
+
+
+def velocity_in_fixed_frame(vx, vy, qx, qy, qz, qw, velocity_frame):
+    """Rotate child-frame odometry twist using a normalized pose quaternion."""
+    if velocity_frame not in ('world', 'child') or not finite(vx, vy, qx, qy, qz, qw):
+        raise ValueError('invalid odometry velocity or frame')
+    norm = math.sqrt(qx*qx+qy*qy+qz*qz+qw*qw)
+    if norm < 1e-8:
+        raise ValueError('invalid odometry quaternion')
+    qx, qy, qz, qw = (q/norm for q in (qx,qy,qz,qw))
+    if velocity_frame == 'world':
+        return vx, vy
+    yaw = math.atan2(2*(qw*qz+qx*qy), 1-2*(qy*qy+qz*qz))
+    return vx*math.cos(yaw)-vy*math.sin(yaw), vx*math.sin(yaw)+vy*math.cos(yaw)
 
 
 class StateAdapter:
@@ -455,13 +470,16 @@ class WorkerRecovery:
             self.zero = False
             return
         self.seq = seq
-        if event.get('event') == 'wheel_apply':
+        if event.get('event') in ('wheel_apply', 'command_apply'):
             if self.event_time is not None and source-self.event_time >= self.max_feedback_age:
                 self.since = None
             self.event_time, self.event_received = source, received
             self.zero = (event.get('wheel_enabled') is False and
                          event.get('zero_joint_targets_issued') is True and
                          event.get('zero_joint_targets_accepted') is True)
+            if event.get('event') == 'command_apply':
+                self.zero = (event.get('zero_output_issued') is True and
+                             event.get('v') == 0. and event.get('omega') == 0.)
             if not self.zero:
                 self.since = None
 

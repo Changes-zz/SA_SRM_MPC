@@ -14,12 +14,15 @@ class LidarTracks:
     """
     def __init__(self, dt=.1, horizon=20, measurement_std=.15,
                  acceleration_std=.05, max_age=.3, gate=.35, min_radius=.2,
-                 max_coast_age=.7, radius_window=5, max_lost_age=2.5, v_turn_allowance=.5):
+                 max_coast_age=.7, radius_window=5, max_lost_age=2.5, v_turn_allowance=.5, fixed_frame='world'):
         if not all(math.isfinite(v) and v > 0 for v in
                    (dt, measurement_std, max_age, max_coast_age, gate, min_radius, max_lost_age, v_turn_allowance)):
             raise ValueError('invalid tracking parameters')
         if not isinstance(radius_window, int) or radius_window < 1:
             raise ValueError('invalid radius window')
+        if not isinstance(fixed_frame, str) or not fixed_frame or fixed_frame.startswith('/'):
+            raise ValueError('invalid fixed frame')
+        self.fixed_frame = fixed_frame
         self.dt, self.horizon = dt, horizon
         self.measurement_std, self.acceleration_std = measurement_std, acceleration_std
         self.max_age, self.max_coast_age, self.gate, self.min_radius = max_age, max_coast_age, gate, min_radius
@@ -208,14 +211,14 @@ class LidarTracks:
                 continue
             mean, cov, _ = track['result']
             radius = max(self.min_radius, float(np.percentile(track['radii'], 75)))
-            obstacles.append({'id': ident, 'frame': 'world', 'stamp': stamp,
+            obstacles.append({'id': ident, 'frame': self.fixed_frame, 'stamp': stamp,
                               'valid_until': stamp+self.max_age, 'stamp_basis': 'lidar_scan',
                               'valid': True, 'status': track['status'], 'radius': radius,
                               'upstream_uid': track.get('upstream_uid'),
                               'last_observation_stamp': track['tracker'].last_observation,
                               'forecast_dt': self.dt, 'acceleration_std': self.acceleration_std,
                               'mean': mean.tolist(), 'covariance': cov.tolist()})
-        return {'frame': 'world', 'stamp': stamp, 'valid_until': stamp+self.max_age,
+        return {'frame': self.fixed_frame, 'stamp': stamp, 'valid_until': stamp+self.max_age,
                 'stamp_basis': 'lidar_scan', 'valid': True, 'obstacles': obstacles,
                 'static_obstacles': [], 'expired_ids': expired,
                 'lost_aged_out_ids': aged_out, 'lost_reconciled_ids': reconciled,

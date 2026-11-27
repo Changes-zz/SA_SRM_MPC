@@ -35,6 +35,7 @@ extractor:
   max_circle_fit_residual: 0.025
   min_circle_fit_points: 4
 bridge:
+  fixed_frame: odom
   measurement_std: 0.1
   acceleration_std: 0.4
   max_observation_age: 0.3
@@ -66,4 +67,4 @@ tracker:
   loop_rate: 10.0
   sensor_rate: 10.0
   tracking_duration: 4.0
-  frame_id: world
+  frame_id: odom

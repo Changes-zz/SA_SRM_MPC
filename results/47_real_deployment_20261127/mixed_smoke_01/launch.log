@@ -1,0 +1,119 @@
+[INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/47_real_deployment_20261127/mixed_smoke_01/ros_logs/2026-11-27-18-02-02-663402-changes-Jiaolong-Series-MRID6-32
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [42]
+[INFO] [robot_state_publisher-2]: process started with pid [44]
+[INFO] [spawn_entity.py-3]: process started with pid [46]
+[INFO] [static_transform_publisher-4]: process started with pid [48]
+[INFO] [ros2-5]: process started with pid [50]
+[robot_state_publisher-2] getifaddrs: Operation not permitted
+[robot_state_publisher-2] getifaddrs: Operation not permitted
+[robot_state_publisher-2] getifaddrs: Operation not permitted
+[robot_state_publisher-2] getifaddrs: Operation not permitted
+[static_transform_publisher-4] getifaddrs: Operation not permitted
+[static_transform_publisher-4] getifaddrs: Operation not permitted
+[static_transform_publisher-4] getifaddrs: Operation not permitted
+[static_transform_publisher-4] getifaddrs: Operation not permitted
+[static_transform_publisher-4] [INFO] [1795773722.980429764] [static_transform_publisher_O2KjgNSudf1F7Haq]: Spinning until stopped - publishing transform
+[static_transform_publisher-4] translation: ('0.000000', '-1.000000', '0.000000')
+[static_transform_publisher-4] rotation: ('0.000000', '0.000000', '0.707107', '0.707107')
+[static_transform_publisher-4] from 'world' to 'odom'
+[robot_state_publisher-2] [WARN] [1795773722.981440435] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1795773722.981494862] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1795773722.981521113] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795773722.981525411] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1795773722.981529128] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1795773722.981532405] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1795773722.981535421] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1795773722.981538366] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1795773722.981541352] [robot_state_publisher]: got segment rear_right_wheel_link
+[gzserver-1] Error opening log file: "/home/changes/.gazebo/server-11451/gzserver.log"
+[gzserver-1] getifaddres: Operation not permitted
+[spawn_entity.py-3] getifaddrs: Operation not permitted
+[spawn_entity.py-3] getifaddrs: Operation not permitted
+[ERROR] [gzserver-1]: process has died [pid 42, exit code 255, cmd 'gzserver /tmp/sa_standard_drive_yj4dg00p/world.sdf -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so --ros-args --params-file /home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/config/gazebo_clock.yaml --'].
+[spawn_entity.py-3] getifaddrs: Operation not permitted
+[spawn_entity.py-3] getifaddrs: Operation not permitted
+[INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+[INFO] [ros2-5]: sending signal 'SIGINT' to process[ros2-5]
+[INFO] [static_transform_publisher-4]: sending signal 'SIGINT' to process[static_transform_publisher-4]
+[INFO] [spawn_entity.py-3]: sending signal 'SIGINT' to process[spawn_entity.py-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[ros2-5] Traceback (most recent call last):
+[ros2-5]   File "/opt/ros/humble/bin/ros2", line 33, in <module>
+[ros2-5]     sys.exit(load_entry_point('ros2cli==0.18.14', 'console_scripts', 'ros2')())
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/cli.py", line 52, in main
+[ros2-5]     add_subparsers_on_demand(
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/command/__init__.py", line 250, in add_subparsers_on_demand
+[ros2-5]     extension.add_arguments(
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2topic/command/topic.py", line 29, in add_arguments
+[ros2-5]     add_subparsers_on_demand(
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/command/__init__.py", line 235, in add_subparsers_on_demand
+[ros2-5]     command_extensions = get_command_extensions(
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/command/__init__.py", line 57, in get_command_extensions
+[ros2-5]     extensions = instantiate_extensions(
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/plugin_system.py", line 40, in instantiate_extensions
+[ros2-5]     extension_types = load_entry_points(
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2cli/entry_points.py", line 91, in load_entry_points
+[ros2-5]     extension_type = entry_point.load()
+[ros2-5]   File "/usr/lib/python3.10/importlib/metadata/__init__.py", line 171, in load
+[ros2-5]     module = import_module(match.group('module'))
+[ros2-5]   File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+[ros2-5]     return _bootstrap._gcd_import(name[level:], package, level)
+[ros2-5]   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+[static_transform_publisher-4] [INFO] [1795773723.169042761] [rclcpp]: signal_handler(signum=2)
+[ros2-5]   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+[ros2-5]   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+[ros2-5]   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+[ros2-5]   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+[ros2-5]   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2topic/verb/pub.py", line 33, in <module>
+[ros2-5]     from ros2topic.api import profile_configure_short_keys
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/ros2topic/api/__init__.py", line 25, in <module>
+[ros2-5]     from rosidl_runtime_py import get_message_interfaces
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/rosidl_runtime_py/__init__.py", line 15, in <module>
+[robot_state_publisher-2] [INFO] [1795773723.169612212] [rclcpp]: signal_handler(signum=2)
+[ros2-5]     from .convert import get_message_slot_types
+[ros2-5]   File "/opt/ros/humble/lib/python3.10/site-packages/rosidl_runtime_py/convert.py", line 22, in <module>
+[ros2-5]     import yaml
+[ros2-5]   File "/usr/lib/python3/dist-packages/yaml/__init__.py", line 8, in <module>
+[ros2-5]     from .loader import *
+[ros2-5]   File "/usr/lib/python3/dist-packages/yaml/loader.py", line 4, in <module>
+[ros2-5]     from .reader import *
+[ros2-5]   File "/usr/lib/python3/dist-packages/yaml/reader.py", line 45, in <module>
+[ros2-5]     class Reader(object):
+[ros2-5]   File "/usr/lib/python3/dist-packages/yaml/reader.py", line 137, in Reader
+[ros2-5]     NON_PRINTABLE = re.compile('[^\x09\x0A\x0D\x20-\x7E\x85\xA0-\uD7FF\uE000-\uFFFD\U00010000-\U0010ffff]')
+[ros2-5]   File "/usr/lib/python3.10/re.py", line 251, in compile
+[ros2-5]     return _compile(pattern, flags)
+[ros2-5]   File "/usr/lib/python3.10/re.py", line 303, in _compile
+[ros2-5]     p = sre_compile.compile(pattern, flags)
+[ros2-5]   File "/usr/lib/python3.10/sre_compile.py", line 792, in compile
+[ros2-5]     code = _code(p, flags)
+[ros2-5]   File "/usr/lib/python3.10/sre_compile.py", line 628, in _code
+[ros2-5]     _compile_info(code, p, flags)
+[ros2-5]   File "/usr/lib/python3.10/sre_compile.py", line 614, in _compile_info
+[spawn_entity.py-3] Traceback (most recent call last):
+[spawn_entity.py-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 175, in __init__
+[ros2-5]     charset, hascased = _optimize_charset(charset)
+[ros2-5]   File "/usr/lib/python3.10/sre_compile.py", line 328, in _optimize_charset
+[ros2-5]     charmap[i] = 1
+[ros2-5] KeyboardInterrupt
+[spawn_entity.py-3]     self.__node = _rclpy.Node(
+[spawn_entity.py-3] rclpy._rclpy_pybind11.RCLError: error creating node: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/guard_condition.c:67
+[spawn_entity.py-3] 
+[spawn_entity.py-3] During handling of the above exception, another exception occurred:
+[spawn_entity.py-3] 
+[spawn_entity.py-3] Traceback (most recent call last):
+[spawn_entity.py-3]   File "/opt/ros/humble/lib/gazebo_ros/spawn_entity.py", line 372, in <module>
+[spawn_entity.py-3]     main()
+[spawn_entity.py-3]   File "/opt/ros/humble/lib/gazebo_ros/spawn_entity.py", line 365, in main
+[spawn_entity.py-3]     spawn_entity_node = SpawnEntityNode(args_without_ros)
+[spawn_entity.py-3]   File "/opt/ros/humble/lib/gazebo_ros/spawn_entity.py", line 52, in __init__
+[spawn_entity.py-3]     super().__init__('spawn_entity')
+[spawn_entity.py-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 175, in __init__
+[spawn_entity.py-3]     self.__node = _rclpy.Node(
+[spawn_entity.py-3] KeyboardInterrupt
+[ERROR] [ros2-5]: process has died [pid 50, exit code -2, cmd 'ros2 topic pub -r 20 /emergency_stop std_msgs/msg/Bool {data: false}'].
+[ERROR] [spawn_entity.py-3]: process has died [pid 46, exit code -2, cmd '/opt/ros/humble/lib/gazebo_ros/spawn_entity.py -topic robot_description -entity fael_jackal -z 0.0655 -x 0.0 -y -1.0 -Y 1.5707963267948966 --ros-args'].
+[INFO] [static_transform_publisher-4]: process has finished cleanly [pid 48]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 44]
