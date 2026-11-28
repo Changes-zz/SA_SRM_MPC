@@ -15,3 +15,8 @@ def test_validated_timeout_candidate_keeps_controller_deadlines():
         result=stage4_solve(req,'/tmp')
     assert result.success and result.accepted and result.fallback_reason=='budget_candidate'
     assert not sup.accept(result,1.21,10.21)
+    escape_out={**output,'status':8,'fallback_reason':'escape_candidate','message':'escape candidate; line search'}
+    engine2=SimpleNamespace(config={'simulation':{'sampling_seed':1}},solve=lambda _:escape_out)
+    with patch('sa_srm_mpc_ros.worker._preload_stage4',return_value=engine2):
+        esc=stage4_solve(req,'/tmp')
+    assert esc.success and esc.accepted and esc.fallback_reason=='escape_candidate'

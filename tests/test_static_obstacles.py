@@ -218,3 +218,28 @@ def test_lidar_goal_saddle_turns_and_reaches_goal():
             break
     else:
         pytest.fail('goal not reached in 5 seconds')
+
+
+def test_unreachable_static_obstacles_are_pruned_from_slsqp_without_changing_solution():
+    from integration.solver import IntegratedSolver
+    cfg = load_config()
+    cfg['base'].limits['speed'][1] = .4
+    cfg['solver']['static_solve_budget'] = None
+    near = ((.7, .6, .2),)
+    far = ((5.0, 5.0, .5), (-4.0, 3.0, .5), (0.0, -3.5, .5))
+    dims = []
+    from unittest.mock import patch
+    import integration.solver as isol
+    orig_min = isol.minimize
+    def record_dim(fun, x0, **kwargs):
+        dims.append(len(x0))
+        return orig_min(fun, x0, **kwargs)
+    with patch('integration.solver.minimize', side_effect=record_dim):
+        res_near = IntegratedSolver(cfg).solve([0., 0., 0., 0.], [2., 0.], [0., 0.], [],
+                                               np.random.default_rng(1), static_obstacles=near)
+        res_both = IntegratedSolver(cfg).solve([0., 0., 0., 0.], [2., 0.], [0., 0.], [],
+                                               np.random.default_rng(1), static_obstacles=near + far)
+    n = cfg['base'].model['horizon']
+    assert dims == [3 * n, 3 * n]
+    assert res_near.accepted and res_both.accepted
+    np.testing.assert_allclose(res_near.controls, res_both.controls, atol=1e-10)

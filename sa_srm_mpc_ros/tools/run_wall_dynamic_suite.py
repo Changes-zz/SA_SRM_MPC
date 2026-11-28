@@ -16,6 +16,10 @@ def main():
     p.add_argument('--scenarios', nargs='+', choices=('crossing','dual','mixed','occlusion'),
                    default=['crossing','dual','mixed','occlusion'])
     p.add_argument('--impaired', action='store_true')
+    p.add_argument('--mpc-root', type=Path)
+    p.add_argument('--speed-limit', type=float)
+    p.add_argument('--domain', type=int, default=231)
+    p.add_argument('--port', type=int, default=11451)
     p.add_argument('--resume', action='store_true', help='skip completed trials only after source hash verification')
     p.add_argument('--continue-after-failure', action='store_true', help='diagnostic simulation only; retain failed trials and run remaining cases')
     args = p.parse_args()
@@ -31,11 +35,21 @@ def main():
                 for name,digest in json.loads((trial/'source_sha256.json').read_text()).items():
                     if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:
                         raise SystemExit('Cannot resume with different source: '+name)
+                metadata=json.loads((trial/'trial.json').read_text())
+                mpc_root=(args.mpc_root or root).resolve()
+                for name,digest in metadata.get('mpc_config_sha256',{}).items():
+                    if hashlib.sha256((mpc_root/name).read_bytes()).hexdigest()!=digest:
+                        raise SystemExit('Cannot resume with different MPC config: '+name)
+                if args.speed_limit is not None and args.speed_limit != metadata['speed_limit_mps']:
+                    raise SystemExit('Cannot resume with different speed limit')
                 print('Retained completed trial '+str(trial),flush=True)
                 continue
             cmd = [sys.executable,str(tools/'run_wall_smoke.py'),'--output',str(trial),
                 '--scene','scene1','--scenario',scene,'--mode','motion','--seconds','90',
                 '--post-goal-seconds', '8' if scene=='occlusion' else '0']
+            cmd += ['--domain',str(args.domain),'--port',str(args.port)]
+            if args.mpc_root: cmd += ['--mpc-root',str(args.mpc_root.resolve())]
+            if args.speed_limit is not None: cmd += ['--speed-limit',str(args.speed_limit)]
             if args.impaired:
                 cmd += ['--scan-noise-std','.01','--scan-delay','.05','--scan-seed',str(4400+100*args.scenarios.index(scene)+i)]
             subprocess.run(cmd, env=env, check=True)

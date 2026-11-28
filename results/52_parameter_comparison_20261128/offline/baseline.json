@@ -1,0 +1,326 @@
+{
+  "stage1_default": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      3.0
+    ],
+    "final_state": [
+      5.034760891740667,
+      3.020950104294261,
+      0.542412614997073,
+      0.04133706018202295
+    ],
+    "steps": 72,
+    "simulation_seconds": 7.2,
+    "final_distance": 0.04058603780300322,
+    "final_speed": 0.04133706018202295,
+    "path_length": 5.873000376467369,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.017646081430560418,
+    "solve_p95_seconds": 0.051731269250512926,
+    "solve_max_seconds": 0.06363929600047413,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 3
+  },
+  "stage1_north": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      1.5707963267948966,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      3.0
+    ],
+    "final_state": [
+      5.034292465634916,
+      3.019950174746835,
+      0.5269033838774367,
+      0.045719359345238395
+    ],
+    "steps": 72,
+    "simulation_seconds": 7.2,
+    "final_distance": 0.03967345046439944,
+    "final_speed": 0.045719359345238395,
+    "path_length": 5.890893077203075,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.018300087430538445,
+    "solve_p95_seconds": 0.05038130599973556,
+    "solve_max_seconds": 0.07277490099932038,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 3
+  },
+  "stage1_south": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      -1.5707963267948966,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      3.0
+    ],
+    "final_state": [
+      5.0346061811872875,
+      3.025969771114243,
+      0.6434527526655595,
+      0.02807233485944587
+    ],
+    "steps": 76,
+    "simulation_seconds": 7.6000000000000005,
+    "final_distance": 0.043266809312607575,
+    "final_speed": 0.02807233485944587,
+    "path_length": 6.215886491202076,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.019235556355217915,
+    "solve_p95_seconds": 0.05133561399998143,
+    "solve_max_seconds": 0.08591684699968027,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 7
+  },
+  "stage1_opposite": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      3.141592653589793,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      0.0
+    ],
+    "final_state": [
+      5.04017232276177,
+      -0.005152879682564603,
+      -0.1307173903073385,
+      0.041755441212751536
+    ],
+    "steps": 74,
+    "simulation_seconds": 7.4,
+    "final_distance": 0.04050145287639488,
+    "final_speed": 0.041755441212751536,
+    "path_length": 5.404941686937697,
+    "solver_failures": 0,
+    "cold_restarts": 6,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.0280328554864551,
+    "solve_p95_seconds": 0.07490862645017841,
+    "solve_max_seconds": 0.1306738180001048,
+    "cycles_exceeding_dt": 2,
+    "distance_increase_steps": 7
+  },
+  "stage1_moving_away": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      3.141592653589793,
+      0.7
+    ],
+    "goal": [
+      5.0,
+      0.0
+    ],
+    "final_state": [
+      5.0415546667873965,
+      -0.005967298446696489,
+      -0.15182923641863058,
+      0.03429613443715859
+    ],
+    "steps": 77,
+    "simulation_seconds": 7.7,
+    "final_distance": 0.041980935941966564,
+    "final_speed": 0.03429613443715859,
+    "path_length": 5.969496224636155,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.03103009644157235,
+    "solve_p95_seconds": 0.053348881599959,
+    "solve_max_seconds": 0.11414273500031413,
+    "cycles_exceeding_dt": 2,
+    "distance_increase_steps": 15
+  },
+  "stage1_near_goal_moving": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      0.0,
+      0.5
+    ],
+    "goal": [
+      0.0,
+      0.0
+    ],
+    "final_state": [
+      0.002837651050636987,
+      0.014117928543819814,
+      4.014011391468652,
+      0.04812932732594732
+    ],
+    "steps": 36,
+    "simulation_seconds": 3.6,
+    "final_distance": 0.014400283672677544,
+    "final_speed": 0.04812932732594732,
+    "path_length": 0.3673337412167466,
+    "solver_failures": 0,
+    "cold_restarts": 5,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.06582792341659013,
+    "solve_p95_seconds": 0.20452688324962764,
+    "solve_max_seconds": 0.363735550000456,
+    "cycles_exceeding_dt": 6,
+    "distance_increase_steps": 10
+  },
+  "stage1_offset_goal": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      2.0,
+      -1.0,
+      -1.5707963267948966,
+      0.0
+    ],
+    "goal": [
+      -1.0,
+      2.0
+    ],
+    "final_state": [
+      -1.0230636264147868,
+      2.031360852417811,
+      -4.08199910997197,
+      0.048523973974675894
+    ],
+    "steps": 61,
+    "simulation_seconds": 6.1000000000000005,
+    "final_distance": 0.03892857469485059,
+    "final_speed": 0.048523973974675894,
+    "path_length": 4.642246128827557,
+    "solver_failures": 0,
+    "cold_restarts": 1,
+    "max_constraint_violation": 7.703719777548943e-34,
+    "solve_mean_seconds": 0.02443699272136327,
+    "solve_p95_seconds": 0.04962769999929151,
+    "solve_max_seconds": 0.083734259999801,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 7
+  },
+  "stage1_already_reached": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      5.0,
+      3.0,
+      1.0,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      3.0
+    ],
+    "final_state": [
+      5.0,
+      3.0,
+      1.0,
+      0.0
+    ],
+    "steps": 0,
+    "simulation_seconds": 0.0,
+    "final_distance": 0.0,
+    "final_speed": 0.0,
+    "path_length": 0.0,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.0,
+    "solve_p95_seconds": 0.0,
+    "solve_max_seconds": 0.0,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 0
+  },
+  "integrated_crossing": {
+    "stage": 4,
+    "reached": true,
+    "collision": false,
+    "termination": "goal_reached",
+    "steps": 71,
+    "simulation_seconds": 7.1000000000000005,
+    "final_distance": 0.0398328335121802,
+    "final_speed": 0.04097379739445743,
+    "minimum_realized_surface_gap": 0.17217358279259576,
+    "minimum_static_surface_gap": null,
+    "solver_failures": 1,
+    "failure_fraction": 0.014084507042253521,
+    "max_constraint_violation": 5.551115123125783e-16,
+    "max_first_step_slack": 3.789598582265824e-05,
+    "max_slack": 1.6366850596408837,
+    "solve_mean_seconds": 0.023682052521149338,
+    "solve_p95_seconds": 0.06912046699972052,
+    "solve_max_seconds": 0.0773641919995498,
+    "cycles_exceeding_dt": 0,
+    "acceleration_sign_reversal_fraction": 0.02857142857142857,
+    "yaw_sign_reversal_fraction": 0.1,
+    "warm_started_cycles": 69,
+    "risk_evaluation_calls": 2195,
+    "context_preparations": 71
+  },
+  "integrated_moving_ahead": {
+    "stage": 4,
+    "reached": true,
+    "collision": false,
+    "termination": "goal_reached",
+    "steps": 131,
+    "simulation_seconds": 13.100000000000001,
+    "final_distance": 0.02949704257873586,
+    "final_speed": 0.045158114837434864,
+    "minimum_realized_surface_gap": 0.11913172861625398,
+    "minimum_static_surface_gap": null,
+    "solver_failures": 2,
+    "failure_fraction": 0.015267175572519083,
+    "max_constraint_violation": 3.3306690738754696e-16,
+    "max_first_step_slack": 0.021765896428662224,
+    "max_slack": 3.010089686130372,
+    "solve_mean_seconds": 0.021254323374059893,
+    "solve_p95_seconds": 0.05006538450015796,
+    "solve_max_seconds": 0.0669857900002171,
+    "cycles_exceeding_dt": 0,
+    "acceleration_sign_reversal_fraction": 0.0,
+    "yaw_sign_reversal_fraction": 0.03076923076923077,
+    "warm_started_cycles": 128,
+    "risk_evaluation_calls": 3743,
+    "context_preparations": 131
+  }
+}

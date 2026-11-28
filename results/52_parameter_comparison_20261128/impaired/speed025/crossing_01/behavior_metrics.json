@@ -1,0 +1,43 @@
+{
+  "arrival_after_first_request_s": 25.43,
+  "absolute_goal_stamp_s": 29.05,
+  "lateral_min_m": -0.32634461337594894,
+  "lateral_max_m": 0.16892991712346234,
+  "path_length_m": 5.378307675941716,
+  "peak_srm": 12.832204818249863,
+  "omega_total_variation": 33.256033854970404,
+  "omega_sign_reversal_fraction": 0.025396825396825397,
+  "tick_reasons": {
+    "no valid plan": 4,
+    "active": 488
+  },
+  "event_counts": {
+    "tick": 492,
+    "watchdog_tick": 2545,
+    "request": 255,
+    "odom_received": 748,
+    "state": 748,
+    "plan_handoff": 255,
+    "result": 255,
+    "lease_refresh_deferred": 17,
+    "goal_reached": 1,
+    "watchdog_stop": 1
+  },
+  "early_lateral_abs_max_m": 0.002327800121215494,
+  "early_speed_at_2s_mps": 0.24706260529674956,
+  "accepted_budget_candidates": 14,
+  "closest_encounter": {
+    "stamp": 13.232000000000001,
+    "side": "behind",
+    "obstacle_vx": -0.15304125004955704,
+    "relative_x": 0.5154394657200225
+  },
+  "passing_events": [
+    {
+      "stamp": 16.941086796468927,
+      "robot_x": 0.11534301425788329,
+      "obstacle_vx": -0.005215758889359767,
+      "side": "unclear"
+    }
+  ]
+}

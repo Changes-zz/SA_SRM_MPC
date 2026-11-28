@@ -1,0 +1,136 @@
+{
+  "trial": "scene1",
+  "mode": "motion",
+  "goal_reached": true,
+  "goal_stamp": 52.730000000000004,
+  "last_goal_distance_m": 0.07980840386888877,
+  "odom_duration_sim_s": 52.598000000000006,
+  "motion_span_sim_s": 48.96,
+  "odom_samples": 1548,
+  "raw_frames": 526,
+  "scene_frames": 528,
+  "valid_scene_fraction": 0.9962121212121212,
+  "valid_scene_fraction_motion": 1.0,
+  "invalid_reasons": {
+    "source_timeout": 1,
+    "source or TF timeout": 1
+  },
+  "static_count_p50": 3.0,
+  "static_count_max": 8,
+  "dynamic_count_max": 4,
+  "static_roi_omitted_max": 36,
+  "static_capacity_omitted_max": 0,
+  "truncated_fraction_valid": 0.0,
+  "visibility_complete_fraction_valid": 0.8498098859315589,
+  "segment_map_residual_p95_m": 0.010532093070773116,
+  "segment_map_residual_max_m": 2.3010416563251828,
+  "minimum_wall_gap_estimate_m": 0.7875336636802484,
+  "solve_results": 469,
+  "acceptance_fraction": 0.8763326226012793,
+  "solve_p95_s": 0.10219757660070171,
+  "solve_max_s": 0.20802158099922963,
+  "events": {
+    "odom_received": 1453,
+    "watchdog_tick": 4941,
+    "state": 1453,
+    "callback_timing": 6423,
+    "tick": 671,
+    "request": 483,
+    "plan_handoff": 411,
+    "result": 469,
+    "lease_refresh_deferred": 317,
+    "scene_changed_stop": 17,
+    "solver_failure_stop": 31,
+    "safety_guard_stop": 5,
+    "watchdog_stop": 2,
+    "goal_reached": 1,
+    "trace_end": 1
+  },
+  "limitations": [
+    "Clearance uses a 0.3 m robot disc and piecewise-linear sampled odometry against ideal grid boxes.",
+    "No contact sensor, pose uncertainty or intersample acceleration bound is included.",
+    "Segment residual is distance to exposed grid edges; it does not establish all walls were detected.",
+    "Visibility eligibility approximates 2D walls and other 0.2 m discs with three target rays; partial visibility can still prevent a circle fit.",
+    "NEES and classification proportions apply only to gated matched samples; misses, splits and unmatched dynamics are reported separately.",
+    "A matched radius includes the extractor enlargement; true cylinder radius is 0.2 m.",
+    "Capacity sums count obstacle-frame omissions, not unique objects.",
+    "Normal static ROI exclusion does not set the visibility flag; complete means no known local omission/coasting, not omniscient visibility behind walls."
+  ],
+  "scenario": "dual",
+  "speed_limit_mps": 0.25,
+  "dynamic_gap_estimate_m": {
+    "r3_a": 0.6130579165319414,
+    "r3_b": 0.45745853709095996
+  },
+  "perception_counts": {
+    "settled_frames": 488,
+    "unmatched_dynamic_samples": 26,
+    "frames_with_unmatched_dynamic": 18,
+    "static_capacity_omitted": 0,
+    "dynamic_capacity_omitted": 0,
+    "visible_truth_samples": 965,
+    "visible_matched": 963,
+    "visible_raw_single": 956,
+    "visible_raw_split": 5,
+    "unmatched_dynamic_near_wall_samples": 8,
+    "truth_incomplete_frames": 1
+  },
+  "classification_matches": {
+    "r3_a": {
+      "dynamic": 424,
+      "static": 64,
+      "moving_as_static": 64
+    },
+    "r3_b": {
+      "dynamic": 427,
+      "coasting": 10,
+      "static": 52,
+      "moving_as_static": 52
+    }
+  },
+  "fitted_radius_p50_m": 0.2377625172552848,
+  "fitted_radius_p95_m": 0.25498932472164637,
+  "matched_position_rmse_m": 0.021571700725764437,
+  "matched_nees_samples": 963,
+  "matched_nees_95_coverage": 1.0,
+  "wall_visibility_transitions": [],
+  "speed_limit_events": [],
+  "first_dynamic_match_stamp": 2.466,
+  "coasting_frames": 0,
+  "active_after_coast": 0,
+  "reacquired_after_missing": 0,
+  "commanded_speed_max_mps": 0.25,
+  "measured_speed_max_mps": 0.3081417107862047,
+  "rejection_reasons": {
+    "solver failure": 31,
+    "result rejected: prediction_expired": 22,
+    "safety guard: static_hard_floor_guard": 2,
+    "safety guard: first_step_slack_guard": 2,
+    "safety guard: static_segment_guard": 1
+  },
+  "successful_status_rejected_with_raw_violation": 0,
+  "truth_position_ranges": {
+    "r3_a": {
+      "min_xy": [
+        -1.0999972784717036,
+        1.2
+      ],
+      "max_xy": [
+        1.7999933807533441,
+        1.2
+      ]
+    },
+    "r3_b": {
+      "min_xy": [
+        -1.0999933807533444,
+        3.3
+      ],
+      "max_xy": [
+        1.7999972784717038,
+        3.3
+      ]
+    }
+  },
+  "last_target_speed_limit_mps": 0.25,
+  "speed_limit_recovery_events": 0
+}

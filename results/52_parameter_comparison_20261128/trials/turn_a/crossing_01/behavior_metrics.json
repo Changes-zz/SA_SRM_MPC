@@ -1,0 +1,54 @@
+{
+  "arrival_after_first_request_s": 29.169999999999998,
+  "absolute_goal_stamp_s": 32.61,
+  "lateral_min_m": -0.966787165270165,
+  "lateral_max_m": 8.007267639738064e-05,
+  "path_length_m": 5.633979353661018,
+  "peak_srm": 17.84448433830823,
+  "omega_total_variation": 20.13002377420527,
+  "omega_sign_reversal_fraction": 0.0036101083032490976,
+  "tick_reasons": {
+    "no valid plan": 218,
+    "active": 321,
+    "state stale": 3
+  },
+  "event_counts": {
+    "watchdog_tick": 2919,
+    "state": 859,
+    "request": 298,
+    "tick": 542,
+    "odom_received": 858,
+    "plan_handoff": 183,
+    "result": 283,
+    "lease_refresh_deferred": 42,
+    "retained_plan_recheck": 17,
+    "failed_replacement_retained": 7,
+    "watchdog_stop": 7,
+    "retained_plan_stop": 1,
+    "solver_failure_stop": 79,
+    "scene_changed_stop": 4,
+    "prediction_recovery_started": 1,
+    "worker_recovery_wait": 6,
+    "worker_recovery_complete": 1,
+    "result_rejection_stop": 1,
+    "safety_guard_stop": 17,
+    "goal_reached": 1
+  },
+  "early_lateral_abs_max_m": 0.044205896296161624,
+  "early_speed_at_2s_mps": 0.40156120571777015,
+  "accepted_budget_candidates": 27,
+  "closest_encounter": {
+    "stamp": 19.316000000000003,
+    "side": "unclear",
+    "obstacle_vx": 0.15002748882977646,
+    "relative_x": -0.0005330441987313472
+  },
+  "passing_events": [
+    {
+      "stamp": 24.421886139496973,
+      "robot_x": -0.9615846520467601,
+      "obstacle_vx": 0.24897640494616277,
+      "side": "behind"
+    }
+  ]
+}

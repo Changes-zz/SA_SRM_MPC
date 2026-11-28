@@ -234,3 +234,44 @@ def test_full_horizon_reserve_rejects_far_future_intrusion():
             [pred],np.random.default_rng(2),static_escape=True)
     assert not out.accepted
     assert out.raw_violation > .02
+
+
+def test_dynamic_soft_margin_escape_allows_validated_exit_and_blocks_hard_floor():
+    cfg = load_config()
+    cfg['base'].limits['speed'][1] = .4
+    n = cfg['model']['horizon']
+    # Obstacle approaches a stationary robot laterally at k=1 (gap=0.065 m,
+    # within d_min=0.1 and above hard floor=0.02); braking collides, accelerating forward escapes.
+    means = np.tile([0.0, 0.58, 0.0, -0.15], (n, 1))
+    means[:, 1] += -0.15 * 0.1 * np.arange(1, n + 1)
+    pred = {'mean_states': means, 'cov_states': np.tile(np.eye(4) * 1e-4, (n, 1, 1))}
+    out = IntegratedSolver(cfg).solve([0., 0., 0., 0.], [4., 0.], [0., 0.],
+                                      [pred], np.random.default_rng(2), static_escape=True)
+    assert out.accepted and out.violation <= cfg['solver']['constraint_tolerance']
+    # Closer than first_step_min_surface_gap (0.02 m) must still be rejected.
+    too_close = {'mean_states': np.tile([0.0, 0.51, 0.0, 0.0], (n, 1)),
+                 'cov_states': np.tile(np.eye(4) * 1e-4, (n, 1, 1))}
+    rejected = IntegratedSolver(cfg).solve([0., 0., 0., 0.], [4., 0.], [0., 0.],
+                                           [too_close], np.random.default_rng(2), static_escape=True)
+    assert not rejected.accepted
+
+
+def test_escape_candidate_accepts_feasible_best_on_status8_without_faking_convergence():
+    cfg = load_config()
+    cfg['base'].limits['speed'][1] = .4
+    n = cfg['model']['horizon']
+    means = np.tile([0.0, 0.58, 0.0, -0.15], (n, 1))
+    means[:, 1] += -0.15 * 0.1 * np.arange(1, n + 1)
+    pred = {'mean_states': means, 'cov_states': np.tile(np.eye(4) * 1e-4, (n, 1, 1))}
+    def status8_after_eval(fun, x0, **kwargs):
+        fun(x0)
+        infeasible = x0.copy()
+        infeasible[2*n:] = 0.
+        return SimpleNamespace(x=infeasible, fun=fun(infeasible), success=False, status=8,
+                               message='Positive directional derivative for linesearch', nit=5)
+    with patch('integration.solver.minimize', side_effect=status8_after_eval):
+        out = IntegratedSolver(cfg).solve([0., 0., 0., 0.], [4., 0.], [0., 0.],
+                                          [pred], np.random.default_rng(2), static_escape=True)
+    assert out.accepted and not out.solver_success and out.status == 8
+    assert out.fallback_reason == 'escape_candidate'
+    assert out.violation <= cfg['solver']['constraint_tolerance']

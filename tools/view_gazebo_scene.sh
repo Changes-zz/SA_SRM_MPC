@@ -17,6 +17,7 @@ Opens Gazebo and RViz with dry_run=false and shadow_mode=false.
 Close RViz or press Ctrl+C to stop this launch group.
 Automatically selects an unused ROS domain (prefers 230) and Gazebo port (prefers 11473).
 Optional fixed values: SA_VIEW_ROS_DOMAIN (228..232), SA_VIEW_GAZEBO_PORT (1024..65535).
+Parameter comparison: SA_VIEW_MPC_ROOT (independent config/code root), SA_VIEW_SPEED_LIMIT (m/s).
 EOF
 }
 
@@ -30,6 +31,20 @@ if (( $# > 1 )); then usage >&2; exit 2; fi
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$root"
+mpc_root=${SA_VIEW_MPC_ROOT:-$root}
+if [[ ! -f "$mpc_root/config.yaml" || ! -f "$mpc_root/integration_config.yaml" || ! -f "$mpc_root/mpc/mpc_solver.py" ]]; then
+  echo 'SA_VIEW_MPC_ROOT 缺少 MPC 配置或代码。' >&2; exit 2
+fi
+if [[ -n "${SA_VIEW_SPEED_LIMIT:-}" ]]; then
+  /usr/bin/python3 - "$SA_VIEW_SPEED_LIMIT" <<'PY'
+import math, sys
+try:
+    value = float(sys.argv[1])
+    assert math.isfinite(value) and 0 < value <= 1
+except (ValueError, AssertionError):
+    raise SystemExit('SA_VIEW_SPEED_LIMIT 须在 (0, 1] m/s 内。')
+PY
+fi
 if [[ -z "${DISPLAY:-}" && -z "${WAYLAND_DISPLAY:-}" ]]; then
   echo '请在有图形桌面的终端运行，以便打开 Gazebo 和 RViz。' >&2
   exit 1
@@ -58,8 +73,9 @@ export ROS_LOG_DIR="$log_dir/ros"
 export GAZEBO_LOG_PATH="$log_dir/gazebo"
 visual_args=(use_sim_time:=true odom_topic:=/ground_truth/odom goal_frame:=world)
 
-args=(stage1_root:="$root" gui:=true dry_run:=false shadow_mode:=false
+args=(stage1_root:="$mpc_root" gui:=true dry_run:=false shadow_mode:=false
       trace_path:="$log_dir/controller.jsonl")
+if [[ -n "${SA_VIEW_SPEED_LIMIT:-}" ]]; then args+=(speed_limit:="$SA_VIEW_SPEED_LIMIT"); fi
 case "$scene" in
   scene1_static)
     launch=wall_smoke.launch.py
@@ -100,6 +116,7 @@ trap 'exit 143' TERM
 
 echo "场景：$scene；Gazebo + RViz；小车运动已启用。"
 echo "ROS 域：$ROS_DOMAIN_ID；Gazebo 端口：$view_port；日志：$log_dir"
+echo "MPC 配置根目录：$mpc_root；速度上限：${SA_VIEW_SPEED_LIMIT:-场景默认值}"
 echo 'RViz 显示 3D 静态地图、淡蓝地面、已行驶轨迹及纯雷达感知圆柱/速度/预测/墙段。'
 echo '小车默认在到达目标后停车；Ctrl+C 或关闭 RViz 结束本轮。'
 setsid ros2 launch sa_srm_mpc_gazebo "$launch" "${args[@]}" >"$log_dir/gazebo_launch.log" 2>&1 &

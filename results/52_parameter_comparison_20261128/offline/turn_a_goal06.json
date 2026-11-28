@@ -1,0 +1,274 @@
+{
+  "stage1_default": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      3.0
+    ],
+    "final_state": [
+      5.044194684932569,
+      3.0275008482827275,
+      0.5578119119701276,
+      0.048815943852821946
+    ],
+    "steps": 73,
+    "simulation_seconds": 7.300000000000001,
+    "final_distance": 0.052052539155728716,
+    "final_speed": 0.048815943852821946,
+    "path_length": 5.8923106698973795,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.026874712671249728,
+    "solve_p95_seconds": 0.06841100319979886,
+    "solve_max_seconds": 0.07254308099982154,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 4
+  },
+  "stage1_north": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      1.5707963267948966,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      3.0
+    ],
+    "final_state": [
+      5.048861463995398,
+      3.0272601041678042,
+      0.5080823230986394,
+      0.0326503012493318
+    ],
+    "steps": 74,
+    "simulation_seconds": 7.4,
+    "final_distance": 0.05595137123443112,
+    "final_speed": 0.0326503012493318,
+    "path_length": 5.920421918377425,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.02674911606754904,
+    "solve_p95_seconds": 0.06236973639943244,
+    "solve_max_seconds": 0.06496646699997655,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 5
+  },
+  "stage1_south": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      0.0,
+      0.0,
+      -1.5707963267948966,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      3.0
+    ],
+    "final_state": [
+      5.043580236936367,
+      3.033751956157823,
+      0.6609960537727548,
+      0.03590645540086576
+    ],
+    "steps": 77,
+    "simulation_seconds": 7.7,
+    "final_distance": 0.055121970174418396,
+    "final_speed": 0.03590645540086576,
+    "path_length": 6.234648800437432,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.027460844480499094,
+    "solve_p95_seconds": 0.06465558440013411,
+    "solve_max_seconds": 0.0786202780000167,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 8
+  },
+  "stage1_opposite": {
+    "reached": false,
+    "error": "initial speed outside bounds"
+  },
+  "stage1_moving_away": {
+    "stage": 1,
+    "reached": false,
+    "termination": "max_steps",
+    "initial_state": [
+      0.0,
+      0.0,
+      3.141592653589793,
+      0.7
+    ],
+    "goal": [
+      5.0,
+      0.0
+    ],
+    "final_state": [
+      -0.2800000000013046,
+      -5.254435327596154e-07,
+      3.141592574819169,
+      9.212347594748112e-14
+    ],
+    "steps": 400,
+    "simulation_seconds": 40.0,
+    "final_distance": 5.280000000001331,
+    "final_speed": 9.212347594748112e-14,
+    "path_length": 0.2800000000022059,
+    "solver_failures": 0,
+    "cold_restarts": 392,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.09247103861248661,
+    "solve_p95_seconds": 0.09579420819977713,
+    "solve_max_seconds": 0.10548228500010737,
+    "cycles_exceeding_dt": 4,
+    "distance_increase_steps": 7
+  },
+  "stage1_near_goal_moving": {
+    "stage": 1,
+    "reached": false,
+    "termination": "max_steps",
+    "initial_state": [
+      0.0,
+      0.0,
+      0.0,
+      0.5
+    ],
+    "goal": [
+      0.0,
+      0.0
+    ],
+    "final_state": [
+      0.19214015690794264,
+      -1.4574485298511052e-06,
+      -8.585493050017816e-06,
+      4.288796525497455e-19
+    ],
+    "steps": 400,
+    "simulation_seconds": 40.0,
+    "final_distance": 0.19214015691347028,
+    "final_speed": 4.288796525497455e-19,
+    "path_length": 0.19214015691736058,
+    "solver_failures": 0,
+    "cold_restarts": 390,
+    "max_constraint_violation": 1.232595164407831e-32,
+    "solve_mean_seconds": 0.10279176489499832,
+    "solve_p95_seconds": 0.10630027010006415,
+    "solve_max_seconds": 0.1375601910003752,
+    "cycles_exceeding_dt": 391,
+    "distance_increase_steps": 9
+  },
+  "stage1_offset_goal": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      2.0,
+      -1.0,
+      -1.5707963267948966,
+      0.0
+    ],
+    "goal": [
+      -1.0,
+      2.0
+    ],
+    "final_state": [
+      -1.0331752608117253,
+      2.0444566520155636,
+      -4.12014397991068,
+      0.0348014827401694
+    ],
+    "steps": 63,
+    "simulation_seconds": 6.300000000000001,
+    "final_distance": 0.05547063942626684,
+    "final_speed": 0.0348014827401694,
+    "path_length": 4.66418229199758,
+    "solver_failures": 0,
+    "cold_restarts": 1,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.03464904819042752,
+    "solve_p95_seconds": 0.06733286959952238,
+    "solve_max_seconds": 0.08384575499985658,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 9
+  },
+  "stage1_already_reached": {
+    "stage": 1,
+    "reached": true,
+    "termination": "goal_reached",
+    "initial_state": [
+      5.0,
+      3.0,
+      1.0,
+      0.0
+    ],
+    "goal": [
+      5.0,
+      3.0
+    ],
+    "final_state": [
+      5.0,
+      3.0,
+      1.0,
+      0.0
+    ],
+    "steps": 0,
+    "simulation_seconds": 0.0,
+    "final_distance": 0.0,
+    "final_speed": 0.0,
+    "path_length": 0.0,
+    "solver_failures": 0,
+    "cold_restarts": 0,
+    "max_constraint_violation": 0.0,
+    "solve_mean_seconds": 0.0,
+    "solve_p95_seconds": 0.0,
+    "solve_max_seconds": 0.0,
+    "cycles_exceeding_dt": 0,
+    "distance_increase_steps": 0
+  },
+  "integrated_crossing": {
+    "reached": false,
+    "error": "invalid initial speed"
+  },
+  "integrated_moving_ahead": {
+    "stage": 4,
+    "reached": false,
+    "collision": false,
+    "termination": "max_steps",
+    "steps": 250,
+    "simulation_seconds": 25.0,
+    "final_distance": 0.25839432257064804,
+    "final_speed": 0.0,
+    "minimum_realized_surface_gap": 0.21629325036804348,
+    "minimum_static_surface_gap": null,
+    "solver_failures": 2,
+    "failure_fraction": 0.008,
+    "max_constraint_violation": 8.881784197001252e-16,
+    "max_first_step_slack": 1.5081180733063088e-14,
+    "max_slack": 3.010089686130372,
+    "solve_mean_seconds": 0.013662491343966394,
+    "solve_p95_seconds": 0.019960338949931607,
+    "solve_max_seconds": 0.07018668000000616,
+    "cycles_exceeding_dt": 0,
+    "acceleration_sign_reversal_fraction": 0.0,
+    "yaw_sign_reversal_fraction": 0.004016064257028112,
+    "warm_started_cycles": 159,
+    "risk_evaluation_calls": 5395,
+    "context_preparations": 250
+  }
+}

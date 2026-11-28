@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--mode', choices=('shadow', 'motion'), default='shadow')
     parser.add_argument('--seconds', type=float, default=45.)
     parser.add_argument('--config', type=Path)
+    parser.add_argument('--mpc-root', type=Path, help='independent MPC config/code root; world and sensor assets stay unchanged')
     parser.add_argument('--spawn', nargs=2, type=float)
     parser.add_argument('--goal', nargs=2, type=float)
     parser.add_argument('--yaw', type=float)
@@ -38,12 +39,16 @@ def main():
         parser.error('scan impairment requires a dynamic scenario')
     if args.scenario and args.scene != 'scene1':parser.error('dynamic scenarios require --scene scene1')
     args.yaw = args.yaw if args.yaw is not None else math.pi/2 if args.scenario else 0.
-    speed=args.speed_limit if args.speed_limit is not None else .4 if args.scenario else .2
+    speed=args.speed_limit if args.speed_limit is not None else .28 if args.scenario else .2
     if not math.isfinite(speed) or not 0 < speed <= 1. or not math.isfinite(args.post_goal_seconds) or args.post_goal_seconds < 0:
         parser.error('invalid speed limit or post-goal duration')
     if not math.isfinite(args.seconds) or args.seconds <= 0 or not 0 <= args.domain <= 232 or not 1024 <= args.port <= 65535:
         parser.error('invalid duration, ROS domain or Gazebo port')
     root = Path(__file__).resolve().parents[2]
+    mpc_root = (args.mpc_root or root).resolve(strict=True)
+    for required in ('config.yaml', 'integration_config.yaml', 'mpc/mpc_solver.py'):
+        if not (mpc_root / required).is_file():
+            parser.error(f'missing MPC root file: {required}')
     package = root / 'sa_srm_mpc_gazebo'
     config = (args.config or package / ('config/lidar_wall_dynamic.yaml' if args.scenario else 'config/lidar_walls.yaml')).resolve(strict=True)
     world = package / f'worlds/{args.scene}.world'
@@ -90,6 +95,9 @@ def main():
                 'scan_impairment':{'noise_std_m':args.scan_noise_std,'delay_sim_s':args.scan_delay,'seed':args.scan_seed},
                 'solve_budget_s': .15, 'robot_radius_m': .3,
                 'ros_domain': args.domain, 'gazebo_port': args.port,
+                'mpc_root': str(mpc_root),
+                'mpc_config_sha256': {name: hashlib.sha256((mpc_root/name).read_bytes()).hexdigest()
+                                      for name in ('config.yaml', 'integration_config.yaml')},
                 'detector_prefix': str(detector_prefix),
                 'detector_binary_sha256': hashlib.sha256(detector_binary.read_bytes()).hexdigest(),
                 'detector_library_sha256': hashlib.sha256(detector_library.read_bytes()).hexdigest(),
@@ -102,6 +110,8 @@ def main():
         sources.extend((root / directory).glob('*.py'))
     (output / 'source_sha256.json').write_text(json.dumps({str(p.relative_to(root)):
         hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}, indent=2) + '\n')
+    for name in ('config.yaml', 'integration_config.yaml'):
+        (output / ('mpc_' + name)).write_bytes((mpc_root/name).read_bytes())
     env = dict(os.environ, ROS_LOCALHOST_ONLY='1', ROS_DOMAIN_ID=str(args.domain),
                GAZEBO_MASTER_URI=f'http://127.0.0.1:{args.port}',
                ROS_LOG_DIR=str(output / 'ros_logs'), GAZEBO_LOG_PATH=str(output / 'gazebo_logs'),
@@ -109,7 +119,7 @@ def main():
                PYTHONPATH=f'{root / "sa_srm_mpc_ros"}:{root}:' + os.environ.get('PYTHONPATH', ''))
     dry = 'true' if args.mode == 'shadow' else 'false'
     launch_cmd = ['ros2', 'launch', 'sa_srm_mpc_gazebo', 'wall_dynamic.launch.py' if args.scenario else 'wall_smoke.launch.py',
-                  f'stage1_root:={root}', f'world:={world}', f'lidar_config:={output / "lidar_config.yaml"}',
+                  f'stage1_root:={mpc_root}', f'world:={world}', f'lidar_config:={output / "lidar_config.yaml"}',
                   f'spawn_x:={spawn[0]}', f'spawn_y:={spawn[1]}', f'spawn_yaw:={args.yaw}',
                   f'goal_x:={goal[0]}', f'goal_y:={goal[1]}', f'speed_limit:={speed}',
                   f'dry_run:={dry}', f'shadow_mode:={dry}', f'trace_path:={output / "controller.jsonl"}']

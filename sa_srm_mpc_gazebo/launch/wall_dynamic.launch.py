@@ -34,7 +34,7 @@ def generate_launch_description():
     defaults={'scan_noise_std':'0.0','scan_delay':'0.0','scan_seed':'1','scenario':'mixed','world':str(share/'worlds/scene1.world'),
         'lidar_config':str(share/'config/lidar_wall_dynamic.yaml'),
         'spawn_x':'0.0','spawn_y':'-1.0','spawn_yaw':'1.5707963267948966',
-        'goal_x':'0.0','goal_y':'4.0','speed_limit':'0.4','solve_budget':'0.15',
+        'goal_x':'0.0','goal_y':'4.0','speed_limit':'0.28','solve_budget':'0.15',
         'trace_path':'','gui':'false','dry_run':'true','shadow_mode':'true'}
     return LaunchDescription([DeclareLaunchArgument('stage1_root'),
         *(DeclareLaunchArgument(k,default_value=v) for k,v in defaults.items()),OpaqueFunction(function=setup)])
