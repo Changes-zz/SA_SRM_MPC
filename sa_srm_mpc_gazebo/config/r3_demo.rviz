@@ -13,9 +13,13 @@ Visualization Manager:
       Description Topic:
         Value: /robot_description
     - Class: rviz_default_plugins/Path
-      Name: MPC prediction
+      Name: Robot MPC forecast 2 s
       Enabled: true
       Color: 50; 255; 50
+      Alpha: 1
+      Buffer Length: 1
+      Line Style: Billboards
+      Line Width: 0.075
       Topic:
         Value: /sa_srm_mpc/predicted_path
     - Class: rviz_default_plugins/Path

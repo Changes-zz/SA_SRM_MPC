@@ -366,6 +366,9 @@ class SafeMPC(Node):
             pose = PoseStamped()
             pose.header = path.header
             pose.pose.position.x, pose.pose.position.y = float(row[0]), float(row[1])
+            # Visualization only: keep the 2-D plan above the static-map floor
+            # (top z=0.03) so its future portion is visible in RViz.
+            pose.pose.position.z = .18
             pose.pose.orientation.w = 1.
             path.poses.append(pose)
         self.plan_publisher.publish(path)

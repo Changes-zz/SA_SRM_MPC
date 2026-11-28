@@ -1,0 +1,12 @@
+1795791193.1092980 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/49_lidar_visualization_20261127/ros/2026-11-27-22-53-13-108671-changes-Jiaolong-Series-MRID6-30
+1795791193.1093867 [INFO] [launch]: Default logging verbosity is set to INFO
+1795791193.1393232 [INFO] [static_map-1]: process started with pid [31]
+1795791193.1394615 [INFO] [exploration_visualizer-2]: process started with pid [33]
+1795791193.1395211 [INFO] [lidar_perception_visualizer-3]: process started with pid [35]
+1795791195.7305872 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795791195.7322891 [INFO] [lidar_perception_visualizer-3]: sending signal 'SIGINT' to process[lidar_perception_visualizer-3]
+1795791195.7326193 [INFO] [exploration_visualizer-2]: sending signal 'SIGINT' to process[exploration_visualizer-2]
+1795791195.7328265 [INFO] [static_map-1]: sending signal 'SIGINT' to process[static_map-1]
+1795791195.7739050 [ERROR] [lidar_perception_visualizer-3]: process has died [pid 35, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_perception_visualizer --ros-args --params-file /tmp/launch_params_tffz3361'].
+1795791195.7794547 [ERROR] [static_map-1]: process has died [pid 31, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/dynamic_obstacles_sim/static_map --ros-args -r __node:=visual_static_map --params-file /tmp/launch_params_n2e33cu0 -r /map:=/sa_srm_mpc/visualization/static_map -r /static_map/markers:=/sa_srm_mpc/visualization/static_cells'].
+1795791195.7798784 [ERROR] [exploration_visualizer-2]: process has died [pid 33, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/exploration_visualizer --ros-args -r __node:=exploration_visualizer --params-file /tmp/launch_params_4tfbdhu9 -r /map:=/sa_srm_mpc/visualization/static_map -r /ground_truth/odom:=/ground_truth/odom'].

@@ -1,5 +1,7 @@
 # scene1 与小房间场景验证
 
+同时打开 Gazebo、RViz 并让小车运动：见[运动查看指南](Gazebo与RViz运动查看.md)，在图形终端执行 `bash tools/view_gazebo_scene.sh mixed`。
+
 [项目首页](../../README.md) · [项目状态](../PROJECT_STATUS.md) · [Gazebo 包说明](../05_模块使用说明/sa_srm_mpc_gazebo/README.md)
 
 已完成地图接入及纯静态低速闭环冒烟：小房间 1 轮、scene1 直行 3 轮与 90° 初始转向 3 轮均到达。[完整报告与原始记录](../04_实验报告与记录/07_墙体场景/scene1_static_smoke_20261126/REPORT.md)保留几何排查、失败试验及最终数据。最新[求解候选与 L 墙复验](../04_实验报告与记录/07_墙体场景/scene1_wall_completion_20261126/REPORT.md)出现负净距，求解调参已回退，仍未封板。

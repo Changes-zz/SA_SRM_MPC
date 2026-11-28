@@ -16,6 +16,8 @@
 |---|---|
 | 查看已有能力、实验结论和待办 | [项目状态](docs/PROJECT_STATUS.md) |
 | 启动 scene1 / 小房间地图 | [场景验证指南](docs/06_场景验证/README.md) |
+| 打开 Gazebo + RViz，并让小车运动 | [运动查看指南](docs/06_场景验证/Gazebo与RViz运动查看.md)：`bash tools/view_gazebo_scene.sh mixed` |
+| 查看四场景 RViz 录像、颜色和标记含义 | [录像与画面图例](results/50_rviz_videos_20261127/videos/RViz画面图例与含义说明.md) |
 | 墙体 + 动态圆柱、真实 L 墙遮挡 | [动态场景指南](docs/06_场景验证/墙体与动态验证.md) |
 | 查找任务书、模块说明和历史报告 | [文档总目录](docs/README.md) |
 | 复现完整离线算法 | [Stage 4–5 说明](docs/02_阶段说明与报告/STAGE45_README.md) |
