@@ -18,7 +18,8 @@ from nav_msgs.msg import Odometry
 from rclpy.qos import qos_profile_sensor_data
 from .core import velocity_in_fixed_frame
 from .lidar_scene_policy import (scan_clears_point, select_scene_obstacles, scene_visibility_complete,
-                                wall_supported_circle_indices, StaticClassifier)
+                                wall_supported_circle_indices, dynamic_supported_static_indices,
+                                refine_fragmented_circles, StaticClassifier)
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformException, TransformListener
 from scipy.optimize import linear_sum_assignment
@@ -46,10 +47,14 @@ def discretize_segments(segments, spacing):
         b = np.array([segment.last_point.x, segment.last_point.y], dtype=float)
         if not np.isfinite(a).all() or not np.isfinite(b).all():
             raise ValueError('invalid segment')
-        count = max(1, math.ceil(float(np.linalg.norm(b-a))/spacing))
+        length = float(np.linalg.norm(b-a))
+        count = max(1, math.ceil(length/spacing))
+        # Adjacent discs still enclose every segment point. Use actual sample
+        # spacing, so a 0.15 m chord cannot become two radius-0.5 m obstacles.
+        radius = max(length/count/2, 1e-6)
         for t in np.linspace(0., 1., count+1):
             p = a+(b-a)*t
-            points.append([float(p[0]), float(p[1]), spacing/2])
+            points.append([float(p[0]), float(p[1]), radius])
     return points
 
 
@@ -175,12 +180,18 @@ class LidarObstacleBridge(Node):
             self.world_raw.publish(world)
             tr = tf.transform.translation
             circles = [(c.center.x, c.center.y, max(c.radius, c.true_radius)) for c in world.circles]
+            # true_radius is obstacle_detector's un-enlarged fitted radius,
+            # not simulator truth. Preserve that extractor-supplied padding.
+            enlargements = [max(0., c.radius-c.true_radius) for c in world.circles]
             wall_circles=[]
             if self.wall_circle_filter:
                 segments=[((s.first_point.x,s.first_point.y),(s.last_point.x,s.last_point.y)) for s in world.segments]
                 supported=set(wall_supported_circle_indices(circles,segments,(tr.x,tr.y)))
                 wall_circles=[list(c) for i,c in enumerate(circles) if i in supported]
+                enlargements=[v for i,v in enumerate(enlargements) if i not in supported]
                 circles=[c for i,c in enumerate(circles) if i not in supported]
+            segment_points = [((s.first_point.x, s.first_point.y), (s.last_point.x, s.last_point.y)) for s in world.segments]
+            circles = refine_fragmented_circles(circles, segment_points, enlargements, self.tracks.min_radius)
             upstream_ids = [None] * len(circles)
             # Upstream's timer stamp is not an observation stamp. It is used
             # only to reject obviously old ID hints; KF updates use raw scan time.
@@ -196,12 +207,17 @@ class LidarObstacleBridge(Node):
             scan = self.scans.get(stamp.nanoseconds)
             clear = (lambda point: scan_clears_point(scan, point, tf)) if scan is not None and scan.header.frame_id == msg.header.frame_id else None
             scene = self.tracks.update(sec, circles, upstream_ids, (tr.x, tr.y), self.dynamic_roi, clear)
-            static = discretize_segments(world.segments, self.spacing) if self.policy == 'discretize_static' else []
-            static.extend(wall_circles)
             distance = lambda xy: math.hypot(xy[0]-tr.x, xy[1]-tr.y)
             dynamic, classified_static = self.classifier.update(scene['obstacles'])
             dynamic_ids = {o['id'] for o in dynamic}
             scene['static_track_estimates'] = [o for o in scene['obstacles'] if o['id'] not in dynamic_ids]
+            duplicate_circles, duplicate_segments = dynamic_supported_static_indices(
+                wall_circles, segment_points, dynamic, sec)
+            duplicate_circles, duplicate_segments = set(duplicate_circles), set(duplicate_segments)
+            static = discretize_segments([s for i, s in enumerate(world.segments) if i not in duplicate_segments],
+                                         self.spacing) if self.policy == 'discretize_static' else []
+            static.extend(c for i, c in enumerate(wall_circles) if i not in duplicate_circles)
+            # Independently classified stationary tracks are never erased.
             static.extend(classified_static)
             q = tf.transform.rotation
             yaw = math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
@@ -214,6 +230,8 @@ class LidarObstacleBridge(Node):
                                     'segment_policy': self.policy, 'truncated': truncated,
                                     'static_candidates': len(static),
                                     'wall_supported_circles': len(wall_circles),
+                                    'dynamic_duplicate_static_circles': len(duplicate_circles),
+                                    'dynamic_duplicate_segments': len(duplicate_segments),
                                     'dynamic_roi_radius': self.dynamic_roi, 'static_roi_radius': self.static_roi,
                                     'circle_observations_outside_dynamic_roi': sum(distance(c)>self.dynamic_roi for c in circles),
                                     'static_roi_omitted': sum(distance(s) > self.static_roi for s in static),

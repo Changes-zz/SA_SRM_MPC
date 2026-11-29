@@ -4,7 +4,7 @@ All formulas and parameters match the protected risk module; independent tests
 compare values with risk.monte_carlo.evaluate_candidate and central differences.
 """
 import numpy as np
-from scipy.special import expit
+from scipy.special import expit, logsumexp
 from scipy.stats import chi2
 from mpc.robot_dynamics import rollout
 from mpc.mpc_objective import goal_cost, control_cost
@@ -154,9 +154,29 @@ def static_segment_clearance(states, obstacles, robot_radius, d_min):
     return np.linalg.norm(nearest, axis=-1) - robot_radius - obstacles[:, None, 2] - d_min
 
 
+def conservative_softmin(gaps, jacobian, error_bound=.001):
+    """Unnormalised KS lower bound, stable even for large signed distances.
+
+    The approximation is conservative by at most error_bound metres. Scaling
+    beta with log(M) keeps this bound independent of the number of circles.
+    No division by M: a normalised softmin would not be a safe lower bound.
+    """
+    gaps = np.asarray(gaps, dtype=float)
+    m, n = gaps.shape
+    if not m:
+        return np.empty(0), np.empty((0, jacobian.shape[-1]))
+    beta = max(100., np.log(max(m, 1))/error_bound)
+    minimum = gaps.min(axis=0)
+    shifted = -beta*(gaps-minimum)
+    log_total = logsumexp(shifted, axis=0)
+    weights = np.exp(shifted-log_total)
+    return minimum-log_total/beta, np.einsum('mn,mnk->nk', weights, jacobian)
+
+
 class CycleProblem:
     """Cache one evaluation for SLSQP fun/jac/constraint calls at the same point."""
-    def __init__(self, state, goal, previous_control, context, config, static_obstacles=(), obstacle_radii=None):
+    def __init__(self, state, goal, previous_control, context, config, static_obstacles=(), obstacle_radii=None,
+                 *, condense_static=False, condense_dynamic=False):
         self.state, self.goal, self.previous = np.asarray(state), np.asarray(goal), np.asarray(previous_control)
         self.context, self.config = context, config
         self.n = config["base"].model["horizon"]
@@ -171,15 +191,47 @@ class CycleProblem:
                 not np.isfinite(self.static_obstacles).all() or np.any(self.static_obstacles[:, 2] <= 0)):
             raise ValueError('static obstacles must be finite (x, y, positive radius) rows')
         self.nstatic = len(self.static_obstacles)
+        self.condense_static = condense_static
+        self.condense_dynamic = condense_dynamic
+        self.ndynamic_variables = 0 if condense_dynamic else self.no*self.n
+        self.nstatic_variables = 0 if condense_static else self.nstatic*self.n
+        self.static_floor = None
+        self.dynamic_floor = None
         self.clearance = required_clearance(context, config, self.obstacle_radii)
-        self._eye_ns = np.eye(self.no * self.n)
-        self._eye_static = np.eye(self.nstatic * self.n)
-        self._zeros_dynamic_static = np.zeros((self.no*self.n, self.nstatic*self.n))
-        self._zeros_static_dynamic = np.zeros((self.nstatic*self.n, self.no*self.n))
+        self._eye_ns = (np.zeros((self.no*self.n, 0)) if condense_dynamic else np.eye(self.ndynamic_variables))
+        self._eye_static = np.eye(self.nstatic_variables)
+        self._zeros_dynamic_static = np.zeros((self.no*self.n, self.nstatic_variables))
+        self._zeros_static_dynamic = np.zeros((self.nstatic_variables, self.ndynamic_variables))
         self._control_diag = np.asarray(config["base"].cost["control_diagonal"], dtype=float)
         self._change_diag = np.asarray(config["base"].cost["change_diagonal"], dtype=float)
         self.last_x, self.last_value = None, None
         self.evaluations = 0
+
+    def configure_static_floor(self, upper, hard_gap, no_worsening=False):
+        """Translate eliminated slack upper bounds into distance lower bounds."""
+        cfg = self.config
+        radius = cfg['loss']['robot_radius']+self.static_obstacles[:, None, 2]
+        clearance = radius+cfg['safety']['d_min']+cfg['safety'].get('static_knot_margin', .005)
+        self.static_floor = np.maximum(clearance-np.asarray(upper), radius+hard_gap)
+        if no_worsening:
+            initial = np.linalg.norm(self.state[:2]-self.static_obstacles[:, :2], axis=1)
+            invaded = initial-radius[:, 0] < cfg['safety']['d_min']
+            self.static_floor[invaded, :3] = np.maximum(self.static_floor[invaded, :3], initial[invaded, None]-.0018)
+        self.last_x, self.last_value = None, None
+
+    def configure_dynamic_floor(self, upper):
+        """Eliminate nonnegative quadratic slack, retaining every upper bound.
+
+        min_s w*s**2 with d-clearance+s>=0 and 0<=s<=upper has
+        s*=max(0,clearance-d), feasible iff d>=clearance-upper.
+        No dynamic constraint is aggregated or discarded.
+        """
+        self.dynamic_floor = self.clearance-np.asarray(upper)
+        self.last_x, self.last_value = None, None
+
+    def pack(self, controls, slack, static_slack):
+        return np.r_[np.asarray(controls).ravel(), [] if self.condense_dynamic else np.asarray(slack).ravel(),
+                     [] if self.condense_static else np.asarray(static_slack).ravel()]
 
     def evaluate(self, x):
         if self.last_x is not None and np.array_equal(x, self.last_x):
@@ -187,10 +239,23 @@ class CycleProblem:
         self.evaluations += 1
         cfg, base, n = self.config, self.config["base"], self.n
         controls = np.asarray(x[:2*n]).reshape(n, 2)
-        dynamic_end = 2*n + self.no*n
-        slack = np.asarray(x[2*n:dynamic_end]).reshape(self.no, n)
-        static_slack = np.asarray(x[dynamic_end:]).reshape(self.nstatic, n)
+        dynamic_end = 2*n + self.ndynamic_variables
+        if len(x) != dynamic_end+self.nstatic_variables:
+            raise ValueError('incorrect decision vector dimension')
         states, sensitivity = rollout_sensitivities(self.state, controls, base.model["dt"])
+        delta_dynamic = states[None, 1:, :2]-self.context.mean_states[..., :2] if self.no else np.empty((0,n,2))
+        distance_dynamic = np.linalg.norm(delta_dynamic, axis=-1)
+        slack = (np.maximum(self.clearance-distance_dynamic, 0.) if self.condense_dynamic else
+                 np.asarray(x[2*n:dynamic_end]).reshape(self.no, n))
+        delta_static = states[None, 1:, :2]-self.static_obstacles[:, None, :2]
+        distances_static = np.linalg.norm(delta_static, axis=-1)
+        units_static = np.divide(delta_static, distances_static[..., None], out=np.zeros_like(delta_static),
+                                 where=distances_static[..., None] > 0)
+        distance_jac = np.einsum('mni,nik->mnk', units_static, sensitivity[1:, :2])
+        clearance_static = (cfg['loss']['robot_radius']+self.static_obstacles[:, None, 2]+
+                            cfg['safety']['d_min']+cfg['safety'].get('static_knot_margin', .005))
+        static_slack = (np.maximum(clearance_static-distances_static, 0.) if self.condense_static else
+                        np.asarray(x[dynamic_end:]).reshape(self.nstatic, n))
         goal_diff = states[1:, :2] - self.goal
         jg = float(base.cost["goal_weight"] * np.sum(goal_diff * goal_diff))
         changes = np.empty_like(controls)
@@ -207,32 +272,39 @@ class CycleProblem:
         effort += smooth
         effort[:-1] -= smooth[1:]
         control_gradient += effort.ravel()
-        objective_gradient = np.r_[control_gradient, (2.0 * cfg["safety"]["slack_weight"]) * slack.ravel(),
-                                   (2.0 * cfg["safety"]["slack_weight"]) * static_slack.ravel()]
+        if self.condense_static:
+            control_gradient -= 2.*cfg['safety']['slack_weight']*np.einsum('mn,mnk->k', static_slack, distance_jac)
+        units_dynamic = np.divide(delta_dynamic, distance_dynamic[..., None], out=np.zeros_like(delta_dynamic),
+                                  where=distance_dynamic[..., None] > 0)
+        dynamic_jac = np.einsum('mni,nik->mnk', units_dynamic, sensitivity[1:, :2])
+        if self.condense_dynamic:
+            control_gradient -= 2.*cfg['safety']['slack_weight']*np.einsum('mn,mnk->k', slack, dynamic_jac)
+        objective_gradient = np.r_[control_gradient, [] if self.condense_dynamic else (2.0 * cfg["safety"]["slack_weight"]) * slack.ravel(),
+                                   [] if self.condense_static else (2.0 * cfg["safety"]["slack_weight"]) * static_slack.ravel()]
         if self.no:
-            delta = states[None, 1:, :2] - self.context.mean_states[..., :2]
-            distance = np.sqrt(delta[..., 0] * delta[..., 0] + delta[..., 1] * delta[..., 1])
-            pos_d = distance > 0
-            unit = np.where(pos_d[..., None], delta / np.where(pos_d, distance, 1.0)[..., None], 0.0)
-            constraint = distance - self.clearance + slack
-            geometry_jac = np.einsum("jni,nik->jnk", unit, sensitivity[1:, :2]).reshape(self.no*n, 2*n)
+            if self.condense_dynamic and self.dynamic_floor is None:
+                raise ValueError('configure dynamic distance floor before evaluation')
+            constraint = (distance_dynamic-self.dynamic_floor if self.condense_dynamic else
+                          distance_dynamic-self.clearance+slack)
+            geometry_jac = dynamic_jac.reshape(self.no*n, 2*n)
             constraint_jac = np.hstack((geometry_jac, self._eye_ns, self._zeros_dynamic_static))
         else:
             constraint = np.empty((0, n))
-            constraint_jac = np.empty((0, 2*n + self.nstatic*n))
+            constraint_jac = np.empty((0, 2*n + self.nstatic_variables))
         if len(self.static_obstacles):
             # Smooth knot constraints during optimization. Executable plans
             # receive a separate zero-slack continuous segment check.
-            delta = states[None, 1:, :2] - self.static_obstacles[:, None, :2]
-            distances = np.sqrt(delta[..., 0]**2 + delta[..., 1]**2)
-            units = np.divide(delta, distances[..., None], out=np.zeros_like(delta), where=distances[..., None] > 0)
-            clearance = (cfg['loss']['robot_radius'] + self.static_obstacles[:, None, 2] +
-                         cfg['safety']['d_min'] + cfg['safety'].get('static_knot_margin', .005))
-            static_constraint = (distances - clearance + static_slack).ravel()
-            jac = np.einsum('jni,nik->jnk', units, sensitivity[1:, :2]).reshape(-1, 2*n)
+            if self.condense_static:
+                if self.static_floor is None:
+                    raise ValueError('configure static distance floor before evaluation')
+                static_constraint, jac = conservative_softmin(distances_static-self.static_floor, distance_jac)
+                static_jac = np.hstack((jac, np.zeros((n, self.ndynamic_variables))))
+            else:
+                static_constraint = (distances_static-clearance_static+static_slack).ravel()
+                jac = distance_jac.reshape(-1, 2*n)
+                static_jac = np.hstack((jac, self._zeros_static_dynamic, self._eye_static))
             constraint = np.r_[constraint.ravel(), static_constraint]
-            constraint_jac = np.vstack((constraint_jac, np.hstack((jac, self._zeros_static_dynamic,
-                                                                     self._eye_static))))
+            constraint_jac = np.vstack((constraint_jac, static_jac))
         value = {"objective": float(jg+jc+cfg["risk"]["weight"]*jr+js), "gradient": objective_gradient,
                  "goal_cost": jg, "control_cost": jc, "risk_cost": jr, "slack_cost": js,
                  "states": states, "controls": controls, "slack": slack, "static_slack": static_slack,

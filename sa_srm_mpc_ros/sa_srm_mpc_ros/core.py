@@ -7,6 +7,18 @@ def finite(*values):
     return all(math.isfinite(x) for x in values)
 
 
+def prediction_solve_budget(maximum, deadline, ros):
+    """Leave the mandatory 100 ms lease plus dispatch time after solving.
+
+    Called for lidar requests only; None means wait for a fresher prediction.
+    The supervisor's independent acceptance/expiry checks are unchanged.
+    """
+    if not finite(maximum, deadline, ros) or maximum <= 0:
+        raise ValueError('invalid prediction solve budget')
+    available = deadline-ros-.1-.02
+    return min(maximum, .085, available) if available >= .005 else None
+
+
 @dataclass(frozen=True)
 class State:
     stamp: float

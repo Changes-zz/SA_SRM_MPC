@@ -196,18 +196,20 @@ def test_lidar_safety_slack_cannot_hide_future_nominal_collision():
     def collision(fun,x0,**kwargs):
         x=x0.copy();u=np.zeros((n,2));u[:4,0]=1.;x[:2*n]=u.ravel()
         path=rollout(np.array([0.,0.,0.,0.]),u,.1)
-        # Overfill the slack bounds, as a buggy optimizer might. Constraint
-        # residual is small, but this candidate crosses the mean target.
-        x[2*n:]=np.maximum(.9-np.linalg.norm(path[1:,:2]-[.7,0.],axis=1),0.)
+        # Online slack is now eliminated: a collision cannot be hidden by
+        # adding a free slack variable. The retained distance floor must fail.
+        if len(x)>2*n:
+            x[2*n:]=np.maximum(.9-np.linalg.norm(path[1:,:2]-[.7,0.],axis=1),0.)
         return SimpleNamespace(x=x,fun=fun(x),success=True,status=0,message='fixture',nit=1)
     with patch('integration.solver.minimize',side_effect=collision):
         out=IntegratedSolver(cfg).solve([0.,0.,0.,0.],[4.,0.],[0.,0.],
             [pred],np.random.default_rng(2),static_escape=True)
     assert not out.accepted
-    assert out.fallback_reason=='repaired_constraint_guard'
+    assert out.raw_violation > .02
+    assert out.fallback_reason=='solver_failure'
 
 
-def test_low_covariance_does_not_remove_executable_relative_motion_reserve():
+def test_low_covariance_escape_window_still_requires_improvement_over_braking():
     cfg=load_config();cfg['base'].limits['speed'][1]=.4;n=cfg['model']['horizon']
     means=np.tile([.7,0.,.25,0.],(n,1));means[:,0]+=.25*.1*np.arange(1,n+1)
     pred={'mean_states':means,'cov_states':np.tile(np.eye(4)*1e-10,(n,1,1))}
@@ -217,7 +219,12 @@ def test_low_covariance_does_not_remove_executable_relative_motion_reserve():
         out=IntegratedSolver(cfg).solve([0.,0.,0.,0.],[-4.,0.],[0.,0.],
             [pred],np.random.default_rng(2),static_escape=True)
     assert not out.accepted
-    assert out.raw_violation>.02
+    # The immutable first step now activates escape instead of making the NLP
+    # impossible. A stationary/turning plan still cannot bypass the independent
+    # escape-versus-braking check merely by spending nominal-margin slack.
+    assert out.raw_violation == pytest.approx(0.)
+    assert out.fallback_reason == 'first_step_slack_guard'
+    assert out.slack[0, 0] > cfg['safety']['first_step_slack_limit']
 
 def test_full_horizon_reserve_rejects_far_future_intrusion():
     cfg=load_config();cfg['base'].limits['speed'][1]=.4;n=cfg['model']['horizon']

@@ -17,6 +17,16 @@ def test_discs_cover_line_and_degenerate_line():
     with pytest.raises(ValueError): discretize_segments([line],0.)
 
 
+@pytest.mark.parametrize('length', [.15, .99, 1.01, 2.17])
+def test_actual_sample_spacing_covers_whole_segment_without_oversized_short_disc(length):
+    import numpy as np
+    line = N(first_point=point(0., 0.), last_point=point(length, 0.))
+    discs = np.array(discretize_segments([line], 1.))
+    samples = np.column_stack((np.linspace(0., length, 1001), np.zeros(1001)))
+    assert np.all(np.min(np.linalg.norm(samples[:, None]-discs[None, :, :2], axis=-1)-discs[None, :, 2], axis=1) <= 1e-12)
+    assert discs[:, 2].max() <= min(.5, length/2)
+
+
 def test_transform_uses_full_rotation_and_rejects_nan():
     q=N(x=0.,y=0.,z=math.sqrt(.5),w=math.sqrt(.5)); t=point(2.,3.,.5)
     tf=N(transform=N(translation=t,rotation=q))

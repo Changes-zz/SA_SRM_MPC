@@ -83,6 +83,87 @@ def wall_supported_circle_indices(circles, segments, sensor_xy, tolerance=.03, m
     return supported
 
 
+def dynamic_supported_static_indices(circles, segments, dynamic, stamp, tolerance=.03):
+    """Remove static fits contained in a freshly observed moving track only.
+
+    Overlap alone is insufficient: nearby walls and distinct static cylinders
+    remain. Long walls, stale/coasting/tentative and slow tracks cannot erase
+    static geometry. No simulator state participates in this association.
+    """
+    supports = []
+    for o in dynamic:
+        try:
+            mean, radius = np.asarray(o['mean'], dtype=float), float(o['radius'])
+            observed = float(o['last_observation_stamp'])
+            if (o.get('status') == 'active' and mean.shape == (4,) and np.isfinite(mean).all() and
+                    math.isfinite(radius) and radius > 0 and abs(observed-stamp) < 1e-6 and
+                    np.linalg.norm(mean[2:]) >= .12):
+                supports.append((mean[:2], radius+tolerance))
+        except (KeyError, TypeError, ValueError):
+            continue
+    circle_indices, segment_indices = [], []
+    for i, circle in enumerate(circles):
+        c = np.asarray(circle, dtype=float)
+        if c.shape == (3,) and np.isfinite(c).all() and c[2] > 0 and any(
+                np.linalg.norm(c[:2]-center)+c[2] <= radius for center, radius in supports):
+            circle_indices.append(i)
+    for i, segment in enumerate(segments):
+        points = np.asarray(segment, dtype=float)
+        if (points.shape == (2, 2) and np.isfinite(points).all() and
+                np.linalg.norm(points[1]-points[0]) < .7 and any(
+                    np.all(np.linalg.norm(points-center, axis=1) <= radius) for center, radius in supports)):
+            segment_indices.append(i)
+    return circle_indices, segment_indices
+
+
+def refine_fragmented_circles(circles, segments, enlargements, min_radius=.2, tolerance=.015):
+    """Refit a circle supported by multiple nonparallel short scan fragments.
+
+    The extractor can split one visible arc into a small circle and two lines.
+    Refit only a well-conditioned, consistent ring of at least four endpoints;
+    one line, parallel lines and long walls cannot establish a circle. Nothing
+    is deleted here. The new disc encloses the old observed disc and all used
+    endpoints, including the extractor's original radius enlargement.
+    """
+    refined = [tuple(c) for c in circles]
+    for i, circle in enumerate(circles):
+        center, old_radius = np.asarray(circle[:2], dtype=float), float(circle[2])
+        search_radius = max(old_radius, min_radius)
+        selected = []
+        for segment in segments:
+            points = np.asarray(segment, dtype=float)
+            length = float(np.linalg.norm(points[1]-points[0]))
+            distances = np.linalg.norm(points-center, axis=1)
+            if (.04 <= length < min(.7, 2*search_radius) and
+                    np.all(distances >= .5*search_radius) and
+                    np.all(distances <= 1.6*search_radius+.03)):
+                selected.append(points)
+        if len(selected) < 2:
+            continue
+        directions = np.array([(p[1]-p[0])/np.linalg.norm(p[1]-p[0]) for p in selected])
+        if np.min(np.abs(directions @ directions.T)) > math.cos(math.pi/9):
+            continue
+        points = np.unique(np.round(np.concatenate(selected), 10), axis=0)
+        if len(points) < 4:
+            continue
+        origin = points.mean(axis=0)
+        offset = points-origin
+        matrix = 2*offset
+        if np.linalg.cond(matrix) > 10:
+            continue
+        fitted = origin+np.linalg.lstsq(matrix, np.sum(offset*offset, axis=1), rcond=None)[0]
+        distances = np.linalg.norm(points-fitted, axis=1)
+        radius = float(np.mean(distances))
+        shift = float(np.linalg.norm(fitted-center))
+        if (not .5*search_radius <= radius <= 1.5*search_radius or
+                shift > .6*search_radius or np.max(np.abs(distances-radius)) > tolerance):
+            continue
+        enlargement = max(0., float(enlargements[i]))
+        radius = max(float(distances.max())+enlargement, old_radius+shift)
+        refined[i] = (float(fitted[0]), float(fitted[1]), radius)
+    return refined
+
+
 class StaticClassifier:
     """Classify tracks with observation-time entry dwell and immediate exits.
 

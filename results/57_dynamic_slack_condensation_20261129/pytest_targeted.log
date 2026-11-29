@@ -1,0 +1,29 @@
+.........................F................                               [100%]
+=================================== FAILURES ===================================
+_________ test_lidar_safety_slack_cannot_hide_future_nominal_collision _________
+
+    def test_lidar_safety_slack_cannot_hide_future_nominal_collision():
+        cfg=load_config();cfg['base'].limits['speed'][1]=.4;n=cfg['model']['horizon']
+        pred={'mean_states':np.tile([.7,0.,0.,0.],(n,1)),
+              'cov_states':np.tile(np.eye(4)*.003,(n,1,1))}
+        from mpc.robot_dynamics import rollout
+        def collision(fun,x0,**kwargs):
+            x=x0.copy();u=np.zeros((n,2));u[:4,0]=1.;x[:2*n]=u.ravel()
+            path=rollout(np.array([0.,0.,0.,0.]),u,.1)
+            # Overfill the slack bounds, as a buggy optimizer might. Constraint
+            # residual is small, but this candidate crosses the mean target.
+            x[2*n:]=np.maximum(.9-np.linalg.norm(path[1:,:2]-[.7,0.],axis=1),0.)
+            return SimpleNamespace(x=x,fun=fun(x),success=True,status=0,message='fixture',nit=1)
+        with patch('integration.solver.minimize',side_effect=collision):
+            out=IntegratedSolver(cfg).solve([0.,0.,0.,0.],[4.,0.],[0.,0.],
+                [pred],np.random.default_rng(2),static_escape=True)
+        assert not out.accepted
+>       assert out.fallback_reason=='repaired_constraint_guard'
+E       AssertionError: assert 'solver_failure' == 'repaired_constraint_guard'
+E         - repaired_constraint_guard
+E         + solver_failure
+
+tests/test_integration_solver.py:207: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_integration_solver.py::test_lidar_safety_slack_cannot_hide_future_nominal_collision
+1 failed, 41 passed in 1.33s

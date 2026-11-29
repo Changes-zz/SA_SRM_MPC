@@ -1,0 +1,40 @@
+1795937165.0411377 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/58_fragmented_lidar_geometry_20261129/nominal/mixed_03/ros_logs/2026-11-29-15-26-05-040526-changes-Jiaolong-Series-MRID6-157824
+1795937165.0412211 [INFO] [launch]: Default logging verbosity is set to INFO
+1795937165.3117018 [INFO] [gzserver-1]: process started with pid [157835]
+1795937165.3118300 [INFO] [robot_state_publisher-2]: process started with pid [157837]
+1795937165.3118899 [INFO] [spawn_entity.py-3]: process started with pid [157839]
+1795937165.3119419 [INFO] [odom_tf-4]: process started with pid [157841]
+1795937165.3119857 [INFO] [obstacle_extractor_node-5]: process started with pid [157843]
+1795937165.3120272 [INFO] [lidar_obstacle_bridge-6]: process started with pid [157845]
+1795937165.3120661 [INFO] [obstacle_tracker_node-7]: process started with pid [157847]
+1795937166.1011734 [gzserver-1] [INFO] [1795937166.100891932] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1795937166.1014829 [gzserver-1] [INFO] [1795937166.101328589] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1795937166.6025565 [gzserver-1] [INFO] [1795937166.602342953] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1795937166.6026659 [gzserver-1] [INFO] [1795937166.602372638] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1795937166.6026926 [gzserver-1] [INFO] [1795937166.602385051] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1795937166.6027145 [gzserver-1] [INFO] [1795937166.602390462] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1795937166.6065171 [gzserver-1] [INFO] [1795937166.606358136] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1795937166.6067696 [gzserver-1] [INFO] [1795937166.606657066] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1795937166.6072600 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 157839]
+1795937166.6097746 [gzserver-1] [INFO] [1795937166.609657771] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1795937166.6098583 [gzserver-1] [INFO] [1795937166.609677838] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1795937167.3149779 [INFO] [python3-8]: process started with pid [158163]
+1795937169.3151057 [INFO] [safe_mpc_controller-9]: process started with pid [158369]
+1795937197.2534251 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795937197.2583790 [INFO] [safe_mpc_controller-9]: sending signal 'SIGINT' to process[safe_mpc_controller-9]
+1795937197.2590637 [INFO] [python3-8]: sending signal 'SIGINT' to process[python3-8]
+1795937197.2596881 [INFO] [obstacle_tracker_node-7]: sending signal 'SIGINT' to process[obstacle_tracker_node-7]
+1795937197.2604709 [INFO] [lidar_obstacle_bridge-6]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-6]
+1795937197.2608976 [INFO] [obstacle_extractor_node-5]: sending signal 'SIGINT' to process[obstacle_extractor_node-5]
+1795937197.2614107 [INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+1795937197.2619865 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1795937197.2627046 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1795937197.2628331 [ERROR] [obstacle_tracker_node-7]: process has died [pid 157847, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_tracker_node --ros-args -r __node:=obstacle_tracker --params-file /tmp/launch_params_gp8gsxxm -r raw_obstacles:=/sa_srm_mpc/perception/world_raw_obstacles'].
+1795937197.2640805 [ERROR] [obstacle_extractor_node-5]: process has died [pid 157843, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_extractor_node --ros-args -r __node:=obstacle_extractor --params-file /tmp/launch_params_638uobsv -r scan:=/jackal/velodyne/scan'].
+1795937197.2642305 [ERROR] [robot_state_publisher-2]: process has died [pid 157837, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_vxnr7vde'].
+1795937197.2647064 [ERROR] [python3-8]: process has died [pid 158163, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/tools/scene1_obstacles.py --scene mixed'].
+1795937197.2668221 [ERROR] [odom_tf-4]: process has died [pid 157841, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_w9in1or3'].
+1795937197.2677064 [ERROR] [lidar_obstacle_bridge-6]: process has died [pid 157845, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /tmp/launch_params_ag9dkz0e'].
+1795937197.3305182 [ERROR] [safe_mpc_controller-9]: process has died [pid 158369, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_tsfjr676'].
+1795937197.4351311 [INFO] [gzserver-1]: process has finished cleanly [pid 157835]
+1795937197.4354112 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system

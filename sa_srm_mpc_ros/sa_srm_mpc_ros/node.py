@@ -22,7 +22,7 @@ from visualization_msgs.msg import Marker
 import yaml
 from numpy.linalg import LinAlgError
 
-from .core import velocity_in_fixed_frame, OdomBuffer, StateAdapter, Supervisor, WorkerRecovery, goal_reached
+from .core import velocity_in_fixed_frame, OdomBuffer, StateAdapter, Supervisor, WorkerRecovery, goal_reached, prediction_solve_budget
 from .worker import SolverWorker, stage4_solve
 from .trace import Trace
 from .lease_protocol import ShadowLeaseEncoder
@@ -659,6 +659,7 @@ class SafeMPC(Node):
                 request_due(state.stamp, self.last_request_stamp, self.supervisor.dt)):
             obstacles = ()
             prediction_deadline = None
+            solve_budget = self.supervisor.solve_budget
             static_obstacles, visible = None, True
             if SafeMPC._srm_enabled(self):
                 try:
@@ -679,13 +680,17 @@ class SafeMPC(Node):
                     return
                 if ros + 0.1 + solve_reserve > prediction_deadline + 1e-10:
                     return
+                if getattr(self, 'perception_mode', 'truth') == 'lidar_scene':
+                    solve_budget = prediction_solve_budget(solve_budget, prediction_deadline, ros)
+                    if solve_budget is None:
+                        return
             request = self.supervisor.request(ros, steady, self.goal)
             if request is not None:
                 if SafeMPC._srm_enabled(self):
                     request = replace(request, fixed_frame=SafeMPC._fixed_frame(self), obstacles=obstacles,
                         prediction_deadline=prediction_deadline,
                         speed_limit=self.supervisor.speed[1], integration_digest=self.integration_digest,
-                        solve_budget=self.supervisor.solve_budget, static_obstacles=static_obstacles,
+                        solve_budget=solve_budget, static_obstacles=static_obstacles,
                         stamp_basis='lidar_scan' if getattr(self, 'perception_mode', 'truth') == 'lidar_scene' else 'gazebo_world_update',
                         expected_acceleration_std=self.lidar_acceleration_std if getattr(self, 'perception_mode', 'truth') == 'lidar_scene' else None)
                 self.worker.submit(request)
@@ -702,6 +707,7 @@ class SafeMPC(Node):
                                 epoch=request.epoch, goal=request.goal, previous=request.previous,
                                 state=[state.x, state.y, state.yaw, state.v], obstacles=request.obstacles,
                                 prediction_deadline=request.prediction_deadline, speed_limit=request.speed_limit,
+                                solve_budget=request.solve_budget,
                                 effective_speed_limit=request.speed_limit,
                                 perception_mode=getattr(self, 'perception_mode', 'truth'), visibility_complete=visible,
                                 dynamic_count=len(obstacles), static_count=len(static_obstacles) if static_obstacles is not None else None)

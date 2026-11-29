@@ -1,0 +1,393 @@
+[
+  {
+    "group": "pilot",
+    "trial": "dual_01",
+    "scene": "dual",
+    "passed": false,
+    "goal_reached": true,
+    "dynamic_gap": -0.08605700401804495,
+    "wall_gap": 0.8374244535362667,
+    "dynamic_gaps": {
+      "r3_a": 0.4311647292871741,
+      "r3_b": -0.08605700401804495
+    },
+    "acceptance": 0.6792452830188679,
+    "solve_p95": 0.09384890860001179,
+    "arrival_s": 47.59,
+    "fallbacks": {
+      "converged": 297,
+      "budget_candidate": 23,
+      "escape_candidate": 4,
+      "static_solve_budget": 75,
+      "solver_failure": 78
+    },
+    "rejections": {
+      "solver failure": 153
+    }
+  },
+  {
+    "group": "geometry_fix",
+    "trial": "dual_01",
+    "scene": "dual",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.34277969374885264,
+    "wall_gap": 0.5783085480800589,
+    "dynamic_gaps": {
+      "r3_a": 0.4741503994445794,
+      "r3_b": 0.34277969374885264
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.08859708720003709,
+    "arrival_s": 48.2,
+    "fallbacks": {
+      "converged": 440,
+      "budget_candidate": 36,
+      "escape_candidate": 2
+    },
+    "rejections": {}
+  },
+  {
+    "group": "nominal",
+    "trial": "crossing_01",
+    "scene": "crossing",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.4561299215036141,
+    "wall_gap": 1.3901620794252976,
+    "dynamic_gaps": {
+      "r3_a": 0.4561299215036141
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.0636949560002904,
+    "arrival_s": 23.360000000000003,
+    "fallbacks": {
+      "converged": 228,
+      "budget_candidate": 3
+    },
+    "rejections": {}
+  },
+  {
+    "group": "nominal",
+    "trial": "crossing_02",
+    "scene": "crossing",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.42400479539461533,
+    "wall_gap": 1.3335354397504064,
+    "dynamic_gaps": {
+      "r3_a": 0.42400479539461533
+    },
+    "acceptance": 0.9918032786885246,
+    "solve_p95": 0.07416273670021381,
+    "arrival_s": 24.580000000000002,
+    "fallbacks": {
+      "converged": 234,
+      "escape_candidate": 4,
+      "budget_candidate": 6
+    },
+    "rejections": {
+      "result rejected: prediction_expired": 2
+    }
+  },
+  {
+    "group": "nominal",
+    "trial": "crossing_03",
+    "scene": "crossing",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.4713946490434321,
+    "wall_gap": 1.4358703119497942,
+    "dynamic_gaps": {
+      "r3_a": 0.4713946490434321
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.059232409400260616,
+    "arrival_s": 22.220000000000002,
+    "fallbacks": {
+      "converged": 221,
+      "budget_candidate": 1
+    },
+    "rejections": {}
+  },
+  {
+    "group": "nominal",
+    "trial": "dual_01",
+    "scene": "dual",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.38933477736265554,
+    "wall_gap": 1.6141601659595524,
+    "dynamic_gaps": {
+      "r3_a": 0.5244514969099514,
+      "r3_b": 0.38933477736265554
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.06988082999996545,
+    "arrival_s": 47.29,
+    "fallbacks": {
+      "converged": 459,
+      "budget_candidate": 9,
+      "escape_candidate": 5
+    },
+    "rejections": {}
+  },
+  {
+    "group": "nominal",
+    "trial": "dual_02",
+    "scene": "dual",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.45222748440306726,
+    "wall_gap": 0.9248482950568495,
+    "dynamic_gaps": {
+      "r3_a": 0.45222748440306726,
+      "r3_b": 0.46853414778795066
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.07536916430015028,
+    "arrival_s": 69.53000000000002,
+    "fallbacks": {
+      "converged": 676,
+      "escape_candidate": 3,
+      "budget_candidate": 15
+    },
+    "rejections": {}
+  },
+  {
+    "group": "nominal",
+    "trial": "dual_03",
+    "scene": "dual",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.4647483370059592,
+    "wall_gap": 0.8263410184310276,
+    "dynamic_gaps": {
+      "r3_a": 0.4647483370059592,
+      "r3_b": 0.5006584332858921
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.0796643581503531,
+    "arrival_s": 48.83,
+    "fallbacks": {
+      "converged": 467,
+      "escape_candidate": 1,
+      "budget_candidate": 14
+    },
+    "rejections": {}
+  },
+  {
+    "group": "nominal",
+    "trial": "mixed_01",
+    "scene": "mixed",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.4832291750396649,
+    "wall_gap": 1.398061748059939,
+    "dynamic_gaps": {
+      "r3_a": 0.4832291750396649,
+      "r3_static": 0.8190256576640946
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.06339142650017493,
+    "arrival_s": 25.020000000000003,
+    "fallbacks": {
+      "converged": 246,
+      "escape_candidate": 2,
+      "budget_candidate": 3
+    },
+    "rejections": {}
+  },
+  {
+    "group": "nominal",
+    "trial": "mixed_02",
+    "scene": "mixed",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.4045367175920739,
+    "wall_gap": 1.2517432443597842,
+    "dynamic_gaps": {
+      "r3_a": 0.4045367175920739,
+      "r3_static": 0.9530510939097858
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.05914607144995897,
+    "arrival_s": 22.950000000000003,
+    "fallbacks": {
+      "converged": 227,
+      "escape_candidate": 1,
+      "budget_candidate": 2
+    },
+    "rejections": {}
+  },
+  {
+    "group": "nominal",
+    "trial": "mixed_03",
+    "scene": "mixed",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.464344512275392,
+    "wall_gap": 1.3487271122090043,
+    "dynamic_gaps": {
+      "r3_a": 0.464344512275392,
+      "r3_static": 0.8616054931636452
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.06434856585019587,
+    "arrival_s": 25.200000000000003,
+    "fallbacks": {
+      "converged": 250,
+      "escape_candidate": 1,
+      "budget_candidate": 1
+    },
+    "rejections": {}
+  },
+  {
+    "group": "nominal",
+    "trial": "occlusion_01",
+    "scene": "occlusion",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 1.7054878103347542,
+    "wall_gap": 1.6821727767376105,
+    "dynamic_gaps": {
+      "r3_a": 1.7054878103347542
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.044593330200086705,
+    "arrival_s": 19.85,
+    "fallbacks": {
+      "converged": 198,
+      "escape_candidate": 1
+    },
+    "rejections": {}
+  },
+  {
+    "group": "nominal",
+    "trial": "occlusion_02",
+    "scene": "occlusion",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 1.686243096726133,
+    "wall_gap": 1.6824294951528072,
+    "dynamic_gaps": {
+      "r3_a": 1.686243096726133
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.04404352840010687,
+    "arrival_s": 19.950000000000003,
+    "fallbacks": {
+      "converged": 198,
+      "escape_candidate": 1
+    },
+    "rejections": {}
+  },
+  {
+    "group": "nominal",
+    "trial": "occlusion_03",
+    "scene": "occlusion",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 1.7308524281217452,
+    "wall_gap": 1.6915118048540234,
+    "dynamic_gaps": {
+      "r3_a": 1.7308524281217452
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.04272317719978672,
+    "arrival_s": 19.61,
+    "fallbacks": {
+      "converged": 196,
+      "escape_candidate": 1
+    },
+    "rejections": {}
+  },
+  {
+    "group": "impaired",
+    "trial": "crossing_01",
+    "scene": "crossing",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.4547284502887532,
+    "wall_gap": 1.453926456036475,
+    "dynamic_gaps": {
+      "r3_a": 0.4547284502887532
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.05817613680001157,
+    "arrival_s": 22.330000000000002,
+    "fallbacks": {
+      "converged": 222,
+      "budget_candidate": 1
+    },
+    "rejections": {}
+  },
+  {
+    "group": "impaired",
+    "trial": "dual_01",
+    "scene": "dual",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.21409756573879346,
+    "wall_gap": 0.5078269841909737,
+    "dynamic_gaps": {
+      "r3_a": 0.4973445426075871,
+      "r3_b": 0.21409756573879346
+    },
+    "acceptance": 0.9329004329004329,
+    "solve_p95": 0.0901744175001113,
+    "arrival_s": 47.410000000000004,
+    "fallbacks": {
+      "converged": 376,
+      "budget_candidate": 43,
+      "escape_candidate": 15,
+      "static_solve_budget": 21,
+      "solver_failure": 7
+    },
+    "rejections": {
+      "result rejected: prediction_expired": 3,
+      "solver failure": 28
+    }
+  },
+  {
+    "group": "impaired",
+    "trial": "mixed_01",
+    "scene": "mixed",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 0.3250399576230657,
+    "wall_gap": 0.9996920422657694,
+    "dynamic_gaps": {
+      "r3_a": 0.3250399576230657,
+      "r3_static": 0.9460616258439669
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.08757755219999126,
+    "arrival_s": 29.940000000000005,
+    "fallbacks": {
+      "converged": 277,
+      "budget_candidate": 17,
+      "escape_candidate": 5
+    },
+    "rejections": {}
+  },
+  {
+    "group": "impaired",
+    "trial": "occlusion_01",
+    "scene": "occlusion",
+    "passed": true,
+    "goal_reached": true,
+    "dynamic_gap": 1.7668812078826885,
+    "wall_gap": 1.695332890296111,
+    "dynamic_gaps": {
+      "r3_a": 1.7668812078826885
+    },
+    "acceptance": 1.0,
+    "solve_p95": 0.04255122740014485,
+    "arrival_s": 19.570000000000004,
+    "fallbacks": {
+      "converged": 197
+    },
+    "rejections": {}
+  }
+]

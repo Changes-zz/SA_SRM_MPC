@@ -1,0 +1,43 @@
+1795935883.0108948 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/57_dynamic_slack_condensation_20261129/pilot/mixed_01/ros_logs/2026-11-29-15-04-43-010280-changes-Jiaolong-Series-MRID6-98877
+1795935883.0109856 [INFO] [launch]: Default logging verbosity is set to INFO
+1795935883.2965643 [INFO] [gzserver-1]: process started with pid [98888]
+1795935883.2967162 [INFO] [robot_state_publisher-2]: process started with pid [98890]
+1795935883.2967730 [INFO] [spawn_entity.py-3]: process started with pid [98892]
+1795935883.2968206 [INFO] [odom_tf-4]: process started with pid [98894]
+1795935883.2968643 [INFO] [python3-5]: process started with pid [98896]
+1795935883.2969153 [INFO] [obstacle_extractor_node-6]: process started with pid [98898]
+1795935883.2969601 [INFO] [lidar_obstacle_bridge-7]: process started with pid [98900]
+1795935883.2970021 [INFO] [obstacle_tracker_node-8]: process started with pid [98902]
+1795935884.1231432 [gzserver-1] [INFO] [1795935884.122876017] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1795935884.1234164 [gzserver-1] [INFO] [1795935884.123290843] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1795935884.6172001 [gzserver-1] [INFO] [1795935884.616962358] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1795935884.6173184 [gzserver-1] [INFO] [1795935884.616996579] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1795935884.6173468 [gzserver-1] [INFO] [1795935884.617004804] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1795935884.6173697 [gzserver-1] [INFO] [1795935884.617010494] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1795935884.6211746 [gzserver-1] [INFO] [1795935884.621018156] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1795935884.6214340 [gzserver-1] [INFO] [1795935884.621331853] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1795935884.6229250 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 98892]
+1795935884.6241491 [gzserver-1] [INFO] [1795935884.624071034] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1795935884.6242001 [gzserver-1] [INFO] [1795935884.624085810] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1795935885.2984161 [INFO] [python3-9]: process started with pid [99294]
+1795935887.2988055 [INFO] [safe_mpc_controller-10]: process started with pid [99500]
+1795935915.4961987 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1795935915.5030594 [INFO] [safe_mpc_controller-10]: sending signal 'SIGINT' to process[safe_mpc_controller-10]
+1795935915.5039320 [INFO] [python3-9]: sending signal 'SIGINT' to process[python3-9]
+1795935915.5048440 [INFO] [obstacle_tracker_node-8]: sending signal 'SIGINT' to process[obstacle_tracker_node-8]
+1795935915.5055461 [INFO] [lidar_obstacle_bridge-7]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-7]
+1795935915.5062134 [INFO] [obstacle_extractor_node-6]: sending signal 'SIGINT' to process[obstacle_extractor_node-6]
+1795935915.5069315 [INFO] [python3-5]: sending signal 'SIGINT' to process[python3-5]
+1795935915.5076387 [INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+1795935915.5082362 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1795935915.5087817 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1795935915.5093410 [ERROR] [obstacle_tracker_node-8]: process has died [pid 98902, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_tracker_node --ros-args -r __node:=obstacle_tracker --params-file /tmp/launch_params_ty9ktp86 -r raw_obstacles:=/sa_srm_mpc/perception/world_raw_obstacles'].
+1795935915.5112689 [ERROR] [robot_state_publisher-2]: process has died [pid 98890, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_pf2707bh'].
+1795935915.5125105 [ERROR] [obstacle_extractor_node-6]: process has died [pid 98898, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_extractor_node --ros-args -r __node:=obstacle_extractor --params-file /tmp/launch_params_spfhpwq6 -r scan:=/sa_srm_mpc/validation/scan'].
+1795935915.5142558 [ERROR] [python3-5]: process has died [pid 98896, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/tools/scan_impairment.py --input /jackal/velodyne/scan --output /sa_srm_mpc/validation/scan --noise-std 0.01 --delay 0.05 --seed 4601 --ros-args -p use_sim_time:=true'].
+1795935915.5155599 [ERROR] [odom_tf-4]: process has died [pid 98894, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_h8jj7zzz'].
+1795935915.5618927 [ERROR] [python3-9]: process has died [pid 99294, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/tools/scene1_obstacles.py --scene mixed'].
+1795935915.5867953 [ERROR] [lidar_obstacle_bridge-7]: process has died [pid 98900, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /tmp/launch_params_38zjv6yf'].
+1795935915.6073990 [ERROR] [safe_mpc_controller-10]: process has died [pid 99500, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_w1rx1685'].
+1795935915.7018173 [INFO] [gzserver-1]: process has finished cleanly [pid 98888]
+1795935915.7021616 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system

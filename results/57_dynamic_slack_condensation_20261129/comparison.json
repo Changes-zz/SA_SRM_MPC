@@ -1,0 +1,864 @@
+[
+  {
+    "version": "before",
+    "group": "nominal",
+    "trial": "crossing_01",
+    "scene": "crossing",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 23.360000000000003,
+    "terminal_s": 3.09,
+    "terminal_stopped_s": 0.11000000000000298,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.4561299215036141
+    },
+    "minimum_gap": 0.4561299215036141,
+    "wall_gap": 1.3901620794252976,
+    "acceptance": 1.0,
+    "p95": 0.0636949560002904,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 228,
+      "budget_candidate": 3
+    }
+  },
+  {
+    "version": "before",
+    "group": "nominal",
+    "trial": "crossing_02",
+    "scene": "crossing",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 24.580000000000002,
+    "terminal_s": 4.079999999999998,
+    "terminal_stopped_s": 0.8900000000000006,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.42400479539461533
+    },
+    "minimum_gap": 0.42400479539461533,
+    "wall_gap": 1.3335354397504064,
+    "acceptance": 0.9918032786885246,
+    "p95": 0.07416273670021381,
+    "rejections": {
+      "result rejected: prediction_expired": 2
+    },
+    "fallbacks": {
+      "converged": 234,
+      "escape_candidate": 4,
+      "budget_candidate": 6
+    }
+  },
+  {
+    "version": "before",
+    "group": "nominal",
+    "trial": "crossing_03",
+    "scene": "crossing",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 22.220000000000002,
+    "terminal_s": 2.6099999999999994,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.4713946490434321
+    },
+    "minimum_gap": 0.4713946490434321,
+    "wall_gap": 1.4358703119497942,
+    "acceptance": 1.0,
+    "p95": 0.059232409400260616,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 221,
+      "budget_candidate": 1
+    }
+  },
+  {
+    "version": "before",
+    "group": "nominal",
+    "trial": "dual_01",
+    "scene": "dual",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 47.29,
+    "terminal_s": 20.599999999999998,
+    "terminal_stopped_s": 5.200000000000003,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.5244514969099514,
+      "r3_b": 0.38933477736265554
+    },
+    "minimum_gap": 0.38933477736265554,
+    "wall_gap": 1.6141601659595524,
+    "acceptance": 1.0,
+    "p95": 0.06988082999996545,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 459,
+      "budget_candidate": 9,
+      "escape_candidate": 5
+    }
+  },
+  {
+    "version": "before",
+    "group": "nominal",
+    "trial": "dual_02",
+    "scene": "dual",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 69.53000000000002,
+    "terminal_s": 34.440000000000005,
+    "terminal_stopped_s": 7.099999999999994,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.45222748440306726,
+      "r3_b": 0.46853414778795066
+    },
+    "minimum_gap": 0.45222748440306726,
+    "wall_gap": 0.9248482950568495,
+    "acceptance": 1.0,
+    "p95": 0.07536916430015028,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 676,
+      "escape_candidate": 3,
+      "budget_candidate": 15
+    }
+  },
+  {
+    "version": "before",
+    "group": "nominal",
+    "trial": "dual_03",
+    "scene": "dual",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 48.83,
+    "terminal_s": 6.43,
+    "terminal_stopped_s": 1.269999999999996,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.4647483370059592,
+      "r3_b": 0.5006584332858921
+    },
+    "minimum_gap": 0.4647483370059592,
+    "wall_gap": 0.8263410184310276,
+    "acceptance": 1.0,
+    "p95": 0.0796643581503531,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 467,
+      "escape_candidate": 1,
+      "budget_candidate": 14
+    }
+  },
+  {
+    "version": "before",
+    "group": "nominal",
+    "trial": "mixed_01",
+    "scene": "mixed",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 25.020000000000003,
+    "terminal_s": 3.330000000000002,
+    "terminal_stopped_s": 0.3099999999999987,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.4832291750396649,
+      "r3_static": 0.8190256576640946
+    },
+    "minimum_gap": 0.4832291750396649,
+    "wall_gap": 1.398061748059939,
+    "acceptance": 1.0,
+    "p95": 0.06339142650017493,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 246,
+      "escape_candidate": 2,
+      "budget_candidate": 3
+    }
+  },
+  {
+    "version": "before",
+    "group": "nominal",
+    "trial": "mixed_02",
+    "scene": "mixed",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 22.950000000000003,
+    "terminal_s": 2.6400000000000006,
+    "terminal_stopped_s": 0.10000000000000142,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.4045367175920739,
+      "r3_static": 0.9530510939097858
+    },
+    "minimum_gap": 0.4045367175920739,
+    "wall_gap": 1.2517432443597842,
+    "acceptance": 1.0,
+    "p95": 0.05914607144995897,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 227,
+      "escape_candidate": 1,
+      "budget_candidate": 2
+    }
+  },
+  {
+    "version": "before",
+    "group": "nominal",
+    "trial": "mixed_03",
+    "scene": "mixed",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 25.200000000000003,
+    "terminal_s": 2.8200000000000003,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.464344512275392,
+      "r3_static": 0.8616054931636452
+    },
+    "minimum_gap": 0.464344512275392,
+    "wall_gap": 1.3487271122090043,
+    "acceptance": 1.0,
+    "p95": 0.06434856585019587,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 250,
+      "escape_candidate": 1,
+      "budget_candidate": 1
+    }
+  },
+  {
+    "version": "before",
+    "group": "nominal",
+    "trial": "occlusion_01",
+    "scene": "occlusion",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 19.85,
+    "terminal_s": 2.5799999999999983,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 1.7054878103347542
+    },
+    "minimum_gap": 1.7054878103347542,
+    "wall_gap": 1.6821727767376105,
+    "acceptance": 1.0,
+    "p95": 0.044593330200086705,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 198,
+      "escape_candidate": 1
+    }
+  },
+  {
+    "version": "before",
+    "group": "nominal",
+    "trial": "occlusion_02",
+    "scene": "occlusion",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 19.950000000000003,
+    "terminal_s": 2.5500000000000007,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 1.686243096726133
+    },
+    "minimum_gap": 1.686243096726133,
+    "wall_gap": 1.6824294951528072,
+    "acceptance": 1.0,
+    "p95": 0.04404352840010687,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 198,
+      "escape_candidate": 1
+    }
+  },
+  {
+    "version": "before",
+    "group": "nominal",
+    "trial": "occlusion_03",
+    "scene": "occlusion",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 19.61,
+    "terminal_s": 2.6099999999999994,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 1.7308524281217452
+    },
+    "minimum_gap": 1.7308524281217452,
+    "wall_gap": 1.6915118048540234,
+    "acceptance": 1.0,
+    "p95": 0.04272317719978672,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 196,
+      "escape_candidate": 1
+    }
+  },
+  {
+    "version": "before",
+    "group": "impaired",
+    "trial": "crossing_01",
+    "scene": "crossing",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 22.330000000000002,
+    "terminal_s": 2.030000000000001,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.4547284502887532
+    },
+    "minimum_gap": 0.4547284502887532,
+    "wall_gap": 1.453926456036475,
+    "acceptance": 1.0,
+    "p95": 0.05817613680001157,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 222,
+      "budget_candidate": 1
+    }
+  },
+  {
+    "version": "before",
+    "group": "impaired",
+    "trial": "dual_01",
+    "scene": "dual",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 47.410000000000004,
+    "terminal_s": 6.009999999999998,
+    "terminal_stopped_s": 1.8999999999999986,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.4973445426075871,
+      "r3_b": 0.21409756573879346
+    },
+    "minimum_gap": 0.21409756573879346,
+    "wall_gap": 0.5078269841909737,
+    "acceptance": 0.9329004329004329,
+    "p95": 0.0901744175001113,
+    "rejections": {
+      "result rejected: prediction_expired": 3,
+      "solver failure": 28
+    },
+    "fallbacks": {
+      "converged": 376,
+      "budget_candidate": 43,
+      "escape_candidate": 15,
+      "static_solve_budget": 21,
+      "solver_failure": 7
+    }
+  },
+  {
+    "version": "before",
+    "group": "impaired",
+    "trial": "mixed_01",
+    "scene": "mixed",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 29.940000000000005,
+    "terminal_s": 2.6300000000000026,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.3250399576230657,
+      "r3_static": 0.9460616258439669
+    },
+    "minimum_gap": 0.3250399576230657,
+    "wall_gap": 0.9996920422657694,
+    "acceptance": 1.0,
+    "p95": 0.08757755219999126,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 277,
+      "budget_candidate": 17,
+      "escape_candidate": 5
+    }
+  },
+  {
+    "version": "before",
+    "group": "impaired",
+    "trial": "occlusion_01",
+    "scene": "occlusion",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 19.570000000000004,
+    "terminal_s": 2.5500000000000007,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 1.7668812078826885
+    },
+    "minimum_gap": 1.7668812078826885,
+    "wall_gap": 1.695332890296111,
+    "acceptance": 1.0,
+    "p95": 0.04255122740014485,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 197
+    }
+  },
+  {
+    "version": "after",
+    "group": "nominal",
+    "trial": "crossing_01",
+    "scene": "crossing",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 21.66,
+    "terminal_s": 2.6900000000000013,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.44190700787899784
+    },
+    "minimum_gap": 0.44190700787899784,
+    "wall_gap": 1.4759751747627907,
+    "acceptance": 1.0,
+    "p95": 0.044598975200187845,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 216,
+      "escape_candidate": 1
+    }
+  },
+  {
+    "version": "after",
+    "group": "nominal",
+    "trial": "crossing_02",
+    "scene": "crossing",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 21.48,
+    "terminal_s": 2.710000000000001,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.43594221042107295
+    },
+    "minimum_gap": 0.43594221042107295,
+    "wall_gap": 1.5041761632176962,
+    "acceptance": 1.0,
+    "p95": 0.045033299599936065,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 215
+    }
+  },
+  {
+    "version": "after",
+    "group": "nominal",
+    "trial": "crossing_03",
+    "scene": "crossing",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 22.400000000000002,
+    "terminal_s": 2.6099999999999994,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.4603656561739524
+    },
+    "minimum_gap": 0.4603656561739524,
+    "wall_gap": 1.4394399039932386,
+    "acceptance": 1.0,
+    "p95": 0.04489840775006541,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 224
+    }
+  },
+  {
+    "version": "after",
+    "group": "nominal",
+    "trial": "dual_01",
+    "scene": "dual",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 33.08,
+    "terminal_s": 13.690000000000001,
+    "terminal_stopped_s": 1.3899999999999935,
+    "terminal_seed_count": 10,
+    "dynamic_gaps": {
+      "r3_a": 0.5023508861021673,
+      "r3_b": 0.7220155737546856
+    },
+    "minimum_gap": 0.5023508861021673,
+    "wall_gap": 1.6157715535301596,
+    "acceptance": 1.0,
+    "p95": 0.0479082169999856,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 329,
+      "escape_candidate": 2
+    }
+  },
+  {
+    "version": "after",
+    "group": "nominal",
+    "trial": "dual_02",
+    "scene": "dual",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 46.95,
+    "terminal_s": 12.170000000000002,
+    "terminal_stopped_s": 0.4799999999999969,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.4455015063482928,
+      "r3_b": 0.49078441649829885
+    },
+    "minimum_gap": 0.4455015063482928,
+    "wall_gap": 1.004371186310116,
+    "acceptance": 1.0,
+    "p95": 0.05138316524974015,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 468,
+      "escape_candidate": 2
+    }
+  },
+  {
+    "version": "after",
+    "group": "nominal",
+    "trial": "dual_03",
+    "scene": "dual",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 47.32000000000001,
+    "terminal_s": 6.149999999999999,
+    "terminal_stopped_s": 1.3200000000000074,
+    "terminal_seed_count": 7,
+    "dynamic_gaps": {
+      "r3_a": 0.5013046622980424,
+      "r3_b": 0.2654210794157198
+    },
+    "minimum_gap": 0.2654210794157198,
+    "wall_gap": 0.503421215239992,
+    "acceptance": 0.9263157894736842,
+    "p95": 0.07306522820026656,
+    "rejections": {
+      "solver failure": 33,
+      "safety guard: static_hard_floor_guard": 2
+    },
+    "fallbacks": {
+      "converged": 419,
+      "escape_candidate": 17,
+      "budget_candidate": 4,
+      "static_solve_budget": 15,
+      "solver_failure": 18,
+      "static_hard_floor_guard": 2
+    }
+  },
+  {
+    "version": "after",
+    "group": "nominal",
+    "trial": "mixed_01",
+    "scene": "mixed",
+    "passed": false,
+    "arrived": true,
+    "arrival_s": 37.690000000000005,
+    "terminal_s": 3.1099999999999994,
+    "terminal_stopped_s": 0.1699999999999946,
+    "terminal_seed_count": 1,
+    "dynamic_gaps": {
+      "r3_a": -0.09404033935258427,
+      "r3_static": 0.9593316515000396
+    },
+    "minimum_gap": -0.09404033935258427,
+    "wall_gap": 0.5071333913144216,
+    "acceptance": 0.6612903225806451,
+    "p95": 0.0752888093500587,
+    "rejections": {
+      "safety guard: static_segment_guard": 1,
+      "solver failure": 141,
+      "safety guard: first_step_slack_guard": 5
+    },
+    "fallbacks": {
+      "converged": 280,
+      "static_segment_guard": 1,
+      "escape_candidate": 7,
+      "static_solve_budget": 30,
+      "solver_failure": 111,
+      "first_step_slack_guard": 5
+    }
+  },
+  {
+    "version": "after",
+    "group": "nominal",
+    "trial": "mixed_02",
+    "scene": "mixed",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 22.13,
+    "terminal_s": 2.6499999999999986,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.43945913596267605,
+      "r3_static": 0.9566917230674916
+    },
+    "minimum_gap": 0.43945913596267605,
+    "wall_gap": 1.4608647253798794,
+    "acceptance": 1.0,
+    "p95": 0.04437603804985883,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 222
+    }
+  },
+  {
+    "version": "after",
+    "group": "nominal",
+    "trial": "mixed_03",
+    "scene": "mixed",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 22.13,
+    "terminal_s": 2.6499999999999986,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.43423120963330597,
+      "r3_static": 0.9514508955841379
+    },
+    "minimum_gap": 0.43423120963330597,
+    "wall_gap": 1.4827725358256625,
+    "acceptance": 1.0,
+    "p95": 0.04471725040007186,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 222
+    }
+  },
+  {
+    "version": "after",
+    "group": "nominal",
+    "trial": "occlusion_01",
+    "scene": "occlusion",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 19.48,
+    "terminal_s": 2.6899999999999977,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 1.7499369527812454
+    },
+    "minimum_gap": 1.7499369527812454,
+    "wall_gap": 1.6962564714978998,
+    "acceptance": 1.0,
+    "p95": 0.035176002199932534,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 194,
+      "escape_candidate": 1
+    }
+  },
+  {
+    "version": "after",
+    "group": "nominal",
+    "trial": "occlusion_02",
+    "scene": "occlusion",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 20.05,
+    "terminal_s": 2.580000000000002,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 1.68690234055006
+    },
+    "minimum_gap": 1.68690234055006,
+    "wall_gap": 1.6839122909070983,
+    "acceptance": 1.0,
+    "p95": 0.035054198000125325,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 200,
+      "escape_candidate": 1
+    }
+  },
+  {
+    "version": "after",
+    "group": "nominal",
+    "trial": "occlusion_03",
+    "scene": "occlusion",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 19.48,
+    "terminal_s": 2.719999999999999,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 1.7513158763120464
+    },
+    "minimum_gap": 1.7513158763120464,
+    "wall_gap": 1.6994773762718678,
+    "acceptance": 1.0,
+    "p95": 0.03498318739980276,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 194,
+      "escape_candidate": 1
+    }
+  },
+  {
+    "version": "after",
+    "group": "impaired",
+    "trial": "crossing_01",
+    "scene": "crossing",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 28.270000000000003,
+    "terminal_s": 2.870000000000001,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 0.48875830344912574
+    },
+    "minimum_gap": 0.48875830344912574,
+    "wall_gap": 0.9870376427593606,
+    "acceptance": 1.0,
+    "p95": 0.046997682699748106,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 274,
+      "escape_candidate": 9
+    }
+  },
+  {
+    "version": "after",
+    "group": "impaired",
+    "trial": "dual_01",
+    "scene": "dual",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 46.53,
+    "terminal_s": 18.73,
+    "terminal_stopped_s": 6.599999999999994,
+    "terminal_seed_count": 51,
+    "dynamic_gaps": {
+      "r3_a": 0.5215610611770445,
+      "r3_b": 0.48426577139353033
+    },
+    "minimum_gap": 0.48426577139353033,
+    "wall_gap": 1.342178224175894,
+    "acceptance": 1.0,
+    "p95": 0.055530457500140074,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 453,
+      "escape_candidate": 5,
+      "budget_candidate": 8
+    }
+  },
+  {
+    "version": "after",
+    "group": "impaired",
+    "trial": "mixed_01",
+    "scene": "mixed",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 24.900000000000002,
+    "terminal_s": 2.6900000000000013,
+    "terminal_stopped_s": 0.11000000000000298,
+    "terminal_seed_count": 1,
+    "dynamic_gaps": {
+      "r3_a": 0.4386135211812815,
+      "r3_static": 0.9495870316990072
+    },
+    "minimum_gap": 0.4386135211812815,
+    "wall_gap": 1.4690102164851035,
+    "acceptance": 1.0,
+    "p95": 0.04673150019998502,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 244,
+      "escape_candidate": 4,
+      "budget_candidate": 1
+    }
+  },
+  {
+    "version": "after",
+    "group": "impaired",
+    "trial": "occlusion_01",
+    "scene": "occlusion",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 19.740000000000002,
+    "terminal_s": 2.650000000000002,
+    "terminal_stopped_s": 0.0,
+    "terminal_seed_count": 0,
+    "dynamic_gaps": {
+      "r3_a": 1.589039870988202
+    },
+    "minimum_gap": 1.589039870988202,
+    "wall_gap": 1.6900839805086323,
+    "acceptance": 1.0,
+    "p95": 0.030702121449735383,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 198
+    }
+  },
+  {
+    "version": "after",
+    "group": "pilot",
+    "trial": "dual_01",
+    "scene": "dual",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 48.300000000000004,
+    "terminal_s": 17.800000000000004,
+    "terminal_stopped_s": 1.7899999999999991,
+    "terminal_seed_count": 8,
+    "dynamic_gaps": {
+      "r3_a": 0.41670638509993685,
+      "r3_b": 0.3428465375219295
+    },
+    "minimum_gap": 0.3428465375219295,
+    "wall_gap": 0.94382572314552,
+    "acceptance": 1.0,
+    "p95": 0.055977359499865986,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 446,
+      "escape_candidate": 33,
+      "budget_candidate": 4
+    }
+  },
+  {
+    "version": "after",
+    "group": "pilot",
+    "trial": "mixed_01",
+    "scene": "mixed",
+    "passed": true,
+    "arrived": true,
+    "arrival_s": 27.250000000000004,
+    "terminal_s": 3.450000000000003,
+    "terminal_stopped_s": 0.3000000000000007,
+    "terminal_seed_count": 2,
+    "dynamic_gaps": {
+      "r3_a": 0.4484660673186719,
+      "r3_static": 0.8795685187054334
+    },
+    "minimum_gap": 0.4484660673186719,
+    "wall_gap": 1.2536712331548794,
+    "acceptance": 1.0,
+    "p95": 0.0502121894498714,
+    "rejections": {},
+    "fallbacks": {
+      "converged": 270,
+      "escape_candidate": 2
+    }
+  }
+]

@@ -1,0 +1,1012 @@
+diff --git a/README.md b/README.md
+index fed3155..a58acba 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,7 @@
+ # SA-SRM-MPC
+ 
++**2026-11-29 A+B 完整复测：** 已实现首步逃逸死区修复、近终点初值竞争和预测时效预算；验证中增加动态松弛精确消元，并修复雷达小圆与短弦重复建模。四场景12轮正常+4轮加噪延迟，16/16安全到达；最小圆柱模型净距0.407m、最小墙距0.578m、各轮P95最大56.0ms，计划采纳率100%，无拒收。542项回归通过。任务书目标、预测/SRM公式、两份主配置与2秒预测时域未改；近终点绕行仍非全部消除，未实施方案C。完整对照、失败版本、源码快照和复现见[最终报告](results/58_fragmented_lidar_geometry_20261129/README.md)。
++
+ 基于不确定性预测和谱风险度量的移动机器人局部避障研究项目。核心流程是位置观测 → Kalman 预测 → 自适应谱风险 → 带约束 MPC；提供离线仿真、ROS 2 Humble 适配和 Gazebo Classic 实验环境。
+ 
+ **历史封板状态（2026-11-27）：scene1 墙体动态按该批次硬门槛完成仿真封板。** 已恢复 results/43 的全时域动态余量，加入新生轨迹两帧确认，确认前缺测不再进入 coasting/lost。ftol、预算和变量结构保持不变。2026-11-28 新增参数复测的失败记录见下文。
+@@ -8,9 +10,11 @@
+ 
+ **2026-11-28 参数复测补充：** 新增重复试验中，未修改参数的 crossing、mixed 基线各有 1/3 轮出现负模型间隙；高转向权重及统一降速候选也有失败。上述 16/16 属于历史批次，不能代替本轮重复性结果。当前不统一替换正式参数；crossing 单独降至 0.25 m/s 有改善，完整通过/失败记录见[参数对比报告](results/52_parameter_comparison_20261128/README.md)。
+ 
++**2026-11-29 全量静态约束改写：** 在线雷达模式采用静态松弛解析消元和保守 KS 聚合，全量输入静态圆参与优化，取消固定 Top-K 思路；保留全量连续线段安全检查和求解前安全候选。验证中修复了移动圆柱短弦被放大为半径 0.5 m 静态圆的问题。沿用当前 0.28 m/s，四场景 12 轮正常 + 4 轮加噪延迟均安全到达，最小圆柱净距 0.214 m、最小墙距 0.508 m、各轮 P95 最大 90.2 ms。加噪 dual 仍有求解失败停车，部分 dual 绕行耗时较长；有限样本结论与完整失败记录见[方案 1 验证报告](results/54_condensed_static_20261129/README.md)。两份主配置及 Stage 1、预测、风险公式文件未改。
++
+ `lidar_real.yaml` 已同步本轮算法参数，保留真机输入映射；实际话题、TF、时钟、外参和噪声仍需标定。尚未执行真实硬件 dry-run，见[无驱动接入准备](docs/06_场景验证/真机无驱动准备.md)。
+ 
+-新增真机部署外壳：`real_dryrun.launch.py`、`lidar_real.launch.py` 和 `lease_to_cmd_vel`，支持 `fixed_frame=odom`、`child` 速度和标准 `cmd_vel` 租约转发，默认无驱动。原仿真封板版本为 `v1.0-gazebo-seal`（`9c90c95`）；本轮仅做接口冒烟与算力检查，不重刷 16 轮，也不改变已封板优化器参数。操作方法见[真机接入说明](docs/06_场景验证/真机无驱动准备.md)，471 项回归与壁钟租约、绑核检查通过；类真机 mixed 因编码器漂移与负净距估计未通过，默认保持无驱动。结果见[部署适配报告](docs/04_实验报告与记录/08_真机适配/real_deployment_20261127/REPORT.md)。 实车运动接入须使用经验证的激光/融合定位，本项目不接受未经纠偏的纯轮编码器积分作为唯一定位源；当前等待硬件禁驱动 dry-run，不再追加 Gazebo 复测。
++新增真机部署外壳：`real_dryrun.launch.py`、`lidar_real.launch.py` 和 `lease_to_cmd_vel`，支持 `fixed_frame=odom`、`child` 速度和标准 `cmd_vel` 租约转发，默认无驱动。原仿真封板版本为 `v1.0-gazebo-seal`（`9c90c95`）；本轮仅做接口冒烟与算力检查，不重刷 16 轮，也不改变已封板优化器参数。操作方法见[真机接入说明](docs/06_场景验证/真机无驱动准备.md)，471 项回归与壁钟租约、绑核检查通过；类真机 mixed 因编码器漂移与负净距估计未通过，默认保持无驱动。结果见[部署适配报告](docs/04_实验报告与记录/08_真机适配/real_deployment_20261127/REPORT.md)。 实车运动接入须使用经验证的激光/融合定位，本项目不接受未经纠偏的纯轮编码器积分作为唯一定位源；真机仍等待硬件禁驱动 dry-run；后续 Gazebo 复测见上文各日期报告。
+ 
+ ## 从哪里开始
+ 
+diff --git "a/docs/06_\345\234\272\346\231\257\351\252\214\350\257\201/Gazebo\344\270\216RViz\350\277\220\345\212\250\346\237\245\347\234\213.md" "b/docs/06_\345\234\272\346\231\257\351\252\214\350\257\201/Gazebo\344\270\216RViz\350\277\220\345\212\250\346\237\245\347\234\213.md"
+index 793e389..6db3a68 100644
+--- "a/docs/06_\345\234\272\346\231\257\351\252\214\350\257\201/Gazebo\344\270\216RViz\350\277\220\345\212\250\346\237\245\347\234\213.md"
++++ "b/docs/06_\345\234\272\346\231\257\351\252\214\350\257\201/Gazebo\344\270\216RViz\350\277\220\345\212\250\346\237\245\347\234\213.md"
+@@ -17,6 +17,10 @@
+ 
+ 四类动态场景的封板证据仍是 results/46 的 12 轮无噪声 + 4 轮轻扰动，16/16 到达。此查看脚本是交互演示入口，不会自动产生新的验收结论。详情见[封板报告](../04_实验报告与记录/07_墙体场景/scene1_wall_seal_20261127/REPORT.md)。
+ 
++2026-11-29 的当前开发版本已将在线静态圆优化改为全量松弛解析消元 + KS 聚合，修复短雷达线段重复建模，沿用 0.28 m/s 场景速度。四场景各 3 轮正常、1 轮加噪延迟全部安全到达；这批结果单独记录在[方案 1 验证报告](../../results/54_condensed_static_20261129/README.md)，包括求解拒收和仍较慢的 dual 绕行。启动入口不变，重启仿真后加载本次代码。
++
++2026-11-29 随后的A+B版本增加首步逃逸/近终点初值、动态松弛精确消元和雷达碎弧几何修复；完整16轮均安全到达，最小圆柱模型净距0.407m、墙距0.578m、最大P95 56.0ms，计划采纳率100%，542项回归通过。任务书目标、预测/SRM公式及2秒预测时域不变，近终点仍可能绕行；失败候选与最终对照见[58报告](../../results/58_fragmented_lidar_geometry_20261129/README.md)。重启仿真加载当前代码，启动命令不变。
++
+ ## 启动
+ 
+ 本机已有构建 overlay 时，在图形桌面的终端执行：
+@@ -36,7 +40,7 @@ bash tools/view_gazebo_scene.sh scene1_static
+ bash tools/view_gazebo_scene.sh demo_rectangular
+ ```
+ 
+-以上命令每次只运行一个。动态场景默认从世界坐标 (0,−1) 朝 +Y 行驶到 (0,4)，请求上限 0.4 m/s；静态场景默认 0.2 m/s。启动后需等待 Gazebo 载入、机器人生成和控制器启动，随后会自动运动；到达目标后停车。避障或遮挡时出现减速/停车等待属于控制行为。
++以上命令每次只运行一个。动态场景默认从世界坐标 (0,−1) 朝 +Y 行驶到 (0,4)，当前请求上限为 0.28 m/s；静态场景默认 0.2 m/s。启动后需等待 Gazebo 载入、机器人生成和控制器启动，随后会自动运动；到达目标后停车。避障或遮挡时出现减速/停车等待属于控制行为。
+ 
+ ## 两个窗口看什么
+ 
+diff --git "a/docs/06_\345\234\272\346\231\257\351\252\214\350\257\201/README.md" "b/docs/06_\345\234\272\346\231\257\351\252\214\350\257\201/README.md"
+index 6cdaeb6..64b6fc9 100644
+--- "a/docs/06_\345\234\272\346\231\257\351\252\214\350\257\201/README.md"
++++ "b/docs/06_\345\234\272\346\231\257\351\252\214\350\257\201/README.md"
+@@ -4,7 +4,9 @@
+ 
+ [项目首页](../../README.md) · [项目状态](../PROJECT_STATUS.md) · [Gazebo 包说明](../05_模块使用说明/sa_srm_mpc_gazebo/README.md)
+ 
+-已完成地图接入及纯静态低速闭环冒烟：小房间 1 轮、scene1 直行 3 轮与 90° 初始转向 3 轮均到达。[完整报告与原始记录](../04_实验报告与记录/07_墙体场景/scene1_static_smoke_20261126/REPORT.md)保留几何排查、失败试验及最终数据。最新[求解候选与 L 墙复验](../04_实验报告与记录/07_墙体场景/scene1_wall_completion_20261126/REPORT.md)出现负净距，求解调参已回退，仍未封板。
++已完成地图接入及纯静态低速闭环冒烟：小房间 1 轮、scene1 直行 3 轮与 90° 初始转向 3 轮均到达。[完整报告与原始记录](../04_实验报告与记录/07_墙体场景/scene1_static_smoke_20261126/REPORT.md)保留几何排查、失败试验及最终数据。2026-11-26 的[求解候选与 L 墙复验](../04_实验报告与记录/07_墙体场景/scene1_wall_completion_20261126/REPORT.md)曾出现负净距，其失败记录保留。
++
++2026-11-29 当前开发版本的 A+B、动态松弛精确消元和雷达碎弧几何修复已完成四场景16/16安全复测、542项回归，结果与后续仍存在的局部绕行见[58报告](../../results/58_fragmented_lidar_geometry_20261129/README.md)。
+ 
+ 继续单/双动态、动静混合和真实 L 墙遮挡，使用[墙体与动态验证指南](墙体与动态验证.md)中的独立配置与路径。
+ 
+diff --git a/docs/PROJECT_STATUS.md b/docs/PROJECT_STATUS.md
+index 2576747..f3ca34e 100644
+--- a/docs/PROJECT_STATUS.md
++++ b/docs/PROJECT_STATUS.md
+@@ -1,10 +1,12 @@
+-# 项目状态（2026-11-27）
++# 项目状态（更新至2026-11-29）
+ 
+ [项目首页](../README.md) · [文档目录](README.md) · [scene1 操作指南](06_场景验证/README.md)
+ 
+ 本页区分代码已有能力、历史实验结果和当前待验证事项。历史报告按其记录时间理解。
+ 
+-## 当前阶段
++**2026-11-29 当前开发版本：** A+B、动态松弛精确消元与雷达碎弧几何修复已完成本批Gazebo验证：12轮正常+4轮加噪延迟，16/16安全到达，最小圆柱净距0.407m、墙距0.578m，最大P95为56.0ms，采纳率100%，542项回归通过。目标/预测/SRM公式、主配置和2s预测时域未改；仍有局部绕行，未做方案C。先前失败全部保留；详见[58最终报告](../results/58_fragmented_lidar_geometry_20261129/README.md)。有限仿真结果不替代真机验证。以下保留2026-11-27的历史阶段记录。
++
++## 2026-11-27 阶段记录
+ 
+ | 部分 | 已有内容与证据 | 边界 / 下一步 |
+ |---|---|---|
+diff --git "a/docs/\347\273\223\346\236\234\347\233\256\345\275\225\350\257\264\346\230\216.md" "b/docs/\347\273\223\346\236\234\347\233\256\345\275\225\350\257\264\346\230\216.md"
+index 7627639..d51a702 100644
+--- "a/docs/\347\273\223\346\236\234\347\233\256\345\275\225\350\257\264\346\230\216.md"
++++ "b/docs/\347\273\223\346\236\234\347\233\256\345\275\225\350\257\264\346\230\216.md"
+@@ -22,6 +22,11 @@
+ 
+ | 示例目录 | 内容 |
+ |---|---|
++| [58_fragmented_lidar_geometry_20261129](../results/58_fragmented_lidar_geometry_20261129/README.md) | A+B、动态松弛消元、雷达碎弧几何修复；542项回归与最终16/16安全复测 |
++| [57_dynamic_slack_condensation_20261129](../results/57_dynamic_slack_condensation_20261129/README.md) | 动态松弛数学等价/算力验证；16轮中15轮安全，正常mixed失败保留 |
++| [56_escape_reserve_refinement_20261129](../results/56_escape_reserve_refinement_20261129/README.md) | 未采纳的恢复包络起点修订；先导通过但重复失败 |
++| [55_escape_terminal_seeds_20261129](../results/55_escape_terminal_seeds_20261129/README.md) | A+B首批、时效与恢复可行性诊断；16轮中15轮安全，含暂停记录 |
++| [54_condensed_static_20261129](../results/54_condensed_static_20261129/README.md) | 全量静态解析消元+KS、基线16轮与数学/算力证据 |
+ | [11_r1_timed_plan_20261118](../results/11_r1_timed_plan_20261118/) | R1 按时间执行计划 |
+ | [27_dual_goal2_validation_20261124](../results/27_dual_goal2_validation_20261124/) | 真值双动态复核 |
+ | [31_moving_lidar_20261124](../results/31_moving_lidar_20261124/) | 运动雷达旁路 |
+diff --git a/integration/evaluation.py b/integration/evaluation.py
+index 88e69b3..a59251d 100644
+--- a/integration/evaluation.py
++++ b/integration/evaluation.py
+@@ -4,7 +4,7 @@ All formulas and parameters match the protected risk module; independent tests
+ compare values with risk.monte_carlo.evaluate_candidate and central differences.
+ """
+ import numpy as np
+-from scipy.special import expit
++from scipy.special import expit, logsumexp
+ from scipy.stats import chi2
+ from mpc.robot_dynamics import rollout
+ from mpc.mpc_objective import goal_cost, control_cost
+@@ -154,9 +154,29 @@ def static_segment_clearance(states, obstacles, robot_radius, d_min):
+     return np.linalg.norm(nearest, axis=-1) - robot_radius - obstacles[:, None, 2] - d_min
+ 
+ 
++def conservative_softmin(gaps, jacobian, error_bound=.001):
++    """Unnormalised KS lower bound, stable even for large signed distances.
++
++    The approximation is conservative by at most error_bound metres. Scaling
++    beta with log(M) keeps this bound independent of the number of circles.
++    No division by M: a normalised softmin would not be a safe lower bound.
++    """
++    gaps = np.asarray(gaps, dtype=float)
++    m, n = gaps.shape
++    if not m:
++        return np.empty(0), np.empty((0, jacobian.shape[-1]))
++    beta = max(100., np.log(max(m, 1))/error_bound)
++    minimum = gaps.min(axis=0)
++    shifted = -beta*(gaps-minimum)
++    log_total = logsumexp(shifted, axis=0)
++    weights = np.exp(shifted-log_total)
++    return minimum-log_total/beta, np.einsum('mn,mnk->nk', weights, jacobian)
++
++
+ class CycleProblem:
+     """Cache one evaluation for SLSQP fun/jac/constraint calls at the same point."""
+-    def __init__(self, state, goal, previous_control, context, config, static_obstacles=(), obstacle_radii=None):
++    def __init__(self, state, goal, previous_control, context, config, static_obstacles=(), obstacle_radii=None,
++                 *, condense_static=False, condense_dynamic=False):
+         self.state, self.goal, self.previous = np.asarray(state), np.asarray(goal), np.asarray(previous_control)
+         self.context, self.config = context, config
+         self.n = config["base"].model["horizon"]
+@@ -171,26 +191,71 @@ class CycleProblem:
+                 not np.isfinite(self.static_obstacles).all() or np.any(self.static_obstacles[:, 2] <= 0)):
+             raise ValueError('static obstacles must be finite (x, y, positive radius) rows')
+         self.nstatic = len(self.static_obstacles)
++        self.condense_static = condense_static
++        self.condense_dynamic = condense_dynamic
++        self.ndynamic_variables = 0 if condense_dynamic else self.no*self.n
++        self.nstatic_variables = 0 if condense_static else self.nstatic*self.n
++        self.static_floor = None
++        self.dynamic_floor = None
+         self.clearance = required_clearance(context, config, self.obstacle_radii)
+-        self._eye_ns = np.eye(self.no * self.n)
+-        self._eye_static = np.eye(self.nstatic * self.n)
+-        self._zeros_dynamic_static = np.zeros((self.no*self.n, self.nstatic*self.n))
+-        self._zeros_static_dynamic = np.zeros((self.nstatic*self.n, self.no*self.n))
++        self._eye_ns = (np.zeros((self.no*self.n, 0)) if condense_dynamic else np.eye(self.ndynamic_variables))
++        self._eye_static = np.eye(self.nstatic_variables)
++        self._zeros_dynamic_static = np.zeros((self.no*self.n, self.nstatic_variables))
++        self._zeros_static_dynamic = np.zeros((self.nstatic_variables, self.ndynamic_variables))
+         self._control_diag = np.asarray(config["base"].cost["control_diagonal"], dtype=float)
+         self._change_diag = np.asarray(config["base"].cost["change_diagonal"], dtype=float)
+         self.last_x, self.last_value = None, None
+         self.evaluations = 0
+ 
++    def configure_static_floor(self, upper, hard_gap, no_worsening=False):
++        """Translate eliminated slack upper bounds into distance lower bounds."""
++        cfg = self.config
++        radius = cfg['loss']['robot_radius']+self.static_obstacles[:, None, 2]
++        clearance = radius+cfg['safety']['d_min']+cfg['safety'].get('static_knot_margin', .005)
++        self.static_floor = np.maximum(clearance-np.asarray(upper), radius+hard_gap)
++        if no_worsening:
++            initial = np.linalg.norm(self.state[:2]-self.static_obstacles[:, :2], axis=1)
++            invaded = initial-radius[:, 0] < cfg['safety']['d_min']
++            self.static_floor[invaded, :3] = np.maximum(self.static_floor[invaded, :3], initial[invaded, None]-.0018)
++        self.last_x, self.last_value = None, None
++
++    def configure_dynamic_floor(self, upper):
++        """Eliminate nonnegative quadratic slack, retaining every upper bound.
++
++        min_s w*s**2 with d-clearance+s>=0 and 0<=s<=upper has
++        s*=max(0,clearance-d), feasible iff d>=clearance-upper.
++        No dynamic constraint is aggregated or discarded.
++        """
++        self.dynamic_floor = self.clearance-np.asarray(upper)
++        self.last_x, self.last_value = None, None
++
++    def pack(self, controls, slack, static_slack):
++        return np.r_[np.asarray(controls).ravel(), [] if self.condense_dynamic else np.asarray(slack).ravel(),
++                     [] if self.condense_static else np.asarray(static_slack).ravel()]
++
+     def evaluate(self, x):
+         if self.last_x is not None and np.array_equal(x, self.last_x):
+             return self.last_value
+         self.evaluations += 1
+         cfg, base, n = self.config, self.config["base"], self.n
+         controls = np.asarray(x[:2*n]).reshape(n, 2)
+-        dynamic_end = 2*n + self.no*n
+-        slack = np.asarray(x[2*n:dynamic_end]).reshape(self.no, n)
+-        static_slack = np.asarray(x[dynamic_end:]).reshape(self.nstatic, n)
++        dynamic_end = 2*n + self.ndynamic_variables
++        if len(x) != dynamic_end+self.nstatic_variables:
++            raise ValueError('incorrect decision vector dimension')
+         states, sensitivity = rollout_sensitivities(self.state, controls, base.model["dt"])
++        delta_dynamic = states[None, 1:, :2]-self.context.mean_states[..., :2] if self.no else np.empty((0,n,2))
++        distance_dynamic = np.linalg.norm(delta_dynamic, axis=-1)
++        slack = (np.maximum(self.clearance-distance_dynamic, 0.) if self.condense_dynamic else
++                 np.asarray(x[2*n:dynamic_end]).reshape(self.no, n))
++        delta_static = states[None, 1:, :2]-self.static_obstacles[:, None, :2]
++        distances_static = np.linalg.norm(delta_static, axis=-1)
++        units_static = np.divide(delta_static, distances_static[..., None], out=np.zeros_like(delta_static),
++                                 where=distances_static[..., None] > 0)
++        distance_jac = np.einsum('mni,nik->mnk', units_static, sensitivity[1:, :2])
++        clearance_static = (cfg['loss']['robot_radius']+self.static_obstacles[:, None, 2]+
++                            cfg['safety']['d_min']+cfg['safety'].get('static_knot_margin', .005))
++        static_slack = (np.maximum(clearance_static-distances_static, 0.) if self.condense_static else
++                        np.asarray(x[dynamic_end:]).reshape(self.nstatic, n))
+         goal_diff = states[1:, :2] - self.goal
+         jg = float(base.cost["goal_weight"] * np.sum(goal_diff * goal_diff))
+         changes = np.empty_like(controls)
+@@ -207,32 +272,39 @@ class CycleProblem:
+         effort += smooth
+         effort[:-1] -= smooth[1:]
+         control_gradient += effort.ravel()
+-        objective_gradient = np.r_[control_gradient, (2.0 * cfg["safety"]["slack_weight"]) * slack.ravel(),
+-                                   (2.0 * cfg["safety"]["slack_weight"]) * static_slack.ravel()]
++        if self.condense_static:
++            control_gradient -= 2.*cfg['safety']['slack_weight']*np.einsum('mn,mnk->k', static_slack, distance_jac)
++        units_dynamic = np.divide(delta_dynamic, distance_dynamic[..., None], out=np.zeros_like(delta_dynamic),
++                                  where=distance_dynamic[..., None] > 0)
++        dynamic_jac = np.einsum('mni,nik->mnk', units_dynamic, sensitivity[1:, :2])
++        if self.condense_dynamic:
++            control_gradient -= 2.*cfg['safety']['slack_weight']*np.einsum('mn,mnk->k', slack, dynamic_jac)
++        objective_gradient = np.r_[control_gradient, [] if self.condense_dynamic else (2.0 * cfg["safety"]["slack_weight"]) * slack.ravel(),
++                                   [] if self.condense_static else (2.0 * cfg["safety"]["slack_weight"]) * static_slack.ravel()]
+         if self.no:
+-            delta = states[None, 1:, :2] - self.context.mean_states[..., :2]
+-            distance = np.sqrt(delta[..., 0] * delta[..., 0] + delta[..., 1] * delta[..., 1])
+-            pos_d = distance > 0
+-            unit = np.where(pos_d[..., None], delta / np.where(pos_d, distance, 1.0)[..., None], 0.0)
+-            constraint = distance - self.clearance + slack
+-            geometry_jac = np.einsum("jni,nik->jnk", unit, sensitivity[1:, :2]).reshape(self.no*n, 2*n)
++            if self.condense_dynamic and self.dynamic_floor is None:
++                raise ValueError('configure dynamic distance floor before evaluation')
++            constraint = (distance_dynamic-self.dynamic_floor if self.condense_dynamic else
++                          distance_dynamic-self.clearance+slack)
++            geometry_jac = dynamic_jac.reshape(self.no*n, 2*n)
+             constraint_jac = np.hstack((geometry_jac, self._eye_ns, self._zeros_dynamic_static))
+         else:
+             constraint = np.empty((0, n))
+-            constraint_jac = np.empty((0, 2*n + self.nstatic*n))
++            constraint_jac = np.empty((0, 2*n + self.nstatic_variables))
+         if len(self.static_obstacles):
+             # Smooth knot constraints during optimization. Executable plans
+             # receive a separate zero-slack continuous segment check.
+-            delta = states[None, 1:, :2] - self.static_obstacles[:, None, :2]
+-            distances = np.sqrt(delta[..., 0]**2 + delta[..., 1]**2)
+-            units = np.divide(delta, distances[..., None], out=np.zeros_like(delta), where=distances[..., None] > 0)
+-            clearance = (cfg['loss']['robot_radius'] + self.static_obstacles[:, None, 2] +
+-                         cfg['safety']['d_min'] + cfg['safety'].get('static_knot_margin', .005))
+-            static_constraint = (distances - clearance + static_slack).ravel()
+-            jac = np.einsum('jni,nik->jnk', units, sensitivity[1:, :2]).reshape(-1, 2*n)
++            if self.condense_static:
++                if self.static_floor is None:
++                    raise ValueError('configure static distance floor before evaluation')
++                static_constraint, jac = conservative_softmin(distances_static-self.static_floor, distance_jac)
++                static_jac = np.hstack((jac, np.zeros((n, self.ndynamic_variables))))
++            else:
++                static_constraint = (distances_static-clearance_static+static_slack).ravel()
++                jac = distance_jac.reshape(-1, 2*n)
++                static_jac = np.hstack((jac, self._zeros_static_dynamic, self._eye_static))
+             constraint = np.r_[constraint.ravel(), static_constraint]
+-            constraint_jac = np.vstack((constraint_jac, np.hstack((jac, self._zeros_static_dynamic,
+-                                                                     self._eye_static))))
++            constraint_jac = np.vstack((constraint_jac, static_jac))
+         value = {"objective": float(jg+jc+cfg["risk"]["weight"]*jr+js), "gradient": objective_gradient,
+                  "goal_cost": jg, "control_cost": jc, "risk_cost": jr, "slack_cost": js,
+                  "states": states, "controls": controls, "slack": slack, "static_slack": static_slack,
+diff --git a/integration/solver.py b/integration/solver.py
+index 5e12f19..f7d0a91 100644
+--- a/integration/solver.py
++++ b/integration/solver.py
+@@ -6,7 +6,7 @@ import numpy as np
+ from scipy.optimize import minimize, Bounds, LinearConstraint
+ from mpc.mpc_solver import MPCSolver
+ from mpc.constraints import input_bounds, velocity_constraint, project_controls, constraint_violation
+-from mpc.robot_dynamics import rollout
++from mpc.robot_dynamics import rollout, step
+ from risk.monte_carlo import prepare_risk_context
+ from .evaluation import CycleProblem, static_segment_clearance
+ 
+@@ -15,6 +15,58 @@ class StaticSolveBudgetExceeded(RuntimeError):
+     pass
+ 
+ 
++def dynamic_escape_floors(first_gaps, nominal_gaps, hard_gap, horizon, dt=.1):
++    """Cover every immutable-step nominal-margin intrusion above the hard floor.
++
++    Recover the full nominal reserve after a short escape window; the physical
++    floor and the independent escape-vs-braking check remain mandatory.
++    """
++    first_gaps, nominal_gaps = np.asarray(first_gaps), np.asarray(nominal_gaps)
++    escaping = (first_gaps >= hard_gap) & (first_gaps < nominal_gaps)
++    floors = np.repeat(nominal_gaps[:, None], horizon, axis=1)
++    # Reserve recovery is distinct from the MPC prediction horizon. Forcing
++    # the full reserve at 2 s can exceed even an unconstrained reachability
++    # bound; a feasible physical escape must not be rejected for that alone.
++    hold = min(5, horizon)
++    recover = max(hold+1, int(np.ceil(4./dt)))
++    floors[escaping, :hold] = hard_gap
++    stop = min(recover, horizon)
++    if stop > hold:
++        fraction = np.arange(1, stop-hold+1)/(recover-hold)
++        floors[escaping, hold:stop] = hard_gap+(nominal_gaps[escaping, None]-hard_gap)*fraction
++    return floors, escaping
++
++
++def terminal_alignment_seed(state, goal, base):
++    """Forward-only brake, align at rest, then approach slowly and stop.
++
++    This is an optimisation initial guess, never a separate execution policy.
++    The caller must compare the full objective and validate the complete scene.
++    """
++    state = np.array(state, dtype=float, copy=True)
++    dt, n = base.model['dt'], base.model['horizon']
++    controls = np.zeros((n, 2))
++    position_tol = base.simulation['position_tolerance']
++    stopped, aligned = abs(state[3]) < 1e-8, False
++    for k in range(n):
++        vector = goal-state[:2]
++        distance = float(np.linalg.norm(vector))
++        error = np.arctan2(np.sin(np.arctan2(vector[1], vector[0])-state[2]),
++                           np.cos(np.arctan2(vector[1], vector[0])-state[2]))
++        if not stopped:
++            u = [base.limits['acceleration'][0], 0.]
++        elif not aligned and abs(error) > .02:
++            u = [0., error/dt]
++        else:
++            aligned = True
++            desired = min(base.limits['speed'][1], .15, max(0., (distance-.5*position_tol)/.6))
++            u = [(desired-state[3])/dt, 0.]
++        controls[k] = project_controls([u], state[3], base)[0]
++        state = step(state, controls[k], dt)
++        stopped = stopped or abs(state[3]) < 1e-8
++    return controls
++
++
+ def escape_better_than_braking(states, braking_states, context, clearance, radius, gap, dt, steps=3):
+     """Compare modeled escape to braking without weakening the physical gap.
+ 
+@@ -165,9 +217,11 @@ class IntegratedSolver:
+             static_margin = cfg["safety"]["d_min"] + cfg["safety"].get("static_knot_margin", .005)
+             surface_all = np.linalg.norm(all_static[:, :2] - state[:2], axis=1) - cfg["loss"]["robot_radius"] - all_static[:, 2]
+             active_static = all_static[surface_all - static_margin <= max_reach + 1e-6]
+-        problem = CycleProblem(state, goal, previous, context, cfg, static_obstacles=active_static, obstacle_radii=obstacle_radii)
++        problem = CycleProblem(state, goal, previous, context, cfg, static_obstacles=all_static if static_escape else active_static,
++                               obstacle_radii=obstacle_radii, condense_static=static_escape,
++                               condense_dynamic=static_escape)
+         n, nd = problem.n, problem.no*problem.n
+-        ns = nd + problem.nstatic*n
++        ns = problem.ndynamic_variables + problem.nstatic_variables
+         seed, warm = self.seed_solver._initial_guess(state, goal)
+         seed_states = rollout(state, seed, base.model["dt"])
+         static_seed_priority = False
+@@ -191,7 +245,7 @@ class IntegratedSolver:
+             goal_diff = np.arctan2(np.sin(np.arctan2(goal_vector[1], goal_vector[0])-state[2]),
+                                    np.cos(np.arctan2(goal_vector[1], goal_vector[0])-state[2]))
+             progress = goal_distance-float(np.linalg.norm(goal-seed_states[-1, :2]))
+-            if goal_distance > .05 and state[3] < .05 and abs(goal_diff) > np.pi/3 and progress < .02:
++            if goal_distance >= .6 and state[3] < .05 and abs(goal_diff) > np.pi/3 and progress < .02:
+                 dt = base.model['dt']
+                 yaw = base.limits['yaw_rate'][1] if goal_diff > 0 else base.limits['yaw_rate'][0]
+                 turn_steps = min(n, int(np.ceil(abs(goal_diff)/(abs(yaw)*dt))))
+@@ -227,27 +281,16 @@ class IntegratedSolver:
+                 problem.obstacle_radii[:, None]+nominal_gap[:, None])
+             dynamic_upper = np.maximum(problem.clearance-cfg['loss']['robot_radius']-
+                 problem.obstacle_radii[:, None]-nominal_gap[:, None], 0.)
+-            # When an obstacle has already entered the d_min soft margin at
+-            # immutable step 1 (still >= first_step_min_surface_gap), permit a
+-            # brief escape window so escape_better_than_braking can evaluate a
+-            # safe exit instead of stalling in infeasibility.
++            # Step 1 is immutable under explicit Euler. Every intrusion into
++            # the nominal reserve must activate escape, not just d_min+dt*vrel.
+             hard_gap = cfg['safety']['first_step_min_surface_gap']
+-            one_step_gap = cfg['safety']['d_min'] + base.model['dt'] * relative_speed
+             pos1 = state[:2] + state[3] * np.array([np.cos(state[2]), np.sin(state[2])]) * base.model['dt']
+             dyn_gap1 = np.linalg.norm(pos1 - context.mean_states[:, 0, :2], axis=1) - cfg['loss']['robot_radius'] - problem.obstacle_radii
+-            dyn_escaping = (dyn_gap1 >= hard_gap) & (dyn_gap1 < one_step_gap)
++            floors, dyn_escaping = dynamic_escape_floors(dyn_gap1, nominal_gap, hard_gap, n, base.model['dt'])
+             dyn_escaping_any = bool(np.any(dyn_escaping))
+             if dyn_escaping_any:
+-                escape_steps = min(5, n)
+-                recover_end = min(12, n)
+                 for j in np.flatnonzero(dyn_escaping):
+-                    target_floor = min(float(nominal_gap[j]), float(cfg['safety']['d_min']))
+-                    floor_j = np.full(n, target_floor)
+-                    floor_j[:escape_steps] = hard_gap
+-                    if recover_end > escape_steps:
+-                        ramp = np.linspace(hard_gap, target_floor, recover_end - escape_steps + 1)[1:]
+-                        floor_j[escape_steps:recover_end] = ramp
+-                    escape_cap = np.maximum(problem.clearance[j] - cfg['loss']['robot_radius'] - problem.obstacle_radii[j] - floor_j, 0.)
++                    escape_cap = np.maximum(problem.clearance[j] - cfg['loss']['robot_radius'] - problem.obstacle_radii[j] - floors[j], 0.)
+                     dynamic_upper[j] = np.maximum(dynamic_upper[j], escape_cap)
+         seed_slack = np.zeros((problem.no, n))
+         if problem.no:
+@@ -275,7 +318,11 @@ class IntegratedSolver:
+         if static_escape:
+             static_seed_slack = np.minimum(static_seed_slack, static_upper)
+         seed_slack = np.minimum(seed_slack, dynamic_upper)
+-        x0 = np.r_[seed.ravel(), seed_slack.ravel(), static_seed_slack.ravel()]
++        if problem.condense_static:
++            problem.configure_static_floor(static_upper, cfg['safety']['first_step_min_surface_gap'], no_worsening=True)
++        if problem.condense_dynamic:
++            problem.configure_dynamic_floor(dynamic_upper)
++        x0 = problem.pack(seed, seed_slack, static_seed_slack)
+         seed_value = problem.evaluate(x0)
+         if static_escape and problem.no and not static_seed_priority:
+             # A stopped warm plan (or infeasible nominal seed) can remain in a
+@@ -319,23 +366,98 @@ class IntegratedSolver:
+                     if problem.nstatic and np.any(wall_slack > static_upper):
+                         continue
+                     gap_violation = max(0., float(np.max(dynamic_slack-dynamic_upper)))
+-                    candidate_x = np.r_[candidate.ravel(), np.minimum(dynamic_slack,dynamic_upper).ravel(), wall_slack.ravel()]
++                    candidate_x = problem.pack(candidate, np.minimum(dynamic_slack,dynamic_upper), wall_slack)
+                     candidate_value = problem.evaluate(candidate_x)
+                     if (gap_violation < seed_gap_violation-1e-9 or
+                             (gap_violation <= seed_gap_violation+1e-9 and candidate_value['objective'] < seed_value['objective'])):
+                         x0, seed_value, seed_gap_violation = candidate_x, candidate_value, gap_violation
+-        seed_risk = seed_value["risk_cost"]
+         bounds = Bounds(np.r_[bounds.lb, np.zeros(ns)],
+-                        np.r_[bounds.ub, dynamic_upper.ravel(), static_upper.ravel()])
++                        np.r_[bounds.ub, [] if problem.condense_dynamic else dynamic_upper.ravel(),
++                              [] if problem.condense_static else static_upper.ravel()])
+         velocity = velocity_constraint(state, base)
+         linear = LinearConstraint(np.column_stack([velocity.A, np.zeros((n, ns))]), velocity.lb, velocity.ub)
+         constraints = [linear]
+-        if ns or len(problem.static_obstacles):
++        if problem.no or len(problem.static_obstacles):
+             constraints.append({"type": "ineq", "fun": lambda x: problem.evaluate(x)["constraint"],
+                                 "jac": lambda x: problem.evaluate(x)["constraint_jac"]})
+         success, accepted, status, message, iterations, raw_violation = False, False, -1, "", 0, float("inf")
+         reason = "solver_failure"
+         best = None
++        tolerance = cfg['solver']['constraint_tolerance']
++        brake = np.zeros((n, 2))
++        brake[:, 0] = base.limits['acceleration'][0]
++        brake_states = rollout(state, project_controls(brake, state[3], base), base.model['dt'])
++
++        def guarded_candidate(x, value):
++            """Validate preset/iteration candidates against the entire scene."""
++            if (not np.isfinite(x).all() or not np.isfinite(value['objective']) or
++                    np.any(x < bounds.lb-1e-9) or np.any(x > bounds.ub+1e-9) or
++                    self._violation(value, base, future_only) > tolerance or
++                    np.any(value['static_slack'] > static_upper+tolerance)):
++                return False
++            path = value['states']
++            if static_escape_violation(path, all_static, cfg['loss']['robot_radius'],
++                    cfg['safety']['d_min'], cfg['safety']['first_step_min_surface_gap']) > tolerance:
++                return False
++            if nd:
++                first_gap = np.linalg.norm(path[1, :2]-context.mean_states[:, 0, :2], axis=-1)-cfg['loss']['robot_radius']-problem.obstacle_radii
++                if np.min(first_gap) < cfg['safety']['first_step_min_surface_gap']:
++                    return False
++                if (np.max(value['slack'][:, 0]) > cfg['safety']['first_step_slack_limit'] and
++                        not escape_better_than_braking(path, brake_states, context, problem.clearance,
++                            cfg['loss']['robot_radius']+problem.obstacle_radii,
++                            cfg['safety']['first_step_min_surface_gap'], base.model['dt'])):
++                    return False
++            return True
++
++        terminal_seed_used = False
++        terminal_x = None
++        if static_escape:
++            vector = goal-state[:2]
++            distance = float(np.linalg.norm(vector))
++            error = np.arctan2(np.sin(np.arctan2(vector[1], vector[0])-state[2]),
++                               np.cos(np.arctan2(vector[1], vector[0])-state[2]))
++            path = seed_value['states']
++            inside = np.linalg.norm(path[:, :2]-goal, axis=1) <= base.simulation['position_tolerance']
++            can_stop = bool(np.any(inside & (np.abs(path[:, 3]) <= base.simulation['speed_tolerance'])))
++            if distance < .6 and (abs(error) > .45 or not can_stop):
++                terminal_u = terminal_alignment_seed(state, goal, base)
++                terminal_path = rollout(state, terminal_u, base.model['dt'])
++                terminal_slack = (np.maximum(problem.clearance-np.linalg.norm(
++                    terminal_path[None, 1:, :2]-context.mean_states[..., :2], axis=-1), 0.) if nd else np.empty((0, n)))
++                terminal_x = problem.pack(terminal_u, terminal_slack, np.empty(0))
++                terminal_value = problem.evaluate(terminal_x)
++                stalled = (abs(state[3]) < .05 and distance > base.simulation['position_tolerance'] and
++                           distance-float(np.linalg.norm(path[-1, :2]-goal)) < .02)
++                if (guarded_candidate(terminal_x, terminal_value) and
++                        (terminal_value['objective'] < seed_value['objective'] or stalled)):
++                    x0, seed_value = terminal_x, terminal_value
++                    terminal_seed_used = True
++        seed_risk = seed_value['risk_cost']
++
++        # Install a fully guarded candidate before the first solver callback.
++        # This uses the same frozen risk samples as the subsequent optimisation.
++        if static_escape:
++            candidates = [x0]
++            if terminal_x is not None:
++                candidates.append(terminal_x)
++            for accel in base.limits['acceleration']:
++                for count in (min(8, n), min(14, n)):
++                    for yaw in (base.limits['yaw_rate'][0], 0., base.limits['yaw_rate'][1]):
++                        u = np.zeros((n, 2))
++                        u[:, 0], u[:count, 1] = accel, yaw
++                        u = project_controls(u, state[3], base)
++                        path = rollout(state, u, base.model['dt'])
++                        dynamic_slack = (np.maximum(problem.clearance-np.linalg.norm(
++                            path[None, 1:, :2]-context.mean_states[..., :2], axis=-1), 0.) if nd else np.empty((0, n)))
++                        candidates.append(problem.pack(u, dynamic_slack, np.empty(0)))
++            for x in candidates:
++                if np.any(x < bounds.lb-1e-9) or np.any(x > bounds.ub+1e-9):
++                    continue
++                value = problem.evaluate(x)
++                if (best is None or value['objective'] < best[1]) and guarded_candidate(x, value):
++                    best = (x.copy(), value['objective'])
++
+         def evaluate_for_solver(x):
+             nonlocal best
+             value = problem.evaluate(x)
+@@ -344,20 +466,19 @@ class IntegratedSolver:
+                     (best is None or value['objective'] < best[1]) and
+                     np.all(x >= bounds.lb-1e-9) and np.all(x <= bounds.ub+1e-9) and
+                     self._violation(value, base, future_only) <= max(cfg['solver']['constraint_tolerance'], 1e-4) and
+-                    constraint_violation(value['states'][1:] if future_only else value['states'],
+-                                         value['controls'], base) <= cfg['solver']['constraint_tolerance']):
++                    guarded_candidate(x, value)):
+                 best = (np.array(x, copy=True), value['objective'])
+-            budget = ((.085 if static_escape else cfg['solver'].get('static_solve_budget', .12))
+-                      if has_static else None)
++            budget = (.085 if static_escape else
++                      cfg['solver'].get('static_solve_budget', .12) if has_static else None)
+             if online_budget is not None:
+                 budget = min(budget, online_budget) if budget is not None else online_budget
+             if budget is not None and perf_counter() - start > budget:
+                 raise StaticSolveBudgetExceeded('solver time budget exceeded')
+             return value
+-        if ns and (has_static or online_budget is not None):
++        if (problem.no or len(problem.static_obstacles)) and (has_static or online_budget is not None):
+             constraints[-1] = {'type': 'ineq', 'fun': lambda x: evaluate_for_solver(x)['constraint'],
+                                'jac': lambda x: evaluate_for_solver(x)['constraint_jac']}
+-        if static_escape and problem.nstatic:
++        if static_escape and problem.nstatic and not problem.condense_static:
+             # Give SLSQP a differentiable knot-level version of the independent
+             # no-worsening guard, with a small allowance for segment interiors.
+             initial_distance = np.linalg.norm(state[:2]-problem.static_obstacles[:, :2], axis=1)
+@@ -376,6 +497,7 @@ class IntegratedSolver:
+                     jac[:, :, 2*n+nd:] = 0.
+                     return jac.reshape(-1, jac.shape[-1])[rows]
+                 constraints.append({'type':'ineq', 'fun':escape_constraints, 'jac':escape_jac})
++        solver_returned = False
+         try:
+             budget_candidate = False
+             escape_candidate = False
+@@ -394,6 +516,7 @@ class IntegratedSolver:
+                 raw = SimpleNamespace(x=best[0], fun=best[1], success=True, status=9,
+                                       message='budget candidate; SLSQP did not converge', nit=0)
+             success, status, message, iterations = bool(raw.success), int(raw.status), str(raw.message), int(raw.nit)
++            solver_returned = True
+             repair_limit = max(cfg['solver']['constraint_tolerance'], 1e-4)
+             raw_usable = False
+             if np.isfinite(raw.x).all() and np.isfinite(raw.fun):
+@@ -425,14 +548,15 @@ class IntegratedSolver:
+                     repaired_states = rollout(state, controls, base.model["dt"])
+                     slack = np.maximum(raw_value["slack"], 0)
+                     if nd:
+-                        slack = np.maximum(slack, problem.clearance-np.linalg.norm(repaired_states[None, 1:, :2]-context.mean_states[..., :2], axis=-1))
++                        depth = problem.clearance-np.linalg.norm(repaired_states[None, 1:, :2]-context.mean_states[..., :2], axis=-1)
++                        slack = np.maximum(0. if problem.condense_dynamic else slack, depth)
+                     static_slack = np.maximum(raw_value['static_slack'], 0.)
+                     if problem.nstatic:
+                         depth = (cfg['loss']['robot_radius'] + problem.static_obstacles[:, None, 2] +
+                                  cfg['safety']['d_min'] + cfg['safety'].get('static_knot_margin', .005) -
+                                  np.linalg.norm(repaired_states[None, 1:, :2]-problem.static_obstacles[:, None, :2], axis=-1))
+                         static_slack = np.maximum(static_slack, depth)
+-                    value = problem.evaluate(np.r_[controls.ravel(), slack.ravel(), static_slack.ravel()])
++                    value = problem.evaluate(problem.pack(controls, slack, static_slack))
+                     segment_clearance = static_segment_clearance(repaired_states, all_static,
+                                                                  cfg['loss']['robot_radius'], cfg['safety']['d_min'])
+                     hard_floor_failed = (static_escape and segment_clearance.size and
+@@ -469,6 +593,13 @@ class IntegratedSolver:
+             status, reason, message = 9, ('static_solve_budget' if has_static else 'dynamic_solve_budget'), str(exc)
+         except (ValueError, FloatingPointError, RuntimeError, np.linalg.LinAlgError) as exc:
+             message = f"{type(exc).__name__}: {exc}"
++        if not accepted and static_escape and best is not None and solver_returned:
++            fallback_value = problem.evaluate(best[0])
++            if guarded_candidate(best[0], fallback_value):
++                value = fallback_value
++                controls, slack = value['controls'], value['slack']
++                accepted, escape_candidate = True, not budget_candidate
++                message = f'guarded fallback; {message}'
+         if accepted:
+             reason = 'budget_candidate' if budget_candidate else 'escape_candidate' if escape_candidate else ""
+             if budget_candidate or escape_candidate:
+@@ -484,7 +615,7 @@ class IntegratedSolver:
+             static_depth = (cfg['loss']['robot_radius'] + problem.static_obstacles[:, None, 2] + cfg['safety']['d_min'] + cfg['safety'].get('static_knot_margin', .005) -
+                             np.linalg.norm(states[None, 1:, :2]-problem.static_obstacles[:, None, :2], axis=-1))
+             static_slack = np.maximum(static_depth, 0.)
+-            value = problem.evaluate(np.r_[controls.ravel(), slack.ravel(), static_slack.ravel()])
++            value = problem.evaluate(problem.pack(controls, slack, static_slack))
+             # A timed-out solve may retry from the prior solver seed. This is
+             # only an initialization, never an executable retained plan;
+             # every subsequent result is projected and checked from current state.
+@@ -498,6 +629,14 @@ class IntegratedSolver:
+                         static_plan_violation(continuous, cfg['safety']['d_min'], cfg['safety']['first_step_min_surface_gap']))
+         dynamic_floor_violation = max(0.,float(np.max(slack-dynamic_upper))) if nd else 0.
+         final_violation = max(self._violation(value, base, future_only), final_static, dynamic_floor_violation)
++        value['static_obstacle_count'] = problem.nstatic
++        value['static_decision_variables'] = problem.nstatic_variables
++        value['static_constraint_count'] = n if problem.condense_static and problem.nstatic else problem.nstatic*n
++        value['dynamic_decision_variables'] = problem.ndynamic_variables
++        value['dynamic_constraint_count'] = nd
++        value['terminal_seed_used'] = terminal_seed_used
++        if terminal_seed_used:
++            message = f'terminal seed; {message}'
+         return IntegratedResult(controls.copy(), value["states"].copy(), slack.copy(), context, value,
+                                 bool(accepted), success, status, message, reason, elapsed, iterations,
+                                 problem.evaluations, warm, self.seed_solver._cold_restart, raw_violation,
+diff --git a/sa_srm_mpc_ros/sa_srm_mpc_ros/core.py b/sa_srm_mpc_ros/sa_srm_mpc_ros/core.py
+index b594eb7..9f30b4a 100644
+--- a/sa_srm_mpc_ros/sa_srm_mpc_ros/core.py
++++ b/sa_srm_mpc_ros/sa_srm_mpc_ros/core.py
+@@ -7,6 +7,18 @@ def finite(*values):
+     return all(math.isfinite(x) for x in values)
+ 
+ 
++def prediction_solve_budget(maximum, deadline, ros):
++    """Leave the mandatory 100 ms lease plus dispatch time after solving.
++
++    Called for lidar requests only; None means wait for a fresher prediction.
++    The supervisor's independent acceptance/expiry checks are unchanged.
++    """
++    if not finite(maximum, deadline, ros) or maximum <= 0:
++        raise ValueError('invalid prediction solve budget')
++    available = deadline-ros-.1-.02
++    return min(maximum, .085, available) if available >= .005 else None
++
++
+ @dataclass(frozen=True)
+ class State:
+     stamp: float
+diff --git a/sa_srm_mpc_ros/sa_srm_mpc_ros/lidar_obstacle_bridge.py b/sa_srm_mpc_ros/sa_srm_mpc_ros/lidar_obstacle_bridge.py
+index d09182b..795f5cb 100644
+--- a/sa_srm_mpc_ros/sa_srm_mpc_ros/lidar_obstacle_bridge.py
++++ b/sa_srm_mpc_ros/sa_srm_mpc_ros/lidar_obstacle_bridge.py
+@@ -18,7 +18,8 @@ from nav_msgs.msg import Odometry
+ from rclpy.qos import qos_profile_sensor_data
+ from .core import velocity_in_fixed_frame
+ from .lidar_scene_policy import (scan_clears_point, select_scene_obstacles, scene_visibility_complete,
+-                                wall_supported_circle_indices, StaticClassifier)
++                                wall_supported_circle_indices, dynamic_supported_static_indices,
++                                refine_fragmented_circles, StaticClassifier)
+ from std_msgs.msg import String
+ from tf2_ros import Buffer, TransformException, TransformListener
+ from scipy.optimize import linear_sum_assignment
+@@ -46,10 +47,14 @@ def discretize_segments(segments, spacing):
+         b = np.array([segment.last_point.x, segment.last_point.y], dtype=float)
+         if not np.isfinite(a).all() or not np.isfinite(b).all():
+             raise ValueError('invalid segment')
+-        count = max(1, math.ceil(float(np.linalg.norm(b-a))/spacing))
++        length = float(np.linalg.norm(b-a))
++        count = max(1, math.ceil(length/spacing))
++        # Adjacent discs still enclose every segment point. Use actual sample
++        # spacing, so a 0.15 m chord cannot become two radius-0.5 m obstacles.
++        radius = max(length/count/2, 1e-6)
+         for t in np.linspace(0., 1., count+1):
+             p = a+(b-a)*t
+-            points.append([float(p[0]), float(p[1]), spacing/2])
++            points.append([float(p[0]), float(p[1]), radius])
+     return points
+ 
+ 
+@@ -175,12 +180,18 @@ class LidarObstacleBridge(Node):
+             self.world_raw.publish(world)
+             tr = tf.transform.translation
+             circles = [(c.center.x, c.center.y, max(c.radius, c.true_radius)) for c in world.circles]
++            # true_radius is obstacle_detector's un-enlarged fitted radius,
++            # not simulator truth. Preserve that extractor-supplied padding.
++            enlargements = [max(0., c.radius-c.true_radius) for c in world.circles]
+             wall_circles=[]
+             if self.wall_circle_filter:
+                 segments=[((s.first_point.x,s.first_point.y),(s.last_point.x,s.last_point.y)) for s in world.segments]
+                 supported=set(wall_supported_circle_indices(circles,segments,(tr.x,tr.y)))
+                 wall_circles=[list(c) for i,c in enumerate(circles) if i in supported]
++                enlargements=[v for i,v in enumerate(enlargements) if i not in supported]
+                 circles=[c for i,c in enumerate(circles) if i not in supported]
++            segment_points = [((s.first_point.x, s.first_point.y), (s.last_point.x, s.last_point.y)) for s in world.segments]
++            circles = refine_fragmented_circles(circles, segment_points, enlargements, self.tracks.min_radius)
+             upstream_ids = [None] * len(circles)
+             # Upstream's timer stamp is not an observation stamp. It is used
+             # only to reject obviously old ID hints; KF updates use raw scan time.
+@@ -196,12 +207,17 @@ class LidarObstacleBridge(Node):
+             scan = self.scans.get(stamp.nanoseconds)
+             clear = (lambda point: scan_clears_point(scan, point, tf)) if scan is not None and scan.header.frame_id == msg.header.frame_id else None
+             scene = self.tracks.update(sec, circles, upstream_ids, (tr.x, tr.y), self.dynamic_roi, clear)
+-            static = discretize_segments(world.segments, self.spacing) if self.policy == 'discretize_static' else []
+-            static.extend(wall_circles)
+             distance = lambda xy: math.hypot(xy[0]-tr.x, xy[1]-tr.y)
+             dynamic, classified_static = self.classifier.update(scene['obstacles'])
+             dynamic_ids = {o['id'] for o in dynamic}
+             scene['static_track_estimates'] = [o for o in scene['obstacles'] if o['id'] not in dynamic_ids]
++            duplicate_circles, duplicate_segments = dynamic_supported_static_indices(
++                wall_circles, segment_points, dynamic, sec)
++            duplicate_circles, duplicate_segments = set(duplicate_circles), set(duplicate_segments)
++            static = discretize_segments([s for i, s in enumerate(world.segments) if i not in duplicate_segments],
++                                         self.spacing) if self.policy == 'discretize_static' else []
++            static.extend(c for i, c in enumerate(wall_circles) if i not in duplicate_circles)
++            # Independently classified stationary tracks are never erased.
+             static.extend(classified_static)
+             q = tf.transform.rotation
+             yaw = math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
+@@ -214,6 +230,8 @@ class LidarObstacleBridge(Node):
+                                     'segment_policy': self.policy, 'truncated': truncated,
+                                     'static_candidates': len(static),
+                                     'wall_supported_circles': len(wall_circles),
++                                    'dynamic_duplicate_static_circles': len(duplicate_circles),
++                                    'dynamic_duplicate_segments': len(duplicate_segments),
+                                     'dynamic_roi_radius': self.dynamic_roi, 'static_roi_radius': self.static_roi,
+                                     'circle_observations_outside_dynamic_roi': sum(distance(c)>self.dynamic_roi for c in circles),
+                                     'static_roi_omitted': sum(distance(s) > self.static_roi for s in static),
+diff --git a/sa_srm_mpc_ros/sa_srm_mpc_ros/lidar_scene_policy.py b/sa_srm_mpc_ros/sa_srm_mpc_ros/lidar_scene_policy.py
+index d31bd75..62cf95b 100644
+--- a/sa_srm_mpc_ros/sa_srm_mpc_ros/lidar_scene_policy.py
++++ b/sa_srm_mpc_ros/sa_srm_mpc_ros/lidar_scene_policy.py
+@@ -83,6 +83,87 @@ def wall_supported_circle_indices(circles, segments, sensor_xy, tolerance=.03, m
+     return supported
+ 
+ 
++def dynamic_supported_static_indices(circles, segments, dynamic, stamp, tolerance=.03):
++    """Remove static fits contained in a freshly observed moving track only.
++
++    Overlap alone is insufficient: nearby walls and distinct static cylinders
++    remain. Long walls, stale/coasting/tentative and slow tracks cannot erase
++    static geometry. No simulator state participates in this association.
++    """
++    supports = []
++    for o in dynamic:
++        try:
++            mean, radius = np.asarray(o['mean'], dtype=float), float(o['radius'])
++            observed = float(o['last_observation_stamp'])
++            if (o.get('status') == 'active' and mean.shape == (4,) and np.isfinite(mean).all() and
++                    math.isfinite(radius) and radius > 0 and abs(observed-stamp) < 1e-6 and
++                    np.linalg.norm(mean[2:]) >= .12):
++                supports.append((mean[:2], radius+tolerance))
++        except (KeyError, TypeError, ValueError):
++            continue
++    circle_indices, segment_indices = [], []
++    for i, circle in enumerate(circles):
++        c = np.asarray(circle, dtype=float)
++        if c.shape == (3,) and np.isfinite(c).all() and c[2] > 0 and any(
++                np.linalg.norm(c[:2]-center)+c[2] <= radius for center, radius in supports):
++            circle_indices.append(i)
++    for i, segment in enumerate(segments):
++        points = np.asarray(segment, dtype=float)
++        if (points.shape == (2, 2) and np.isfinite(points).all() and
++                np.linalg.norm(points[1]-points[0]) < .7 and any(
++                    np.all(np.linalg.norm(points-center, axis=1) <= radius) for center, radius in supports)):
++            segment_indices.append(i)
++    return circle_indices, segment_indices
++
++
++def refine_fragmented_circles(circles, segments, enlargements, min_radius=.2, tolerance=.015):
++    """Refit a circle supported by multiple nonparallel short scan fragments.
++
++    The extractor can split one visible arc into a small circle and two lines.
++    Refit only a well-conditioned, consistent ring of at least four endpoints;
++    one line, parallel lines and long walls cannot establish a circle. Nothing
++    is deleted here. The new disc encloses the old observed disc and all used
++    endpoints, including the extractor's original radius enlargement.
++    """
++    refined = [tuple(c) for c in circles]
++    for i, circle in enumerate(circles):
++        center, old_radius = np.asarray(circle[:2], dtype=float), float(circle[2])
++        search_radius = max(old_radius, min_radius)
++        selected = []
++        for segment in segments:
++            points = np.asarray(segment, dtype=float)
++            length = float(np.linalg.norm(points[1]-points[0]))
++            distances = np.linalg.norm(points-center, axis=1)
++            if (.04 <= length < min(.7, 2*search_radius) and
++                    np.all(distances >= .5*search_radius) and
++                    np.all(distances <= 1.6*search_radius+.03)):
++                selected.append(points)
++        if len(selected) < 2:
++            continue
++        directions = np.array([(p[1]-p[0])/np.linalg.norm(p[1]-p[0]) for p in selected])
++        if np.min(np.abs(directions @ directions.T)) > math.cos(math.pi/9):
++            continue
++        points = np.unique(np.round(np.concatenate(selected), 10), axis=0)
++        if len(points) < 4:
++            continue
++        origin = points.mean(axis=0)
++        offset = points-origin
++        matrix = 2*offset
++        if np.linalg.cond(matrix) > 10:
++            continue
++        fitted = origin+np.linalg.lstsq(matrix, np.sum(offset*offset, axis=1), rcond=None)[0]
++        distances = np.linalg.norm(points-fitted, axis=1)
++        radius = float(np.mean(distances))
++        shift = float(np.linalg.norm(fitted-center))
++        if (not .5*search_radius <= radius <= 1.5*search_radius or
++                shift > .6*search_radius or np.max(np.abs(distances-radius)) > tolerance):
++            continue
++        enlargement = max(0., float(enlargements[i]))
++        radius = max(float(distances.max())+enlargement, old_radius+shift)
++        refined[i] = (float(fitted[0]), float(fitted[1]), radius)
++    return refined
++
++
+ class StaticClassifier:
+     """Classify tracks with observation-time entry dwell and immediate exits.
+ 
+diff --git a/sa_srm_mpc_ros/sa_srm_mpc_ros/node.py b/sa_srm_mpc_ros/sa_srm_mpc_ros/node.py
+index a4a8f99..5a71218 100644
+--- a/sa_srm_mpc_ros/sa_srm_mpc_ros/node.py
++++ b/sa_srm_mpc_ros/sa_srm_mpc_ros/node.py
+@@ -22,7 +22,7 @@ from visualization_msgs.msg import Marker
+ import yaml
+ from numpy.linalg import LinAlgError
+ 
+-from .core import velocity_in_fixed_frame, OdomBuffer, StateAdapter, Supervisor, WorkerRecovery, goal_reached
++from .core import velocity_in_fixed_frame, OdomBuffer, StateAdapter, Supervisor, WorkerRecovery, goal_reached, prediction_solve_budget
+ from .worker import SolverWorker, stage4_solve
+ from .trace import Trace
+ from .lease_protocol import ShadowLeaseEncoder
+@@ -659,6 +659,7 @@ class SafeMPC(Node):
+                 request_due(state.stamp, self.last_request_stamp, self.supervisor.dt)):
+             obstacles = ()
+             prediction_deadline = None
++            solve_budget = self.supervisor.solve_budget
+             static_obstacles, visible = None, True
+             if SafeMPC._srm_enabled(self):
+                 try:
+@@ -679,13 +680,17 @@ class SafeMPC(Node):
+                     return
+                 if ros + 0.1 + solve_reserve > prediction_deadline + 1e-10:
+                     return
++                if getattr(self, 'perception_mode', 'truth') == 'lidar_scene':
++                    solve_budget = prediction_solve_budget(solve_budget, prediction_deadline, ros)
++                    if solve_budget is None:
++                        return
+             request = self.supervisor.request(ros, steady, self.goal)
+             if request is not None:
+                 if SafeMPC._srm_enabled(self):
+                     request = replace(request, fixed_frame=SafeMPC._fixed_frame(self), obstacles=obstacles,
+                         prediction_deadline=prediction_deadline,
+                         speed_limit=self.supervisor.speed[1], integration_digest=self.integration_digest,
+-                        solve_budget=self.supervisor.solve_budget, static_obstacles=static_obstacles,
++                        solve_budget=solve_budget, static_obstacles=static_obstacles,
+                         stamp_basis='lidar_scan' if getattr(self, 'perception_mode', 'truth') == 'lidar_scene' else 'gazebo_world_update',
+                         expected_acceleration_std=self.lidar_acceleration_std if getattr(self, 'perception_mode', 'truth') == 'lidar_scene' else None)
+                 self.worker.submit(request)
+@@ -702,6 +707,7 @@ class SafeMPC(Node):
+                                 epoch=request.epoch, goal=request.goal, previous=request.previous,
+                                 state=[state.x, state.y, state.yaw, state.v], obstacles=request.obstacles,
+                                 prediction_deadline=request.prediction_deadline, speed_limit=request.speed_limit,
++                                solve_budget=request.solve_budget,
+                                 effective_speed_limit=request.speed_limit,
+                                 perception_mode=getattr(self, 'perception_mode', 'truth'), visibility_complete=visible,
+                                 dynamic_count=len(obstacles), static_count=len(static_obstacles) if static_obstacles is not None else None)
+diff --git a/sa_srm_mpc_ros/sa_srm_mpc_ros/worker.py b/sa_srm_mpc_ros/sa_srm_mpc_ros/worker.py
+index 1dbbe23..b4aca44 100644
+--- a/sa_srm_mpc_ros/sa_srm_mpc_ros/worker.py
++++ b/sa_srm_mpc_ros/sa_srm_mpc_ros/worker.py
+@@ -67,9 +67,13 @@ def stage4_solve(request, root):
+     started = time.monotonic()
+     engine = _preload_stage4(root, request.integration_digest)
+     s = request.state
++    budget = request.solve_budget
++    if request.stamp_basis == 'lidar_scan' and budget is not None:
++        # Queueing/import time consumes the submission-time freshness budget.
++        budget = max(.001, budget-max(0., time.monotonic()-request.submitted))
+     out = engine.solve({'state': [s.x, s.y, s.yaw, s.v], 'stamp': s.stamp,
+         'goal': request.goal, 'previous': request.previous, 'speed_limit': request.speed_limit,
+-        'solve_budget': request.solve_budget, 'static_obstacles': request.static_obstacles,
++        'solve_budget': budget, 'static_obstacles': request.static_obstacles,
+         'stamp_basis': request.stamp_basis, 'expected_acceleration_std': request.expected_acceleration_std,
+         'fixed_frame': request.fixed_frame, 'obstacles': request.obstacles, 'seed': engine.config['simulation']['sampling_seed'] + request.plan_id})
+     controls = tuple(tuple(float(x) for x in row) for row in out['controls'][:3])
+diff --git a/sa_srm_mpc_ros/test/test_lidar_geometry.py b/sa_srm_mpc_ros/test/test_lidar_geometry.py
+index 3260617..f6cffd6 100644
+--- a/sa_srm_mpc_ros/test/test_lidar_geometry.py
++++ b/sa_srm_mpc_ros/test/test_lidar_geometry.py
+@@ -17,6 +17,16 @@ def test_discs_cover_line_and_degenerate_line():
+     with pytest.raises(ValueError): discretize_segments([line],0.)
+ 
+ 
++@pytest.mark.parametrize('length', [.15, .99, 1.01, 2.17])
++def test_actual_sample_spacing_covers_whole_segment_without_oversized_short_disc(length):
++    import numpy as np
++    line = N(first_point=point(0., 0.), last_point=point(length, 0.))
++    discs = np.array(discretize_segments([line], 1.))
++    samples = np.column_stack((np.linspace(0., length, 1001), np.zeros(1001)))
++    assert np.all(np.min(np.linalg.norm(samples[:, None]-discs[None, :, :2], axis=-1)-discs[None, :, 2], axis=1) <= 1e-12)
++    assert discs[:, 2].max() <= min(.5, length/2)
++
++
+ def test_transform_uses_full_rotation_and_rejects_nan():
+     q=N(x=0.,y=0.,z=math.sqrt(.5),w=math.sqrt(.5)); t=point(2.,3.,.5)
+     tf=N(transform=N(translation=t,rotation=q))
+diff --git a/sa_srm_mpc_ros/test/test_lidar_scene_selection.py b/sa_srm_mpc_ros/test/test_lidar_scene_selection.py
+index 191bd0a..3ece4a1 100644
+--- a/sa_srm_mpc_ros/test/test_lidar_scene_selection.py
++++ b/sa_srm_mpc_ros/test/test_lidar_scene_selection.py
+@@ -1,4 +1,60 @@
+ from sa_srm_mpc_ros.lidar_scene_policy import select_scene_obstacles, scene_visibility_complete, wall_supported_circle_indices
++from sa_srm_mpc_ros.lidar_scene_policy import dynamic_supported_static_indices
++from sa_srm_mpc_ros.lidar_scene_policy import refine_fragmented_circles
++import numpy as np
++
++
++def test_recorded_fragmented_arc_refit_encloses_old_disc_and_all_scan_endpoints():
++    circle = [-.7189413513, 1.2136049173, .199319727]
++    fragments = [((-.5251292631, 1.3666005166), (-.4655178584, 1.2514749052)),
++                 ((-.4690625274, 1.1312318416), (-.5384381039, 1.0386392811))]
++    wall = ((-2., .5), (-2., -2.7))
++    result = refine_fragmented_circles([circle], fragments+[wall], [.05])[0]
++    np.testing.assert_allclose(result[:2], [-.678, 1.207], atol=.002)
++    assert .27 < result[2] < .28
++    assert np.linalg.norm(np.array(result[:2])-circle[:2])+circle[2] <= result[2]+1e-12
++    assert np.all(np.linalg.norm(np.array(fragments)-result[:2], axis=2) <= result[2]-.05+1e-10)
++    track = dict(mean=[*result[:2], .2, 0.], radius=result[2], status='active', last_observation_stamp=2.)
++    assert dynamic_supported_static_indices([], fragments+[wall], [track], 2.) == ([], [0, 1])
++    shuffled = refine_fragmented_circles([circle], fragments[::-1]+[wall], [.05])[0]
++    np.testing.assert_array_equal(result, shuffled)
++
++
++def test_single_or_parallel_wall_fragments_cannot_refit_a_circle():
++    circle = [1., 0., .2]
++    one = [((1.2, -.2), (1.2, .2))]
++    parallel = [((1.2, -.12), (1.2, .12)), ((1.25, -.1), (1.25, .1))]
++    long_walls = [((1.2, -.5), (1.2, .5)), ((.8, -.5), (.8, .5))]
++    for segments in [one, parallel, long_walls]:
++        assert refine_fragmented_circles([circle], segments, [.05]) == [tuple(circle)]
++
++
++def test_fragment_refit_rejects_unstable_near_collinear_or_distant_ring():
++    circle = [0., 0., .2]
++    fragments = [((.25, -.04), (.25, .01)), ((.25, .02), (.26, .08))]
++    assert refine_fragmented_circles([circle], fragments, [.05]) == [tuple(circle)]
++    far = [((2., .1), (2.1, .2)), ((2.2, .1), (2.3, .0))]
++    assert refine_fragmented_circles([circle], far, [.05]) == [tuple(circle)]
++
++
++def test_dynamic_duplicate_requires_containment_and_fresh_moving_track():
++    track = {'mean': [1., 0., .24, 0.], 'radius': .2, 'status': 'active', 'last_observation_stamp': 2.}
++    circles = [[1., 0., .18], [1.2, 0., .18], [1., .4, .2]]
++    segments = [((.9, -.1), (1.1, .1)), ((1., -.5), (1., .5)),
++                ((1.2, -.2), (1.2, .2)), ((1., .4), (1.1, .4))]
++    assert dynamic_supported_static_indices(circles, segments, [track], 2.) == ([0], [0])
++    for changes in ({'status': 'coasting'}, {'status': 'tentative'},
++                    {'last_observation_stamp': 1.9}, {'mean': [1., 0., .01, 0.]}):
++        assert dynamic_supported_static_indices(circles, segments, [{**track, **changes}], 2.) == ([], [])
++
++
++def test_dual_recorded_short_chord_is_covered_by_dynamic_not_a_static_wall():
++    # Raw scan geometry at t=26.062 from the failed condensed-only pilot.
++    track = {'mean': [.067, 3.313, -.25, 0.], 'radius': .237, 'status': 'active',
++             'last_observation_stamp': 26.062}
++    segments = [((.115273, 3.090969), (-.030949, 3.218973)),
++                ((-2.004668, 1.975658), (-1.996482, -.296924))]
++    assert dynamic_supported_static_indices([], segments, [track], 26.062) == ([], [0])
+ 
+ 
+ def test_topk_prefers_approach_and_flags_truncation():
+diff --git a/tests/test_integration_solver.py b/tests/test_integration_solver.py
+index 5f5a386..f4664f7 100644
+--- a/tests/test_integration_solver.py
++++ b/tests/test_integration_solver.py
+@@ -196,18 +196,20 @@ def test_lidar_safety_slack_cannot_hide_future_nominal_collision():
+     def collision(fun,x0,**kwargs):
+         x=x0.copy();u=np.zeros((n,2));u[:4,0]=1.;x[:2*n]=u.ravel()
+         path=rollout(np.array([0.,0.,0.,0.]),u,.1)
+-        # Overfill the slack bounds, as a buggy optimizer might. Constraint
+-        # residual is small, but this candidate crosses the mean target.
+-        x[2*n:]=np.maximum(.9-np.linalg.norm(path[1:,:2]-[.7,0.],axis=1),0.)
++        # Online slack is now eliminated: a collision cannot be hidden by
++        # adding a free slack variable. The retained distance floor must fail.
++        if len(x)>2*n:
++            x[2*n:]=np.maximum(.9-np.linalg.norm(path[1:,:2]-[.7,0.],axis=1),0.)
+         return SimpleNamespace(x=x,fun=fun(x),success=True,status=0,message='fixture',nit=1)
+     with patch('integration.solver.minimize',side_effect=collision):
+         out=IntegratedSolver(cfg).solve([0.,0.,0.,0.],[4.,0.],[0.,0.],
+             [pred],np.random.default_rng(2),static_escape=True)
+     assert not out.accepted
+-    assert out.fallback_reason=='repaired_constraint_guard'
++    assert out.raw_violation > .02
++    assert out.fallback_reason=='solver_failure'
+ 
+ 
+-def test_low_covariance_does_not_remove_executable_relative_motion_reserve():
++def test_low_covariance_escape_window_still_requires_improvement_over_braking():
+     cfg=load_config();cfg['base'].limits['speed'][1]=.4;n=cfg['model']['horizon']
+     means=np.tile([.7,0.,.25,0.],(n,1));means[:,0]+=.25*.1*np.arange(1,n+1)
+     pred={'mean_states':means,'cov_states':np.tile(np.eye(4)*1e-10,(n,1,1))}
+@@ -217,7 +219,12 @@ def test_low_covariance_does_not_remove_executable_relative_motion_reserve():
+         out=IntegratedSolver(cfg).solve([0.,0.,0.,0.],[-4.,0.],[0.,0.],
+             [pred],np.random.default_rng(2),static_escape=True)
+     assert not out.accepted
+-    assert out.raw_violation>.02
++    # The immutable first step now activates escape instead of making the NLP
++    # impossible. A stationary/turning plan still cannot bypass the independent
++    # escape-versus-braking check merely by spending nominal-margin slack.
++    assert out.raw_violation == pytest.approx(0.)
++    assert out.fallback_reason == 'first_step_slack_guard'
++    assert out.slack[0, 0] > cfg['safety']['first_step_slack_limit']
+ 
+ def test_full_horizon_reserve_rejects_far_future_intrusion():
+     cfg=load_config();cfg['base'].limits['speed'][1]=.4;n=cfg['model']['horizon']

@@ -67,9 +67,13 @@ def stage4_solve(request, root):
     started = time.monotonic()
     engine = _preload_stage4(root, request.integration_digest)
     s = request.state
+    budget = request.solve_budget
+    if request.stamp_basis == 'lidar_scan' and budget is not None:
+        # Queueing/import time consumes the submission-time freshness budget.
+        budget = max(.001, budget-max(0., time.monotonic()-request.submitted))
     out = engine.solve({'state': [s.x, s.y, s.yaw, s.v], 'stamp': s.stamp,
         'goal': request.goal, 'previous': request.previous, 'speed_limit': request.speed_limit,
-        'solve_budget': request.solve_budget, 'static_obstacles': request.static_obstacles,
+        'solve_budget': budget, 'static_obstacles': request.static_obstacles,
         'stamp_basis': request.stamp_basis, 'expected_acceleration_std': request.expected_acceleration_std,
         'fixed_frame': request.fixed_frame, 'obstacles': request.obstacles, 'seed': engine.config['simulation']['sampling_seed'] + request.plan_id})
     controls = tuple(tuple(float(x) for x in row) for row in out['controls'][:3])
