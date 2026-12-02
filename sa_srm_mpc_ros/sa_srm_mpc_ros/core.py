@@ -73,6 +73,7 @@ class Result:
     first_step_slack: float = None
     iterations: int = 0
     warm_started: bool = None
+    costs: tuple = ()
 
 
 def velocity_in_fixed_frame(vx, vy, qx, qy, qz, qw, velocity_frame):

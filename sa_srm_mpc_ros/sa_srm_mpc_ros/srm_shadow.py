@@ -249,6 +249,13 @@ class ShadowEngine:
                 'solve_seconds': result.solve_seconds, 'warm_started': result.warm_started,
                 'controls': result.controls.tolist(), 'states': result.states.tolist(),
                 'risk_cost': result.components['risk_cost'],
+                # Diagnostic values from the final candidate, including any
+                # repair/fallback. No extra rollout or risk sampling here.
+                'costs': {'goal': float(result.components['goal_cost']),
+                          'control': float(result.components['control_cost']),
+                          'risk': float(self.config['risk']['weight'] * result.components['risk_cost']),
+                          'slack': float(result.components['slack_cost']),
+                          'total': float(result.components['objective'])},
                 'theta': result.context.theta.tolist() if result.context is not None else [],
                 'sigma': result.context.sigma.tolist() if result.context is not None else [],
                 'violation': result.violation}

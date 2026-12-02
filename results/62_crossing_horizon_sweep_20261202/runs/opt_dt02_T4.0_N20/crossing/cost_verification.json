@@ -1,0 +1,150 @@
+{
+  "frames": 221,
+  "requests": 221,
+  "unmatched_request_plan_ids": [],
+  "accepted": 220,
+  "accepted_rate": 0.995475113122172,
+  "solver_success": 221,
+  "solver_success_rate": 1.0,
+  "status_counts": {
+    "0": 221
+  },
+  "fallback_counts": {
+    "budget_candidate": 0,
+    "escape_candidate": 0
+  },
+  "rejection_reasons": {
+    "scene changed while solving": 1
+  },
+  "rejection_events": {
+    "result_rejection_stop": 0,
+    "scene_changed_stop": 1,
+    "completed_solve_late": 0,
+    "replacement_skipped": 0,
+    "worker_recovery_started": 0,
+    "worker_recovery_wait": 0,
+    "solver_failure_stop": 0,
+    "safety_guard_stop": 0,
+    "failed_replacement_retained": 0,
+    "old_goal_result_discarded": 0
+  },
+  "unhandled_rejection_plan_ids": [],
+  "paced_stopped_handoffs": 0,
+  "worker_faults": 0,
+  "solver_ms": {
+    "p50": 44.35851099970023,
+    "p95": 62.75075200028368,
+    "max": 79.9058700004025
+  },
+  "worker_ms": {
+    "p50": 44.99817699979758,
+    "p95": 63.39750900042418,
+    "max": 80.69952999994712
+  },
+  "end_to_end_ms": {
+    "p50": 49.99925500032987,
+    "p95": 69.9912009995387,
+    "max": 90.01294599966059
+  },
+  "replan_hz": {
+    "sim": 10.010513324496047,
+    "wall": 10.004803850882471
+  },
+  "goal_reached": true,
+  "arrival_sim_s": 25.845000000000002,
+  "last_truth_goal_distance_m": 0.013866261919379425,
+  "goal_position_tolerance_m": 0.1,
+  "truth_within_goal_tolerance": true,
+  "min_cylinder_clearance_m": 1.0893466496696793,
+  "min_wall_clearance_m": 1.6846128809629486,
+  "steps": 20,
+  "costs": {
+    "total_cost": {
+      "mean": 334.0585493449203,
+      "max": 35692.70461737599,
+      "mean_per_step": 16.702927467246017,
+      "max_per_step": 1784.6352308687995
+    },
+    "goal_cost": {
+      "mean": 171.35036731191823,
+      "max": 504.2780932227158,
+      "mean_per_step": 8.567518365595912,
+      "max_per_step": 25.213904661135793
+    },
+    "control_cost": {
+      "mean": 0.250816723947844,
+      "max": 43.18701636334303,
+      "mean_per_step": 0.0125408361973922,
+      "max_per_step": 2.1593508181671512
+    },
+    "risk_cost": {
+      "mean": 1.2867653603332405,
+      "max": 7.2266317018326705,
+      "mean_per_step": 0.06433826801666202,
+      "max_per_step": 0.36133158509163354
+    },
+    "weighted_risk_cost": {
+      "mean": 2.573530720666481,
+      "max": 14.453263403665341,
+      "mean_per_step": 0.12867653603332405,
+      "max_per_step": 0.7226631701832671
+    },
+    "slack_cost": {
+      "mean": 159.8838345883877,
+      "max": 35280.02073246871,
+      "mean_per_step": 7.994191729419386,
+      "max_per_step": 1764.0010366234353
+    },
+    "dynamic_slack_cost": {
+      "mean": 159.8838345883877,
+      "max": 35280.02073246871,
+      "mean_per_step": 7.994191729419386,
+      "max_per_step": 1764.0010366234353
+    },
+    "static_slack_cost": {
+      "mean": 0.0,
+      "max": 0.0,
+      "mean_per_step": 0.0,
+      "max_per_step": 0.0
+    }
+  },
+  "max_absolute_errors": {
+    "total_identity": 0.0,
+    "weighted_risk": 0.0,
+    "slack_split": 0.0,
+    "goal_recalculation": 0.0,
+    "control_recalculation": 3.3306690738754696e-16
+  },
+  "tolerances": {
+    "total_identity": 1e-08,
+    "weighted_risk": 1e-08,
+    "slack_split": 1e-08,
+    "goal_recalculation": 1e-06,
+    "control_recalculation": 1e-06
+  },
+  "cost_identity_pass_rate": 1.0,
+  "last_result_terminal": {
+    "theta_end": [
+      5.0
+    ],
+    "sigma_end": [
+      0.9418020157899436
+    ],
+    "clearance_end": [
+      2.6670225298559602
+    ]
+  },
+  "last_dynamic_result_terminal": {
+    "plan_id": 221,
+    "ros": 25.855,
+    "theta_end": [
+      5.0
+    ],
+    "sigma_end": [
+      0.9418020157899436
+    ],
+    "clearance_end": [
+      2.6670225298559602
+    ]
+  }
+}

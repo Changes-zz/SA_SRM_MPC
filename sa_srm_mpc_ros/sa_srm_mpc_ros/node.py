@@ -27,6 +27,7 @@ from .worker import SolverWorker, stage4_solve
 from .trace import Trace
 from .lease_protocol import ShadowLeaseEncoder
 from .deployment import require_deployment
+from .cost_markers import cost_marker
 
 
 def seconds(stamp):
@@ -372,20 +373,8 @@ class SafeMPC(Node):
             pose.pose.orientation.w = 1.
             path.poses.append(pose)
         self.plan_publisher.publish(path)
-        if result.risk_cost is not None and math.isfinite(result.risk_cost) and result.predicted:
-            marker = Marker()
-            marker.header = path.header
-            marker.ns, marker.id = 'mpc_risk', 0
-            marker.type, marker.action = Marker.TEXT_VIEW_FACING, Marker.ADD
-            marker.pose.position.x = float(result.predicted[0][0])
-            marker.pose.position.y = float(result.predicted[0][1])
-            marker.pose.position.z = 1.0
-            marker.pose.orientation.w = 1.
-            marker.scale.z = .2
-            marker.color.r, marker.color.g, marker.color.b, marker.color.a = 1., 1., 0., 1.
-            marker.text = f'SRM sum: {result.risk_cost:.2f}'
-            marker.lifetime = rclpy.duration.Duration(seconds=.4).to_msg()
-            self.risk_publisher.publish(marker)
+        if result.predicted:
+            self.risk_publisher.publish(cost_marker(path.header, result.predicted[0], result.costs))
 
     def _stop_for_prediction_fault(self, ros, steady, reason=None):
         SafeMPC._mark_plan_dirty(self)
@@ -878,7 +867,8 @@ class SafeMPC(Node):
                         worker_started=result.worker_started, worker_finished=result.worker_finished,
                         parent_received=result.parent_received, state_received=result.request.state.received,
                         status=result.status, nfev=result.nfev, njev=result.njev, message=result.message, reason=self.supervisor.reason,
-                        risk_cost=result.risk_cost, theta=result.theta, fallback_reason=result.fallback_reason,
+                        risk_cost=result.risk_cost, costs=dict(result.costs),
+                        theta=result.theta, fallback_reason=result.fallback_reason,
                         raw_violation=result.raw_violation, first_step_slack=result.first_step_slack,
                         iterations=result.iterations, warm_started=result.warm_started,
                         a=result.a if math.isfinite(result.a) else None,

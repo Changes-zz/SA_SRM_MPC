@@ -1,0 +1,76 @@
+{
+  "scene": "crossing",
+  "movie": "/home/changes/Research/SA_SRM_MPC/results/59_rviz_report_videos_20261201/comparison_30/videos/crossing_rviz.mp4",
+  "goal_reached": {
+    "event": "goal_reached",
+    "ros": 24.860000000000003,
+    "steady": 14279.10590272
+  },
+  "parameters": {
+    "scene": "scene1",
+    "scenario": "crossing",
+    "mode": "motion",
+    "spawn": [
+      0.0,
+      -1.0
+    ],
+    "goal": [
+      0.0,
+      4.0
+    ],
+    "yaw": 1.5707963267948966,
+    "speed_limit_mps": 0.4,
+    "robot_radius_m": 0.3,
+    "mpc_root": "/home/changes/Research/SA_SRM_MPC/results/59_rviz_report_videos_20261201/comparison_configs/horizon_30",
+    "dt": 0.1,
+    "horizon": 30,
+    "horizon_s": 3.0,
+    "acceleration_std": 0.4,
+    "ros_domain": 229,
+    "gazebo_port": 11475,
+    "scan_impairment": {
+      "noise_std_m": 0.0,
+      "delay_sim_s": 0.0,
+      "seed": 1
+    }
+  },
+  "first_odom": [
+    0.304,
+    1.796025139769869e-05,
+    -0.999995793270778
+  ],
+  "last_odom": [
+    30.904,
+    0.0021381532353205723,
+    3.9985222390690716
+  ],
+  "odom_samples": 901,
+  "max_dynamic_tracks": 1,
+  "max_static_tracks": 1,
+  "max_occlusion_count": 0,
+  "media": {
+    "programs": [],
+    "streams": [
+      {
+        "width": 1280,
+        "height": 960,
+        "r_frame_rate": "20/1",
+        "nb_frames": "611"
+      }
+    ],
+    "format": {
+      "duration": "30.550000"
+    }
+  },
+  "camera": {
+    "Class": "rviz_default_plugins/Orbit",
+    "Distance": 15.0,
+    "Pitch": 1.38,
+    "Yaw": 1.5707963267948966,
+    "Focal Point": {
+      "X": -0.7,
+      "Y": 1.5,
+      "Z": 0.0
+    }
+  }
+}

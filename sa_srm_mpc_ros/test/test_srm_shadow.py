@@ -107,6 +107,9 @@ def test_integrated_shadow_retains_negative_initial_speed_and_warm_start():
             'stamp': 10.05, 'seed': 2026, 'speed_limit': .25,
             'obstacles': [{**distribution(), 'covariance': (np.eye(4)*.001).tolist()}]}
     first = engine.solve(data)
+    costs = first['costs']
+    assert costs['risk'] == pytest.approx(engine.config['risk']['weight'] * first['risk_cost'])
+    assert costs['total'] == pytest.approx(sum(costs[key] for key in ('goal', 'control', 'risk', 'slack')))
     assert first['states'][0][3] == -.02
     assert min(row[3] for row in first['states'][1:]) >= -1e-8
     assert max(row[3] for row in first['states'][1:]) <= .25 + 1e-8

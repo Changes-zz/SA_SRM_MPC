@@ -1,0 +1,104 @@
+[INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/62_crossing_horizon_sweep_20261202/runs/T2.0_N20/ros/2026-12-02-14-22-25-238290-changes-Jiaolong-Series-MRID6-64011
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [64165]
+[INFO] [robot_state_publisher-2]: process started with pid [64167]
+[INFO] [spawn_entity.py-3]: process started with pid [64169]
+[INFO] [odom_tf-4]: process started with pid [64171]
+[INFO] [obstacle_extractor_node-5]: process started with pid [64173]
+[INFO] [lidar_obstacle_bridge-6]: process started with pid [64175]
+[INFO] [obstacle_tracker_node-7]: process started with pid [64177]
+[obstacle_extractor_node-5] [INFO] [1796192545.579002281] [obstacle_extractor]: [Obstacle Extractor]: Initializing node
+[obstacle_tracker_node-7] [INFO] [1796192545.581572709] [obstacle_tracker]: [Obstacle Tracker]: Initializing node
+[obstacle_extractor_node-5] [INFO] [1796192545.585254876] [obstacle_extractor]: Using LaserScan topic
+[robot_state_publisher-2] [WARN] [1796192545.585409466] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1796192545.585500437] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1796192545.585545472] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796192545.585551393] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1796192545.585556533] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1796192545.585562033] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1796192545.585566882] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1796192545.585571381] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1796192545.585575368] [robot_state_publisher]: got segment rear_right_wheel_link
+[spawn_entity.py-3] [INFO] [1796192545.842296660] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1796192545.842624196] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1796192545.844293672] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1796192545.855277416] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1796192545.855475788] [spawn_entity]: Waiting for service /spawn_entity
+[lidar_obstacle_bridge-6] [INFO] [1796192546.515484344] [lidar_obstacle_bridge]: Experiment lidar source: /home/changes/Research/SA_SRM_MPC/results/62_crossing_horizon_sweep_20261202/experiment_src/sa_srm_mpc_ros/lidar_obstacle_bridge.py
+[gzserver-1] [INFO] [1796192547.189477430] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1796192547.189924600] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1796192547.360457403] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-3] [INFO] [1796192547.571441457] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1796192547.696940763] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1796192547.696977261] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1796192547.696985747] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1796192547.696991207] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1796192547.702323104] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+[gzserver-1] [INFO] [1796192547.702702005] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[gzserver-1] [INFO] [1796192547.706349778] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1796192547.706367872] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 64169]
+[INFO] [python3-8]: process started with pid [64511]
+[INFO] [safe_mpc_controller-9]: process started with pid [64715]
+[safe_mpc_controller-9] [INFO] [1796192553.841103297] [safe_mpc_controller]: Stage 1 root: /home/changes/Research/SA_SRM_MPC/results/62_crossing_horizon_sweep_20261202/horizon_configs/horizon_20; config SHA-256: 0c1be73d22f57c91233ac52c0b4b3e2ef80ca2599ce6858d41e992b6e507e39d
+[safe_mpc_controller-9] [INFO] [1796192553.841459967] [safe_mpc_controller]: Experiment controller source: /home/changes/Research/SA_SRM_MPC/results/62_crossing_horizon_sweep_20261202/experiment_src/sa_srm_mpc_ros/node.py
+[safe_mpc_controller-9] [INFO] [1796192554.479985237] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192554.630579415] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192558.030090272] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192558.079987687] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] /usr/lib/python3/dist-packages/scipy/optimize/_optimize.py:284: RuntimeWarning: Values in x were outside bounds during a minimize step, clipping to bounds
+[safe_mpc_controller-9]   warnings.warn("Values in x were outside bounds during a "
+[safe_mpc_controller-9] [INFO] [1796192568.230133366] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192568.330188796] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192568.780019216] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1796192568.829758384] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192568.929934109] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192568.979992126] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1796192569.030299952] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192569.130077359] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192569.380043303] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1796192569.430544322] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192569.630180991] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192575.029808717] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192575.080312672] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192587.029882294] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1796192587.080183618] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192587.130272523] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192588.630281120] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192588.730353973] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192593.830267678] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1796192593.879931915] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192593.930179408] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192594.829974500] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1796192594.879804549] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192594.929868367] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192601.029985631] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1796192601.080017770] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192601.130000596] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192602.180281387] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-9] [INFO] [1796192602.229846278] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192602.280021916] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192605.630169302] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-9] [INFO] [1796192605.680236376] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-9] [INFO] [1796192609.530003626] [safe_mpc_controller]: controller: state stale
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [safe_mpc_controller-9]: sending signal 'SIGINT' to process[safe_mpc_controller-9]
+[INFO] [python3-8]: sending signal 'SIGINT' to process[python3-8]
+[INFO] [obstacle_tracker_node-7]: sending signal 'SIGINT' to process[obstacle_tracker_node-7]
+[INFO] [lidar_obstacle_bridge-6]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-6]
+[INFO] [obstacle_extractor_node-5]: sending signal 'SIGINT' to process[obstacle_extractor_node-5]
+[INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[obstacle_tracker_node-7] [INFO] [1796192621.571072296] [rclcpp]: signal_handler(signum=2)
+[obstacle_extractor_node-5] [INFO] [1796192621.572355787] [rclcpp]: signal_handler(signum=2)
+[robot_state_publisher-2] [INFO] [1796192621.574560158] [rclcpp]: signal_handler(signum=2)
+[INFO] [obstacle_tracker_node-7]: process has finished cleanly [pid 64177]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 64167]
+[INFO] [obstacle_extractor_node-5]: process has finished cleanly [pid 64173]
+[INFO] [python3-8]: process has finished cleanly [pid 64511]
+[INFO] [odom_tf-4]: process has finished cleanly [pid 64171]
+[INFO] [lidar_obstacle_bridge-6]: process has finished cleanly [pid 64175]
+[INFO] [gzserver-1]: process has finished cleanly [pid 64165]
+[INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+[INFO] [safe_mpc_controller-9]: process has finished cleanly [pid 64715]

@@ -28,6 +28,8 @@ def stage1_solve(request, root):
                   float(result.controls[0, 1]), result.solve_seconds, result.status, result.message,
                   tuple(tuple(float(x) for x in row) for row in result.predicted_states),
                   nfev=result.nfev, njev=result.njev,
+                  costs=(('goal', float(result.goal_cost)), ('control', float(result.control_cost)),
+                         ('risk', 0.), ('slack', 0.), ('total', float(result.objective))),
                   controls=tuple(tuple(float(x) for x in row) for row in result.controls[:3]))
 
 
@@ -83,7 +85,8 @@ def stage4_solve(request, root):
         predicted=tuple(tuple(float(x) for x in row) for row in out['states']), controls=controls,
         risk_cost=float(out['risk_cost']), theta=tuple(tuple(float(x) for x in row) for row in out['theta']),
         fallback_reason=out['fallback_reason'], raw_violation=out['raw_violation'],
-        first_step_slack=out['first_step_slack'], iterations=out['iterations'], warm_started=out['warm_started'])
+        first_step_slack=out['first_step_slack'], iterations=out['iterations'], warm_started=out['warm_started'],
+        costs=tuple((key, float(value)) for key, value in out.get('costs', {}).items()))
 
 
 def _child(conn, solver, root, config_digest, integration_digest=None, preload=False):

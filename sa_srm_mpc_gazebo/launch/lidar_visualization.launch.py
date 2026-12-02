@@ -34,6 +34,7 @@ def setup(context):
         Node(package='sa_srm_mpc_ros', executable='lidar_perception_visualizer',
              parameters=[{**common, 'sensor_frame': arg('sensor_frame'), 'goal_frame': arg('goal_frame'),
                           'goal_x': float(arg('goal_x')), 'goal_y': float(arg('goal_y')),
+                          'prediction_steps': int(arg('prediction_steps')),
                           'dynamic_roi_radius': float(arg('dynamic_roi_radius'))}], output='screen'),
         RegisterEventHandler(OnProcessExit(target_action=rviz,
                              on_exit=[EmitEvent(event=Shutdown(reason='RViz closed'))])),
@@ -46,6 +47,7 @@ def generate_launch_description():
     defaults = {'map_file': str(share/'maps/scene1.txt'), 'fixed_frame': 'world',
                 'goal_frame': 'world', 'sensor_frame': 'VLP_16', 'odom_topic': '/odom',
                 'goal_x': '0.0', 'goal_y': '4.0', 'dynamic_roi_radius': '6.0',
+                'prediction_steps': '20',
                 'obstacle_height': '5.0',
                 'show_static_map': 'true', 'use_sim_time': 'true', 'rviz': 'true'}
     return LaunchDescription([*(DeclareLaunchArgument(k, default_value=v) for k, v in defaults.items()),

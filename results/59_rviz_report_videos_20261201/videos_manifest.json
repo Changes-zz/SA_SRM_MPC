@@ -1,0 +1,342 @@
+[
+  {
+    "name": "formal_crossing_T2.0_v0.28",
+    "video": "videos/formal_crossing_T2.0_v0.28.mp4",
+    "sha256": "150b32cb0aa664bdca500f2a65c726132a31a6bd49cf6adc8afcf21c3012b9a5",
+    "media": {
+      "programs": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 872,
+          "r_frame_rate": "20/1",
+          "nb_frames": "669"
+        }
+      ],
+      "format": {
+        "duration": "33.450000"
+      }
+    },
+    "parameters": {
+      "scene": "scene1",
+      "scenario": "crossing",
+      "mode": "motion",
+      "spawn": [
+        0.0,
+        -1.0
+      ],
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "yaw": 1.5707963267948966,
+      "speed_limit_mps": 0.28,
+      "robot_radius_m": 0.3,
+      "mpc_root": "/home/changes/Research/SA_SRM_MPC",
+      "dt": 0.1,
+      "horizon": 20,
+      "horizon_s": 2.0,
+      "acceleration_std": 0.4,
+      "ros_domain": 229,
+      "gazebo_port": 11475,
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1
+      }
+    },
+    "goal_reached": true,
+    "goal_stamp": 27.770000000000003,
+    "dynamic_gap_estimate_m": {
+      "r3_a": 0.3987838092808871
+    },
+    "minimum_wall_gap_estimate_m": 1.3165454761331588,
+    "acceptance_fraction": 1.0,
+    "rejection_reasons": {},
+    "solve_p95_s": 0.053900111899929465
+  },
+  {
+    "name": "formal_mixed_T2.0_v0.28",
+    "video": "videos/formal_mixed_T2.0_v0.28.mp4",
+    "sha256": "a64dc19ba6b0f4cef072126257c1ddad78b7c606a3e882fe996c09281ca0c20c",
+    "media": {
+      "programs": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 872,
+          "r_frame_rate": "20/1",
+          "nb_frames": "716"
+        }
+      ],
+      "format": {
+        "duration": "35.800000"
+      }
+    },
+    "parameters": {
+      "scene": "scene1",
+      "scenario": "mixed",
+      "mode": "motion",
+      "spawn": [
+        0.0,
+        -1.0
+      ],
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "yaw": 1.5707963267948966,
+      "speed_limit_mps": 0.28,
+      "robot_radius_m": 0.3,
+      "mpc_root": "/home/changes/Research/SA_SRM_MPC",
+      "dt": 0.1,
+      "horizon": 20,
+      "horizon_s": 2.0,
+      "acceleration_std": 0.4,
+      "ros_domain": 229,
+      "gazebo_port": 11475,
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1
+      }
+    },
+    "goal_reached": true,
+    "goal_stamp": 30.05,
+    "dynamic_gap_estimate_m": {
+      "r3_a": 0.4347277180418091,
+      "r3_static": 0.9520662474047368
+    },
+    "minimum_wall_gap_estimate_m": 1.0896454413012087,
+    "acceptance_fraction": 1.0,
+    "rejection_reasons": {},
+    "solve_p95_s": 0.05077864099985163
+  },
+  {
+    "name": "formal_dual_T2.0_v0.28",
+    "video": "videos/formal_dual_T2.0_v0.28.mp4",
+    "sha256": "2602210c99f499109bbc7b2f73d4d80ca46e04905f16aaa22dddbe96bb5ab1b5",
+    "media": {
+      "programs": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 872,
+          "r_frame_rate": "20/1",
+          "nb_frames": "1130"
+        }
+      ],
+      "format": {
+        "duration": "56.500000"
+      }
+    },
+    "parameters": {
+      "scene": "scene1",
+      "scenario": "dual",
+      "mode": "motion",
+      "spawn": [
+        0.0,
+        -1.0
+      ],
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "yaw": 1.5707963267948966,
+      "speed_limit_mps": 0.28,
+      "robot_radius_m": 0.3,
+      "mpc_root": "/home/changes/Research/SA_SRM_MPC",
+      "dt": 0.1,
+      "horizon": 20,
+      "horizon_s": 2.0,
+      "acceleration_std": 0.4,
+      "ros_domain": 229,
+      "gazebo_port": 11475,
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1
+      }
+    },
+    "goal_reached": true,
+    "goal_stamp": 50.550000000000004,
+    "dynamic_gap_estimate_m": {
+      "r3_a": 0.4546332840122971,
+      "r3_b": 0.3698359903238514
+    },
+    "minimum_wall_gap_estimate_m": 1.4492103022934015,
+    "acceptance_fraction": 1.0,
+    "rejection_reasons": {},
+    "solve_p95_s": 0.053942243400524593
+  },
+  {
+    "name": "formal_occlusion_T2.0_v0.28",
+    "video": "videos/formal_occlusion_T2.0_v0.28.mp4",
+    "sha256": "7a38a48a9294a8eb3b589c63db659fdcb21b2b0ffc17caf803449a33c2bdf74d",
+    "media": {
+      "programs": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 872,
+          "r_frame_rate": "20/1",
+          "nb_frames": "584"
+        }
+      ],
+      "format": {
+        "duration": "29.200000"
+      }
+    },
+    "parameters": {
+      "scene": "scene1",
+      "scenario": "occlusion",
+      "mode": "motion",
+      "spawn": [
+        0.0,
+        -1.0
+      ],
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "yaw": 1.5707963267948966,
+      "speed_limit_mps": 0.28,
+      "robot_radius_m": 0.3,
+      "mpc_root": "/home/changes/Research/SA_SRM_MPC",
+      "dt": 0.1,
+      "horizon": 20,
+      "horizon_s": 2.0,
+      "acceleration_std": 0.4,
+      "ros_domain": 229,
+      "gazebo_port": 11475,
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1
+      }
+    },
+    "goal_reached": true,
+    "goal_stamp": 23.450000000000003,
+    "dynamic_gap_estimate_m": {
+      "r3_a": 1.7122001314152184
+    },
+    "minimum_wall_gap_estimate_m": 1.678125781602266,
+    "acceptance_fraction": 1.0,
+    "rejection_reasons": {},
+    "solve_p95_s": 0.03856828780044452
+  },
+  {
+    "name": "crossing_T2.0_v0.40",
+    "video": "videos/crossing_T2.0_v0.40.mp4",
+    "sha256": "f40387b7eb33c146d5402020e6456f36ce7af74d2ebcc95088be9b6021b69906",
+    "media": {
+      "programs": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 872,
+          "r_frame_rate": "20/1",
+          "nb_frames": "635"
+        }
+      ],
+      "format": {
+        "duration": "31.750000"
+      }
+    },
+    "parameters": {
+      "scene": "scene1",
+      "scenario": "crossing",
+      "mode": "motion",
+      "spawn": [
+        0.0,
+        -1.0
+      ],
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "yaw": 1.5707963267948966,
+      "speed_limit_mps": 0.4,
+      "robot_radius_m": 0.3,
+      "mpc_root": "/home/changes/Research/SA_SRM_MPC/results/59_rviz_report_videos_20261201/comparison_configs/horizon_20",
+      "dt": 0.1,
+      "horizon": 20,
+      "horizon_s": 2.0,
+      "acceleration_std": 0.4,
+      "ros_domain": 229,
+      "gazebo_port": 11475,
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1
+      }
+    },
+    "goal_reached": true,
+    "goal_stamp": 26.040000000000003,
+    "dynamic_gap_estimate_m": {
+      "r3_a": 0.3692832134877043
+    },
+    "minimum_wall_gap_estimate_m": 0.4352944035873059,
+    "acceptance_fraction": 0.9910714285714286,
+    "rejection_reasons": {
+      "solver failure": 2
+    },
+    "solve_p95_s": 0.06413968924980508
+  },
+  {
+    "name": "crossing_T3.0_v0.40",
+    "video": "videos/crossing_T3.0_v0.40.mp4",
+    "sha256": "ae2a88aac81ffa74356ead9d25e9846657760afaf762dfe024773370da9b148b",
+    "media": {
+      "programs": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 872,
+          "r_frame_rate": "20/1",
+          "nb_frames": "611"
+        }
+      ],
+      "format": {
+        "duration": "30.550000"
+      }
+    },
+    "parameters": {
+      "scene": "scene1",
+      "scenario": "crossing",
+      "mode": "motion",
+      "spawn": [
+        0.0,
+        -1.0
+      ],
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "yaw": 1.5707963267948966,
+      "speed_limit_mps": 0.4,
+      "robot_radius_m": 0.3,
+      "mpc_root": "/home/changes/Research/SA_SRM_MPC/results/59_rviz_report_videos_20261201/comparison_configs/horizon_30",
+      "dt": 0.1,
+      "horizon": 30,
+      "horizon_s": 3.0,
+      "acceleration_std": 0.4,
+      "ros_domain": 229,
+      "gazebo_port": 11475,
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1
+      }
+    },
+    "goal_reached": true,
+    "goal_stamp": 24.860000000000003,
+    "dynamic_gap_estimate_m": {
+      "r3_a": 0.5490801893383315
+    },
+    "minimum_wall_gap_estimate_m": 0.5422986765250328,
+    "acceptance_fraction": 1.0,
+    "rejection_reasons": {},
+    "solve_p95_s": 0.07961914899988187
+  }
+]

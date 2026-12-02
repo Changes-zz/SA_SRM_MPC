@@ -1,0 +1,76 @@
+{
+  "scene": "mixed",
+  "movie": "/home/changes/Research/SA_SRM_MPC/results/59_rviz_report_videos_20261201/formal/videos/mixed_rviz.mp4",
+  "goal_reached": {
+    "event": "goal_reached",
+    "ros": 30.05,
+    "steady": 14028.728064144
+  },
+  "parameters": {
+    "scene": "scene1",
+    "scenario": "mixed",
+    "mode": "motion",
+    "spawn": [
+      0.0,
+      -1.0
+    ],
+    "goal": [
+      0.0,
+      4.0
+    ],
+    "yaw": 1.5707963267948966,
+    "speed_limit_mps": 0.28,
+    "robot_radius_m": 0.3,
+    "mpc_root": "/home/changes/Research/SA_SRM_MPC",
+    "dt": 0.1,
+    "horizon": 20,
+    "horizon_s": 2.0,
+    "acceleration_std": 0.4,
+    "ros_domain": 229,
+    "gazebo_port": 11475,
+    "scan_impairment": {
+      "noise_std_m": 0.0,
+      "delay_sim_s": 0.0,
+      "seed": 1
+    }
+  },
+  "first_odom": [
+    0.29900000000000004,
+    1.796025139769869e-05,
+    -0.999995793270778
+  ],
+  "last_odom": [
+    36.101,
+    0.004458275545617415,
+    3.992223568386322
+  ],
+  "odom_samples": 1054,
+  "max_dynamic_tracks": 2,
+  "max_static_tracks": 2,
+  "max_occlusion_count": 1,
+  "media": {
+    "programs": [],
+    "streams": [
+      {
+        "width": 1280,
+        "height": 960,
+        "r_frame_rate": "20/1",
+        "nb_frames": "716"
+      }
+    ],
+    "format": {
+      "duration": "35.800000"
+    }
+  },
+  "camera": {
+    "Class": "rviz_default_plugins/Orbit",
+    "Distance": 15.0,
+    "Pitch": 1.38,
+    "Yaw": 1.5707963267948966,
+    "Focal Point": {
+      "X": -0.7,
+      "Y": 1.5,
+      "Z": 0.0
+    }
+  }
+}

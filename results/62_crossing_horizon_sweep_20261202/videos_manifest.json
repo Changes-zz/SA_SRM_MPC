@@ -1,0 +1,707 @@
+{
+  "raw_captures": {
+    "T2.0_N20": "102c556af68fa8c0922e8e30c95ac009154b2769cd5c63b7deb68eda040fd38b",
+    "T2.5_N25": "543690cfa7b3dc88e139f47155a0d4e7440ba0fa7fb8d66b38fe4cccb8c08b42",
+    "T3.0_N30": "245379b8b2a24cb39a7e39ad79e8d8649a2956a472329574639444af5a329f91",
+    "T3.5_N35": "6710423f1fd566c90ba01d2e438135c214e5992c8d44d25a5fde1d914ff3ac1a",
+    "T4.0_N40": "b58a5d7911bdd8eec29668b48ed9cc0455a17fdc7c01bda276f1743f33b0a535",
+    "T5.0_N50": "ef441262642b73dc757c9734cc8598755ea7444fe47dfb7fb0452cf9ae6f2f26",
+    "T7.0_N70": "4315ebd04a1f4304eec009fe2adc6b3bd87530a138096e996e8e678e187d49ae",
+    "T9.0_N90": "835284a4b7481ef1bf5d82f3319f229e451102d4cd0b68ffe96264280f82772c",
+    "opt_dt02_T4.0_N20": "ac05e5e0c791154244e53824471c27a380349b4d20d8c8bb81fd772cfb064bcd",
+    "opt_dt02_T5.0_N25": "9c72162688970fcb04f15bee2cb2e596542419d8d8fbf862eafae17b6d481c59",
+    "opt_multiseed_T2.0_N20": "5951b23339db118456d96267ccb86372d8ff7fbe6f0a50b4e6c972ea69a86663"
+  },
+  "videos": [
+    {
+      "file": "videos/crossing_T3.0_N30_v0.28.mp4",
+      "sha256": "0f509413aa5306b0782f7e91c37d67c5eb734f80c1e4c6823a2bead43121b21a",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "resolution": [
+        1280,
+        872
+      ],
+      "fps": "20/1",
+      "duration_s": 34.15,
+      "nb_frames": 683,
+      "run": "T3.0_N30",
+      "source_sha256": "245379b8b2a24cb39a7e39ad79e8d8649a2956a472329574639444af5a329f91",
+      "source_duration_s": 68.3,
+      "parameters": {
+        "scenario": "crossing",
+        "horizon_s": 3.0,
+        "horizon": 30,
+        "dt": 0.1,
+        "speed_limit_mps": 0.28,
+        "acceleration_std": 0.4,
+        "rtf": 0.5,
+        "plan_steps": 3,
+        "solve_budget_s": 2.0,
+        "max_observation_age_s": 0.5,
+        "recording_measured_rtf": 0.4996652157050573,
+        "playback_sim_speed": 1.0,
+        "homotopy_multiseed": false
+      },
+      "metrics": {
+        "goal_reached": true,
+        "arrival_sim_s": 26.886000000000003,
+        "last_truth_goal_distance_m": 0.007080860812183095,
+        "min_cylinder_clearance_m": 0.5337448710373915,
+        "min_wall_clearance_m": 1.2985131666754863,
+        "solver_success_rate": 0.9934102141680395,
+        "accepted_rate": 0.9950576606260296,
+        "cost_identity_pass_rate": 1.0,
+        "solve_p95_ms": 104.00913640032738
+      }
+    },
+    {
+      "file": "videos/crossing_T5.0_N50_v0.28.mp4",
+      "sha256": "3685748153a0cf1647e066c26b180f943a226399c0adb0a4a74d73a113f6606d",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "resolution": [
+        1280,
+        872
+      ],
+      "fps": "20/1",
+      "duration_s": 78.85,
+      "nb_frames": 1577,
+      "run": "T5.0_N50",
+      "source_sha256": "ef441262642b73dc757c9734cc8598755ea7444fe47dfb7fb0452cf9ae6f2f26",
+      "source_duration_s": 394.25,
+      "parameters": {
+        "scenario": "crossing",
+        "horizon_s": 5.0,
+        "horizon": 50,
+        "dt": 0.1,
+        "speed_limit_mps": 0.28,
+        "acceleration_std": 0.4,
+        "rtf": 0.2,
+        "plan_steps": 6,
+        "solve_budget_s": 5.0,
+        "max_observation_age_s": 1.5,
+        "recording_measured_rtf": 0.19997406563927683,
+        "playback_sim_speed": 1.0,
+        "homotopy_multiseed": false
+      },
+      "metrics": {
+        "goal_reached": true,
+        "arrival_sim_s": 72.545,
+        "last_truth_goal_distance_m": 0.011463016232476458,
+        "min_cylinder_clearance_m": 0.571539592047082,
+        "min_wall_clearance_m": 0.9628193260517697,
+        "solver_success_rate": 0.7959866220735786,
+        "accepted_rate": 0.979933110367893,
+        "cost_identity_pass_rate": 1.0,
+        "solve_p95_ms": 551.9364436998329
+      }
+    },
+    {
+      "file": "videos/crossing_T7.0_N70_v0.28.mp4",
+      "sha256": "53e32606ef05d550d840e9ddbd2bd316cc161b0405c9ae4222efb413dfb9c742",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "resolution": [
+        1280,
+        872
+      ],
+      "fps": "20/1",
+      "duration_s": 39.5,
+      "nb_frames": 790,
+      "run": "T7.0_N70",
+      "source_sha256": "4315ebd04a1f4304eec009fe2adc6b3bd87530a138096e996e8e678e187d49ae",
+      "source_duration_s": 197.45,
+      "parameters": {
+        "scenario": "crossing",
+        "horizon_s": 7.0,
+        "horizon": 70,
+        "dt": 0.1,
+        "speed_limit_mps": 0.28,
+        "acceleration_std": 0.4,
+        "rtf": 0.2,
+        "plan_steps": 6,
+        "solve_budget_s": 5.0,
+        "max_observation_age_s": 1.5,
+        "recording_measured_rtf": 0.19997290722043837,
+        "playback_sim_speed": 1.0,
+        "homotopy_multiseed": false
+      },
+      "metrics": {
+        "goal_reached": true,
+        "arrival_sim_s": 33.177,
+        "last_truth_goal_distance_m": 0.007852125370779124,
+        "min_cylinder_clearance_m": 1.2212352662084822,
+        "min_wall_clearance_m": 1.3402811377276622,
+        "solver_success_rate": 0.8048780487804879,
+        "accepted_rate": 0.967479674796748,
+        "cost_identity_pass_rate": 1.0,
+        "solve_p95_ms": 1166.8260828004334
+      }
+    },
+    {
+      "file": "videos/crossing_T9.0_N90_v0.28.mp4",
+      "sha256": "90be0ec6e718ff56b906c8ff7e36a0a7fca62d5cece10efffe9013f5f18ff0e7",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "resolution": [
+        1280,
+        872
+      ],
+      "fps": "20/1",
+      "duration_s": 86.2,
+      "nb_frames": 1724,
+      "run": "T9.0_N90",
+      "source_sha256": "835284a4b7481ef1bf5d82f3319f229e451102d4cd0b68ffe96264280f82772c",
+      "source_duration_s": 430.95,
+      "parameters": {
+        "scenario": "crossing",
+        "horizon_s": 9.0,
+        "horizon": 90,
+        "dt": 0.1,
+        "speed_limit_mps": 0.28,
+        "acceleration_std": 0.4,
+        "rtf": 0.2,
+        "plan_steps": 6,
+        "solve_budget_s": 5.0,
+        "max_observation_age_s": 1.5,
+        "recording_measured_rtf": 0.19997298672748182,
+        "playback_sim_speed": 1.0,
+        "homotopy_multiseed": false
+      },
+      "metrics": {
+        "goal_reached": true,
+        "arrival_sim_s": 79.88600000000001,
+        "last_truth_goal_distance_m": 0.05517146162505617,
+        "min_cylinder_clearance_m": 0.4900416895836338,
+        "min_wall_clearance_m": 1.3619108129809714,
+        "solver_success_rate": 0.6119402985074627,
+        "accepted_rate": 0.9402985074626866,
+        "cost_identity_pass_rate": 1.0,
+        "solve_p95_ms": 2136.4689786999406
+      }
+    },
+    {
+      "file": "videos/crossing_T2.0_N20_v0.28.mp4",
+      "sha256": "1be420cdac78e14da362346cbc8ea5f99fa5a9ea5c74ae39d2769aa63843508a",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "resolution": [
+        1280,
+        872
+      ],
+      "fps": "20/1",
+      "duration_s": 38.2,
+      "nb_frames": 764,
+      "run": "T2.0_N20",
+      "source_sha256": "102c556af68fa8c0922e8e30c95ac009154b2769cd5c63b7deb68eda040fd38b",
+      "source_duration_s": 76.4,
+      "parameters": {
+        "scenario": "crossing",
+        "horizon_s": 2.0,
+        "horizon": 20,
+        "dt": 0.1,
+        "speed_limit_mps": 0.28,
+        "acceleration_std": 0.4,
+        "rtf": 0.5,
+        "plan_steps": 3,
+        "solve_budget_s": 2.0,
+        "max_observation_age_s": 0.5,
+        "recording_measured_rtf": 0.49983970554921897,
+        "playback_sim_speed": 1.0,
+        "homotopy_multiseed": false
+      },
+      "metrics": {
+        "goal_reached": true,
+        "arrival_sim_s": 31.005000000000003,
+        "last_truth_goal_distance_m": 0.0058548247589459744,
+        "min_cylinder_clearance_m": 0.3917430006276924,
+        "min_wall_clearance_m": 0.9914304381846486,
+        "solver_success_rate": 0.9801242236024845,
+        "accepted_rate": 0.9838509316770186,
+        "cost_identity_pass_rate": 1.0,
+        "solve_p95_ms": 55.20279100001062
+      }
+    },
+    {
+      "file": "videos/crossing_T3.5_N35_v0.28.mp4",
+      "sha256": "cd67e62968aae3357cc217e64cb2f6c95dd392120cd20f5e8f76ef6ce6629760",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "resolution": [
+        1280,
+        872
+      ],
+      "fps": "20/1",
+      "duration_s": 32.4,
+      "nb_frames": 648,
+      "run": "T3.5_N35",
+      "source_sha256": "6710423f1fd566c90ba01d2e438135c214e5992c8d44d25a5fde1d914ff3ac1a",
+      "source_duration_s": 64.8,
+      "parameters": {
+        "scenario": "crossing",
+        "horizon_s": 3.5,
+        "horizon": 35,
+        "dt": 0.1,
+        "speed_limit_mps": 0.28,
+        "acceleration_std": 0.4,
+        "rtf": 0.5,
+        "plan_steps": 4,
+        "solve_budget_s": 2.0,
+        "max_observation_age_s": 0.5,
+        "recording_measured_rtf": 0.4998014896461179,
+        "playback_sim_speed": 1.0,
+        "homotopy_multiseed": false
+      },
+      "metrics": {
+        "goal_reached": true,
+        "arrival_sim_s": 25.636000000000003,
+        "last_truth_goal_distance_m": 0.006322845991926668,
+        "min_cylinder_clearance_m": 0.5475218336835448,
+        "min_wall_clearance_m": 1.4372975906978323,
+        "solver_success_rate": 0.9979381443298969,
+        "accepted_rate": 0.9979381443298969,
+        "cost_identity_pass_rate": 1.0,
+        "solve_p95_ms": 131.86889639928268
+      }
+    },
+    {
+      "file": "videos/crossing_T4.0_N40_v0.28.mp4",
+      "sha256": "e393c10e65c9371d95ea1b717ee9aeb60f95da38ab1ece4855a201fdc0644cd7",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "resolution": [
+        1280,
+        872
+      ],
+      "fps": "20/1",
+      "duration_s": 32.5,
+      "nb_frames": 650,
+      "run": "T4.0_N40",
+      "source_sha256": "b58a5d7911bdd8eec29668b48ed9cc0455a17fdc7c01bda276f1743f33b0a535",
+      "source_duration_s": 65.0,
+      "parameters": {
+        "scenario": "crossing",
+        "horizon_s": 4.0,
+        "horizon": 40,
+        "dt": 0.1,
+        "speed_limit_mps": 0.28,
+        "acceleration_std": 0.4,
+        "rtf": 0.5,
+        "plan_steps": 4,
+        "solve_budget_s": 2.0,
+        "max_observation_age_s": 0.5,
+        "recording_measured_rtf": 0.49986053796010543,
+        "playback_sim_speed": 1.0,
+        "homotopy_multiseed": false
+      },
+      "metrics": {
+        "goal_reached": true,
+        "arrival_sim_s": 25.737000000000002,
+        "last_truth_goal_distance_m": 0.01785304928846117,
+        "min_cylinder_clearance_m": 0.7551869151653314,
+        "min_wall_clearance_m": 1.6435038222963976,
+        "solver_success_rate": 1.0,
+        "accepted_rate": 0.9925373134328358,
+        "cost_identity_pass_rate": 1.0,
+        "solve_p95_ms": 196.23315150020062
+      }
+    },
+    {
+      "file": "videos/opt_dt02_T4.0_N20_v0.28.mp4",
+      "sha256": "195371bf4d9be4d1455bdcd49b85cfa085036b55831ed8570e4f22b69aee2e73",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "resolution": [
+        1280,
+        872
+      ],
+      "fps": "20/1",
+      "duration_s": 33.3,
+      "nb_frames": 666,
+      "run": "opt_dt02_T4.0_N20",
+      "source_sha256": "ac05e5e0c791154244e53824471c27a380349b4d20d8c8bb81fd772cfb064bcd",
+      "source_duration_s": 33.3,
+      "parameters": {
+        "scenario": "crossing",
+        "horizon_s": 4.0,
+        "horizon": 20,
+        "dt": 0.2,
+        "speed_limit_mps": 0.28,
+        "acceleration_std": 0.4,
+        "rtf": 1.0,
+        "plan_steps": 3,
+        "solve_budget_s": 0.5,
+        "max_observation_age_s": 0.6,
+        "recording_measured_rtf": 0.9993322405667148,
+        "playback_sim_speed": 1.0,
+        "homotopy_multiseed": false
+      },
+      "metrics": {
+        "goal_reached": true,
+        "arrival_sim_s": 25.845000000000002,
+        "last_truth_goal_distance_m": 0.013866261919379425,
+        "min_cylinder_clearance_m": 1.0893466496696793,
+        "min_wall_clearance_m": 1.6846128809629486,
+        "solver_success_rate": 1.0,
+        "accepted_rate": 0.995475113122172,
+        "cost_identity_pass_rate": 1.0,
+        "solve_p95_ms": 62.75075200028368
+      }
+    },
+    {
+      "file": "videos/opt_dt02_T5.0_N25_v0.28.mp4",
+      "sha256": "ab7add33533086398bec7803ba45ee7259fa4482a3ff927855202eb25b8a95f9",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "resolution": [
+        1280,
+        872
+      ],
+      "fps": "20/1",
+      "duration_s": 38.05,
+      "nb_frames": 761,
+      "run": "opt_dt02_T5.0_N25",
+      "source_sha256": "9c72162688970fcb04f15bee2cb2e596542419d8d8fbf862eafae17b6d481c59",
+      "source_duration_s": 38.05,
+      "parameters": {
+        "scenario": "crossing",
+        "horizon_s": 5.0,
+        "horizon": 25,
+        "dt": 0.2,
+        "speed_limit_mps": 0.28,
+        "acceleration_std": 0.4,
+        "rtf": 1.0,
+        "plan_steps": 3,
+        "solve_budget_s": 0.5,
+        "max_observation_age_s": 0.6,
+        "recording_measured_rtf": 0.9994369625666388,
+        "playback_sim_speed": 1.0,
+        "homotopy_multiseed": false
+      },
+      "metrics": {
+        "goal_reached": true,
+        "arrival_sim_s": 30.546000000000003,
+        "last_truth_goal_distance_m": 0.013847107435617425,
+        "min_cylinder_clearance_m": 1.4289014046373398,
+        "min_wall_clearance_m": 1.4952650497915365,
+        "solver_success_rate": 0.832089552238806,
+        "accepted_rate": 0.996268656716418,
+        "cost_identity_pass_rate": 1.0,
+        "solve_p95_ms": 91.80846179956461
+      }
+    },
+    {
+      "file": "videos/opt_multiseed_T2.0_N20_v0.28.mp4",
+      "sha256": "a9526608c8a174d38aef412c8f5f93428072c205968b0ea2d829ba9d5527488c",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "resolution": [
+        1280,
+        872
+      ],
+      "fps": "20/1",
+      "duration_s": 38.6,
+      "nb_frames": 772,
+      "run": "opt_multiseed_T2.0_N20",
+      "source_sha256": "5951b23339db118456d96267ccb86372d8ff7fbe6f0a50b4e6c972ea69a86663",
+      "source_duration_s": 77.2,
+      "parameters": {
+        "scenario": "crossing",
+        "horizon_s": 2.0,
+        "horizon": 20,
+        "dt": 0.1,
+        "speed_limit_mps": 0.28,
+        "acceleration_std": 0.4,
+        "rtf": 0.5,
+        "plan_steps": 3,
+        "solve_budget_s": 2.0,
+        "max_observation_age_s": 0.5,
+        "recording_measured_rtf": 0.49986371176586375,
+        "playback_sim_speed": 1.0,
+        "homotopy_multiseed": true
+      },
+      "metrics": {
+        "goal_reached": true,
+        "arrival_sim_s": 31.861,
+        "last_truth_goal_distance_m": 0.012132407887632233,
+        "min_cylinder_clearance_m": 0.38642737313131537,
+        "min_wall_clearance_m": 0.9354371538932429,
+        "solver_success_rate": 0.45285359801488834,
+        "accepted_rate": 0.988833746898263,
+        "cost_identity_pass_rate": 1.0,
+        "solve_p95_ms": 72.10557000007611
+      }
+    },
+    {
+      "file": "videos/crossing_quad_T3_T5_T7_T9_v0.28.mp4",
+      "sha256": "1da1a65d0a8ea6b9c4c9c8f7b186591d83955fad3960dacceb88bc55cadea009",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "resolution": [
+        1280,
+        872
+      ],
+      "fps": "20/1",
+      "duration_s": 86.2,
+      "nb_frames": 1724,
+      "quadrants": [
+        {
+          "run": "T3.0_N30",
+          "parameters": {
+            "scenario": "crossing",
+            "horizon_s": 3.0,
+            "horizon": 30,
+            "dt": 0.1,
+            "speed_limit_mps": 0.28,
+            "acceleration_std": 0.4,
+            "rtf": 0.5,
+            "plan_steps": 3,
+            "solve_budget_s": 2.0,
+            "max_observation_age_s": 0.5,
+            "recording_measured_rtf": 0.4996652157050573,
+            "playback_sim_speed": 1.0,
+            "homotopy_multiseed": false
+          },
+          "metrics": {
+            "goal_reached": true,
+            "arrival_sim_s": 26.886000000000003,
+            "last_truth_goal_distance_m": 0.007080860812183095,
+            "min_cylinder_clearance_m": 0.5337448710373915,
+            "min_wall_clearance_m": 1.2985131666754863,
+            "solver_success_rate": 0.9934102141680395,
+            "accepted_rate": 0.9950576606260296,
+            "cost_identity_pass_rate": 1.0,
+            "solve_p95_ms": 104.00913640032738
+          },
+          "hold_frames": 1041
+        },
+        {
+          "run": "T5.0_N50",
+          "parameters": {
+            "scenario": "crossing",
+            "horizon_s": 5.0,
+            "horizon": 50,
+            "dt": 0.1,
+            "speed_limit_mps": 0.28,
+            "acceleration_std": 0.4,
+            "rtf": 0.2,
+            "plan_steps": 6,
+            "solve_budget_s": 5.0,
+            "max_observation_age_s": 1.5,
+            "recording_measured_rtf": 0.19997406563927683,
+            "playback_sim_speed": 1.0,
+            "homotopy_multiseed": false
+          },
+          "metrics": {
+            "goal_reached": true,
+            "arrival_sim_s": 72.545,
+            "last_truth_goal_distance_m": 0.011463016232476458,
+            "min_cylinder_clearance_m": 0.571539592047082,
+            "min_wall_clearance_m": 0.9628193260517697,
+            "solver_success_rate": 0.7959866220735786,
+            "accepted_rate": 0.979933110367893,
+            "cost_identity_pass_rate": 1.0,
+            "solve_p95_ms": 551.9364436998329
+          },
+          "hold_frames": 147
+        },
+        {
+          "run": "T7.0_N70",
+          "parameters": {
+            "scenario": "crossing",
+            "horizon_s": 7.0,
+            "horizon": 70,
+            "dt": 0.1,
+            "speed_limit_mps": 0.28,
+            "acceleration_std": 0.4,
+            "rtf": 0.2,
+            "plan_steps": 6,
+            "solve_budget_s": 5.0,
+            "max_observation_age_s": 1.5,
+            "recording_measured_rtf": 0.19997290722043837,
+            "playback_sim_speed": 1.0,
+            "homotopy_multiseed": false
+          },
+          "metrics": {
+            "goal_reached": true,
+            "arrival_sim_s": 33.177,
+            "last_truth_goal_distance_m": 0.007852125370779124,
+            "min_cylinder_clearance_m": 1.2212352662084822,
+            "min_wall_clearance_m": 1.3402811377276622,
+            "solver_success_rate": 0.8048780487804879,
+            "accepted_rate": 0.967479674796748,
+            "cost_identity_pass_rate": 1.0,
+            "solve_p95_ms": 1166.8260828004334
+          },
+          "hold_frames": 934
+        },
+        {
+          "run": "T9.0_N90",
+          "parameters": {
+            "scenario": "crossing",
+            "horizon_s": 9.0,
+            "horizon": 90,
+            "dt": 0.1,
+            "speed_limit_mps": 0.28,
+            "acceleration_std": 0.4,
+            "rtf": 0.2,
+            "plan_steps": 6,
+            "solve_budget_s": 5.0,
+            "max_observation_age_s": 1.5,
+            "recording_measured_rtf": 0.19997298672748182,
+            "playback_sim_speed": 1.0,
+            "homotopy_multiseed": false
+          },
+          "metrics": {
+            "goal_reached": true,
+            "arrival_sim_s": 79.88600000000001,
+            "last_truth_goal_distance_m": 0.05517146162505617,
+            "min_cylinder_clearance_m": 0.4900416895836338,
+            "min_wall_clearance_m": 1.3619108129809714,
+            "solver_success_rate": 0.6119402985074627,
+            "accepted_rate": 0.9402985074626866,
+            "cost_identity_pass_rate": 1.0,
+            "solve_p95_ms": 2136.4689786999406
+          },
+          "hold_frames": 0
+        }
+      ]
+    },
+    {
+      "file": "videos/crossing_quad_T2_T3_T3.5_T4_v0.28.mp4",
+      "sha256": "f9abf5385fe342cf9f913f044dd59114b2bf1009cbac15417a52182efc4337ee",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "resolution": [
+        1280,
+        872
+      ],
+      "fps": "20/1",
+      "duration_s": 38.2,
+      "nb_frames": 764,
+      "quadrants": [
+        {
+          "run": "T2.0_N20",
+          "parameters": {
+            "scenario": "crossing",
+            "horizon_s": 2.0,
+            "horizon": 20,
+            "dt": 0.1,
+            "speed_limit_mps": 0.28,
+            "acceleration_std": 0.4,
+            "rtf": 0.5,
+            "plan_steps": 3,
+            "solve_budget_s": 2.0,
+            "max_observation_age_s": 0.5,
+            "recording_measured_rtf": 0.49983970554921897,
+            "playback_sim_speed": 1.0,
+            "homotopy_multiseed": false
+          },
+          "metrics": {
+            "goal_reached": true,
+            "arrival_sim_s": 31.005000000000003,
+            "last_truth_goal_distance_m": 0.0058548247589459744,
+            "min_cylinder_clearance_m": 0.3917430006276924,
+            "min_wall_clearance_m": 0.9914304381846486,
+            "solver_success_rate": 0.9801242236024845,
+            "accepted_rate": 0.9838509316770186,
+            "cost_identity_pass_rate": 1.0,
+            "solve_p95_ms": 55.20279100001062
+          },
+          "hold_frames": 0
+        },
+        {
+          "run": "T3.0_N30",
+          "parameters": {
+            "scenario": "crossing",
+            "horizon_s": 3.0,
+            "horizon": 30,
+            "dt": 0.1,
+            "speed_limit_mps": 0.28,
+            "acceleration_std": 0.4,
+            "rtf": 0.5,
+            "plan_steps": 3,
+            "solve_budget_s": 2.0,
+            "max_observation_age_s": 0.5,
+            "recording_measured_rtf": 0.4996652157050573,
+            "playback_sim_speed": 1.0,
+            "homotopy_multiseed": false
+          },
+          "metrics": {
+            "goal_reached": true,
+            "arrival_sim_s": 26.886000000000003,
+            "last_truth_goal_distance_m": 0.007080860812183095,
+            "min_cylinder_clearance_m": 0.5337448710373915,
+            "min_wall_clearance_m": 1.2985131666754863,
+            "solver_success_rate": 0.9934102141680395,
+            "accepted_rate": 0.9950576606260296,
+            "cost_identity_pass_rate": 1.0,
+            "solve_p95_ms": 104.00913640032738
+          },
+          "hold_frames": 81
+        },
+        {
+          "run": "T3.5_N35",
+          "parameters": {
+            "scenario": "crossing",
+            "horizon_s": 3.5,
+            "horizon": 35,
+            "dt": 0.1,
+            "speed_limit_mps": 0.28,
+            "acceleration_std": 0.4,
+            "rtf": 0.5,
+            "plan_steps": 4,
+            "solve_budget_s": 2.0,
+            "max_observation_age_s": 0.5,
+            "recording_measured_rtf": 0.4998014896461179,
+            "playback_sim_speed": 1.0,
+            "homotopy_multiseed": false
+          },
+          "metrics": {
+            "goal_reached": true,
+            "arrival_sim_s": 25.636000000000003,
+            "last_truth_goal_distance_m": 0.006322845991926668,
+            "min_cylinder_clearance_m": 0.5475218336835448,
+            "min_wall_clearance_m": 1.4372975906978323,
+            "solver_success_rate": 0.9979381443298969,
+            "accepted_rate": 0.9979381443298969,
+            "cost_identity_pass_rate": 1.0,
+            "solve_p95_ms": 131.86889639928268
+          },
+          "hold_frames": 116
+        },
+        {
+          "run": "T4.0_N40",
+          "parameters": {
+            "scenario": "crossing",
+            "horizon_s": 4.0,
+            "horizon": 40,
+            "dt": 0.1,
+            "speed_limit_mps": 0.28,
+            "acceleration_std": 0.4,
+            "rtf": 0.5,
+            "plan_steps": 4,
+            "solve_budget_s": 2.0,
+            "max_observation_age_s": 0.5,
+            "recording_measured_rtf": 0.49986053796010543,
+            "playback_sim_speed": 1.0,
+            "homotopy_multiseed": false
+          },
+          "metrics": {
+            "goal_reached": true,
+            "arrival_sim_s": 25.737000000000002,
+            "last_truth_goal_distance_m": 0.01785304928846117,
+            "min_cylinder_clearance_m": 0.7551869151653314,
+            "min_wall_clearance_m": 1.6435038222963976,
+            "solver_success_rate": 1.0,
+            "accepted_rate": 0.9925373134328358,
+            "cost_identity_pass_rate": 1.0,
+            "solve_p95_ms": 196.23315150020062
+          },
+          "hold_frames": 114
+        }
+      ]
+    }
+  ]
+}

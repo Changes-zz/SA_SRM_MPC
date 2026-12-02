@@ -1,0 +1,49 @@
+model:
+  dt: 0.1
+  horizon: 30
+filter:
+  initial_mean:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  initial_covariance_diagonal:
+  - 4.0
+  - 4.0
+  - 1.0
+  - 1.0
+  acceleration_std: 0.05
+  measurement_std: 0.15
+simulation:
+  true_initial_state:
+  - -1.0
+  - 1.0
+  - 0.6
+  - -0.2
+  sample_count: 201
+  seed: 20261028
+  burn_in_samples: 30
+validation:
+  measurement_stds:
+  - 0.05
+  - 0.15
+  - 0.5
+  acceleration_stds:
+  - 0.0
+  - 0.05
+  - 0.5
+  algebra_tolerance: 1.0e-10
+  covariance_tolerance: 1.0e-10
+  velocity_rmse_limit: 0.25
+  regression_atol: 1.0e-10
+visualization:
+  snapshot_index: 100
+  history_samples: 20
+  ellipse_steps:
+  - 1
+  - 5
+  - 10
+  - 15
+  - 20
+  ellipse_probability: 0.95
+  dpi: 120

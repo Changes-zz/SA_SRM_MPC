@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Record only this run's RViz window, from robot spawn through goal arrival.
 
-Uses the existing simulation/control/perception launch without changing its
-settings. The recorder reads ego odometry and lidar scenes, never obstacle truth.
+Uses the existing simulation/control/perception launch with explicit trial
+settings. Display and control consume lidar estimates only; an independent
+evaluation observer records simulator truth to disk for offline clearance audits.
 Run from the project's sourced ROS environment on its X11 desktop.
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -55,9 +57,10 @@ def rviz_window(pid):
     return None
 
 
-def record(scene, output, port):
+def record(scene, output, port, *, mpc_root=ROOT, speed_limit=.28,
+           lidar_config=None, max_seconds=180., prediction_steps=20):
     dest = output / scene
-    dest.mkdir(parents=True, exist_ok=True)
+    dest.mkdir(parents=True, exist_ok=False)
     video_dir = output / 'videos'
     video_dir.mkdir(parents=True, exist_ok=True)
     movie = video_dir / f'{scene}_rviz.mp4'
@@ -67,6 +70,29 @@ def record(scene, output, port):
         sock.bind(('127.0.0.1', port))
     env = dict(os.environ, ROS_LOG_DIR=str(dest/'ros'), GAZEBO_LOG_PATH=str(dest/'gazebo'),
                GAZEBO_MASTER_URI=f'http://127.0.0.1:{port}', GAZEBO_MODEL_DATABASE_URI='')
+    lidar_config = lidar_config or ROOT/'sa_srm_mpc_gazebo/config/lidar_wall_dynamic.yaml'
+    integration = yaml.safe_load((mpc_root/'integration_config.yaml').read_text())
+    dt, horizon = integration['model']['dt'], integration['model']['horizon']
+    lidar = yaml.safe_load(lidar_config.read_text())
+    if (lidar['bridge'].get('horizon', 20) != horizon or prediction_steps != horizon or
+            abs(lidar['bridge'].get('sample_period', .1)-dt) > 1e-12):
+        raise ValueError('Controller, lidar and displayed prediction horizons must match')
+    sources = [p for folder in ('integration', 'mpc', 'prediction', 'risk', 'environment',
+               'sa_srm_mpc_ros/sa_srm_mpc_ros') for p in (ROOT/folder).glob('*.py')]
+    sources += [ROOT/'config.yaml', ROOT/'integration_config.yaml', Path(__file__)]
+    (dest/'source_sha256.json').write_text(json.dumps({str(p.relative_to(ROOT)):
+        hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}, indent=2)+'\n')
+    for name in ('config.yaml', 'integration_config.yaml'):
+        (dest/('mpc_'+name)).write_bytes((mpc_root/name).read_bytes())
+    (dest/'lidar_config.yaml').write_bytes(lidar_config.read_bytes())
+    (dest/'map.txt').write_bytes((ROOT/'sa_srm_mpc_gazebo/maps/scene1.txt').read_bytes())
+    trial = dict(scene='scene1', scenario=scene, mode='motion', spawn=[0., -1.], goal=[0., 4.],
+                 yaw=math.pi/2, speed_limit_mps=speed_limit, robot_radius_m=.3,
+                 mpc_root=str(mpc_root), dt=dt, horizon=horizon, horizon_s=dt*horizon,
+                 acceleration_std=lidar['bridge']['acceleration_std'],
+                 ros_domain=int(os.environ['ROS_DOMAIN_ID']), gazebo_port=port,
+                 scan_impairment=dict(noise_std_m=0., delay_sim_s=0., seed=1))
+    (dest/'trial.json').write_text(json.dumps(trial, indent=2)+'\n')
     cfg = yaml.safe_load((ROOT/'sa_srm_mpc_gazebo/config/lidar_scene_view.rviz').read_text())
     cfg['Panels'] = []
     cfg['Window Geometry'] = {'Width': 1280, 'Height': 960, 'X': 25, 'Y': 40}
@@ -119,25 +145,39 @@ def record(scene, output, port):
     print('START', scene, flush=True)
     try:
         start(['ros2', 'launch', 'sa_srm_mpc_gazebo', 'lidar_visualization.launch.py',
-               'odom_topic:=/ground_truth/odom', 'rviz:=false'], 'visualization.log')
+               'odom_topic:=/ground_truth/odom', 'rviz:=false',
+               f'prediction_steps:={prediction_steps}'], 'visualization.log')
         rviz = start(['rviz2', '-d', str(config_path), '--ros-args', '-p', 'use_sim_time:=true'], 'rviz.log')
         window = spin_until(lambda: rviz_window(rviz.pid), 25)
         trace = dest/'controller.jsonl'
+        # Independent observer only: truth is recorded for offline clearance
+        # auditing, never passed into perception, visualization or the controller.
+        names = ['r3_a'] + (['r3_b'] if scene == 'dual' else [])
+        if scene == 'mixed':
+            names += ['r3_static']
+        start(['/usr/bin/python3', str(ROOT/'sa_srm_mpc_ros/tools/moving_lidar_record.py'),
+               '--output', str(dest/'recording.jsonl'), '--names', *names,
+               '--seconds', str(max_seconds+90)], 'recorder.log')
         start(['ros2', 'launch', 'sa_srm_mpc_gazebo', 'wall_dynamic.launch.py',
-               f'stage1_root:={ROOT}', f'scenario:={scene}', 'gui:=false',
+               f'stage1_root:={mpc_root}', f'scenario:={scene}', 'gui:=false',
+               f'speed_limit:={speed_limit}', f'lidar_config:={lidar_config}',
                'dry_run:=false', 'shadow_mode:=false', f'trace_path:={trace}'], 'simulation.log')
         spin_until(lambda: bool(odoms), 45)
+        title = f'{scene.upper()} | T={dt*horizon:.1f}s | vmax={speed_limit:.2f}m/s | q_acc={lidar["bridge"]["acceleration_std"]:.2f}'
+        filters = ('pad=ceil(iw/2)*2:ceil(ih/2)*2,'
+                   'drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:'
+                   f"text='{title}':x=20:y=16:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.75")
         encoder = start(['ffmpeg', '-hide_banner', '-loglevel', 'warning', '-y',
                          '-thread_queue_size', '128', '-f', 'x11grab', '-framerate', '20',
                          '-window_id', window, '-draw_mouse', '0', '-i', os.environ['DISPLAY'],
-                         '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2', '-an', '-c:v', 'libx264',
+                         '-vf', filters, '-an', '-c:v', 'libx264',
                          '-threads', '2', '-preset', 'veryfast', '-crf', '19',
                          '-pix_fmt', 'yuv420p', '-r', '20', '-movflags', '+faststart', str(movie)], 'ffmpeg.log')
         begin = time.monotonic()
         first_odom = odoms[-1]
         goal_event, goal_wall = None, None
         offset, last_report = 0, begin
-        while time.monotonic() - begin < 180:
+        while time.monotonic() - begin < max_seconds:
             rclpy.spin_once(node, timeout_sec=.05)
             if any(p.poll() is not None for p in processes):
                 raise RuntimeError(f'{scene}: recording process exited')
@@ -170,7 +210,7 @@ def record(scene, output, port):
         probe = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries',
                                          'format=duration:stream=width,height,r_frame_rate,nb_frames',
                                          '-of', 'json', str(movie)], text=True)
-        stats = {'scene': scene, 'movie': str(movie), 'goal_reached': goal_event,
+        stats = {'scene': scene, 'movie': str(movie), 'goal_reached': goal_event, 'parameters': trial,
                  'first_odom': first_odom, 'last_odom': odoms[-1], 'odom_samples': len(odoms),
                  'max_dynamic_tracks': max((s['dynamic'] for s in scene_samples), default=0),
                  'max_static_tracks': max((s['static'] for s in scene_samples), default=0),
@@ -179,7 +219,7 @@ def record(scene, output, port):
         (dest/'recording.json').write_text(json.dumps(stats, indent=2) + '\n')
         (dest/'perception_summary.json').write_text(json.dumps(scene_samples, indent=2) + '\n')
         if not goal_event:
-            raise RuntimeError(f'{scene}: recorded but goal was not reached within 180 seconds')
+            raise RuntimeError(f'{scene}: recorded but goal was not reached within {max_seconds} seconds')
         if math.hypot(odoms[-1][1] - first_odom[1], odoms[-1][2] - first_odom[2]) < 3:
             raise RuntimeError(f'{scene}: insufficient robot motion')
         print('DONE', scene, movie, flush=True)
@@ -189,6 +229,9 @@ def record(scene, output, port):
         for handle in logs:
             handle.close()
         node.destroy_node()
+    with (dest/'evaluation.log').open('w') as log:
+        subprocess.run(['/usr/bin/python3', str(ROOT/'sa_srm_mpc_ros/tools/evaluate_wall_dynamic.py'),
+                        str(dest)], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
 
 
 def main():
@@ -198,8 +241,24 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT/'results/50_rviz_videos_20261127')
     parser.add_argument('--domain', type=int, default=229, choices=range(228, 233))
     parser.add_argument('--gazebo-port', type=int, default=11475)
+    parser.add_argument('--mpc-root', type=Path, default=ROOT)
+    parser.add_argument('--speed-limit', type=float, default=.28)
+    parser.add_argument('--lidar-config', type=Path)
+    parser.add_argument('--prediction-steps', type=int, default=20)
+    parser.add_argument('--max-seconds', type=float, default=180.)
     args = parser.parse_args()
     args.output = args.output.resolve()
+    args.mpc_root = args.mpc_root.resolve(strict=True)
+    if args.lidar_config is not None:
+        args.lidar_config = args.lidar_config.resolve(strict=True)
+    if not math.isfinite(args.speed_limit) or not 0 < args.speed_limit <= 1:
+        parser.error('speed-limit must be in (0, 1] m/s')
+    if not math.isfinite(args.max_seconds) or args.max_seconds <= 0:
+        parser.error('max-seconds must be positive')
+    if not 1 <= args.prediction_steps <= 100:
+        parser.error('prediction-steps must be in 1..100')
+    from view_session import allocate
+    _, _, locks = allocate(ROOT/'runtime_ros/log/view_sessions', str(args.domain), str(args.gazebo_port))
     os.environ.update(ROS_DOMAIN_ID=str(args.domain), ROS_LOCALHOST_ONLY='1',
                       OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
     args.output.mkdir(parents=True, exist_ok=True)
@@ -207,9 +266,13 @@ def main():
     rclpy.init()
     try:
         for scene in args.scenes:
-            record(scene, args.output, args.gazebo_port)
+            record(scene, args.output, args.gazebo_port, mpc_root=args.mpc_root,
+                   speed_limit=args.speed_limit, lidar_config=args.lidar_config,
+                   max_seconds=args.max_seconds, prediction_steps=args.prediction_steps)
     finally:
         rclpy.shutdown()
+        for lock in locks:
+            lock.close()
 
 
 if __name__ == '__main__':
