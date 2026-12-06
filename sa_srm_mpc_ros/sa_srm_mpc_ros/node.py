@@ -28,6 +28,7 @@ from .trace import Trace
 from .lease_protocol import ShadowLeaseEncoder
 from .deployment import require_deployment
 from .cost_markers import cost_marker
+from .cost_hud import cost_hud_json
 
 
 def seconds(stamp):
@@ -101,6 +102,7 @@ class SafeMPC(Node):
         config_bytes = config_file.read_bytes()
         config = yaml.safe_load(config_bytes)
         model, limits = config['model'], config['limits']
+        self.hud_horizon, self.hud_dt = int(model['horizon']), float(model['dt'])
         if abs(float(model['dt']) - 0.1) > 1e-9:
             raise ValueError('R0 expects Stage 1 model dt=0.1')
         config_digest = hashlib.sha256(config_bytes).hexdigest()
@@ -194,6 +196,8 @@ class SafeMPC(Node):
         self.publisher = self.create_publisher(Twist, self.get_parameter('cmd_topic').value, 10)
         self.plan_publisher = self.create_publisher(RosPath, '/sa_srm_mpc/predicted_path', 10)
         self.risk_publisher = self.create_publisher(Marker, '/sa_srm_mpc/risk_marker', 10)
+        self.hud_publisher = self.create_publisher(
+            String, '/sa_srm_mpc/cost_hud', QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT))
         self.goal_subscription = self.create_subscription(PoseStamped, '/goal_pose', self.on_goal, 10)
         self.lease_publisher = self.create_publisher(Float64MultiArray, self.get_parameter('lease_topic').value, 1)
         self.shadow_input = self.create_publisher(String, '/sa_srm_mpc/shadow_input', 10)
@@ -270,8 +274,18 @@ class SafeMPC(Node):
             changed = (plan is not None and
                        not {o['id'] for o in incoming}.issubset({o['id'] for o in plan.request.obstacles}))
             if plan is not None and (changed or (limit < previous and getattr(self, 'deployment', 'sim') == 'sim')):
-                self.supervisor.invalidate('occlusion speed limit' if limit < previous else 'scene changed', True)
-                self.supervisor.stop_command(ros); self._publish_command(ros)
+                clamped = (not changed and limit < previous and
+                           hasattr(self.supervisor, 'clamp_minor_speed_limit') and
+                           SafeMPC._static_plan_safe(self, plan, static, ros, steady) and
+                           self.supervisor.clamp_minor_speed_limit(plan, limit, ros))
+                if clamped:
+                    self.last_request_stamp = None
+                    self.trace.emit('lidar_speed_limit_clamped', ros=ros, steady=steady,
+                                    previous_limit=previous, limit=limit, v=self.supervisor.v_cmd,
+                                    plan_id=plan.request.plan_id)
+                else:
+                    self.supervisor.invalidate('occlusion speed limit' if limit < previous else 'scene changed', True)
+                    self.supervisor.stop_command(ros); self._publish_command(ros)
             elif plan is not None and static != plan.request.static_obstacles:
                 if not SafeMPC._static_plan_safe(self, plan, static, ros, steady):
                     self.supervisor.invalidate('unsafe static scene', True)
@@ -699,7 +713,7 @@ class SafeMPC(Node):
                                 solve_budget=request.solve_budget,
                                 effective_speed_limit=request.speed_limit,
                                 perception_mode=getattr(self, 'perception_mode', 'truth'), visibility_complete=visible,
-                                dynamic_count=len(obstacles), static_count=len(static_obstacles) if static_obstacles is not None else None)
+                                static_obstacles=static_obstacles, dynamic_count=len(obstacles), static_count=len(static_obstacles) if static_obstacles is not None else None)
                 self.last_request_stamp = state.stamp
 
     def _prediction_recovery_needed(self, ros, steady):
@@ -858,22 +872,34 @@ class SafeMPC(Node):
                             expires=self.supervisor.plan_end(result))
 
     def _emit_result_trace(self, result, ros, steady, accepted, held_zero=False):
+        # Diagnostics only: one small, nonblocking message per completed result.
+        # Publish rejected results too, so the HUD cannot imply they are executing.
+        if getattr(self, 'hud_publisher', None) is not None:
+            state = self.supervisor.state
+            self.hud_publisher.publish(String(data=cost_hud_json(
+                result.costs, stamp=ros, speed=state.v if state is not None else float('nan'),
+                elapsed=result.elapsed, accepted=accepted, horizon=self.hud_horizon,
+                dt=self.hud_dt, plan_id=result.request.plan_id)))
         self.trace.emit('result', ros=ros, steady=steady, plan_id=result.request.plan_id,
                         state_stamp=result.request.state.stamp, submitted=result.request.submitted,
                         elapsed=result.elapsed, end_to_end=steady-result.request.submitted,
                         expires=self.supervisor.plan_end(result), controls=result.controls,
-                        success=result.success, solver_accepted=result.accepted, accepted=accepted,
+                        success=result.success, solver_success=result.solver_success, decision_variables=result.decision_variables,
+                        solver_elapsed=result.solver_elapsed, solver_accepted=result.accepted, accepted=accepted,
                         held_zero=held_zero, control_outcome='safe_hold' if held_zero else 'motion_plan' if accepted else 'rejected',
                         worker_started=result.worker_started, worker_finished=result.worker_finished,
                         parent_received=result.parent_received, state_received=result.request.state.received,
                         status=result.status, nfev=result.nfev, njev=result.njev, message=result.message, reason=self.supervisor.reason,
                         risk_cost=result.risk_cost, costs=dict(result.costs),
                         theta=result.theta, fallback_reason=result.fallback_reason,
+                        sigma_end=result.sigma_end, clearance_end=result.clearance_end, theta_end=result.theta_end,
                         raw_violation=result.raw_violation, first_step_slack=result.first_step_slack,
                         iterations=result.iterations, warm_started=result.warm_started,
+                        homotopy=result.homotopy,
                         a=result.a if math.isfinite(result.a) else None,
                         omega=result.omega if math.isfinite(result.omega) else None,
-                        predicted=result.predicted if all(all(math.isfinite(v) for v in row) for row in result.predicted) else ())
+                        predicted=result.predicted if all(all(math.isfinite(v) for v in row) for row in result.predicted) else (),
+                        **dict(result.cost_terms))
 
     @timed_callback
     def on_result(self):

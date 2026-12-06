@@ -249,6 +249,7 @@ class ShadowEngine:
                 'solve_seconds': result.solve_seconds, 'warm_started': result.warm_started,
                 'controls': result.controls.tolist(), 'states': result.states.tolist(),
                 'risk_cost': result.components['risk_cost'],
+                'decision_variables': len(result.components['gradient']),
                 # Diagnostic values from the final candidate, including any
                 # repair/fallback. No extra rollout or risk sampling here.
                 'costs': {'goal': float(result.components['goal_cost']),

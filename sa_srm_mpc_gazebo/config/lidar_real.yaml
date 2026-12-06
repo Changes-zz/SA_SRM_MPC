@@ -45,9 +45,9 @@ bridge:
   association_gate: 0.35
   min_radius: 0.2
   segment_policy: discretize_static
-  segment_spacing: 1.0
+  segment_spacing: 0.40
   max_dynamic: 4
-  max_static: 16
+  max_static: 64
   static_window: 12
   static_min_active_frames: 10
   static_enter_duration: 1.0

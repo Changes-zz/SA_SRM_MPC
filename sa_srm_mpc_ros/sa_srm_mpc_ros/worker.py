@@ -30,7 +30,7 @@ def stage1_solve(request, root):
                   nfev=result.nfev, njev=result.njev,
                   costs=(('goal', float(result.goal_cost)), ('control', float(result.control_cost)),
                          ('risk', 0.), ('slack', 0.), ('total', float(result.objective))),
-                  controls=tuple(tuple(float(x) for x in row) for row in result.controls[:3]))
+                  controls=tuple(tuple(float(x) for x in row) for row in result.controls[:getattr(request, 'plan_steps', 3)]))
 
 
 _srm_engine = None
@@ -78,11 +78,19 @@ def stage4_solve(request, root):
         'solve_budget': budget, 'static_obstacles': request.static_obstacles,
         'stamp_basis': request.stamp_basis, 'expected_acceleration_std': request.expected_acceleration_std,
         'fixed_frame': request.fixed_frame, 'obstacles': request.obstacles, 'seed': engine.config['simulation']['sampling_seed'] + request.plan_id})
-    controls = tuple(tuple(float(x) for x in row) for row in out['controls'][:3])
+    controls = tuple(tuple(float(x) for x in row) for row in out['controls'][:getattr(request, 'plan_steps', 3)])
     usable = out['solver_success'] or (out['accepted'] and out['fallback_reason'] in ('budget_candidate', 'escape_candidate'))
     return Result(request, out['accepted'], usable, controls[0][0], controls[0][1],
         time.monotonic()-started, status=out['status'], message=out['message'],
         predicted=tuple(tuple(float(x) for x in row) for row in out['states']), controls=controls,
+        solver_success=out['solver_success'], solver_elapsed=out.get('solve_seconds'),
+        decision_variables=out.get('decision_variables'),
+        cost_terms=tuple((key, float(out[key])) for key in (
+            'total_cost', 'goal_cost', 'control_cost', 'weighted_risk_cost', 'slack_cost',
+            'dynamic_slack_cost', 'static_slack_cost') if key in out),
+        sigma_end=tuple(out.get('sigma_end', ())), clearance_end=tuple(out.get('clearance_end', ())),
+        theta_end=tuple(out.get('theta_end', ())),
+        homotopy=out.get('homotopy'),
         risk_cost=float(out['risk_cost']), theta=tuple(tuple(float(x) for x in row) for row in out['theta']),
         fallback_reason=out['fallback_reason'], raw_violation=out['raw_violation'],
         first_step_slack=out['first_step_slack'], iterations=out['iterations'], warm_started=out['warm_started'],

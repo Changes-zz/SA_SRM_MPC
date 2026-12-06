@@ -87,9 +87,17 @@ Visualization Manager:
         Depth: 1
     - Class: rviz_default_plugins/Marker
       Name: MPC cost breakdown
-      Enabled: true
+      Enabled: false
       Topic:
         Value: /sa_srm_mpc/risk_marker
+    - Class: sa_srm_mpc_rviz/CostHUD
+      Name: MPC cost HUD
+      Enabled: true
+      Topic: /sa_srm_mpc/cost_hud
+      Width: 900
+      Left: 12
+      Top: 12
+      Stale timeout: 0.5
   Global Options:
     Fixed Frame: world
     Background Color: 35; 35; 35

@@ -73,6 +73,14 @@ class Result:
     first_step_slack: float = None
     iterations: int = 0
     warm_started: bool = None
+    decision_variables: int = None
+    solver_success: bool = None
+    solver_elapsed: float = None
+    cost_terms: tuple = ()
+    sigma_end: tuple = ()
+    clearance_end: tuple = ()
+    theta_end: tuple = ()
+    homotopy: dict = None
     costs: tuple = ()
 
 
@@ -175,6 +183,16 @@ class Supervisor:
         if reset_state:
             self.revoked = self.last_request
             self.state = None
+
+    def clamp_minor_speed_limit(self, plan, limit, ros):
+        """Retain a live plan only for a one-step reachable reduction; caller checks geometry."""
+        if (self.plan is not plan or self.state is None or not finite(limit, ros, self.v_cmd) or
+                ros + self.expiry_margin >= self.plan_end(plan) or
+                self.v_cmd-limit > abs(self.acceleration[0])*self.dt+1e-9):
+            return False
+        self.v_cmd = min(self.v_cmd, limit)
+        self.sent_v = min(self.sent_v, limit)
+        return True
 
     def observe_clock(self, ros, steady):
         if not finite(ros, steady) or ros <= 0:

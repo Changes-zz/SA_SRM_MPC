@@ -86,8 +86,8 @@ source runtime_ros/install/setup.bash
 
 # 修改包资源或 launch 后重建
 colcon --log-base runtime_ros/log build \
-  --base-paths sa_srm_mpc_ros sa_srm_mpc_gazebo \
-  --packages-select sa_srm_mpc_ros sa_srm_mpc_gazebo \
+  --base-paths sa_srm_mpc_ros sa_srm_mpc_gazebo sa_srm_mpc_rviz \
+  --packages-select sa_srm_mpc_ros sa_srm_mpc_gazebo sa_srm_mpc_rviz \
   --build-base runtime_ros/build --install-base runtime_ros/install --symlink-install
 source runtime_ros/install/setup.bash
 

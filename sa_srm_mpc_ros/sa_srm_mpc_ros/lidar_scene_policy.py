@@ -84,34 +84,63 @@ def wall_supported_circle_indices(circles, segments, sensor_xy, tolerance=.03, m
 
 
 def dynamic_supported_static_indices(circles, segments, dynamic, stamp, tolerance=.03):
-    """Remove static fits contained in a freshly observed moving track only.
-
-    Overlap alone is insufficient: nearby walls and distinct static cylinders
-    remain. Long walls, stale/coasting/tentative and slow tracks cannot erase
-    static geometry. No simulator state participates in this association.
-    """
-    supports = []
+    """Fresh active tracks support contained scan fragments; slow tracks never erase circles."""
+    fast, slow = [], []
     for o in dynamic:
         try:
             mean, radius = np.asarray(o['mean'], dtype=float), float(o['radius'])
             observed = float(o['last_observation_stamp'])
             if (o.get('status') == 'active' and mean.shape == (4,) and np.isfinite(mean).all() and
-                    math.isfinite(radius) and radius > 0 and abs(observed-stamp) < 1e-6 and
-                    np.linalg.norm(mean[2:]) >= .12):
-                supports.append((mean[:2], radius+tolerance))
+                    math.isfinite(radius) and radius > 0 and abs(observed-stamp) < 1e-6):
+                (fast if np.linalg.norm(mean[2:]) >= .12 else slow).append((mean[:2], radius))
         except (KeyError, TypeError, ValueError):
             continue
+    long_walls = []
+    for segment in segments:
+        points = np.asarray(segment, dtype=float)
+        if points.shape == (2, 2) and np.isfinite(points).all() and np.linalg.norm(points[1]-points[0]) >= .7:
+            long_walls.append(points)
+    def wall_contiguous(points):
+        for a, b in long_walls:
+            axis = b-a
+            t = np.clip((points-a) @ axis / (axis @ axis), 0., 1.)
+            if np.any(np.linalg.norm(points-(a+t[:, None]*axis), axis=1) <= .05):
+                return True
+            # A chord crossing a wall is wall-supported even if both ends are farther away.
+            chord = points[1]-points[0]
+            cross = lambda u, v: float(u[0]*v[1]-u[1]*v[0])
+            denominator = cross(chord, axis)
+            if abs(denominator) > 1e-12:
+                along_chord = cross(a-points[0], axis) / denominator
+                along_wall = cross(a-points[0], chord) / denominator
+                if 0. <= along_chord <= 1. and 0. <= along_wall <= 1.:
+                    return True
+            # Protect short collinear continuations separated from an endpoint.
+            unit = axis / np.linalg.norm(axis)
+            chord = points[1]-points[0]
+            length = np.linalg.norm(chord)
+            perpendicular = np.abs((points-a)[:, 0]*unit[1]-(points-a)[:, 1]*unit[0])
+            projection = (points-a) @ unit
+            if (length > 0 and abs(chord @ unit) / length >= .98 and np.max(perpendicular) <= .05 and
+                    np.max(projection) >= -.20 and np.min(projection) <= np.linalg.norm(axis)+.20):
+                return True
+        return False
     circle_indices, segment_indices = [], []
     for i, circle in enumerate(circles):
         c = np.asarray(circle, dtype=float)
         if c.shape == (3,) and np.isfinite(c).all() and c[2] > 0 and any(
-                np.linalg.norm(c[:2]-center)+c[2] <= radius for center, radius in supports):
+                np.linalg.norm(c[:2]-center)+c[2] <= radius+tolerance for center, radius in fast):
             circle_indices.append(i)
     for i, segment in enumerate(segments):
         points = np.asarray(segment, dtype=float)
-        if (points.shape == (2, 2) and np.isfinite(points).all() and
-                np.linalg.norm(points[1]-points[0]) < .7 and any(
-                    np.all(np.linalg.norm(points-center, axis=1) <= radius) for center, radius in supports)):
+        if points.shape != (2, 2) or not np.isfinite(points).all():
+            continue
+        length = float(np.linalg.norm(points[1]-points[0]))
+        if length < .7 and any(np.all(np.linalg.norm(points-center, axis=1) <= radius+tolerance)
+                               for center, radius in fast):
+            segment_indices.append(i)
+        elif (not wall_contiguous(points) and any(length < min(.7, 2.*radius) and
+                np.all(np.linalg.norm(points-center, axis=1) <= radius+tolerance) for center, radius in slow)):
             segment_indices.append(i)
     return circle_indices, segment_indices
 

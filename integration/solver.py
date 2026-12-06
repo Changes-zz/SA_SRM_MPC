@@ -167,6 +167,43 @@ class IntegratedResult:
     seed_risk: float
 
 
+STATUS8_RETRY_MESSAGE = 'status8_scaled_retry; '
+
+
+def objective_scaling(seed_value, options, solve_ftol, *, retry=False):
+    """Constant positive numerical scaling; physical costs and guards keep their units."""
+    mode = options.get('objective_scale_mode', 'none')
+    if mode == 'status8_retry':
+        if not retry:
+            return 1., solve_ftol
+        if 'objective_scale_value' in options:
+            scale = float(options['objective_scale_value'])
+            if not np.isfinite(scale) or scale <= 0:
+                raise ValueError('objective_scale_value must be finite and positive')
+        else:
+            target = float(options.get('objective_scale_target', 100.))
+            if not np.isfinite(target) or target <= 0:
+                raise ValueError('objective_scale_target must be finite and positive')
+            magnitude = max(abs(seed_value['objective']), float(np.linalg.norm(seed_value['gradient'])))
+            scale = max(1., min(1e6, magnitude / target))
+        return scale, solve_ftol
+    if mode == 'none':
+        return 1., solve_ftol
+    if mode == 'fixed':
+        scale = float(options.get('objective_scale_value', 1000.))
+        if not np.isfinite(scale) or scale <= 0:
+            raise ValueError('objective_scale_value must be finite and positive')
+        return scale, solve_ftol / scale
+    if mode == 'auto':
+        target = float(options.get('objective_scale_target', 100.))
+        if not np.isfinite(target) or target <= 0:
+            raise ValueError('objective_scale_target must be finite and positive')
+        scale = max(1., min(1e6, max(abs(seed_value['objective']),
+                    float(np.linalg.norm(seed_value['gradient']))) / target))
+        return scale, max(1e-11, solve_ftol / scale)
+    raise ValueError('invalid objective_scale_mode')
+
+
 class IntegratedSolver:
     def __init__(self, config):
         self.config = config
@@ -458,6 +495,11 @@ class IntegratedSolver:
                 if (best is None or value['objective'] < best[1]) and guarded_candidate(x, value):
                     best = (x.copy(), value['objective'])
 
+        budget = (.085 if static_escape else
+                  cfg['solver'].get('static_solve_budget', .12) if has_static else None)
+        if online_budget is not None:
+            budget = min(budget, online_budget) if budget is not None else online_budget
+
         def evaluate_for_solver(x):
             nonlocal best
             value = problem.evaluate(x)
@@ -468,10 +510,6 @@ class IntegratedSolver:
                     self._violation(value, base, future_only) <= max(cfg['solver']['constraint_tolerance'], 1e-4) and
                     guarded_candidate(x, value)):
                 best = (np.array(x, copy=True), value['objective'])
-            budget = (.085 if static_escape else
-                      cfg['solver'].get('static_solve_budget', .12) if has_static else None)
-            if online_budget is not None:
-                budget = min(budget, online_budget) if budget is not None else online_budget
             if budget is not None and perf_counter() - start > budget:
                 raise StaticSolveBudgetExceeded('solver time budget exceeded')
             return value
@@ -497,38 +535,53 @@ class IntegratedSolver:
                     jac[:, :, 2*n+nd:] = 0.
                     return jac.reshape(-1, jac.shape[-1])[rows]
                 constraints.append({'type':'ineq', 'fun':escape_constraints, 'jac':escape_jac})
-        solver_returned = False
+        solver_returned = retried = False
         try:
             budget_candidate = False
             escape_candidate = False
             solve_ftol = (1e-5 if (problem.no and has_static and not dyn_escaping_any)
                           else .0003 if (dyn_escaping_any or (static_escape and has_static))
                           else cfg['solver'].get('static_ftol', 1e-4)) if (has_static or problem.no > 1 or dyn_escaping_any) else cfg["solver"]["ftol"]
-            try:
-                raw = minimize(lambda x: evaluate_for_solver(x)["objective"], x0, method="SLSQP",
-                               jac=lambda x: evaluate_for_solver(x)["gradient"], bounds=bounds, constraints=constraints,
-                               options={"maxiter": min(cfg["solver"]["max_iterations"], 55) if (has_static or problem.no > 1) else cfg["solver"]["max_iterations"],
-                                        "ftol": solve_ftol})
-            except StaticSolveBudgetExceeded:
-                if best is None:
-                    raise
-                budget_candidate = True
-                raw = SimpleNamespace(x=best[0], fun=best[1], success=True, status=9,
-                                      message='budget candidate; SLSQP did not converge', nit=0)
-            success, status, message, iterations = bool(raw.success), int(raw.status), str(raw.message), int(raw.nit)
-            solver_returned = True
-            repair_limit = max(cfg['solver']['constraint_tolerance'], 1e-4)
-            raw_usable = False
-            if np.isfinite(raw.x).all() and np.isfinite(raw.fun):
-                raw_value = problem.evaluate(raw.x)
-                raw_violation = self._violation(raw_value, base, future_only)
-                status8_candidate = (cfg['solver'].get('accept_status8', False) and status == 8 and
-                                     not success and np.isfinite(raw_value['objective']) and
-                                     raw_value['objective'] <= seed_value['objective'])
-                physical = constraint_violation(raw_value['states'][1:] if future_only else raw_value['states'],
-                                                raw_value['controls'], base)
-                raw_usable = ((success or status8_candidate) and physical <= cfg['solver']['constraint_tolerance'] and
-                              raw_violation <= repair_limit)
+            scale, scaled_ftol = objective_scaling(seed_value, cfg['solver'], solve_ftol)
+            while True:
+                try:
+                    if scale == 1.:
+                        fun = lambda x: evaluate_for_solver(x)["objective"]
+                        jac = lambda x: evaluate_for_solver(x)["gradient"]
+                    else:
+                        fun = lambda x: evaluate_for_solver(x)["objective"] / scale
+                        jac = lambda x: evaluate_for_solver(x)["gradient"] / scale
+                    raw = minimize(fun, x0, method="SLSQP", jac=jac, bounds=bounds, constraints=constraints,
+                                   options={"maxiter": min(cfg["solver"]["max_iterations"], 55) if (has_static or problem.no > 1) else cfg["solver"]["max_iterations"],
+                                            "ftol": scaled_ftol})
+                    raw.fun = float(raw.fun) * scale
+                except StaticSolveBudgetExceeded:
+                    if best is None:
+                        raise
+                    budget_candidate = True
+                    raw = SimpleNamespace(x=best[0], fun=best[1], success=True, status=9,
+                                          message='budget candidate; SLSQP did not converge', nit=0)
+                success, status, message, iterations = bool(raw.success), int(raw.status), str(raw.message), int(raw.nit)
+                solver_returned = True
+                repair_limit = max(cfg['solver']['constraint_tolerance'], 1e-4)
+                raw_usable = status8_candidate = False
+                raw_violation = float('inf')
+                if np.isfinite(raw.x).all() and np.isfinite(raw.fun):
+                    raw_value = problem.evaluate(raw.x)
+                    raw_violation = self._violation(raw_value, base, future_only)
+                    status8_candidate = (cfg['solver'].get('accept_status8', False) and status == 8 and
+                                         not success and np.isfinite(raw_value['objective']) and
+                                         raw_value['objective'] <= seed_value['objective'])
+                    physical = constraint_violation(raw_value['states'][1:] if future_only else raw_value['states'],
+                                                    raw_value['controls'], base)
+                    raw_usable = ((success or status8_candidate) and physical <= cfg['solver']['constraint_tolerance'] and
+                                  raw_violation <= repair_limit)
+                if (status != 8 or raw_usable or retried or
+                        cfg['solver'].get('objective_scale_mode') != 'status8_retry' or
+                        (budget is not None and budget - (perf_counter() - start) < .015)):
+                    break
+                scale, scaled_ftol = objective_scaling(seed_value, cfg['solver'], solve_ftol, retry=True)
+                retried = True
             if not raw_usable and not budget_candidate and static_escape and best is not None:
                 escape_candidate = True
                 raw_value = problem.evaluate(best[0])
@@ -637,6 +690,8 @@ class IntegratedSolver:
         value['terminal_seed_used'] = terminal_seed_used
         if terminal_seed_used:
             message = f'terminal seed; {message}'
+        if retried:
+            message = STATUS8_RETRY_MESSAGE + message
         return IntegratedResult(controls.copy(), value["states"].copy(), slack.copy(), context, value,
                                 bool(accepted), success, status, message, reason, elapsed, iterations,
                                 problem.evaluations, warm, self.seed_solver._cold_restart, raw_violation,

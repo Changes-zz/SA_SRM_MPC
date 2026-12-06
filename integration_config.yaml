@@ -26,6 +26,8 @@ filter:
   acceleration_std: 0.05
   measurement_std: 0.05
 solver:
+  objective_scale_mode: status8_retry
+  objective_scale_target: 100.0
   max_iterations: 100
   ftol: 0.000001
   constraint_tolerance: 0.000001
