@@ -1,0 +1,131 @@
+model:
+  dt: 0.1
+  horizon: 20
+  dt_schedule:
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.2
+  - 0.2
+  - 0.2
+  - 0.2
+  - 0.2
+  - 0.2
+  - 0.2
+  - 0.2
+  - 0.2
+  - 0.2
+limits:
+  speed:
+  - 0.0
+  - 1.0
+  acceleration:
+  - -1.0
+  - 1.0
+  yaw_rate:
+  - -1.5
+  - 1.5
+cost:
+  goal_weight: 1.0
+  control_diagonal:
+  - 0.1
+  - 0.001
+  change_diagonal:
+  - 0.2
+  - 0.002
+solver:
+  max_iterations: 100
+  ftol: 1.0e-06
+  constraint_tolerance: 1.0e-07
+  seed_heading_tolerance: 1.2
+  restart_acceleration_threshold: 0.0001
+simulation:
+  initial_state:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  goal:
+  - 5.0
+  - 3.0
+  previous_control:
+  - 0.0
+  - 0.0
+  position_tolerance: 0.1
+  speed_tolerance: 0.05
+  max_steps: 400
+  validation_scenarios:
+    north:
+      initial_state:
+      - 0.0
+      - 0.0
+      - 1.5707963267948966
+      - 0.0
+      goal:
+      - 5.0
+      - 3.0
+    south:
+      initial_state:
+      - 0.0
+      - 0.0
+      - -1.5707963267948966
+      - 0.0
+      goal:
+      - 5.0
+      - 3.0
+    opposite:
+      initial_state:
+      - 0.0
+      - 0.0
+      - 3.141592653589793
+      - 0.0
+      goal:
+      - 5.0
+      - 0.0
+    moving_away:
+      initial_state:
+      - 0.0
+      - 0.0
+      - 3.141592653589793
+      - 0.7
+      goal:
+      - 5.0
+      - 0.0
+    near_goal_moving:
+      initial_state:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.5
+      goal:
+      - 0.0
+      - 0.0
+    offset_goal:
+      initial_state:
+      - 2.0
+      - -1.0
+      - -1.5707963267948966
+      - 0.0
+      goal:
+      - -1.0
+      - 2.0
+    already_reached:
+      initial_state:
+      - 5.0
+      - 3.0
+      - 1.0
+      - 0.0
+      goal:
+      - 5.0
+      - 3.0
+visualization:
+  arrow_length: 0.35
+  animation_stride: 2
+  dpi: 110

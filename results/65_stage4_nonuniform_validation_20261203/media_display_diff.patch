@@ -1,0 +1,42 @@
+--- main/sa_srm_mpc_rviz/src/cost_hud_display.cpp
++++ media_display_src/sa_srm_mpc_rviz/src/cost_hud_display.cpp
+@@ -5,6 +5,7 @@
+ #include <QFont>
+ #include <QImage>
+ #include <QJsonDocument>
++#include <QJsonArray>
+ #include <QPainter>
+ #include <OgreHardwarePixelBuffer.h>
+ #include <OgreMaterialManager.h>
+@@ -36,7 +37,18 @@
+     if (!d.value(k).isDouble() || !std::isfinite(d.value(k).toDouble())) return false;
+   double n = d.value("N").toDouble(), dt = d.value("dt").toDouble();
+   if (n < 1 || n > 1000 || n != std::floor(n) || dt <= 0 || d.value("stamp").toDouble() < 0 ||
+-      d.value("solve_ms").toDouble() < 0 || std::abs(d.value("T").toDouble()-n*dt) > 1e-8) return false;
++      d.value("solve_ms").toDouble() < 0) return false;
++  if (d.contains("dt_schedule")) {
++    auto steps = d.value("dt_schedule").toArray();
++    if (steps.size() != int(n)) return false;
++    double duration = 0.;
++    for (int i=0; i<steps.size(); ++i) {
++      double h = steps[i].toDouble(-1.);
++      if (!std::isfinite(h) || h <= 0 || (i<3 && std::abs(h-dt)>1e-12)) return false;
++      duration += h;
++    }
++    if (std::abs(d.value("T").toDouble()-duration)>1e-8) return false;
++  } else if (std::abs(d.value("T").toDouble()-n*dt)>1e-8) return false;
+   const auto raw = d.value("raw").toObject();
+   double sum = 0;
+   for (int i = 0; i < 5; ++i) {
+@@ -138,7 +150,10 @@
+     QFont font("DejaVu Sans Mono"); font.setPixelSize(size); p.setFont(font); p.setPen(color); p.drawText(x, y, s);
+   };
+   QString title = "MPC COST HUD";
+-  if (good) title += QString(" | T=%1s  N=%2  dt=%3s").arg(d["T"].toDouble(), 0, 'f', 2).arg(d["N"].toInt()).arg(d["dt"].toDouble(), 0, 'f', 2);
++  if (good) {
++    title += QString(" | T=%1s N=%2").arg(d["T"].toDouble(),0,'f',2).arg(d["N"].toInt());
++    title += d.contains("dt_schedule") ? " | 8x.10 + 12x.20 s" : QString(" | dt=%1s").arg(d["dt"].toDouble(),0,'f',2);
++  }
+   text(18, 32, title, 25);
+   if (good) {
+     text(18, 67, QString("t_sim=%1s   v=%2 m/s   solve=%3 ms").arg(d["stamp"].toDouble(),0,'f',2)

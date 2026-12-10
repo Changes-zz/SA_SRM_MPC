@@ -1,0 +1,182 @@
+[
+  {
+    "variant": "N0_AB1_anchor",
+    "parameters": {
+      "goal": 8.0,
+      "R": [
+        0.05,
+        0.06
+      ],
+      "D": [
+        0.1,
+        0.12
+      ],
+      "risk": 0.6,
+      "slack": 2000.0,
+      "delta": 0.3,
+      "d_min": 0.06,
+      "d_safe": 0.65,
+      "v_ref": 1.0,
+      "kappa": 1.0,
+      "mode": "auto",
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  },
+  {
+    "variant": "N1_risk08",
+    "parameters": {
+      "goal": 8.0,
+      "R": [
+        0.05,
+        0.06
+      ],
+      "D": [
+        0.1,
+        0.12
+      ],
+      "risk": 0.8,
+      "slack": 2000.0,
+      "delta": 0.3,
+      "d_min": 0.06,
+      "d_safe": 0.65,
+      "v_ref": 1.0,
+      "kappa": 1.0,
+      "mode": "auto",
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  },
+  {
+    "variant": "N2_delta025",
+    "parameters": {
+      "goal": 8.0,
+      "R": [
+        0.05,
+        0.06
+      ],
+      "D": [
+        0.1,
+        0.12
+      ],
+      "risk": 0.6,
+      "slack": 2000.0,
+      "delta": 0.25,
+      "d_min": 0.06,
+      "d_safe": 0.65,
+      "v_ref": 1.0,
+      "kappa": 1.0,
+      "mode": "auto",
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  },
+  {
+    "variant": "N3_r08_d025",
+    "parameters": {
+      "goal": 8.0,
+      "R": [
+        0.05,
+        0.06
+      ],
+      "D": [
+        0.1,
+        0.12
+      ],
+      "risk": 0.8,
+      "slack": 2000.0,
+      "delta": 0.25,
+      "d_min": 0.06,
+      "d_safe": 0.65,
+      "v_ref": 1.0,
+      "kappa": 1.0,
+      "mode": "auto",
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  },
+  {
+    "variant": "N4_r08_mild_brake",
+    "parameters": {
+      "goal": 8.0,
+      "R": [
+        0.05,
+        0.06
+      ],
+      "D": [
+        0.1,
+        0.12
+      ],
+      "risk": 0.8,
+      "slack": 2000.0,
+      "delta": 0.3,
+      "d_min": 0.06,
+      "d_safe": 0.65,
+      "v_ref": 0.35,
+      "kappa": 1.5,
+      "mode": "auto",
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  },
+  {
+    "variant": "N5_r08_d025_brake",
+    "parameters": {
+      "goal": 8.0,
+      "R": [
+        0.05,
+        0.06
+      ],
+      "D": [
+        0.1,
+        0.12
+      ],
+      "risk": 0.8,
+      "slack": 2000.0,
+      "delta": 0.25,
+      "d_min": 0.06,
+      "d_safe": 0.65,
+      "v_ref": 0.35,
+      "kappa": 2.0,
+      "mode": "auto",
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  }
+]

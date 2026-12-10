@@ -1,0 +1,43 @@
+1796544156.5211031 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/77_pareto_and_triggered_blackout_20261206/trials/crossing_seed04_impaired_theta5/ros/2026-12-06-16-02-36-520474-changes-Jiaolong-Series-MRID6-1890260
+1796544156.5211973 [INFO] [launch]: Default logging verbosity is set to INFO
+1796544156.8054447 [INFO] [gzserver-1]: process started with pid [1890271]
+1796544156.8055818 [INFO] [robot_state_publisher-2]: process started with pid [1890273]
+1796544156.8056433 [INFO] [spawn_entity.py-3]: process started with pid [1890275]
+1796544156.8056948 [INFO] [odom_tf-4]: process started with pid [1890277]
+1796544156.8057418 [INFO] [python3-5]: process started with pid [1890279]
+1796544156.8057921 [INFO] [obstacle_extractor_node-6]: process started with pid [1890281]
+1796544156.8058474 [INFO] [lidar_obstacle_bridge-7]: process started with pid [1890283]
+1796544156.8058937 [INFO] [obstacle_tracker_node-8]: process started with pid [1890285]
+1796544157.6430597 [gzserver-1] [INFO] [1796544157.642782617] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1796544157.6433611 [gzserver-1] [INFO] [1796544157.643195910] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1796544158.1409779 [gzserver-1] [INFO] [1796544158.140751489] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1796544158.1410952 [gzserver-1] [INFO] [1796544158.140784410] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1796544158.1411262 [gzserver-1] [INFO] [1796544158.140798938] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1796544158.1411502 [gzserver-1] [INFO] [1796544158.140804368] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1796544158.1446745 [gzserver-1] [INFO] [1796544158.144538031] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1796544158.1449659 [gzserver-1] [INFO] [1796544158.144894056] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1796544158.1458049 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 1890275]
+1796544158.1476607 [gzserver-1] [INFO] [1796544158.147577085] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1796544158.1477211 [gzserver-1] [INFO] [1796544158.147590570] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1796544158.8067100 [INFO] [python3-9]: process started with pid [1890527]
+1796544160.8076441 [INFO] [safe_mpc_controller-10]: process started with pid [1890627]
+1796544208.9410660 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796544208.9475899 [INFO] [safe_mpc_controller-10]: sending signal 'SIGINT' to process[safe_mpc_controller-10]
+1796544208.9483805 [INFO] [python3-9]: sending signal 'SIGINT' to process[python3-9]
+1796544208.9492035 [INFO] [obstacle_tracker_node-8]: sending signal 'SIGINT' to process[obstacle_tracker_node-8]
+1796544208.9498818 [INFO] [lidar_obstacle_bridge-7]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-7]
+1796544208.9504969 [INFO] [obstacle_extractor_node-6]: sending signal 'SIGINT' to process[obstacle_extractor_node-6]
+1796544208.9511228 [INFO] [python3-5]: sending signal 'SIGINT' to process[python3-5]
+1796544208.9517441 [INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+1796544208.9524016 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1796544208.9535162 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1796544208.9537108 [ERROR] [obstacle_tracker_node-8]: process has died [pid 1890285, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_tracker_node --ros-args -r __node:=obstacle_tracker --params-file /home/changes/Research/SA_SRM_MPC/results/77_pareto_and_triggered_blackout_20261206/tmp/launch_params_yyzuhbe8 -r raw_obstacles:=/sa_srm_mpc/perception/world_raw_obstacles'].
+1796544208.9541924 [ERROR] [obstacle_extractor_node-6]: process has died [pid 1890281, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_extractor_node --ros-args -r __node:=obstacle_extractor --params-file /home/changes/Research/SA_SRM_MPC/results/77_pareto_and_triggered_blackout_20261206/tmp/launch_params_bz_d6_0h -r scan:=/sa_srm_mpc/validation/scan'].
+1796544208.9551234 [ERROR] [robot_state_publisher-2]: process has died [pid 1890273, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/77_pareto_and_triggered_blackout_20261206/tmp/launch_params_cd05n9it'].
+1796544208.9557459 [ERROR] [python3-5]: process has died [pid 1890279, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/77_pareto_and_triggered_blackout_20261206/configs/theta5/sa_srm_mpc_ros/tools/scan_impairment.py --input /jackal/velodyne/scan --output /sa_srm_mpc/validation/scan --noise-std 0.01 --delay 0.05 --seed 1784320698 --ros-args -p use_sim_time:=true'].
+1796544208.9566991 [ERROR] [lidar_obstacle_bridge-7]: process has died [pid 1890283, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /home/changes/Research/SA_SRM_MPC/results/77_pareto_and_triggered_blackout_20261206/tmp/launch_params_j_62s1u2'].
+1796544208.9574163 [ERROR] [odom_tf-4]: process has died [pid 1890277, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/77_pareto_and_triggered_blackout_20261206/tmp/launch_params_aacjza_r'].
+1796544208.9767971 [ERROR] [python3-9]: process has died [pid 1890527, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/77_pareto_and_triggered_blackout_20261206/configs/theta5/sa_srm_mpc_ros/tools/scene1_obstacles.py --scene crossing --trial-spec /home/changes/Research/SA_SRM_MPC/results/77_pareto_and_triggered_blackout_20261206/trials/crossing_seed04_impaired_theta5/trial_spec.json'].
+1796544209.0066853 [ERROR] [safe_mpc_controller-10]: process has died [pid 1890627, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/77_pareto_and_triggered_blackout_20261206/tmp/launch_params_9v6t7g1c'].
+1796544209.1276715 [INFO] [gzserver-1]: process has finished cleanly [pid 1890271]
+1796544209.1279755 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system

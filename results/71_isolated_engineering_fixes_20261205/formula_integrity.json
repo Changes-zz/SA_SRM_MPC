@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "identical_evaluation_and_dynamics": [
+    "integration/evaluation.py",
+    "mpc/robot_dynamics.py",
+    "mpc/constraints.py"
+  ],
+  "identical_safety_functions": [
+    "dynamic_escape_floors",
+    "escape_better_than_braking",
+    "static_escape_violation"
+  ],
+  "relative_cost_weights_and_chance_parameters_unchanged": true
+}

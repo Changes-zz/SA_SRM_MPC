@@ -1,0 +1,12 @@
+1796721254.3154991 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/runs/crossing_seed05_impaired_adaptive/ros/2026-12-08-17-14-14-314523-changes-Jiaolong-Series-MRID6-176152
+1796721254.3156295 [INFO] [launch]: Default logging verbosity is set to INFO
+1796721254.3496158 [INFO] [static_map-1]: process started with pid [176191]
+1796721254.3497400 [INFO] [exploration_visualizer-2]: process started with pid [176193]
+1796721254.3497939 [INFO] [lidar_perception_visualizer-3]: process started with pid [176195]
+1796721304.1211112 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796721304.1226020 [INFO] [lidar_perception_visualizer-3]: sending signal 'SIGINT' to process[lidar_perception_visualizer-3]
+1796721304.1229577 [INFO] [exploration_visualizer-2]: sending signal 'SIGINT' to process[exploration_visualizer-2]
+1796721304.1232007 [INFO] [static_map-1]: sending signal 'SIGINT' to process[static_map-1]
+1796721304.1870120 [ERROR] [exploration_visualizer-2]: process has died [pid 176193, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/exploration_visualizer --ros-args -r __node:=exploration_visualizer --params-file /home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/tmp/launch_params_7iuqbx7f -r /map:=/sa_srm_mpc/visualization/static_map -r /ground_truth/odom:=/ground_truth/odom'].
+1796721304.1899617 [ERROR] [lidar_perception_visualizer-3]: process has died [pid 176195, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_perception_visualizer --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/tmp/launch_params_5ckzd_7u'].
+1796721304.1926558 [ERROR] [static_map-1]: process has died [pid 176191, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/dynamic_obstacles_sim/static_map --ros-args -r __node:=visual_static_map --params-file /home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/tmp/launch_params_8j3kymup -r /map:=/sa_srm_mpc/visualization/static_map -r /static_map/markers:=/sa_srm_mpc/visualization/static_cells'].

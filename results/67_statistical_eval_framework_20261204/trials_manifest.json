@@ -1,0 +1,2754 @@
+{
+  "schema": 1,
+  "master_seed": 20261204,
+  "seeds_per_scene": 10,
+  "scenes": [
+    "crossing",
+    "dual",
+    "mixed",
+    "occlusion"
+  ],
+  "entries": [
+    {
+      "seed_id": 0,
+      "scenario": "crossing",
+      "spawn": [
+        -0.11534810161196898,
+        -1.0477959413474127
+      ],
+      "yaw": 1.7035875950617498,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 1,
+        "phase_offset_rad": 0.8525752280778274,
+        "speed_multiplier": 1.1447991364126078,
+        "start_delay_s": 0.5976792875570837
+      },
+      "gazebo_seed": 1364588614,
+      "scan_seed": 1862154356,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5846518983880309,
+        "initial_circle_gap_m": 1.8361406106463583,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed00_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1862154356
+      }
+    },
+    {
+      "seed_id": 0,
+      "scenario": "crossing",
+      "spawn": [
+        -0.11534810161196898,
+        -1.0477959413474127
+      ],
+      "yaw": 1.7035875950617498,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 1,
+        "phase_offset_rad": 0.8525752280778274,
+        "speed_multiplier": 1.1447991364126078,
+        "start_delay_s": 0.5976792875570837
+      },
+      "gazebo_seed": 1364588614,
+      "scan_seed": 1862154356,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5846518983880309,
+        "initial_circle_gap_m": 1.8361406106463583,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed00_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1862154356
+      }
+    },
+    {
+      "seed_id": 0,
+      "scenario": "dual",
+      "spawn": [
+        0.06882931832869893,
+        -1.1121555470661175
+      ],
+      "yaw": 1.439214988436363,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 6,
+        "phase_offset_rad": 4.115341115308286,
+        "speed_multiplier": 1.183327522753594,
+        "start_delay_s": 0.4076684334933338
+      },
+      "gazebo_seed": 266026850,
+      "scan_seed": 1907583426,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.768829318328699,
+        "initial_circle_gap_m": 1.8297093599840215,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed00_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1907583426
+      }
+    },
+    {
+      "seed_id": 0,
+      "scenario": "dual",
+      "spawn": [
+        0.06882931832869893,
+        -1.1121555470661175
+      ],
+      "yaw": 1.439214988436363,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 6,
+        "phase_offset_rad": 4.115341115308286,
+        "speed_multiplier": 1.183327522753594,
+        "start_delay_s": 0.4076684334933338
+      },
+      "gazebo_seed": 266026850,
+      "scan_seed": 1907583426,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.768829318328699,
+        "initial_circle_gap_m": 1.8297093599840215,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed00_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1907583426
+      }
+    },
+    {
+      "seed_id": 0,
+      "scenario": "mixed",
+      "spawn": [
+        0.15926825099556607,
+        -0.9009242876559133
+      ],
+      "yaw": 1.581999829559537,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 9,
+        "phase_offset_rad": 5.719461644378571,
+        "speed_multiplier": 1.110249683823845,
+        "start_delay_s": 0.4905087460700255
+      },
+      "gazebo_seed": 1370513083,
+      "scan_seed": 59135952,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.859268250995566,
+        "initial_circle_gap_m": 1.0333231378531782,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed00_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 59135952
+      }
+    },
+    {
+      "seed_id": 0,
+      "scenario": "mixed",
+      "spawn": [
+        0.15926825099556607,
+        -0.9009242876559133
+      ],
+      "yaw": 1.581999829559537,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 9,
+        "phase_offset_rad": 5.719461644378571,
+        "speed_multiplier": 1.110249683823845,
+        "start_delay_s": 0.4905087460700255
+      },
+      "gazebo_seed": 1370513083,
+      "scan_seed": 59135952,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.859268250995566,
+        "initial_circle_gap_m": 1.0333231378531782,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed00_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 59135952
+      }
+    },
+    {
+      "seed_id": 0,
+      "scenario": "occlusion",
+      "spawn": [
+        -0.07049501047381646,
+        -1.0060231179399624
+      ],
+      "yaw": 1.4815449108729266,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 3,
+        "phase_offset_rad": 2.4250521223929886,
+        "speed_multiplier": 0.905799591464563,
+        "start_delay_s": 2.713008799212302
+      },
+      "gazebo_seed": 1838355292,
+      "scan_seed": 1404278374,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6295049895261835,
+        "initial_circle_gap_m": 3.9239322425863854,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed00_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1404278374
+      }
+    },
+    {
+      "seed_id": 0,
+      "scenario": "occlusion",
+      "spawn": [
+        -0.07049501047381646,
+        -1.0060231179399624
+      ],
+      "yaw": 1.4815449108729266,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 3,
+        "phase_offset_rad": 2.4250521223929886,
+        "speed_multiplier": 0.905799591464563,
+        "start_delay_s": 2.713008799212302
+      },
+      "gazebo_seed": 1838355292,
+      "scan_seed": 1404278374,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6295049895261835,
+        "initial_circle_gap_m": 3.9239322425863854,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed00_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1404278374
+      }
+    },
+    {
+      "seed_id": 1,
+      "scenario": "crossing",
+      "spawn": [
+        0.10518561238784246,
+        -1.1026122181646483
+      ],
+      "yaw": 1.6268684213970548,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 7,
+        "phase_offset_rad": 4.673580337396343,
+        "speed_multiplier": 1.1642130630913508,
+        "start_delay_s": 2.523472094256249
+      },
+      "gazebo_seed": 1772762767,
+      "scan_seed": 330435071,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8051856123878423,
+        "initial_circle_gap_m": 2.0170002104641926,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed01_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 330435071
+      }
+    },
+    {
+      "seed_id": 1,
+      "scenario": "crossing",
+      "spawn": [
+        0.10518561238784246,
+        -1.1026122181646483
+      ],
+      "yaw": 1.6268684213970548,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 7,
+        "phase_offset_rad": 4.673580337396343,
+        "speed_multiplier": 1.1642130630913508,
+        "start_delay_s": 2.523472094256249
+      },
+      "gazebo_seed": 1772762767,
+      "scan_seed": 330435071,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8051856123878423,
+        "initial_circle_gap_m": 2.0170002104641926,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed01_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 330435071
+      }
+    },
+    {
+      "seed_id": 1,
+      "scenario": "dual",
+      "spawn": [
+        -0.19712699140899892,
+        -1.0482633354369735
+      ],
+      "yaw": 1.5160771545629683,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 4,
+        "phase_offset_rad": 2.8183640286560734,
+        "speed_multiplier": 0.892748217956684,
+        "start_delay_s": 2.260648739055748
+      },
+      "gazebo_seed": 949483122,
+      "scan_seed": 782911857,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5028730085910011,
+        "initial_circle_gap_m": 1.9027621967623283,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed01_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 782911857
+      }
+    },
+    {
+      "seed_id": 1,
+      "scenario": "dual",
+      "spawn": [
+        -0.19712699140899892,
+        -1.0482633354369735
+      ],
+      "yaw": 1.5160771545629683,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 4,
+        "phase_offset_rad": 2.8183640286560734,
+        "speed_multiplier": 0.892748217956684,
+        "start_delay_s": 2.260648739055748
+      },
+      "gazebo_seed": 949483122,
+      "scan_seed": 782911857,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5028730085910011,
+        "initial_circle_gap_m": 1.9027621967623283,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed01_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 782911857
+      }
+    },
+    {
+      "seed_id": 1,
+      "scenario": "mixed",
+      "spawn": [
+        -0.02650063609908626,
+        -0.8754571287636131
+      ],
+      "yaw": 1.6557098472594303,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 4,
+        "phase_offset_rad": 2.664368985629398,
+        "speed_multiplier": 1.1665443299672087,
+        "start_delay_s": 0.4443032465534641
+      },
+      "gazebo_seed": 434723305,
+      "scan_seed": 643801960,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6734993639009137,
+        "initial_circle_gap_m": 1.1737171950763148,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed01_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 643801960
+      }
+    },
+    {
+      "seed_id": 1,
+      "scenario": "mixed",
+      "spawn": [
+        -0.02650063609908626,
+        -0.8754571287636131
+      ],
+      "yaw": 1.6557098472594303,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 4,
+        "phase_offset_rad": 2.664368985629398,
+        "speed_multiplier": 1.1665443299672087,
+        "start_delay_s": 0.4443032465534641
+      },
+      "gazebo_seed": 434723305,
+      "scan_seed": 643801960,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6734993639009137,
+        "initial_circle_gap_m": 1.1737171950763148,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed01_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 643801960
+      }
+    },
+    {
+      "seed_id": 1,
+      "scenario": "occlusion",
+      "spawn": [
+        0.1693441751476637,
+        -1.1270304693733362
+      ],
+      "yaw": 1.641446777236248,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 2,
+        "phase_offset_rad": 1.4418493433734212,
+        "speed_multiplier": 1.146826109412905,
+        "start_delay_s": 2.8761468527175538
+      },
+      "gazebo_seed": 1746633995,
+      "scan_seed": 1653493187,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8693441751476636,
+        "initial_circle_gap_m": 4.431483149808443,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed01_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1653493187
+      }
+    },
+    {
+      "seed_id": 1,
+      "scenario": "occlusion",
+      "spawn": [
+        0.1693441751476637,
+        -1.1270304693733362
+      ],
+      "yaw": 1.641446777236248,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 2,
+        "phase_offset_rad": 1.4418493433734212,
+        "speed_multiplier": 1.146826109412905,
+        "start_delay_s": 2.8761468527175538
+      },
+      "gazebo_seed": 1746633995,
+      "scan_seed": 1653493187,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8693441751476636,
+        "initial_circle_gap_m": 4.431483149808443,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed01_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1653493187
+      }
+    },
+    {
+      "seed_id": 2,
+      "scenario": "crossing",
+      "spawn": [
+        -0.03371012025839329,
+        -0.9991075587786028
+      ],
+      "yaw": 1.4209257447041823,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 6,
+        "phase_offset_rad": 4.145600347397213,
+        "speed_multiplier": 1.1274905622827132,
+        "start_delay_s": 0.9724104629923607
+      },
+      "gazebo_seed": 1474400992,
+      "scan_seed": 316529278,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6662898797416066,
+        "initial_circle_gap_m": 1.74111025419892,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed02_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 316529278
+      }
+    },
+    {
+      "seed_id": 2,
+      "scenario": "crossing",
+      "spawn": [
+        -0.03371012025839329,
+        -0.9991075587786028
+      ],
+      "yaw": 1.4209257447041823,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 6,
+        "phase_offset_rad": 4.145600347397213,
+        "speed_multiplier": 1.1274905622827132,
+        "start_delay_s": 0.9724104629923607
+      },
+      "gazebo_seed": 1474400992,
+      "scan_seed": 316529278,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6662898797416066,
+        "initial_circle_gap_m": 1.74111025419892,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed02_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 316529278
+      }
+    },
+    {
+      "seed_id": 2,
+      "scenario": "dual",
+      "spawn": [
+        -0.024626252377289604,
+        -0.8868527637470346
+      ],
+      "yaw": 1.3882527162421876,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 3,
+        "phase_offset_rad": 2.1139355482821482,
+        "speed_multiplier": 0.8573425712062073,
+        "start_delay_s": 2.0973706472661218
+      },
+      "gazebo_seed": 986119933,
+      "scan_seed": 1857745977,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6753737476227104,
+        "initial_circle_gap_m": 1.7907588889690458,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed02_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1857745977
+      }
+    },
+    {
+      "seed_id": 2,
+      "scenario": "dual",
+      "spawn": [
+        -0.024626252377289604,
+        -0.8868527637470346
+      ],
+      "yaw": 1.3882527162421876,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 3,
+        "phase_offset_rad": 2.1139355482821482,
+        "speed_multiplier": 0.8573425712062073,
+        "start_delay_s": 2.0973706472661218
+      },
+      "gazebo_seed": 986119933,
+      "scan_seed": 1857745977,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6753737476227104,
+        "initial_circle_gap_m": 1.7907588889690458,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed02_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1857745977
+      }
+    },
+    {
+      "seed_id": 2,
+      "scenario": "mixed",
+      "spawn": [
+        -0.13059533532422918,
+        -0.9207051627497613
+      ],
+      "yaw": 1.3796259352115086,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 5,
+        "phase_offset_rad": 3.25018934926863,
+        "speed_multiplier": 0.8696400173667067,
+        "start_delay_s": 2.605398859441562
+      },
+      "gazebo_seed": 1797400858,
+      "scan_seed": 677637383,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5694046646757707,
+        "initial_circle_gap_m": 1.2861747051255523,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed02_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 677637383
+      }
+    },
+    {
+      "seed_id": 2,
+      "scenario": "mixed",
+      "spawn": [
+        -0.13059533532422918,
+        -0.9207051627497613
+      ],
+      "yaw": 1.3796259352115086,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 5,
+        "phase_offset_rad": 3.25018934926863,
+        "speed_multiplier": 0.8696400173667067,
+        "start_delay_s": 2.605398859441562
+      },
+      "gazebo_seed": 1797400858,
+      "scan_seed": 677637383,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5694046646757707,
+        "initial_circle_gap_m": 1.2861747051255523,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed02_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 677637383
+      }
+    },
+    {
+      "seed_id": 2,
+      "scenario": "occlusion",
+      "spawn": [
+        0.10358021681916835,
+        -0.9213859141838947
+      ],
+      "yaw": 1.3792509552256174,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 0,
+        "phase_offset_rad": 0.04064165910845987,
+        "speed_multiplier": 0.8560697900815621,
+        "start_delay_s": 1.6279404732415321
+      },
+      "gazebo_seed": 1700754130,
+      "scan_seed": 1318400246,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8035802168191684,
+        "initial_circle_gap_m": 4.551075058638631,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed02_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1318400246
+      }
+    },
+    {
+      "seed_id": 2,
+      "scenario": "occlusion",
+      "spawn": [
+        0.10358021681916835,
+        -0.9213859141838947
+      ],
+      "yaw": 1.3792509552256174,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 0,
+        "phase_offset_rad": 0.04064165910845987,
+        "speed_multiplier": 0.8560697900815621,
+        "start_delay_s": 1.6279404732415321
+      },
+      "gazebo_seed": 1700754130,
+      "scan_seed": 1318400246,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8035802168191684,
+        "initial_circle_gap_m": 4.551075058638631,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed02_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1318400246
+      }
+    },
+    {
+      "seed_id": 3,
+      "scenario": "crossing",
+      "spawn": [
+        -0.11125666676599649,
+        -0.9747058212301384
+      ],
+      "yaw": 1.677593393443882,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 3,
+        "phase_offset_rad": 2.289557271692755,
+        "speed_multiplier": 0.8739511663997364,
+        "start_delay_s": 0.272222908097423
+      },
+      "gazebo_seed": 1024391414,
+      "scan_seed": 492354348,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5887433332340035,
+        "initial_circle_gap_m": 1.8703308971863128,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed03_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 492354348
+      }
+    },
+    {
+      "seed_id": 3,
+      "scenario": "crossing",
+      "spawn": [
+        -0.11125666676599649,
+        -0.9747058212301384
+      ],
+      "yaw": 1.677593393443882,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 3,
+        "phase_offset_rad": 2.289557271692755,
+        "speed_multiplier": 0.8739511663997364,
+        "start_delay_s": 0.272222908097423
+      },
+      "gazebo_seed": 1024391414,
+      "scan_seed": 492354348,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5887433332340035,
+        "initial_circle_gap_m": 1.8703308971863128,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed03_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 492354348
+      }
+    },
+    {
+      "seed_id": 3,
+      "scenario": "dual",
+      "spawn": [
+        -0.06777198026320619,
+        -0.891560915902161
+      ],
+      "yaw": 1.747439572018738,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 9,
+        "phase_offset_rad": 6.0240892739745515,
+        "speed_multiplier": 1.04256381231275,
+        "start_delay_s": 1.7111143553976143
+      },
+      "gazebo_seed": 940564626,
+      "scan_seed": 1880648920,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6322280197367938,
+        "initial_circle_gap_m": 2.2492645386501406,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed03_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1880648920
+      }
+    },
+    {
+      "seed_id": 3,
+      "scenario": "dual",
+      "spawn": [
+        -0.06777198026320619,
+        -0.891560915902161
+      ],
+      "yaw": 1.747439572018738,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 9,
+        "phase_offset_rad": 6.0240892739745515,
+        "speed_multiplier": 1.04256381231275,
+        "start_delay_s": 1.7111143553976143
+      },
+      "gazebo_seed": 940564626,
+      "scan_seed": 1880648920,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6322280197367938,
+        "initial_circle_gap_m": 2.2492645386501406,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed03_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1880648920
+      }
+    },
+    {
+      "seed_id": 3,
+      "scenario": "mixed",
+      "spawn": [
+        0.09958173952257249,
+        -1.0599192986496773
+      ],
+      "yaw": 1.5246979067810762,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 0,
+        "phase_offset_rad": 0.43807161877062184,
+        "speed_multiplier": 1.1155193687601004,
+        "start_delay_s": 2.9921827333719526
+      },
+      "gazebo_seed": 640650762,
+      "scan_seed": 1802706904,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.7995817395225726,
+        "initial_circle_gap_m": 1.1776521009533418,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed03_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1802706904
+      }
+    },
+    {
+      "seed_id": 3,
+      "scenario": "mixed",
+      "spawn": [
+        0.09958173952257249,
+        -1.0599192986496773
+      ],
+      "yaw": 1.5246979067810762,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 0,
+        "phase_offset_rad": 0.43807161877062184,
+        "speed_multiplier": 1.1155193687601004,
+        "start_delay_s": 2.9921827333719526
+      },
+      "gazebo_seed": 640650762,
+      "scan_seed": 1802706904,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.7995817395225726,
+        "initial_circle_gap_m": 1.1776521009533418,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed03_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1802706904
+      }
+    },
+    {
+      "seed_id": 3,
+      "scenario": "occlusion",
+      "spawn": [
+        -0.06760041622492322,
+        -0.9246981104486692
+      ],
+      "yaw": 1.7351230844798304,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 1,
+        "phase_offset_rad": 0.754912075801321,
+        "speed_multiplier": 0.8205974990347945,
+        "start_delay_s": 2.5960910901815524
+      },
+      "gazebo_seed": 1556210525,
+      "scan_seed": 122364473,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6323995837750767,
+        "initial_circle_gap_m": 4.34207022238364,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed03_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 122364473
+      }
+    },
+    {
+      "seed_id": 3,
+      "scenario": "occlusion",
+      "spawn": [
+        -0.06760041622492322,
+        -0.9246981104486692
+      ],
+      "yaw": 1.7351230844798304,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 1,
+        "phase_offset_rad": 0.754912075801321,
+        "speed_multiplier": 0.8205974990347945,
+        "start_delay_s": 2.5960910901815524
+      },
+      "gazebo_seed": 1556210525,
+      "scan_seed": 122364473,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6323995837750767,
+        "initial_circle_gap_m": 4.34207022238364,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed03_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 122364473
+      }
+    },
+    {
+      "seed_id": 4,
+      "scenario": "crossing",
+      "spawn": [
+        0.10539263138360744,
+        -0.9321057367101774
+      ],
+      "yaw": 1.7561000123976314,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 8,
+        "phase_offset_rad": 5.460867807017256,
+        "speed_multiplier": 0.921616048137116,
+        "start_delay_s": 0.2617188475908182
+      },
+      "gazebo_seed": 976962434,
+      "scan_seed": 1784320698,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8053926313836073,
+        "initial_circle_gap_m": 2.2014617413095507,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed04_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1784320698
+      }
+    },
+    {
+      "seed_id": 4,
+      "scenario": "crossing",
+      "spawn": [
+        0.10539263138360744,
+        -0.9321057367101774
+      ],
+      "yaw": 1.7561000123976314,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 8,
+        "phase_offset_rad": 5.460867807017256,
+        "speed_multiplier": 0.921616048137116,
+        "start_delay_s": 0.2617188475908182
+      },
+      "gazebo_seed": 976962434,
+      "scan_seed": 1784320698,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8053926313836073,
+        "initial_circle_gap_m": 2.2014617413095507,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed04_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1784320698
+      }
+    },
+    {
+      "seed_id": 4,
+      "scenario": "dual",
+      "spawn": [
+        -0.15919595931843633,
+        -1.0676309678143734
+      ],
+      "yaw": 1.4192393606500724,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 2,
+        "phase_offset_rad": 1.3946187079760537,
+        "speed_multiplier": 0.8430602324003375,
+        "start_delay_s": 1.7828707671515334
+      },
+      "gazebo_seed": 1084009984,
+      "scan_seed": 357470999,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5408040406815637,
+        "initial_circle_gap_m": 1.7693036159954647,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed04_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 357470999
+      }
+    },
+    {
+      "seed_id": 4,
+      "scenario": "dual",
+      "spawn": [
+        -0.15919595931843633,
+        -1.0676309678143734
+      ],
+      "yaw": 1.4192393606500724,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 2,
+        "phase_offset_rad": 1.3946187079760537,
+        "speed_multiplier": 0.8430602324003375,
+        "start_delay_s": 1.7828707671515334
+      },
+      "gazebo_seed": 1084009984,
+      "scan_seed": 357470999,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5408040406815637,
+        "initial_circle_gap_m": 1.7693036159954647,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed04_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 357470999
+      }
+    },
+    {
+      "seed_id": 4,
+      "scenario": "mixed",
+      "spawn": [
+        0.10420478963276086,
+        -1.0850748137313078
+      ],
+      "yaw": 1.6916392691406317,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 1,
+        "phase_offset_rad": 0.8016055928521364,
+        "speed_multiplier": 1.0217688277477426,
+        "start_delay_s": 0.821226415216091
+      },
+      "gazebo_seed": 1874848170,
+      "scan_seed": 1816706681,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8042047896327607,
+        "initial_circle_gap_m": 1.1901102267617663,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed04_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1816706681
+      }
+    },
+    {
+      "seed_id": 4,
+      "scenario": "mixed",
+      "spawn": [
+        0.10420478963276086,
+        -1.0850748137313078
+      ],
+      "yaw": 1.6916392691406317,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 1,
+        "phase_offset_rad": 0.8016055928521364,
+        "speed_multiplier": 1.0217688277477426,
+        "start_delay_s": 0.821226415216091
+      },
+      "gazebo_seed": 1874848170,
+      "scan_seed": 1816706681,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8042047896327607,
+        "initial_circle_gap_m": 1.1901102267617663,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed04_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1816706681
+      }
+    },
+    {
+      "seed_id": 4,
+      "scenario": "occlusion",
+      "spawn": [
+        -0.0948327846840234,
+        -0.9622270150752584
+      ],
+      "yaw": 1.5506125613205868,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 6,
+        "phase_offset_rad": 4.1763006162746565,
+        "speed_multiplier": 1.0025486798026488,
+        "start_delay_s": 0.04567197303456849
+      },
+      "gazebo_seed": 768288795,
+      "scan_seed": 837875200,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6051672153159766,
+        "initial_circle_gap_m": 3.944219122705227,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed04_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 837875200
+      }
+    },
+    {
+      "seed_id": 4,
+      "scenario": "occlusion",
+      "spawn": [
+        -0.0948327846840234,
+        -0.9622270150752584
+      ],
+      "yaw": 1.5506125613205868,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 6,
+        "phase_offset_rad": 4.1763006162746565,
+        "speed_multiplier": 1.0025486798026488,
+        "start_delay_s": 0.04567197303456849
+      },
+      "gazebo_seed": 768288795,
+      "scan_seed": 837875200,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6051672153159766,
+        "initial_circle_gap_m": 3.944219122705227,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed04_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 837875200
+      }
+    },
+    {
+      "seed_id": 5,
+      "scenario": "crossing",
+      "spawn": [
+        -0.008487107232173108,
+        -1.0259214949853
+      ],
+      "yaw": 1.713159401200294,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 2,
+        "phase_offset_rad": 1.8623203440097402,
+        "speed_multiplier": 0.861116166317953,
+        "start_delay_s": 1.3526543834095461
+      },
+      "gazebo_seed": 912715733,
+      "scan_seed": 1877025516,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.691512892767827,
+        "initial_circle_gap_m": 1.8552277261867762,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed05_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1877025516
+      }
+    },
+    {
+      "seed_id": 5,
+      "scenario": "crossing",
+      "spawn": [
+        -0.008487107232173108,
+        -1.0259214949853
+      ],
+      "yaw": 1.713159401200294,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 2,
+        "phase_offset_rad": 1.8623203440097402,
+        "speed_multiplier": 0.861116166317953,
+        "start_delay_s": 1.3526543834095461
+      },
+      "gazebo_seed": 912715733,
+      "scan_seed": 1877025516,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.691512892767827,
+        "initial_circle_gap_m": 1.8552277261867762,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed05_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1877025516
+      }
+    },
+    {
+      "seed_id": 5,
+      "scenario": "dual",
+      "spawn": [
+        -0.1441487208803643,
+        -0.9625487811260084
+      ],
+      "yaw": 1.378711098582612,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 5,
+        "phase_offset_rad": 3.3951773017714393,
+        "speed_multiplier": 1.115875812166154,
+        "start_delay_s": 1.8095880929268722
+      },
+      "gazebo_seed": 413105141,
+      "scan_seed": 194173431,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5558512791196357,
+        "initial_circle_gap_m": 1.710705970412096,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed05_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 194173431
+      }
+    },
+    {
+      "seed_id": 5,
+      "scenario": "dual",
+      "spawn": [
+        -0.1441487208803643,
+        -0.9625487811260084
+      ],
+      "yaw": 1.378711098582612,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 5,
+        "phase_offset_rad": 3.3951773017714393,
+        "speed_multiplier": 1.115875812166154,
+        "start_delay_s": 1.8095880929268722
+      },
+      "gazebo_seed": 413105141,
+      "scan_seed": 194173431,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5558512791196357,
+        "initial_circle_gap_m": 1.710705970412096,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed05_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 194173431
+      }
+    },
+    {
+      "seed_id": 5,
+      "scenario": "mixed",
+      "spawn": [
+        -0.0930850992781132,
+        -1.0686705289589074
+      ],
+      "yaw": 1.4892941615591475,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 8,
+        "phase_offset_rad": 5.304540422850907,
+        "speed_multiplier": 0.9300780802224058,
+        "start_delay_s": 2.506472852714367
+      },
+      "gazebo_seed": 1175592268,
+      "scan_seed": 1816563283,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6069149007218868,
+        "initial_circle_gap_m": 1.3361263064265605,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed05_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1816563283
+      }
+    },
+    {
+      "seed_id": 5,
+      "scenario": "mixed",
+      "spawn": [
+        -0.0930850992781132,
+        -1.0686705289589074
+      ],
+      "yaw": 1.4892941615591475,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 8,
+        "phase_offset_rad": 5.304540422850907,
+        "speed_multiplier": 0.9300780802224058,
+        "start_delay_s": 2.506472852714367
+      },
+      "gazebo_seed": 1175592268,
+      "scan_seed": 1816563283,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6069149007218868,
+        "initial_circle_gap_m": 1.3361263064265605,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed05_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1816563283
+      }
+    },
+    {
+      "seed_id": 5,
+      "scenario": "occlusion",
+      "spawn": [
+        0.1502788039248542,
+        -1.0913901720034083
+      ],
+      "yaw": 1.729850042531948,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 4,
+        "phase_offset_rad": 2.97182021953229,
+        "speed_multiplier": 1.1098596151526807,
+        "start_delay_s": 1.7282399218828854
+      },
+      "gazebo_seed": 1465995032,
+      "scan_seed": 485958407,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8502788039248543,
+        "initial_circle_gap_m": 4.03784813489925,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed05_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 485958407
+      }
+    },
+    {
+      "seed_id": 5,
+      "scenario": "occlusion",
+      "spawn": [
+        0.1502788039248542,
+        -1.0913901720034083
+      ],
+      "yaw": 1.729850042531948,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 4,
+        "phase_offset_rad": 2.97182021953229,
+        "speed_multiplier": 1.1098596151526807,
+        "start_delay_s": 1.7282399218828854
+      },
+      "gazebo_seed": 1465995032,
+      "scan_seed": 485958407,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8502788039248543,
+        "initial_circle_gap_m": 4.03784813489925,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed05_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 485958407
+      }
+    },
+    {
+      "seed_id": 6,
+      "scenario": "crossing",
+      "spawn": [
+        0.059113399544838185,
+        -0.932952225266878
+      ],
+      "yaw": 1.700537111187662,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 9,
+        "phase_offset_rad": 6.094351819812012,
+        "speed_multiplier": 1.0480716336901172,
+        "start_delay_s": 1.1325108665789316
+      },
+      "gazebo_seed": 408030333,
+      "scan_seed": 38039226,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.759113399544838,
+        "initial_circle_gap_m": 2.178433121699298,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed06_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 38039226
+      }
+    },
+    {
+      "seed_id": 6,
+      "scenario": "crossing",
+      "spawn": [
+        0.059113399544838185,
+        -0.932952225266878
+      ],
+      "yaw": 1.700537111187662,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 9,
+        "phase_offset_rad": 6.094351819812012,
+        "speed_multiplier": 1.0480716336901172,
+        "start_delay_s": 1.1325108665789316
+      },
+      "gazebo_seed": 408030333,
+      "scan_seed": 38039226,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.759113399544838,
+        "initial_circle_gap_m": 2.178433121699298,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed06_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 38039226
+      }
+    },
+    {
+      "seed_id": 6,
+      "scenario": "dual",
+      "spawn": [
+        -0.11492649070918724,
+        -1.0141302746763854
+      ],
+      "yaw": 1.5028959166814104,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 8,
+        "phase_offset_rad": 5.488389072952681,
+        "speed_multiplier": 1.1443597148767422,
+        "start_delay_s": 0.10263136745621215
+      },
+      "gazebo_seed": 219680146,
+      "scan_seed": 194788874,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5850735092908128,
+        "initial_circle_gap_m": 2.409474147572198,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed06_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 194788874
+      }
+    },
+    {
+      "seed_id": 6,
+      "scenario": "dual",
+      "spawn": [
+        -0.11492649070918724,
+        -1.0141302746763854
+      ],
+      "yaw": 1.5028959166814104,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 8,
+        "phase_offset_rad": 5.488389072952681,
+        "speed_multiplier": 1.1443597148767422,
+        "start_delay_s": 0.10263136745621215
+      },
+      "gazebo_seed": 219680146,
+      "scan_seed": 194788874,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5850735092908128,
+        "initial_circle_gap_m": 2.409474147572198,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed06_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 194788874
+      }
+    },
+    {
+      "seed_id": 6,
+      "scenario": "mixed",
+      "spawn": [
+        0.18738693465305406,
+        -0.8994389955840197
+      ],
+      "yaw": 1.663943649834934,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 3,
+        "phase_offset_rad": 2.167002788139967,
+        "speed_multiplier": 0.8350359464710012,
+        "start_delay_s": 2.8326927686764063
+      },
+      "gazebo_seed": 2110922117,
+      "scan_seed": 2041106015,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.887386934653054,
+        "initial_circle_gap_m": 1.0097751332656484,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed06_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 2041106015
+      }
+    },
+    {
+      "seed_id": 6,
+      "scenario": "mixed",
+      "spawn": [
+        0.18738693465305406,
+        -0.8994389955840197
+      ],
+      "yaw": 1.663943649834934,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 3,
+        "phase_offset_rad": 2.167002788139967,
+        "speed_multiplier": 0.8350359464710012,
+        "start_delay_s": 2.8326927686764063
+      },
+      "gazebo_seed": 2110922117,
+      "scan_seed": 2041106015,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.887386934653054,
+        "initial_circle_gap_m": 1.0097751332656484,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed06_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 2041106015
+      }
+    },
+    {
+      "seed_id": 6,
+      "scenario": "occlusion",
+      "spawn": [
+        -0.051234211214256975,
+        -1.0094780039614961
+      ],
+      "yaw": 1.440149397824029,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 9,
+        "phase_offset_rad": 5.8240494653178265,
+        "speed_multiplier": 1.0591105581571654,
+        "start_delay_s": 1.255173247384963
+      },
+      "gazebo_seed": 1078550004,
+      "scan_seed": 1484120000,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.648765788785743,
+        "initial_circle_gap_m": 4.481092869612595,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed06_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1484120000
+      }
+    },
+    {
+      "seed_id": 6,
+      "scenario": "occlusion",
+      "spawn": [
+        -0.051234211214256975,
+        -1.0094780039614961
+      ],
+      "yaw": 1.440149397824029,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 9,
+        "phase_offset_rad": 5.8240494653178265,
+        "speed_multiplier": 1.0591105581571654,
+        "start_delay_s": 1.255173247384963
+      },
+      "gazebo_seed": 1078550004,
+      "scan_seed": 1484120000,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.648765788785743,
+        "initial_circle_gap_m": 4.481092869612595,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed06_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1484120000
+      }
+    },
+    {
+      "seed_id": 7,
+      "scenario": "crossing",
+      "spawn": [
+        0.05440509124189202,
+        -0.9511832308865299
+      ],
+      "yaw": 1.7458727121712196,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 4,
+        "phase_offset_rad": 2.5613201699501746,
+        "speed_multiplier": 1.0506945014206708,
+        "start_delay_s": 2.518747406479194
+      },
+      "gazebo_seed": 717964682,
+      "scan_seed": 1747471499,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.7544050912418918,
+        "initial_circle_gap_m": 1.9412269606298618,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed07_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1747471499
+      }
+    },
+    {
+      "seed_id": 7,
+      "scenario": "crossing",
+      "spawn": [
+        0.05440509124189202,
+        -0.9511832308865299
+      ],
+      "yaw": 1.7458727121712196,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 4,
+        "phase_offset_rad": 2.5613201699501746,
+        "speed_multiplier": 1.0506945014206708,
+        "start_delay_s": 2.518747406479194
+      },
+      "gazebo_seed": 717964682,
+      "scan_seed": 1747471499,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.7544050912418918,
+        "initial_circle_gap_m": 1.9412269606298618,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed07_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1747471499
+      }
+    },
+    {
+      "seed_id": 7,
+      "scenario": "dual",
+      "spawn": [
+        -0.07306718192788061,
+        -0.9554985260804245
+      ],
+      "yaw": 1.5883749546296906,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 1,
+        "phase_offset_rad": 0.7035821489538516,
+        "speed_multiplier": 1.146436951639096,
+        "start_delay_s": 0.9879742418723246
+      },
+      "gazebo_seed": 2124050889,
+      "scan_seed": 1077589686,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6269328180721194,
+        "initial_circle_gap_m": 1.8012392693185713,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed07_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1077589686
+      }
+    },
+    {
+      "seed_id": 7,
+      "scenario": "dual",
+      "spawn": [
+        -0.07306718192788061,
+        -0.9554985260804245
+      ],
+      "yaw": 1.5883749546296906,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 1,
+        "phase_offset_rad": 0.7035821489538516,
+        "speed_multiplier": 1.146436951639096,
+        "start_delay_s": 0.9879742418723246
+      },
+      "gazebo_seed": 2124050889,
+      "scan_seed": 1077589686,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6269328180721194,
+        "initial_circle_gap_m": 1.8012392693185713,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed07_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1077589686
+      }
+    },
+    {
+      "seed_id": 7,
+      "scenario": "mixed",
+      "spawn": [
+        -0.05962275947109694,
+        -1.1341042074863654
+      ],
+      "yaw": 1.6300788337476186,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 6,
+        "phase_offset_rad": 3.8476567476665244,
+        "speed_multiplier": 1.1779865772628355,
+        "start_delay_s": 2.9004742609843746
+      },
+      "gazebo_seed": 553902014,
+      "scan_seed": 1116637856,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.640377240528903,
+        "initial_circle_gap_m": 1.3484293206407154,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed07_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1116637856
+      }
+    },
+    {
+      "seed_id": 7,
+      "scenario": "mixed",
+      "spawn": [
+        -0.05962275947109694,
+        -1.1341042074863654
+      ],
+      "yaw": 1.6300788337476186,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 6,
+        "phase_offset_rad": 3.8476567476665244,
+        "speed_multiplier": 1.1779865772628355,
+        "start_delay_s": 2.9004742609843746
+      },
+      "gazebo_seed": 553902014,
+      "scan_seed": 1116637856,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.640377240528903,
+        "initial_circle_gap_m": 1.3484293206407154,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed07_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1116637856
+      }
+    },
+    {
+      "seed_id": 7,
+      "scenario": "occlusion",
+      "spawn": [
+        -0.11360050888614986,
+        -1.0921570688589308
+      ],
+      "yaw": 1.7285714771582408,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 8,
+        "phase_offset_rad": 5.36583925686621,
+        "speed_multiplier": 0.9285853791840413,
+        "start_delay_s": 0.3963786203086993
+      },
+      "gazebo_seed": 1005124572,
+      "scan_seed": 566662284,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5863994911138501,
+        "initial_circle_gap_m": 4.40575329749389,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed07_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 566662284
+      }
+    },
+    {
+      "seed_id": 7,
+      "scenario": "occlusion",
+      "spawn": [
+        -0.11360050888614986,
+        -1.0921570688589308
+      ],
+      "yaw": 1.7285714771582408,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 8,
+        "phase_offset_rad": 5.36583925686621,
+        "speed_multiplier": 0.9285853791840413,
+        "start_delay_s": 0.3963786203086993
+      },
+      "gazebo_seed": 1005124572,
+      "scan_seed": 566662284,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5863994911138501,
+        "initial_circle_gap_m": 4.40575329749389,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed07_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 566662284
+      }
+    },
+    {
+      "seed_id": 8,
+      "scenario": "crossing",
+      "spawn": [
+        -0.058551333076637846,
+        -0.9091218050091102
+      ],
+      "yaw": 1.4111133695742175,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 0,
+        "phase_offset_rad": 0.15602710441927084,
+        "speed_multiplier": 1.1304632407288975,
+        "start_delay_s": 0.7116637385137056
+      },
+      "gazebo_seed": 1228530693,
+      "scan_seed": 258676530,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.641448666923362,
+        "initial_circle_gap_m": 2.0671573833289925,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed08_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 258676530
+      }
+    },
+    {
+      "seed_id": 8,
+      "scenario": "crossing",
+      "spawn": [
+        -0.058551333076637846,
+        -0.9091218050091102
+      ],
+      "yaw": 1.4111133695742175,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 0,
+        "phase_offset_rad": 0.15602710441927084,
+        "speed_multiplier": 1.1304632407288975,
+        "start_delay_s": 0.7116637385137056
+      },
+      "gazebo_seed": 1228530693,
+      "scan_seed": 258676530,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.641448666923362,
+        "initial_circle_gap_m": 2.0671573833289925,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed08_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 258676530
+      }
+    },
+    {
+      "seed_id": 8,
+      "scenario": "dual",
+      "spawn": [
+        0.09908281307504546,
+        -1.0339915803387727
+      ],
+      "yaw": 1.711155800709331,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 0,
+        "phase_offset_rad": 0.08254279431730241,
+        "speed_multiplier": 0.8344540408267358,
+        "start_delay_s": 0.7666170014636251
+      },
+      "gazebo_seed": 475074326,
+      "scan_seed": 1405628970,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.7990828130750456,
+        "initial_circle_gap_m": 2.1237954230186524,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed08_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1405628970
+      }
+    },
+    {
+      "seed_id": 8,
+      "scenario": "dual",
+      "spawn": [
+        0.09908281307504546,
+        -1.0339915803387727
+      ],
+      "yaw": 1.711155800709331,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 0,
+        "phase_offset_rad": 0.08254279431730241,
+        "speed_multiplier": 0.8344540408267358,
+        "start_delay_s": 0.7666170014636251
+      },
+      "gazebo_seed": 475074326,
+      "scan_seed": 1405628970,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.7990828130750456,
+        "initial_circle_gap_m": 2.1237954230186524,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed08_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1405628970
+      }
+    },
+    {
+      "seed_id": 8,
+      "scenario": "mixed",
+      "spawn": [
+        -0.04270604070243525,
+        -0.9670669830974733
+      ],
+      "yaw": 1.6335871607794896,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 7,
+        "phase_offset_rad": 4.707098387616484,
+        "speed_multiplier": 1.1124067955599901,
+        "start_delay_s": 0.9739245157443289
+      },
+      "gazebo_seed": 1167818390,
+      "scan_seed": 1757672386,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6572939592975646,
+        "initial_circle_gap_m": 1.236841751477821,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed08_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1757672386
+      }
+    },
+    {
+      "seed_id": 8,
+      "scenario": "mixed",
+      "spawn": [
+        -0.04270604070243525,
+        -0.9670669830974733
+      ],
+      "yaw": 1.6335871607794896,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 7,
+        "phase_offset_rad": 4.707098387616484,
+        "speed_multiplier": 1.1124067955599901,
+        "start_delay_s": 0.9739245157443289
+      },
+      "gazebo_seed": 1167818390,
+      "scan_seed": 1757672386,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.6572939592975646,
+        "initial_circle_gap_m": 1.236841751477821,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed08_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1757672386
+      }
+    },
+    {
+      "seed_id": 8,
+      "scenario": "occlusion",
+      "spawn": [
+        0.029620149938978158,
+        -1.0360420323632213
+      ],
+      "yaw": 1.7699880287288496,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 5,
+        "phase_offset_rad": 3.299624494668847,
+        "speed_multiplier": 1.1352134369392108,
+        "start_delay_s": 1.0125500268059353
+      },
+      "gazebo_seed": 530667268,
+      "scan_seed": 2022843855,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.729620149938978,
+        "initial_circle_gap_m": 3.9319510612057123,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed08_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 2022843855
+      }
+    },
+    {
+      "seed_id": 8,
+      "scenario": "occlusion",
+      "spawn": [
+        0.029620149938978158,
+        -1.0360420323632213
+      ],
+      "yaw": 1.7699880287288496,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 5,
+        "phase_offset_rad": 3.299624494668847,
+        "speed_multiplier": 1.1352134369392108,
+        "start_delay_s": 1.0125500268059353
+      },
+      "gazebo_seed": 530667268,
+      "scan_seed": 2022843855,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.729620149938978,
+        "initial_circle_gap_m": 3.9319510612057123,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed08_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 2022843855
+      }
+    },
+    {
+      "seed_id": 9,
+      "scenario": "crossing",
+      "spawn": [
+        0.1948100494325426,
+        -0.9897996938605083
+      ],
+      "yaw": 1.6950540459589802,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 5,
+        "phase_offset_rad": 3.244193404649353,
+        "speed_multiplier": 1.0048257288148692,
+        "start_delay_s": 0.6214487702152888
+      },
+      "gazebo_seed": 912336873,
+      "scan_seed": 1604294805,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8948100494325424,
+        "initial_circle_gap_m": 1.8875470651682367,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed09_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1604294805
+      }
+    },
+    {
+      "seed_id": 9,
+      "scenario": "crossing",
+      "spawn": [
+        0.1948100494325426,
+        -0.9897996938605083
+      ],
+      "yaw": 1.6950540459589802,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 5,
+        "phase_offset_rad": 3.244193404649353,
+        "speed_multiplier": 1.0048257288148692,
+        "start_delay_s": 0.6214487702152888
+      },
+      "gazebo_seed": 912336873,
+      "scan_seed": 1604294805,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8948100494325424,
+        "initial_circle_gap_m": 1.8875470651682367,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "crossing_seed09_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1604294805
+      }
+    },
+    {
+      "seed_id": 9,
+      "scenario": "dual",
+      "spawn": [
+        -0.11936638831428739,
+        -0.9161394256480944
+      ],
+      "yaw": 1.724469535634264,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 7,
+        "phase_offset_rad": 5.001603543082508,
+        "speed_multiplier": 1.0041225893418355,
+        "start_delay_s": 1.3627608457472906
+      },
+      "gazebo_seed": 778257,
+      "scan_seed": 979835068,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5806336116857125,
+        "initial_circle_gap_m": 2.1501618046104216,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed09_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 979835068
+      }
+    },
+    {
+      "seed_id": 9,
+      "scenario": "dual",
+      "spawn": [
+        -0.11936638831428739,
+        -0.9161394256480944
+      ],
+      "yaw": 1.724469535634264,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 7,
+        "phase_offset_rad": 5.001603543082508,
+        "speed_multiplier": 1.0041225893418355,
+        "start_delay_s": 1.3627608457472906
+      },
+      "gazebo_seed": 778257,
+      "scan_seed": 979835068,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.5806336116857125,
+        "initial_circle_gap_m": 2.1501618046104216,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "dual_seed09_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 979835068
+      }
+    },
+    {
+      "seed_id": 9,
+      "scenario": "mixed",
+      "spawn": [
+        0.1339603324228112,
+        -1.137111253172521
+      ],
+      "yaw": 1.7027459309884778,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 2,
+        "phase_offset_rad": 1.7011530219697495,
+        "speed_multiplier": 0.9681255261461258,
+        "start_delay_s": 0.8039429399852746
+      },
+      "gazebo_seed": 1832598229,
+      "scan_seed": 1444134910,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.833960332422811,
+        "initial_circle_gap_m": 1.2017280752137045,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed09_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 1444134910
+      }
+    },
+    {
+      "seed_id": 9,
+      "scenario": "mixed",
+      "spawn": [
+        0.1339603324228112,
+        -1.137111253172521
+      ],
+      "yaw": 1.7027459309884778,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 2,
+        "phase_offset_rad": 1.7011530219697495,
+        "speed_multiplier": 0.9681255261461258,
+        "start_delay_s": 0.8039429399852746
+      },
+      "gazebo_seed": 1832598229,
+      "scan_seed": 1444134910,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.833960332422811,
+        "initial_circle_gap_m": 1.2017280752137045,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "mixed_seed09_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 1444134910
+      }
+    },
+    {
+      "seed_id": 9,
+      "scenario": "occlusion",
+      "spawn": [
+        0.14218997710175374,
+        -1.000577363701191
+      ],
+      "yaw": 1.5472990355065104,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 7,
+        "phase_offset_rad": 4.786720265035915,
+        "speed_multiplier": 0.9307870607211701,
+        "start_delay_s": 2.2480006579736314
+      },
+      "gazebo_seed": 963250584,
+      "scan_seed": 2105952783,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8421899771017538,
+        "initial_circle_gap_m": 4.29379457828994,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed09_impaired",
+      "group": "impaired",
+      "scan_impairment": {
+        "noise_std_m": 0.01,
+        "delay_sim_s": 0.05,
+        "seed": 2105952783
+      }
+    },
+    {
+      "seed_id": 9,
+      "scenario": "occlusion",
+      "spawn": [
+        0.14218997710175374,
+        -1.000577363701191
+      ],
+      "yaw": 1.5472990355065104,
+      "goal": [
+        0.0,
+        4.0
+      ],
+      "variation": {
+        "phase_stratum": 7,
+        "phase_offset_rad": 4.786720265035915,
+        "speed_multiplier": 0.9307870607211701,
+        "start_delay_s": 2.2480006579736314
+      },
+      "gazebo_seed": 963250584,
+      "scan_seed": 2105952783,
+      "risk_sampling_seed": 20261032,
+      "geometry_check": {
+        "initial_wall_gap_m": 1.8421899771017538,
+        "initial_circle_gap_m": 4.29379457828994,
+        "spatial_path_wall_gap_m": 0.7
+      },
+      "trial_id": "occlusion_seed09_nominal",
+      "group": "nominal",
+      "scan_impairment": {
+        "noise_std_m": 0.0,
+        "delay_sim_s": 0.0,
+        "seed": 2105952783
+      }
+    }
+  ],
+  "actual_first_batch": {
+    "config_name": "58_baseline",
+    "group": "nominal",
+    "trials": 40
+  },
+  "fixed_baseline": {
+    "T_s": 2.0,
+    "N": 20,
+    "dt_s": 0.1,
+    "speed_limit_mps": 0.28,
+    "measurement_std_m": 0.1,
+    "acceleration_std_mps2": 0.4,
+    "RTF": 1.0,
+    "solve_budget_s": 0.15,
+    "prediction_solve_cap_s": 0.085,
+    "observation_age_s": 0.3
+  },
+  "sensor_note": "Nominal means no added relay impairment; original simulated ray sensor retains intrinsic Gaussian std0.008m. Gazebo seed explicitly forwarded.",
+  "phase_note": "10 equal phase strata sampled once per scene; stratification does not guarantee specific encounter categories or statistical significance.",
+  "delay_note": "Hold phase-offset position until start_delay, then cosine motion. Activation can have a velocity jump; no hidden ramp added.",
+  "repeatability_note": "Scenario/seed inputs are deterministic and paired. ROS scheduling and closed-loop scan consumption still prevent bitwise identical trajectories."
+}

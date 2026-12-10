@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "offline_only": true,
+  "gazebo_started": false,
+  "tests": {
+    "math_and_timealignment": {
+      "passed": 6,
+      "failed": 0
+    },
+    "grid_combinations": 30,
+    "train_trials": 12,
+    "heldout_trials": 20,
+    "diagnostic_only_trials": 24,
+    "protected_files_unchanged": 50,
+    "input_files_unchanged": 168,
+    "circle_contains_ellipse_all_rows": true
+  },
+  "recommended_for_deployment": false,
+  "calibration_target_passed": false,
+  "reason": "No specified grid candidate meets training 90–96% horizon-wise target; frozen candidate fails high-maneuver and impaired held-out coverage.",
+  "candidate": {
+    "selected_on": "12 train trials only; equal trial macro coverage per tau",
+    "frozen_before_heldout": true,
+    "measurement_std_m": 0.02,
+    "acceleration_std_mps2": 0.1,
+    "target_passed": false,
+    "coverage_min": 0.9888956750168257,
+    "coverage_max": 0.9977980386363318,
+    "coverage_mean": 0.9956685690906972,
+    "score": 0.001278031622213169,
+    "measurement_covariance_m2": [
+      [
+        0.0004,
+        0
+      ],
+      [
+        0,
+        0.0004
+      ]
+    ],
+    "not_deployed": true
+  },
+  "report": "/home/changes/Research/SA_SRM_MPC/results/66_uncertainty_calibration_20261204/calibration_report.md"
+}

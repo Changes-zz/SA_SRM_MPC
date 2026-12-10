@@ -1,0 +1,41 @@
+[
+  {
+    "profile": "uniform_2.0s",
+    "completed": 4,
+    "safe_arrivals": 4,
+    "runtime_gates_all_passed": true,
+    "targets": {
+      "occlusion_arrival_26s": true,
+      "dual_p95_85ms_and_slsqp99": false,
+      "crossing_clearance_gain": false,
+      "mixed_clearance_gain": false
+    },
+    "all_stage3_targets_passed": false
+  },
+  {
+    "profile": "nu_8x010_12x020",
+    "completed": 4,
+    "safe_arrivals": 4,
+    "runtime_gates_all_passed": true,
+    "targets": {
+      "occlusion_arrival_26s": true,
+      "dual_p95_85ms_and_slsqp99": false,
+      "crossing_clearance_gain": true,
+      "mixed_clearance_gain": true
+    },
+    "all_stage3_targets_passed": false
+  },
+  {
+    "profile": "nu_6x010_14x020",
+    "completed": 4,
+    "safe_arrivals": 4,
+    "runtime_gates_all_passed": true,
+    "targets": {
+      "occlusion_arrival_26s": false,
+      "dual_p95_85ms_and_slsqp99": false,
+      "crossing_clearance_gain": true,
+      "mixed_clearance_gain": true
+    },
+    "all_stage3_targets_passed": false
+  }
+]

@@ -1,0 +1,55 @@
+........................................................................ [ 24%]
+......................F..............................F.................. [ 48%]
+........................................................................ [ 72%]
+........................................................................ [ 96%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+_______________ test_occlusion_limits_active_plan_and_clears_it ________________
+
+    def test_occlusion_limits_active_plan_and_clears_it():
+        plan=N(request=N(obstacles=(),static_obstacles=()))
+        sup=N(speed=(0.,.4),plan=plan,invalidate=Mock(),stop_command=Mock())
+        fake=N(lidar_acceleration_std=.4,lidar_scene=None,get_clock=lambda:N(now=lambda:N(nanoseconds=int(10.1e9))),
+               supervisor=sup,occlusion_policy=OcclusionSpeedPolicy(.4,.25,.5),_publish_command=Mock(),trace=N(emit=Mock()))
+>       SafeMPC.on_scene.__wrapped__(fake,message(False))
+
+../../sa_srm_mpc_ros/test/test_lidar_controller.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiment_src/sa_srm_mpc_ros/node.py:279: in on_scene
+    SafeMPC._static_plan_safe(self, plan, static, ros, steady) and
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(lidar_acceleration_std=0.4, lidar_scene=({'frame': 'world', 'stamp_basis': 'lidar_scan', 'stamp': 10.0, 'val...'126843684795968'>), _plan_verified=False, _verified_obstacles=None, _verified_until=None, _verified_steady_until=None)
+plan = namespace(request=namespace(obstacles=(), static_obstacles=()))
+static = (), ros = 10.100000000000001, steady = 107962.684928931
+
+    def _static_plan_safe(self, plan, static, ros, steady, *, new_plan=False):
+        from .srm_shadow import static_remaining_plan_safe, static_new_plan_safe
+        sup = self.supervisor
+>       if not sup.fresh(ros, steady):
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'fresh'
+
+experiment_src/sa_srm_mpc_ros/node.py:335: AttributeError
+______ test_dynamic_duplicate_requires_containment_and_fresh_moving_track ______
+
+    def test_dynamic_duplicate_requires_containment_and_fresh_moving_track():
+        track = {'mean': [1., 0., .24, 0.], 'radius': .2, 'status': 'active', 'last_observation_stamp': 2.}
+        circles = [[1., 0., .18], [1.2, 0., .18], [1., .4, .2]]
+        segments = [((.9, -.1), (1.1, .1)), ((1., -.5), (1., .5)),
+                    ((1.2, -.2), (1.2, .2)), ((1., .4), (1.1, .4))]
+        assert dynamic_supported_static_indices(circles, segments, [track], 2.) == ([0], [0])
+        for changes in ({'status': 'coasting'}, {'status': 'tentative'},
+                        {'last_observation_stamp': 1.9}, {'mean': [1., 0., .01, 0.]}):
+>           assert dynamic_supported_static_indices(circles, segments, [{**track, **changes}], 2.) == ([], [])
+E           assert ([], [0]) == ([], [])
+E             At index 1 diff: [0] != []
+E             Full diff:
+E             - ([], [])
+E             + ([], [0])
+E             ?       +
+
+../../sa_srm_mpc_ros/test/test_lidar_scene_selection.py:48: AssertionError
+=========================== short test summary info ============================
+FAILED ../../sa_srm_mpc_ros/test/test_lidar_controller.py::test_occlusion_limits_active_plan_and_clears_it
+FAILED ../../sa_srm_mpc_ros/test/test_lidar_scene_selection.py::test_dynamic_duplicate_requires_containment_and_fresh_moving_track
+2 failed, 298 passed in 4.29s

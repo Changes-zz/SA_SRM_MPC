@@ -1,0 +1,43 @@
+{
+  "commands": {
+    "recorder": [
+      "/usr/bin/python3",
+      "/home/changes/Research/SA_SRM_MPC/results/71_isolated_engineering_fixes_20261205/experiment_src/scene_tools/moving_lidar_record.py",
+      "--output",
+      "/home/changes/Research/SA_SRM_MPC/results/72_unbiased_srm_ablation_20261206/trials/crossing_seed02_nominal_no_srm/recording.jsonl",
+      "--names",
+      "r3_a",
+      "--seconds",
+      "160"
+    ],
+    "simulation": [
+      "ros2",
+      "launch",
+      "sa_srm_mpc_gazebo",
+      "wall_dynamic.launch.py",
+      "stage1_root:=/home/changes/Research/SA_SRM_MPC/results/72_unbiased_srm_ablation_20261206/configs/no_srm",
+      "world:=/home/changes/Research/SA_SRM_MPC/results/67_statistical_eval_framework_20261204/scene1_rtf10.world",
+      "lidar_config:=/home/changes/Research/SA_SRM_MPC/results/72_unbiased_srm_ablation_20261206/configs/no_srm/lidar_config.yaml",
+      "scenario:=crossing",
+      "trial_spec:=/home/changes/Research/SA_SRM_MPC/results/72_unbiased_srm_ablation_20261206/trials/crossing_seed02_nominal_no_srm/trial_spec.json",
+      "gazebo_seed:=1474400992",
+      "spawn_x:=-0.03371012025839329",
+      "spawn_y:=-0.9991075587786028",
+      "spawn_yaw:=1.4209257447041823",
+      "goal_x:=0.0",
+      "goal_y:=4.0",
+      "scan_noise_std:=0.0",
+      "scan_delay:=0.0",
+      "scan_seed:=316529278",
+      "solve_budget:=0.15",
+      "speed_limit:=0.28",
+      "dry_run:=false",
+      "shadow_mode:=false",
+      "gui:=false",
+      "trace_path:=/home/changes/Research/SA_SRM_MPC/results/72_unbiased_srm_ablation_20261206/trials/crossing_seed02_nominal_no_srm/controller.jsonl"
+    ]
+  },
+  "ros_domain": 230,
+  "gazebo_port": 11473,
+  "manifest_sha256": "fa4cbb7ca6d077a7ab7d0cefd60ad861acb8bb549cfa83da9ae41a19b3ca7952"
+}

@@ -1,0 +1,43 @@
+1796744802.5986471 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/82_native_hud_comparison_20261208/runs/C1_g3_dual/trial/ros_logs/2026-12-08-23-46-42-597920-changes-Jiaolong-Series-MRID6-201076
+1796744802.5987399 [INFO] [launch]: Default logging verbosity is set to INFO
+1796744802.9047217 [INFO] [gzserver-1]: process started with pid [201133]
+1796744802.9048710 [INFO] [robot_state_publisher-2]: process started with pid [201135]
+1796744802.9049377 [INFO] [spawn_entity.py-3]: process started with pid [201137]
+1796744802.9049871 [INFO] [odom_tf-4]: process started with pid [201139]
+1796744802.9050322 [INFO] [python3-5]: process started with pid [201141]
+1796744802.9050760 [INFO] [obstacle_extractor_node-6]: process started with pid [201143]
+1796744802.9051194 [INFO] [lidar_obstacle_bridge-7]: process started with pid [201145]
+1796744802.9051607 [INFO] [obstacle_tracker_node-8]: process started with pid [201147]
+1796744803.8073409 [gzserver-1] [INFO] [1796744803.807033162] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1796744803.8076501 [gzserver-1] [INFO] [1796744803.807566681] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1796744804.3056774 [gzserver-1] [INFO] [1796744804.305347929] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1796744804.3058381 [gzserver-1] [INFO] [1796744804.305397642] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1796744804.3058732 [gzserver-1] [INFO] [1796744804.305407160] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1796744804.3059034 [gzserver-1] [INFO] [1796744804.305419513] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1796744804.3098612 [gzserver-1] [INFO] [1796744804.309732399] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1796744804.3101525 [gzserver-1] [INFO] [1796744804.310081813] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1796744804.3135464 [gzserver-1] [INFO] [1796744804.313447585] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1796744804.3136907 [gzserver-1] [INFO] [1796744804.313471190] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1796744804.3167384 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 201137]
+1796744804.9070945 [INFO] [python3-9]: process started with pid [201519]
+1796744806.9082031 [INFO] [safe_mpc_controller-10]: process started with pid [201637]
+1796744843.5074778 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796744843.5129833 [INFO] [safe_mpc_controller-10]: sending signal 'SIGINT' to process[safe_mpc_controller-10]
+1796744843.5138352 [INFO] [python3-9]: sending signal 'SIGINT' to process[python3-9]
+1796744843.5148058 [INFO] [obstacle_tracker_node-8]: sending signal 'SIGINT' to process[obstacle_tracker_node-8]
+1796744843.5156403 [INFO] [lidar_obstacle_bridge-7]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-7]
+1796744843.5165710 [INFO] [obstacle_extractor_node-6]: sending signal 'SIGINT' to process[obstacle_extractor_node-6]
+1796744843.5173116 [INFO] [python3-5]: sending signal 'SIGINT' to process[python3-5]
+1796744843.5179174 [INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+1796744843.5186980 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1796744843.5194294 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1796744843.5203941 [ERROR] [obstacle_tracker_node-8]: process has died [pid 201147, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_tracker_node --ros-args -r __node:=obstacle_tracker --params-file /tmp/launch_params_x4heqi79 -r raw_obstacles:=/sa_srm_mpc/perception/world_raw_obstacles'].
+1796744843.5212631 [ERROR] [obstacle_extractor_node-6]: process has died [pid 201143, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_extractor_node --ros-args -r __node:=obstacle_extractor --params-file /tmp/launch_params_2lzqe6y6 -r scan:=/sa_srm_mpc/validation/scan'].
+1796744843.5229635 [ERROR] [python3-5]: process has died [pid 201141, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/81_weight_tuning_r3_cross_scene/mpc_roots/C1_g3/sa_srm_mpc_ros/tools/scan_impairment.py --input /jackal/velodyne/scan --output /sa_srm_mpc/validation/scan --noise-std 0.01 --delay 0.05 --seed 4501 --ros-args -p use_sim_time:=true'].
+1796744843.5235131 [ERROR] [odom_tf-4]: process has died [pid 201139, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_0d6_djxb'].
+1796744843.5669324 [ERROR] [python3-9]: process has died [pid 201519, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/81_weight_tuning_r3_cross_scene/mpc_roots/C1_g3/sa_srm_mpc_ros/tools/scene1_obstacles.py --scene dual'].
+1796744843.6024940 [ERROR] [lidar_obstacle_bridge-7]: process has died [pid 201145, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /tmp/launch_params_zo9hvfdg'].
+1796744843.6229317 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 201135]
+1796744843.6242220 [ERROR] [safe_mpc_controller-10]: process has died [pid 201637, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_0sb8s_3d'].
+1796744843.7170770 [INFO] [gzserver-1]: process has finished cleanly [pid 201133]
+1796744843.7175555 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system

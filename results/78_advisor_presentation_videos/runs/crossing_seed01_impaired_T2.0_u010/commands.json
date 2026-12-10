@@ -1,0 +1,104 @@
+{
+  "commands": {
+    "clock": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/clock_observer.py",
+      "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/runs/crossing_seed01_impaired_T2.0_u010/clock.jsonl"
+    ],
+    "recorder": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/experiment_src_horizon/scene_tools/moving_lidar_record.py",
+      "--output",
+      "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/runs/crossing_seed01_impaired_T2.0_u010/recording.jsonl",
+      "--names",
+      "r3_a",
+      "--seconds",
+      "160"
+    ],
+    "visualization": [
+      "ros2",
+      "launch",
+      "sa_srm_mpc_gazebo",
+      "lidar_visualization.launch.py",
+      "rviz:=false",
+      "odom_topic:=/ground_truth/odom",
+      "prediction_steps:=20",
+      "obstacle_height:=0.7"
+    ],
+    "rviz": [
+      "rviz2",
+      "-d",
+      "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/runs/crossing_seed01_impaired_T2.0_u010/presentation.rviz",
+      "--ros-args",
+      "-p",
+      "use_sim_time:=true"
+    ],
+    "simulation": [
+      "ros2",
+      "launch",
+      "sa_srm_mpc_gazebo",
+      "wall_dynamic.launch.py",
+      "stage1_root:=/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/configs/horizon/T2.0_u010",
+      "world:=/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/scene1_rtf10.world",
+      "lidar_config:=/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/configs/horizon/T2.0_u010/lidar_config.yaml",
+      "scenario:=crossing",
+      "trial_spec:=/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/runs/crossing_seed01_impaired_T2.0_u010/trial_spec.json",
+      "gazebo_seed:=1772762767",
+      "spawn_x:=0.10518561238784246",
+      "spawn_y:=-1.1026122181646483",
+      "spawn_yaw:=1.6268684213970548",
+      "goal_x:=0.0",
+      "goal_y:=4.0",
+      "scan_noise_std:=0.01",
+      "scan_delay:=0.05",
+      "scan_seed:=330435071",
+      "solve_budget:=0.15",
+      "speed_limit:=0.28",
+      "dry_run:=false",
+      "shadow_mode:=false",
+      "gui:=false",
+      "trace_path:=/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/runs/crossing_seed01_impaired_T2.0_u010/controller.jsonl"
+    ],
+    "capture": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/capture_window.py",
+      "0x3e00106",
+      "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/runs/crossing_seed01_impaired_T2.0_u010"
+    ]
+  },
+  "ros_domain": 230,
+  "gazebo_port": 11473,
+  "requested_rtf": 1.0,
+  "env": {
+    "PYTHONPATH": "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/experiment_src_horizon:/home/changes/Research/SA_SRM_MPC:/home/changes/Research/SA_SRM_MPC/runtime_ros/build/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/python3.10/site-packages:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_urdf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_topic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_tf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_service/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_qos/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_pkg_python/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_parameter/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_node/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_launch/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_action/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_interface/local/lib/python3.10/dist-packages:/home/changes/dev_ws/install/learning_gazebo_harmonic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_gazebo/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_cv/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages:/home/changes/ros2_ws/src/venv/lib/python3.10/site-packages",
+    "AMENT_PREFIX_PATH": "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/launch_horizon:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_rviz:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_gazebo:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble",
+    "CASTOR_EXP_RTF": "1.0",
+    "SA_EXP78_ROOT": "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos"
+  },
+  "family": "horizon",
+  "schedule": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ]
+}

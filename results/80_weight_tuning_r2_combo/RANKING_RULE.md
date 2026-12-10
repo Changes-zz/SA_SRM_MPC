@@ -1,0 +1,2 @@
+# Predeclared champion selection
+Among C1–C5, sort lexicographically by (1) number of safe arrivals out of three, descending; (2) whether worst-case cylinder gap is at least 0.25 m, passing first; (3) mean low-speed duration ascending, then mean arrival time ascending; (4) mean raw SLSQP success fraction descending. Missing means rank last. If all candidates fail the clearance threshold, the rule still ranks them, and the report must explicitly note that the champion did not satisfy it. This rule was fixed before any tuned candidate was launched.

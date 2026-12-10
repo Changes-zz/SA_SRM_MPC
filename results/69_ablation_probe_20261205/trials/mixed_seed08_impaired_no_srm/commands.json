@@ -1,0 +1,50 @@
+{
+  "commands": [
+    [
+      "recorder",
+      [
+        "/usr/bin/python3",
+        "/home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/tools/moving_lidar_record.py",
+        "--output",
+        "/home/changes/Research/SA_SRM_MPC/results/69_ablation_probe_20261205/trials/mixed_seed08_impaired_no_srm/recording.jsonl",
+        "--names",
+        "r3_a",
+        "r3_static",
+        "--seconds",
+        "160"
+      ]
+    ],
+    [
+      "simulation",
+      [
+        "ros2",
+        "launch",
+        "sa_srm_mpc_gazebo",
+        "wall_dynamic.launch.py",
+        "stage1_root:=/home/changes/Research/SA_SRM_MPC/results/69_ablation_probe_20261205/configs/no_srm",
+        "world:=/home/changes/Research/SA_SRM_MPC/results/67_statistical_eval_framework_20261204/scene1_rtf10.world",
+        "lidar_config:=/home/changes/Research/SA_SRM_MPC/results/69_ablation_probe_20261205/configs/no_srm/lidar_config.yaml",
+        "scenario:=mixed",
+        "trial_spec:=/home/changes/Research/SA_SRM_MPC/results/69_ablation_probe_20261205/trials/mixed_seed08_impaired_no_srm/trial_spec.json",
+        "gazebo_seed:=1167818390",
+        "spawn_x:=-0.04270604070243525",
+        "spawn_y:=-0.9670669830974733",
+        "spawn_yaw:=1.6335871607794896",
+        "goal_x:=0.0",
+        "goal_y:=4.0",
+        "scan_noise_std:=0.01",
+        "scan_delay:=0.05",
+        "scan_seed:=1757672386",
+        "solve_budget:=0.15",
+        "speed_limit:=0.28",
+        "dry_run:=false",
+        "shadow_mode:=false",
+        "gui:=false",
+        "trace_path:=/home/changes/Research/SA_SRM_MPC/results/69_ablation_probe_20261205/trials/mixed_seed08_impaired_no_srm/controller.jsonl"
+      ]
+    ]
+  ],
+  "ros_domain": 230,
+  "gazebo_port": 11473,
+  "manifest_sha256": "baf0b67cf35c6d1b72567c56a0372db4aa8d0dd0b9322cb86eea5cf0a2e95ec4"
+}

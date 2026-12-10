@@ -1,0 +1,410 @@
+[0.000000] (-) TimerEvent: {}
+[0.000146] (sa_srm_mpc_rviz) JobQueued: {'identifier': 'sa_srm_mpc_rviz', 'dependencies': OrderedDict()}
+[0.000163] (sa_srm_mpc_rviz) JobStarted: {'identifier': 'sa_srm_mpc_rviz'}
+[0.008197] (sa_srm_mpc_rviz) JobProgress: {'identifier': 'sa_srm_mpc_rviz', 'progress': 'cmake'}
+[0.008494] (sa_srm_mpc_rviz) Command: {'cmd': ['/usr/bin/cmake', '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_display_src/sa_srm_mpc_rviz', '-DCMAKE_INSTALL_PREFIX=/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz'], 'cwd': '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('CODEX_CI', '1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'changes'), ('LC_TIME', 'zh_CN.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('XDG_SESSION_TYPE', 'x11'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_rviz/lib:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_gazebo/lib:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib:/home/changes/dev_ws/install/learning_interface/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('CODEX_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('HOME', '/home/changes'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('MANAGERPID', '1766'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/fa4ad77e-d700-4565-9d6b-4747cafe0663.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2085'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3361'), ('COLCON_PREFIX_PATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/install:/home/changes/Research/perception_ws/install:/home/changes/dev_ws/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-d0332e88-8ba9-4c74-9ff0-7f9ccfb3303e'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'changes'), ('JOURNAL_STREAM', '8:3526'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'changes'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/home/changes/.local/bin:/home/changes/.codex/tmp/arg0-linux/codex-arg0Uy8yUV:/home/changes/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/changes/.local/bin:/home/changes/.local/bin:/opt/ros/humble/bin:/home/changes/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/changes/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/changes-Jiaolong-Series-MRID6:@/tmp/.ICE-unix/2057,unix/changes-Jiaolong-Series-MRID6:/tmp/.ICE-unix/2057'), ('CODEX_VERSION', '0.163.0-alpha.11'), ('CODEX_SESSION_ID', '01a23530-72d6-7590-9a2f-8366e49cc7b9'), ('INVOCATION_ID', 'e037d3cde5b447d9980aec01395e9c11'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GDK_BACKEND', 'x11'), ('DISPLAY', ':1'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEASonuibeMRITLpSLPg+9MhQIvqo2l084JYUkIT4Y84bc='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_rviz:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_gazebo:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a23530-72d6-7590-9a2f-8366e49cc7b9'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEASonuibeMRITLpSLPg+9MhQIvqo2l084JYUkIT4Y84bc='), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz'), ('LC_ALL', 'en_US.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/build/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/python3.10/site-packages:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_urdf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_topic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_tf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_service/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_qos/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_pkg_python/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_parameter/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_node/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_launch/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_action/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_interface/local/lib/python3.10/dist-packages:/home/changes/dev_ws/install/learning_gazebo_harmonic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_gazebo/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_cv/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages:/home/changes/ros2_ws/src/venv/lib/python3.10/site-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_rviz:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_gazebo:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_interface:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble')]), 'shell': False}
+[0.099775] (-) TimerEvent: {}
+[0.115554] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[0.181894] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[0.188965] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.199851] (-) TimerEvent: {}
+[0.245510] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.249581] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.249851] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.250303] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.252453] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.299937] (-) TimerEvent: {}
+[0.310869] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.315138] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.315283] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.315541] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.321449] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[0.400017] (-) TimerEvent: {}
+[0.455288] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[0.500099] (-) TimerEvent: {}
+[0.560640] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found rclcpp: 16.0.15 (/opt/ros/humble/share/rclcpp/cmake)\n'}
+[0.600187] (-) TimerEvent: {}
+[0.620917] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[0.629785] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[0.642274] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[0.659239] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.680572] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.700248] (-) TimerEvent: {}
+[0.742744] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[0.748022] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.8 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[0.800334] (-) TimerEvent: {}
+[0.840601] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  \n'}
+[0.865132] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found FastRTPS: /opt/ros/humble/include  \n'}
+[0.900415] (-) TimerEvent: {}
+[0.900847] (sa_srm_mpc_rviz) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[0.915424] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for pthread.h\n'}
+[0.979328] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for pthread.h - found\n'}
+[0.979609] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n'}
+[1.000495] (-) TimerEvent: {}
+[1.033856] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n'}
+[1.034525] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found Threads: TRUE  \n'}
+[1.093473] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found pluginlib: 5.1.0 (/opt/ros/humble/share/pluginlib/cmake)\n'}
+[1.100516] (-) TimerEvent: {}
+[1.125561] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found rviz_common: 11.2.20 (/opt/ros/humble/share/rviz_common/cmake)\n'}
+[1.153786] (sa_srm_mpc_rviz) StdoutLine: {'line': b"-- Setting assimp_DIR to: '/opt/ros/humble/share/rviz_assimp_vendor/cmake/../../../opt/rviz_assimp_vendor/lib/cmake/assimp-4.1'\n"}
+[1.167133] (sa_srm_mpc_rviz) StdoutLine: {'line': b"-- Setting OGRE_DIR to: '/opt/ros/humble/share/rviz_ogre_vendor/cmake/../../../opt/rviz_ogre_vendor/lib/OGRE/cmake'\n"}
+[1.168387] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found OGRE\n'}
+[1.168454] (sa_srm_mpc_rviz) StdoutLine: {'line': b'--   static     : OFF\n'}
+[1.168526] (sa_srm_mpc_rviz) StdoutLine: {'line': b'--   components : HLMS;MeshLodGenerator;Overlay;Paging;Property;RTShaderSystem;Terrain;Volume\n'}
+[1.168561] (sa_srm_mpc_rviz) StdoutLine: {'line': b'--   plugins    : Plugin_BSPSceneManager;Plugin_OctreeSceneManager;Plugin_PCZSceneManager;Plugin_ParticleFX;RenderSystem_GL;RenderSystem_GL3Plus;Codec_STBI\n'}
+[1.168593] (sa_srm_mpc_rviz) StdoutLine: {'line': b'--   media      : /opt/ros/humble/opt/rviz_ogre_vendor/share/OGRE/Media\n'}
+[1.168625] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- OGRE_LIBRARIES: OgreHLMS;OgreMeshLodGenerator;OgreOverlay;OgrePaging;OgreProperty;OgreRTShaderSystem;OgreTerrain;OgreVolume;OgreMain\n'}
+[1.168687] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- OGRE_LIBRARY_DIRS: /opt/ros/humble/opt/rviz_ogre_vendor/lib\n'}
+[1.168716] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- OGRE_PLUGINS: Plugin_BSPSceneManager;Plugin_OctreeSceneManager;Plugin_PCZSceneManager;Plugin_ParticleFX;RenderSystem_GL;RenderSystem_GL3Plus;Codec_STBI\n'}
+[1.168743] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- OGRE_PLUGIN_DIR: /opt/ros/humble/opt/rviz_ogre_vendor/lib/OGRE\n'}
+[1.168769] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- rviz_ogre_vendor::OgreOverlay for IMPORTED_LOCATION_RELEASE: /opt/ros/humble/opt/rviz_ogre_vendor/lib/libOgreOverlay.so\n'}
+[1.168795] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- rviz_ogre_vendor::OgreOverlay for IMPORTED_LOCATION_DEBUG: /opt/ros/humble/opt/rviz_ogre_vendor/lib/libOgreOverlay.so\n'}
+[1.168821] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- rviz_ogre_vendor::OgreMain for IMPORTED_LOCATION_RELEASE: /opt/ros/humble/opt/rviz_ogre_vendor/lib/libOgreMain.so\n'}
+[1.168846] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- rviz_ogre_vendor::OgreMain for IMPORTED_LOCATION_DEBUG: /opt/ros/humble/opt/rviz_ogre_vendor/lib/libOgreMain.so\n'}
+[1.187778] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.2.11") \n'}
+[1.192864] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so   \n'}
+[1.200582] (-) TimerEvent: {}
+[1.271846] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found X11: /usr/include   \n'}
+[1.272022] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so\n'}
+[1.300674] (-) TimerEvent: {}
+[1.323973] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so - found\n'}
+[1.324086] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for gethostbyname\n'}
+[1.371267] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for gethostbyname - found\n'}
+[1.371380] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for connect\n'}
+[1.400762] (-) TimerEvent: {}
+[1.419724] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for connect - found\n'}
+[1.419864] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for remove\n'}
+[1.467875] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for remove - found\n'}
+[1.467996] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for shmat\n'}
+[1.500858] (-) TimerEvent: {}
+[1.518846] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for shmat - found\n'}
+[1.518967] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for IceConnectionNumber in ICE\n'}
+[1.570941] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Looking for IceConnectionNumber in ICE - found\n'}
+[1.600940] (-) TimerEvent: {}
+[1.651700] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- library: /usr/lib/x86_64-linux-gnu/libcurl.so\n'}
+[1.701030] (-) TimerEvent: {}
+[1.709241] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Found Eigen3: TRUE (found version "3.4.0") \n'}
+[1.709350] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target\n'}
+[1.801103] (-) TimerEvent: {}
+[1.885208] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Configuring done\n'}
+[1.901173] (-) TimerEvent: {}
+[1.911825] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Generating done\n'}
+[1.915138] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Build files have been written to: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz\n'}
+[1.923753] (sa_srm_mpc_rviz) CommandEnded: {'returncode': 0}
+[1.924322] (sa_srm_mpc_rviz) JobProgress: {'identifier': 'sa_srm_mpc_rviz', 'progress': 'build'}
+[1.924837] (sa_srm_mpc_rviz) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz', '--', '-j16', '-l16'], 'cwd': '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('CODEX_CI', '1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'changes'), ('LC_TIME', 'zh_CN.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('XDG_SESSION_TYPE', 'x11'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_rviz/lib:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_gazebo/lib:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib:/home/changes/dev_ws/install/learning_interface/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('CODEX_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('HOME', '/home/changes'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('MANAGERPID', '1766'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/fa4ad77e-d700-4565-9d6b-4747cafe0663.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2085'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3361'), ('COLCON_PREFIX_PATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/install:/home/changes/Research/perception_ws/install:/home/changes/dev_ws/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-d0332e88-8ba9-4c74-9ff0-7f9ccfb3303e'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'changes'), ('JOURNAL_STREAM', '8:3526'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'changes'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/home/changes/.local/bin:/home/changes/.codex/tmp/arg0-linux/codex-arg0Uy8yUV:/home/changes/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/changes/.local/bin:/home/changes/.local/bin:/opt/ros/humble/bin:/home/changes/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/changes/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/changes-Jiaolong-Series-MRID6:@/tmp/.ICE-unix/2057,unix/changes-Jiaolong-Series-MRID6:/tmp/.ICE-unix/2057'), ('CODEX_VERSION', '0.163.0-alpha.11'), ('CODEX_SESSION_ID', '01a23530-72d6-7590-9a2f-8366e49cc7b9'), ('INVOCATION_ID', 'e037d3cde5b447d9980aec01395e9c11'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GDK_BACKEND', 'x11'), ('DISPLAY', ':1'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEASonuibeMRITLpSLPg+9MhQIvqo2l084JYUkIT4Y84bc='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_rviz:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_gazebo:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a23530-72d6-7590-9a2f-8366e49cc7b9'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEASonuibeMRITLpSLPg+9MhQIvqo2l084JYUkIT4Y84bc='), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz'), ('LC_ALL', 'en_US.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/build/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/python3.10/site-packages:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_urdf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_topic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_tf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_service/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_qos/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_pkg_python/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_parameter/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_node/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_launch/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_action/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_interface/local/lib/python3.10/dist-packages:/home/changes/dev_ws/install/learning_gazebo_harmonic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_gazebo/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_cv/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages:/home/changes/ros2_ws/src/venv/lib/python3.10/site-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_rviz:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_gazebo:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_interface:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble')]), 'shell': False}
+[1.962739] (sa_srm_mpc_rviz) StdoutLine: {'line': b'[ 25%] Automatic MOC for target mpc_cost_hud\n'}
+[2.001260] (-) TimerEvent: {}
+[2.101400] (-) TimerEvent: {}
+[2.201585] (-) TimerEvent: {}
+[2.301787] (-) TimerEvent: {}
+[2.303075] (sa_srm_mpc_rviz) StdoutLine: {'line': b'[ 25%] Built target mpc_cost_hud_autogen\n'}
+[2.317118] (sa_srm_mpc_rviz) StdoutLine: {'line': b'[ 50%] Building CXX object CMakeFiles/mpc_cost_hud.dir/mpc_cost_hud_autogen/mocs_compilation.cpp.o\n'}
+[2.317228] (sa_srm_mpc_rviz) StdoutLine: {'line': b'[ 75%] Building CXX object CMakeFiles/mpc_cost_hud.dir/src/cost_hud_display.cpp.o\n'}
+[2.401875] (-) TimerEvent: {}
+[2.502039] (-) TimerEvent: {}
+[2.602189] (-) TimerEvent: {}
+[2.702339] (-) TimerEvent: {}
+[2.802489] (-) TimerEvent: {}
+[2.902649] (-) TimerEvent: {}
+[3.002797] (-) TimerEvent: {}
+[3.102943] (-) TimerEvent: {}
+[3.203099] (-) TimerEvent: {}
+[3.303263] (-) TimerEvent: {}
+[3.403416] (-) TimerEvent: {}
+[3.503566] (-) TimerEvent: {}
+[3.603717] (-) TimerEvent: {}
+[3.703881] (-) TimerEvent: {}
+[3.804047] (-) TimerEvent: {}
+[3.904204] (-) TimerEvent: {}
+[4.004352] (-) TimerEvent: {}
+[4.104511] (-) TimerEvent: {}
+[4.204667] (-) TimerEvent: {}
+[4.304820] (-) TimerEvent: {}
+[4.404973] (-) TimerEvent: {}
+[4.505115] (-) TimerEvent: {}
+[4.605266] (-) TimerEvent: {}
+[4.705420] (-) TimerEvent: {}
+[4.805549] (-) TimerEvent: {}
+[4.905709] (-) TimerEvent: {}
+[5.005876] (-) TimerEvent: {}
+[5.106035] (-) TimerEvent: {}
+[5.206173] (-) TimerEvent: {}
+[5.306324] (-) TimerEvent: {}
+[5.406481] (-) TimerEvent: {}
+[5.506648] (-) TimerEvent: {}
+[5.606803] (-) TimerEvent: {}
+[5.706954] (-) TimerEvent: {}
+[5.807111] (-) TimerEvent: {}
+[5.907270] (-) TimerEvent: {}
+[6.007424] (-) TimerEvent: {}
+[6.107592] (-) TimerEvent: {}
+[6.207757] (-) TimerEvent: {}
+[6.307922] (-) TimerEvent: {}
+[6.408087] (-) TimerEvent: {}
+[6.508249] (-) TimerEvent: {}
+[6.608410] (-) TimerEvent: {}
+[6.708563] (-) TimerEvent: {}
+[6.808724] (-) TimerEvent: {}
+[6.908878] (-) TimerEvent: {}
+[7.009026] (-) TimerEvent: {}
+[7.109163] (-) TimerEvent: {}
+[7.209298] (-) TimerEvent: {}
+[7.309449] (-) TimerEvent: {}
+[7.409615] (-) TimerEvent: {}
+[7.509777] (-) TimerEvent: {}
+[7.609940] (-) TimerEvent: {}
+[7.710087] (-) TimerEvent: {}
+[7.810237] (-) TimerEvent: {}
+[7.910392] (-) TimerEvent: {}
+[8.010547] (-) TimerEvent: {}
+[8.110704] (-) TimerEvent: {}
+[8.210889] (-) TimerEvent: {}
+[8.311034] (-) TimerEvent: {}
+[8.411181] (-) TimerEvent: {}
+[8.511328] (-) TimerEvent: {}
+[8.611473] (-) TimerEvent: {}
+[8.711619] (-) TimerEvent: {}
+[8.811763] (-) TimerEvent: {}
+[8.911908] (-) TimerEvent: {}
+[9.013367] (-) TimerEvent: {}
+[9.113540] (-) TimerEvent: {}
+[9.213698] (-) TimerEvent: {}
+[9.313855] (-) TimerEvent: {}
+[9.414013] (-) TimerEvent: {}
+[9.514178] (-) TimerEvent: {}
+[9.552638] (sa_srm_mpc_rviz) StdoutLine: {'line': b'[100%] Linking CXX shared library libmpc_cost_hud.so\n'}
+[9.614262] (-) TimerEvent: {}
+[9.714413] (-) TimerEvent: {}
+[9.814546] (-) TimerEvent: {}
+[9.914719] (-) TimerEvent: {}
+[10.014883] (-) TimerEvent: {}
+[10.115044] (-) TimerEvent: {}
+[10.215210] (-) TimerEvent: {}
+[10.315377] (-) TimerEvent: {}
+[10.402717] (sa_srm_mpc_rviz) StdoutLine: {'line': b'[100%] Built target mpc_cost_hud\n'}
+[10.410095] (sa_srm_mpc_rviz) CommandEnded: {'returncode': 0}
+[10.410569] (sa_srm_mpc_rviz) JobProgress: {'identifier': 'sa_srm_mpc_rviz', 'progress': 'install'}
+[10.415432] (-) TimerEvent: {}
+[10.416311] (sa_srm_mpc_rviz) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz'], 'cwd': '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('CODEX_CI', '1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'changes'), ('LC_TIME', 'zh_CN.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('XDG_SESSION_TYPE', 'x11'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_rviz/lib:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_gazebo/lib:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib:/home/changes/dev_ws/install/learning_interface/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('CODEX_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('HOME', '/home/changes'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'zh_CN.UTF-8'), ('MANAGERPID', '1766'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/fa4ad77e-d700-4565-9d6b-4747cafe0663.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2085'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3361'), ('COLCON_PREFIX_PATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/install:/home/changes/Research/perception_ws/install:/home/changes/dev_ws/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-d0332e88-8ba9-4c74-9ff0-7f9ccfb3303e'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'changes'), ('JOURNAL_STREAM', '8:3526'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'changes'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/home/changes/.local/bin:/home/changes/.codex/tmp/arg0-linux/codex-arg0Uy8yUV:/home/changes/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/changes/.local/bin:/home/changes/.local/bin:/opt/ros/humble/bin:/home/changes/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/changes/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/changes-Jiaolong-Series-MRID6:@/tmp/.ICE-unix/2057,unix/changes-Jiaolong-Series-MRID6:/tmp/.ICE-unix/2057'), ('CODEX_VERSION', '0.163.0-alpha.11'), ('CODEX_SESSION_ID', '01a23530-72d6-7590-9a2f-8366e49cc7b9'), ('INVOCATION_ID', 'e037d3cde5b447d9980aec01395e9c11'), ('PAPERSIZE', 'a4'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'zh_CN.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('GDK_BACKEND', 'x11'), ('DISPLAY', ':1'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'zh_CN.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEASonuibeMRITLpSLPg+9MhQIvqo2l084JYUkIT4Y84bc='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_rviz:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_gazebo:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_interface:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'zh_CN.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a23530-72d6-7590-9a2f-8366e49cc7b9'), ('LC_MEASUREMENT', 'zh_CN.UTF-8'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'zh_CN.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEASonuibeMRITLpSLPg+9MhQIvqo2l084JYUkIT4Y84bc='), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz'), ('LC_ALL', 'en_US.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/build/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/python3.10/site-packages:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/local/lib/python3.10/dist-packages:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_urdf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_topic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_tf/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_service/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_qos/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_pkg_python/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_parameter/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_node/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_launch/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_action/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_interface/local/lib/python3.10/dist-packages:/home/changes/dev_ws/install/learning_gazebo_harmonic/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_gazebo/lib/python3.10/site-packages:/home/changes/dev_ws/install/learning_cv/lib/python3.10/site-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages:/home/changes/ros2_ws/src/venv/lib/python3.10/site-packages'), ('LC_NUMERIC', 'zh_CN.UTF-8'), ('LC_PAPER', 'zh_CN.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_rviz:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_gazebo:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector:/home/changes/dev_ws/install/learning_topic_cpp:/home/changes/dev_ws/install/learning_tf_cpp:/home/changes/dev_ws/install/learning_service_cpp:/home/changes/dev_ws/install/learning_pkg_c:/home/changes/dev_ws/install/learning_parameter_cpp:/home/changes/dev_ws/install/learning_node_cpp:/home/changes/dev_ws/install/learning_action_cpp:/home/changes/dev_ws/install/learning_interface:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble')]), 'shell': False}
+[10.421544] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[10.421783] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/plugins.xml\n'}
+[10.421979] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/lib/libmpc_cost_hud.so\n'}
+[10.428006] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Set runtime path of "/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/lib/libmpc_cost_hud.so" to ""\n'}
+[10.428192] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/include\n'}
+[10.428239] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/include/sa_srm_mpc_rviz\n'}
+[10.428322] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/include/sa_srm_mpc_rviz/cost_hud_display.hpp\n'}
+[10.428364] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/ament_index/resource_index/package_run_dependencies/sa_srm_mpc_rviz\n'}
+[10.428448] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/ament_index/resource_index/parent_prefix_path/sa_srm_mpc_rviz\n'}
+[10.428635] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/environment/ament_prefix_path.sh\n'}
+[10.428740] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/environment/ament_prefix_path.dsv\n'}
+[10.428837] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/environment/path.sh\n'}
+[10.428932] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/environment/path.dsv\n'}
+[10.429026] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/local_setup.bash\n'}
+[10.429136] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/local_setup.sh\n'}
+[10.429225] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/local_setup.zsh\n'}
+[10.429317] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/local_setup.dsv\n'}
+[10.429410] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/package.dsv\n'}
+[10.429546] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/ament_index/resource_index/packages/sa_srm_mpc_rviz\n'}
+[10.429673] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/ament_index/resource_index/rviz_common__pluginlib__plugin/sa_srm_mpc_rviz\n'}
+[10.429801] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/cmake/sa_srm_mpc_rvizConfig.cmake\n'}
+[10.429886] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/cmake/sa_srm_mpc_rvizConfig-version.cmake\n'}
+[10.429978] (sa_srm_mpc_rviz) StdoutLine: {'line': b'-- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/package.xml\n'}
+[10.515512] (-) TimerEvent: {}
+[10.615635] (-) TimerEvent: {}
+[10.715760] (-) TimerEvent: {}
+[10.815881] (-) TimerEvent: {}
+[10.915999] (-) TimerEvent: {}
+[11.016110] (-) TimerEvent: {}
+[11.116238] (-) TimerEvent: {}
+[11.216376] (-) TimerEvent: {}
+[11.316533] (-) TimerEvent: {}
+[11.416669] (-) TimerEvent: {}
+[11.516798] (-) TimerEvent: {}
+[11.616943] (-) TimerEvent: {}
+[11.717105] (-) TimerEvent: {}
+[11.817259] (-) TimerEvent: {}
+[11.917423] (-) TimerEvent: {}
+[12.017561] (-) TimerEvent: {}
+[12.117723] (-) TimerEvent: {}
+[12.217904] (-) TimerEvent: {}
+[12.318078] (-) TimerEvent: {}
+[12.418261] (-) TimerEvent: {}
+[12.518394] (-) TimerEvent: {}
+[12.618534] (-) TimerEvent: {}
+[12.718670] (-) TimerEvent: {}
+[12.818822] (-) TimerEvent: {}
+[12.918963] (-) TimerEvent: {}
+[13.019094] (-) TimerEvent: {}
+[13.119250] (-) TimerEvent: {}
+[13.219404] (-) TimerEvent: {}
+[13.319535] (-) TimerEvent: {}
+[13.419645] (-) TimerEvent: {}
+[13.519754] (-) TimerEvent: {}
+[13.619870] (-) TimerEvent: {}
+[13.719998] (-) TimerEvent: {}
+[13.820152] (-) TimerEvent: {}
+[13.920292] (-) TimerEvent: {}
+[14.020419] (-) TimerEvent: {}
+[14.120565] (-) TimerEvent: {}
+[14.220712] (-) TimerEvent: {}
+[14.320858] (-) TimerEvent: {}
+[14.420986] (-) TimerEvent: {}
+[14.521100] (-) TimerEvent: {}
+[14.621218] (-) TimerEvent: {}
+[14.721358] (-) TimerEvent: {}
+[14.821548] (-) TimerEvent: {}
+[14.921701] (-) TimerEvent: {}
+[15.021815] (-) TimerEvent: {}
+[15.121950] (-) TimerEvent: {}
+[15.222111] (-) TimerEvent: {}
+[15.322255] (-) TimerEvent: {}
+[15.422383] (-) TimerEvent: {}
+[15.522480] (-) TimerEvent: {}
+[15.622609] (-) TimerEvent: {}
+[15.722771] (-) TimerEvent: {}
+[15.822918] (-) TimerEvent: {}
+[15.923060] (-) TimerEvent: {}
+[16.023216] (-) TimerEvent: {}
+[16.123367] (-) TimerEvent: {}
+[16.223535] (-) TimerEvent: {}
+[16.323705] (-) TimerEvent: {}
+[16.423918] (-) TimerEvent: {}
+[16.524128] (-) TimerEvent: {}
+[16.624315] (-) TimerEvent: {}
+[16.724503] (-) TimerEvent: {}
+[16.824681] (-) TimerEvent: {}
+[16.924877] (-) TimerEvent: {}
+[17.025046] (-) TimerEvent: {}
+[17.125212] (-) TimerEvent: {}
+[17.225403] (-) TimerEvent: {}
+[17.325566] (-) TimerEvent: {}
+[17.425766] (-) TimerEvent: {}
+[17.525951] (-) TimerEvent: {}
+[17.626132] (-) TimerEvent: {}
+[17.726322] (-) TimerEvent: {}
+[17.826493] (-) TimerEvent: {}
+[17.926676] (-) TimerEvent: {}
+[18.026890] (-) TimerEvent: {}
+[18.127069] (-) TimerEvent: {}
+[18.227237] (-) TimerEvent: {}
+[18.327412] (-) TimerEvent: {}
+[18.427559] (-) TimerEvent: {}
+[18.527735] (-) TimerEvent: {}
+[18.627880] (-) TimerEvent: {}
+[18.728035] (-) TimerEvent: {}
+[18.828177] (-) TimerEvent: {}
+[18.928310] (-) TimerEvent: {}
+[19.028475] (-) TimerEvent: {}
+[19.128642] (-) TimerEvent: {}
+[19.228767] (-) TimerEvent: {}
+[19.328901] (-) TimerEvent: {}
+[19.429069] (-) TimerEvent: {}
+[19.529241] (-) TimerEvent: {}
+[19.629392] (-) TimerEvent: {}
+[19.729538] (-) TimerEvent: {}
+[19.829683] (-) TimerEvent: {}
+[19.929805] (-) TimerEvent: {}
+[20.030000] (-) TimerEvent: {}
+[20.130187] (-) TimerEvent: {}
+[20.230362] (-) TimerEvent: {}
+[20.330511] (-) TimerEvent: {}
+[20.430663] (-) TimerEvent: {}
+[20.530813] (-) TimerEvent: {}
+[20.630946] (-) TimerEvent: {}
+[20.731125] (-) TimerEvent: {}
+[20.831307] (-) TimerEvent: {}
+[20.931472] (-) TimerEvent: {}
+[21.031660] (-) TimerEvent: {}
+[21.131825] (-) TimerEvent: {}
+[21.231982] (-) TimerEvent: {}
+[21.332140] (-) TimerEvent: {}
+[21.432290] (-) TimerEvent: {}
+[21.532450] (-) TimerEvent: {}
+[21.632617] (-) TimerEvent: {}
+[21.732765] (-) TimerEvent: {}
+[21.832932] (-) TimerEvent: {}
+[21.933086] (-) TimerEvent: {}
+[22.033237] (-) TimerEvent: {}
+[22.133387] (-) TimerEvent: {}
+[22.233559] (-) TimerEvent: {}
+[22.333699] (-) TimerEvent: {}
+[22.433846] (-) TimerEvent: {}
+[22.534001] (-) TimerEvent: {}
+[22.634161] (-) TimerEvent: {}
+[22.734325] (-) TimerEvent: {}
+[22.834455] (-) TimerEvent: {}
+[22.934518] (-) TimerEvent: {}
+[23.034619] (-) TimerEvent: {}
+[23.134718] (-) TimerEvent: {}
+[23.234818] (-) TimerEvent: {}
+[23.334923] (-) TimerEvent: {}
+[23.435026] (-) TimerEvent: {}
+[23.535163] (-) TimerEvent: {}
+[23.635332] (-) TimerEvent: {}
+[23.735508] (-) TimerEvent: {}
+[23.835664] (-) TimerEvent: {}
+[23.935818] (-) TimerEvent: {}
+[24.035999] (-) TimerEvent: {}
+[24.136171] (-) TimerEvent: {}
+[24.236308] (-) TimerEvent: {}
+[24.336431] (-) TimerEvent: {}
+[24.436526] (-) TimerEvent: {}
+[24.536662] (-) TimerEvent: {}
+[24.636815] (-) TimerEvent: {}
+[24.736992] (-) TimerEvent: {}
+[24.837132] (-) TimerEvent: {}
+[24.937236] (-) TimerEvent: {}
+[25.037349] (-) TimerEvent: {}
+[25.137512] (-) TimerEvent: {}
+[25.237677] (-) TimerEvent: {}
+[25.337778] (-) TimerEvent: {}
+[25.437875] (-) TimerEvent: {}
+[25.537978] (-) TimerEvent: {}
+[25.638105] (-) TimerEvent: {}
+[25.738286] (-) TimerEvent: {}
+[25.838661] (-) TimerEvent: {}
+[25.938811] (-) TimerEvent: {}
+[26.038929] (-) TimerEvent: {}
+[26.139048] (-) TimerEvent: {}
+[26.239152] (-) TimerEvent: {}
+[26.339260] (-) TimerEvent: {}
+[26.439358] (-) TimerEvent: {}
+[26.539454] (-) TimerEvent: {}
+[26.639553] (-) TimerEvent: {}
+[26.739716] (-) TimerEvent: {}
+[26.839876] (-) TimerEvent: {}
+[26.940042] (-) TimerEvent: {}
+[27.040199] (-) TimerEvent: {}
+[27.140329] (-) TimerEvent: {}
+[27.240447] (-) TimerEvent: {}
+[27.340600] (-) TimerEvent: {}
+[27.440747] (-) TimerEvent: {}
+[27.540856] (-) TimerEvent: {}
+[27.640975] (-) TimerEvent: {}
+[27.741112] (-) TimerEvent: {}
+[27.841276] (-) TimerEvent: {}
+[27.941446] (-) TimerEvent: {}
+[28.041616] (-) TimerEvent: {}
+[28.141759] (-) TimerEvent: {}
+[28.241882] (-) TimerEvent: {}
+[28.342005] (-) TimerEvent: {}
+[28.442156] (-) TimerEvent: {}
+[28.542286] (-) TimerEvent: {}
+[28.642398] (-) TimerEvent: {}
+[28.742541] (-) TimerEvent: {}
+[28.842703] (-) TimerEvent: {}
+[28.942859] (-) TimerEvent: {}
+[29.043020] (-) TimerEvent: {}
+[29.143164] (-) TimerEvent: {}
+[29.243275] (-) TimerEvent: {}
+[29.343377] (-) TimerEvent: {}
+[29.443532] (-) TimerEvent: {}
+[29.543712] (-) TimerEvent: {}
+[29.643830] (-) TimerEvent: {}
+[29.743966] (-) TimerEvent: {}
+[29.844118] (-) TimerEvent: {}
+[29.944304] (-) TimerEvent: {}
+[30.019925] (sa_srm_mpc_rviz) CommandEnded: {'returncode': 0}
+[30.040217] (sa_srm_mpc_rviz) JobEnded: {'identifier': 'sa_srm_mpc_rviz', 'rc': 0}
+[30.040482] (-) EventReactorShutdown: {}

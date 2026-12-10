@@ -1,0 +1,103 @@
+[0.009s] Invoking command in '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble /usr/bin/cmake /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_display_src/sa_srm_mpc_rviz -DCMAKE_INSTALL_PREFIX=/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz
+[0.116s] -- The C compiler identification is GNU 11.4.0
+[0.182s] -- The CXX compiler identification is GNU 11.4.0
+[0.189s] -- Detecting C compiler ABI info
+[0.245s] -- Detecting C compiler ABI info - done
+[0.249s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.250s] -- Detecting C compile features
+[0.250s] -- Detecting C compile features - done
+[0.252s] -- Detecting CXX compiler ABI info
+[0.311s] -- Detecting CXX compiler ABI info - done
+[0.315s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.315s] -- Detecting CXX compile features
+[0.315s] -- Detecting CXX compile features - done
+[0.321s] -- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.455s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.561s] -- Found rclcpp: 16.0.15 (/opt/ros/humble/share/rclcpp/cmake)
+[0.621s] -- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.630s] -- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.642s] -- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.659s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.680s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.743s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[0.748s] -- Found rmw_fastrtps_cpp: 6.2.8 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[0.841s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[0.865s] -- Found FastRTPS: /opt/ros/humble/include  
+[0.901s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.915s] -- Looking for pthread.h
+[0.979s] -- Looking for pthread.h - found
+[0.979s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[1.034s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[1.034s] -- Found Threads: TRUE  
+[1.093s] -- Found pluginlib: 5.1.0 (/opt/ros/humble/share/pluginlib/cmake)
+[1.125s] -- Found rviz_common: 11.2.20 (/opt/ros/humble/share/rviz_common/cmake)
+[1.154s] -- Setting assimp_DIR to: '/opt/ros/humble/share/rviz_assimp_vendor/cmake/../../../opt/rviz_assimp_vendor/lib/cmake/assimp-4.1'
+[1.167s] -- Setting OGRE_DIR to: '/opt/ros/humble/share/rviz_ogre_vendor/cmake/../../../opt/rviz_ogre_vendor/lib/OGRE/cmake'
+[1.168s] -- Found OGRE
+[1.168s] --   static     : OFF
+[1.168s] --   components : HLMS;MeshLodGenerator;Overlay;Paging;Property;RTShaderSystem;Terrain;Volume
+[1.168s] --   plugins    : Plugin_BSPSceneManager;Plugin_OctreeSceneManager;Plugin_PCZSceneManager;Plugin_ParticleFX;RenderSystem_GL;RenderSystem_GL3Plus;Codec_STBI
+[1.168s] --   media      : /opt/ros/humble/opt/rviz_ogre_vendor/share/OGRE/Media
+[1.168s] -- OGRE_LIBRARIES: OgreHLMS;OgreMeshLodGenerator;OgreOverlay;OgrePaging;OgreProperty;OgreRTShaderSystem;OgreTerrain;OgreVolume;OgreMain
+[1.169s] -- OGRE_LIBRARY_DIRS: /opt/ros/humble/opt/rviz_ogre_vendor/lib
+[1.169s] -- OGRE_PLUGINS: Plugin_BSPSceneManager;Plugin_OctreeSceneManager;Plugin_PCZSceneManager;Plugin_ParticleFX;RenderSystem_GL;RenderSystem_GL3Plus;Codec_STBI
+[1.169s] -- OGRE_PLUGIN_DIR: /opt/ros/humble/opt/rviz_ogre_vendor/lib/OGRE
+[1.169s] -- rviz_ogre_vendor::OgreOverlay for IMPORTED_LOCATION_RELEASE: /opt/ros/humble/opt/rviz_ogre_vendor/lib/libOgreOverlay.so
+[1.169s] -- rviz_ogre_vendor::OgreOverlay for IMPORTED_LOCATION_DEBUG: /opt/ros/humble/opt/rviz_ogre_vendor/lib/libOgreOverlay.so
+[1.169s] -- rviz_ogre_vendor::OgreMain for IMPORTED_LOCATION_RELEASE: /opt/ros/humble/opt/rviz_ogre_vendor/lib/libOgreMain.so
+[1.169s] -- rviz_ogre_vendor::OgreMain for IMPORTED_LOCATION_DEBUG: /opt/ros/humble/opt/rviz_ogre_vendor/lib/libOgreMain.so
+[1.188s] -- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.2.11") 
+[1.193s] -- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so   
+[1.272s] -- Found X11: /usr/include   
+[1.272s] -- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so
+[1.324s] -- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so - found
+[1.324s] -- Looking for gethostbyname
+[1.371s] -- Looking for gethostbyname - found
+[1.371s] -- Looking for connect
+[1.420s] -- Looking for connect - found
+[1.420s] -- Looking for remove
+[1.468s] -- Looking for remove - found
+[1.468s] -- Looking for shmat
+[1.519s] -- Looking for shmat - found
+[1.519s] -- Looking for IceConnectionNumber in ICE
+[1.571s] -- Looking for IceConnectionNumber in ICE - found
+[1.652s] -- library: /usr/lib/x86_64-linux-gnu/libcurl.so
+[1.709s] -- Found Eigen3: TRUE (found version "3.4.0") 
+[1.709s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[1.885s] -- Configuring done
+[1.912s] -- Generating done
+[1.915s] -- Build files have been written to: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz
+[1.924s] Invoked command in '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble /usr/bin/cmake /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_display_src/sa_srm_mpc_rviz -DCMAKE_INSTALL_PREFIX=/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz
+[1.925s] Invoking command in '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble /usr/bin/cmake --build /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz -- -j16 -l16
+[1.963s] [ 25%] Automatic MOC for target mpc_cost_hud
+[2.303s] [ 25%] Built target mpc_cost_hud_autogen
+[2.317s] [ 50%] Building CXX object CMakeFiles/mpc_cost_hud.dir/mpc_cost_hud_autogen/mocs_compilation.cpp.o
+[2.317s] [ 75%] Building CXX object CMakeFiles/mpc_cost_hud.dir/src/cost_hud_display.cpp.o
+[9.553s] [100%] Linking CXX shared library libmpc_cost_hud.so
+[10.403s] [100%] Built target mpc_cost_hud
+[10.410s] Invoked command in '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble /usr/bin/cmake --build /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz -- -j16 -l16
+[10.417s] Invoking command in '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble /usr/bin/cmake --install /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz
+[10.421s] -- Install configuration: ""
+[10.422s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/plugins.xml
+[10.422s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/lib/libmpc_cost_hud.so
+[10.428s] -- Set runtime path of "/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/lib/libmpc_cost_hud.so" to ""
+[10.428s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/include
+[10.428s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/include/sa_srm_mpc_rviz
+[10.428s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/include/sa_srm_mpc_rviz/cost_hud_display.hpp
+[10.428s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/ament_index/resource_index/package_run_dependencies/sa_srm_mpc_rviz
+[10.428s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/ament_index/resource_index/parent_prefix_path/sa_srm_mpc_rviz
+[10.429s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/environment/ament_prefix_path.sh
+[10.429s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/environment/ament_prefix_path.dsv
+[10.429s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/environment/path.sh
+[10.429s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/environment/path.dsv
+[10.429s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/local_setup.bash
+[10.429s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/local_setup.sh
+[10.429s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/local_setup.zsh
+[10.429s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/local_setup.dsv
+[10.429s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/package.dsv
+[10.429s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/ament_index/resource_index/packages/sa_srm_mpc_rviz
+[10.430s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/ament_index/resource_index/rviz_common__pluginlib__plugin/sa_srm_mpc_rviz
+[10.430s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/cmake/sa_srm_mpc_rvizConfig.cmake
+[10.430s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/cmake/sa_srm_mpc_rvizConfig-version.cmake
+[10.430s] -- Installing: /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_install/sa_srm_mpc_rviz/share/sa_srm_mpc_rviz/package.xml
+[30.020s] Invoked command in '/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros:/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim:/home/changes/dev_ws/install/learning_urdf:/home/changes/dev_ws/install/learning_topic:/home/changes/dev_ws/install/learning_tf:/home/changes/dev_ws/install/learning_service:/home/changes/dev_ws/install/learning_qos:/home/changes/dev_ws/install/learning_pkg_python:/home/changes/dev_ws/install/learning_parameter:/home/changes/dev_ws/install/learning_node:/home/changes/dev_ws/install/learning_launch:/home/changes/dev_ws/install/learning_action:/home/changes/dev_ws/install/learning_gazebo_harmonic:/home/changes/dev_ws/install/learning_gazebo:/home/changes/dev_ws/install/learning_cv:/opt/ros/humble /usr/bin/cmake --install /home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_build/sa_srm_mpc_rviz

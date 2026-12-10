@@ -1,0 +1,15 @@
+Protected main and frozen Stage 4 candidate verified
+Saved quantified mathematical validation errors
+START nominal mixed 1
+DONE nominal mixed 1 goal_reached eval 0
+START nominal mixed 2
+DONE nominal mixed 2 goal_reached eval 0
+START nominal mixed 3
+Traceback (most recent call last):
+  File "/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/run_suite.py", line 88, in <module>
+    if __name__=='__main__':main()
+  File "/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/run_suite.py", line 84, in main
+    outcome,code=run(cell,domain,port,output)
+  File "/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/run_suite.py", line 66, in run
+    time.sleep(.25)
+KeyboardInterrupt

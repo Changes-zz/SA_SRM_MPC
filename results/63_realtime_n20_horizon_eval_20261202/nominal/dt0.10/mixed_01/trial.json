@@ -1,0 +1,27 @@
+{
+  "scene": "scene1",
+  "scenario": "mixed",
+  "mode": "motion",
+  "spawn": [
+    0.0,
+    -1.0
+  ],
+  "goal": [
+    0.0,
+    4.0
+  ],
+  "robot_radius_m": 0.3,
+  "speed_limit_mps": 0.28,
+  "dt": 0.1,
+  "horizon": 20,
+  "horizon_s": 2.0,
+  "rtf": 1.0,
+  "plan_steps": 3,
+  "solve_budget_s": 0.15,
+  "max_observation_age_s": 0.3,
+  "scan_impairment": {
+    "noise_std_m": 0.0,
+    "delay_sim_s": 0.0,
+    "seed": 1
+  }
+}

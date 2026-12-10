@@ -1,0 +1,153 @@
+{
+  "model": {
+    "dt": 0.1,
+    "horizon": 20,
+    "sample_count": 64
+  },
+  "adaptive": {
+    "theta_min": 0.0,
+    "theta_max": 5.0,
+    "sigma_ref": 0.5
+  },
+  "loss": {
+    "robot_radius": 0.3,
+    "obstacle_radius": 0.3,
+    "d_safe": 0.5,
+    "h": 0.2,
+    "kappa": 1.0,
+    "v_ref": 1.0,
+    "direction_epsilon": 1e-09
+  },
+  "experiment": {
+    "seed": 20261028,
+    "fixture_losses": [
+      0.0,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "theta_points": 101,
+    "quantile_points": 201,
+    "curve_points": 101,
+    "plot_thetas": [
+      0.0,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "distance_range": [
+      0.65,
+      5.0
+    ],
+    "closing_speed_range": [
+      0.0,
+      4.0
+    ],
+    "curve_robot_position": [
+      0.0,
+      0.0
+    ],
+    "curve_robot_velocity": [
+      1.0,
+      0.0
+    ],
+    "closing_curve_center_distance": 1.1,
+    "range_samples": 20000,
+    "range_position_bounds": [
+      -10.0,
+      10.0
+    ],
+    "range_velocity_bounds": [
+      -3.0,
+      3.0
+    ],
+    "covariance_check_samples": 50000,
+    "joint_mean": [
+      1.0,
+      0.0,
+      -0.1,
+      0.0
+    ],
+    "joint_covariance": [
+      [
+        0.04,
+        0.0,
+        0.03,
+        0.0
+      ],
+      [
+        0.0,
+        0.04,
+        0.0,
+        -0.03
+      ],
+      [
+        0.03,
+        0.0,
+        0.09,
+        0.0
+      ],
+      [
+        0.0,
+        -0.03,
+        0.0,
+        0.09
+      ]
+    ],
+    "obstacle_initial_means": [
+      [
+        1.5,
+        0.0,
+        -0.1,
+        0.0
+      ],
+      [
+        2.0,
+        -0.8,
+        0.0,
+        0.1
+      ]
+    ],
+    "candidates": {
+      "forward": {
+        "initial_position": [
+          0.0,
+          0.0
+        ],
+        "velocity": [
+          0.5,
+          0.0
+        ]
+      },
+      "wait": {
+        "initial_position": [
+          0.0,
+          0.0
+        ],
+        "velocity": [
+          0.0,
+          0.0
+        ]
+      },
+      "lateral": {
+        "initial_position": [
+          0.0,
+          0.0
+        ],
+        "velocity": [
+          0.0,
+          0.5
+        ]
+      }
+    }
+  },
+  "validation": {
+    "algebra_tolerance": 1e-11,
+    "joint_mean_atol": 0.01,
+    "joint_covariance_atol": 0.005
+  },
+  "visualization": {
+    "dpi": 120,
+    "candidate_snapshot_step": 10
+  }
+}

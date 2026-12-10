@@ -1,0 +1,49 @@
+{
+  "scene": "scene1",
+  "scenario": "crossing",
+  "mode": "motion",
+  "spawn": [
+    0.0,
+    -1.0
+  ],
+  "goal": [
+    0.0,
+    4.0
+  ],
+  "yaw": 1.5707963267948966,
+  "seconds_limit_wall": 90.0,
+  "speed_limit_mps": 0.28,
+  "post_goal_seconds": 0.0,
+  "scan_impairment": {
+    "noise_std_m": 0.0,
+    "delay_sim_s": 0.0,
+    "seed": 1
+  },
+  "solve_budget_s": 0.15,
+  "robot_radius_m": 0.3,
+  "ros_domain": 230,
+  "gazebo_port": 11473,
+  "mpc_root": "/home/changes/Research/SA_SRM_MPC/results/79_weight_tuning_r1_ofat/mpc_roots/base_nominal",
+  "mpc_config_sha256": {
+    "config.yaml": "0c1be73d22f57c91233ac52c0b4b3e2ef80ca2599ce6858d41e992b6e507e39d",
+    "integration_config.yaml": "69ab402a489eb8ae66c3fc150438d642c8ca81cf6e3fd83a20df7499c25be394"
+  },
+  "detector_prefix": "/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector",
+  "detector_binary_sha256": "4891504bee5a86da692400f57ad31dedd79ecdd3d0cbb96b5ce5992a8b1ba504",
+  "detector_library_sha256": "cdaa3b1a343f535872c5d0e5d83802902b54d25b91e53bc3279fd80520ec8be4",
+  "sha256": {
+    "sa_srm_mpc_gazebo/config/lidar_wall_dynamic.yaml": "49972588ca09ea7a450d4d8d3e7224cba4823a7ebc6fb45025a3fb122216b7e3",
+    "sa_srm_mpc_gazebo/worlds/scene1.world": "b1b9857a1866979dd5ed8bd62a1766bff16bcca772234fa31a58eef9452e618e",
+    "sa_srm_mpc_gazebo/maps/scene1.txt": "a3f50d06cdd70965140e191e80a8138a7657383a92452cb19bedc2225acc935e",
+    "sa_srm_mpc_gazebo/launch/wall_smoke.launch.py": "441b1431c29dfeb66497b700d40d39f9e742e17c90d32b88c2e56db11e643b32",
+    "sa_srm_mpc_gazebo/launch/r1_isolated.launch.py": "9f62cd2108a50f90eaaad37b97b75da272efe2bb07ea3eb2e401f8a05898b1b5",
+    "sa_srm_mpc_ros/tools/run_wall_smoke.py": "818d0776b51f850162429044dfb6d41d55750822be12cf14be334717d7068aa0",
+    "sa_srm_mpc_ros/tools/moving_lidar_record.py": "20c0529775d79f8354773a6f272bf2ab2bb3724518c298938a027e3313858773",
+    "sa_srm_mpc_gazebo/launch/wall_dynamic.launch.py": "b6b43e6c6f3ecf0d6cf8ed57cce13a075f5e80f6f2ea55d658c86b2d0c71e161",
+    "sa_srm_mpc_ros/tools/scan_impairment.py": "7e4b9fcfc4d0cc8c7dab33ee394224d6f42aa6beb44c4b3e00ffbfd381d24287",
+    "sa_srm_mpc_gazebo/launch/lidar_detection.launch.py": "f27922630ed839e49abf50c7dc615b63315df1e3e4fc921d1ed40c4e7ace7df2",
+    "sa_srm_mpc_ros/tools/scene1_geometry.py": "52461f2b628fdad0b1989be26bd92cd15579895e435ffd08a06c35ed17015c4d",
+    "sa_srm_mpc_ros/tools/scene1_obstacles.py": "193cddd4c73b3683fd3397b2934d1e81b7f6b73b2b678c05b44347274063c020",
+    "runtime_ros/src/obstacle_detector/src/obstacle_extractor.cpp": "671db15e4948422544d5e7ad4a96c8a81559cd2cc72f613f63d020068c20132a"
+  }
+}

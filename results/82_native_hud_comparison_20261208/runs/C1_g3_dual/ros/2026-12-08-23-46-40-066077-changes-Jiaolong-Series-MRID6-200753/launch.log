@@ -1,0 +1,12 @@
+1796744800.0667319 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/82_native_hud_comparison_20261208/runs/C1_g3_dual/ros/2026-12-08-23-46-40-066077-changes-Jiaolong-Series-MRID6-200753
+1796744800.0668287 [INFO] [launch]: Default logging verbosity is set to INFO
+1796744800.0961525 [INFO] [static_map-1]: process started with pid [200781]
+1796744800.0962584 [INFO] [exploration_visualizer-2]: process started with pid [200783]
+1796744800.0963030 [INFO] [lidar_perception_visualizer-3]: process started with pid [200785]
+1796744861.4312992 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796744861.4322717 [INFO] [lidar_perception_visualizer-3]: sending signal 'SIGINT' to process[lidar_perception_visualizer-3]
+1796744861.4324596 [INFO] [exploration_visualizer-2]: sending signal 'SIGINT' to process[exploration_visualizer-2]
+1796744861.4326458 [INFO] [static_map-1]: sending signal 'SIGINT' to process[static_map-1]
+1796744861.4685900 [ERROR] [static_map-1]: process has died [pid 200781, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/dynamic_obstacles_sim/static_map --ros-args -r __node:=visual_static_map --params-file /tmp/launch_params_5808c_05 -r /map:=/sa_srm_mpc/visualization/static_map -r /static_map/markers:=/sa_srm_mpc/visualization/static_cells'].
+1796744861.4745278 [ERROR] [exploration_visualizer-2]: process has died [pid 200783, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/exploration_visualizer --ros-args -r __node:=exploration_visualizer --params-file /tmp/launch_params_hbewzd__ -r /map:=/sa_srm_mpc/visualization/static_map -r /ground_truth/odom:=/ground_truth/odom'].
+1796744861.4749408 [ERROR] [lidar_perception_visualizer-3]: process has died [pid 200785, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_perception_visualizer --ros-args --params-file /tmp/launch_params_v7zv9kqr'].

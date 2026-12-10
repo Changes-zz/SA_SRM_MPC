@@ -1,0 +1,13 @@
+ M sa_srm_mpc_gazebo/config/lidar_scene_view.rviz
+ M sa_srm_mpc_ros/sa_srm_mpc_ros/cost_hud.py
+ M sa_srm_mpc_ros/sa_srm_mpc_ros/node.py
+ M sa_srm_mpc_ros/test/test_cost_hud.py
+ M sa_srm_mpc_rviz/include/sa_srm_mpc_rviz/cost_hud_display.hpp
+ M sa_srm_mpc_rviz/src/cost_hud_display.cpp
+ sa_srm_mpc_gazebo/config/lidar_scene_view.rviz     | 16 ++--
+ sa_srm_mpc_ros/sa_srm_mpc_ros/cost_hud.py          | 75 +++++++++++++++-
+ sa_srm_mpc_ros/sa_srm_mpc_ros/node.py              | 11 ++-
+ sa_srm_mpc_ros/test/test_cost_hud.py               | 99 +++++++++++++++++++++-
+ .../include/sa_srm_mpc_rviz/cost_hud_display.hpp   |  2 +-
+ sa_srm_mpc_rviz/src/cost_hud_display.cpp           | 76 ++++++++++++-----
+ 6 files changed, 242 insertions(+), 37 deletions(-)

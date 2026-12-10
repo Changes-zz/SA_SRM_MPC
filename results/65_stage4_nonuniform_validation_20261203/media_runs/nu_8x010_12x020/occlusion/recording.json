@@ -1,0 +1,100 @@
+{
+  "scene": "occlusion",
+  "movie": "/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_runs/nu_8x010_12x020/videos/occlusion_rviz.mp4",
+  "goal_reached": {
+    "event": "goal_reached",
+    "ros": 26.497,
+    "steady": 1597.40634298
+  },
+  "parameters": {
+    "scene": "scene1",
+    "scenario": "occlusion",
+    "mode": "motion",
+    "spawn": [
+      0.0,
+      -1.0
+    ],
+    "goal": [
+      0.0,
+      4.0
+    ],
+    "yaw": 1.5707963267948966,
+    "speed_limit_mps": 0.28,
+    "robot_radius_m": 0.3,
+    "mpc_root": "/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/configs/nu_8x010_12x020",
+    "dt": 0.1,
+    "horizon": 20,
+    "horizon_s": 3.2,
+    "dt_schedule": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "visual_prediction_fine_steps": 32,
+    "acceleration_std": 0.4,
+    "ros_domain": 230,
+    "gazebo_port": 11473,
+    "scan_impairment": {
+      "noise_std_m": 0.0,
+      "delay_sim_s": 0.0,
+      "seed": 1
+    }
+  },
+  "recording_begin_steady": 1570.985103161,
+  "first_odom": [
+    0.111,
+    1.796025139769869e-05,
+    -0.999995793270778
+  ],
+  "last_odom": [
+    32.547,
+    0.006576727988378029,
+    4.001904795229393
+  ],
+  "odom_samples": 955,
+  "max_dynamic_tracks": 1,
+  "max_static_tracks": 0,
+  "max_occlusion_count": 1,
+  "media": {
+    "programs": [],
+    "streams": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "20/1",
+        "nb_frames": "648"
+      }
+    ],
+    "format": {
+      "duration": "32.400000"
+    }
+  },
+  "camera": {
+    "Class": "rviz_default_plugins/Orbit",
+    "Distance": 15.0,
+    "Pitch": 1.38,
+    "Yaw": 1.5707963267948966,
+    "Focal Point": {
+      "X": -4.0,
+      "Y": 1.5,
+      "Z": 0.0
+    }
+  }
+}

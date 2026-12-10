@@ -1,0 +1,54 @@
+{
+  "seed_id": 5,
+  "scenario": "crossing",
+  "spawn": [
+    -0.008487107232173108,
+    -1.0259214949853
+  ],
+  "yaw": 1.713159401200294,
+  "goal": [
+    0.0,
+    4.0
+  ],
+  "variation": {
+    "phase_stratum": 2,
+    "phase_offset_rad": 1.8623203440097402,
+    "speed_multiplier": 0.861116166317953,
+    "start_delay_s": 1.3526543834095461
+  },
+  "gazebo_seed": 912715733,
+  "scan_seed": 1877025516,
+  "risk_sampling_seed": 20261032,
+  "geometry_check": {
+    "initial_wall_gap_m": 1.691512892767827,
+    "initial_circle_gap_m": 1.8552277261867762,
+    "spatial_path_wall_gap_m": 0.7
+  },
+  "trial_id": "crossing_seed05_impaired_no_srm",
+  "group": "impaired",
+  "scan_impairment": {
+    "noise_std_m": 0.01,
+    "delay_sim_s": 0.05,
+    "seed": 1877025516
+  },
+  "variant": "no_srm",
+  "config_name": "no_srm",
+  "scene": "scene1",
+  "mode": "motion",
+  "robot_radius_m": 0.3,
+  "speed_limit_mps": 0.28,
+  "dt": 0.1,
+  "horizon": 20,
+  "horizon_s": 2.0000000000000004,
+  "rtf": 1.0,
+  "plan_steps": 3,
+  "executable_prefix_s": 0.3,
+  "lease_s": 0.1,
+  "solve_budget_s": 0.15,
+  "escape_budget_s": 0.085,
+  "max_observation_age_s": 0.3,
+  "max_wall_seconds": 90,
+  "seconds_limit_wall": 90,
+  "post_goal_seconds": 0,
+  "control_scheduler": "Frozen v2.0-paper-base controller"
+}

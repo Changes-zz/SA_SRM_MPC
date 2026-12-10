@@ -1,0 +1,473 @@
+{
+  "images_decodable": {
+    "neighborhood_crossing_comparison.png": true,
+    "champion_multiseed_robustness.png": true,
+    "neighborhood_dual_and_8cell_tradeoff.png": true
+  },
+  "all_evaluators_success": true,
+  "completed_encounters": 45,
+  "expected_encounters": 45,
+  "all_completed": true,
+  "all_rtf_at_least_098": false,
+  "all_logs_and_truth_complete": true,
+  "occlusion_hold_audits": [
+    {
+      "attempt": "N0_AB1_anchor_occlusion_nominal",
+      "audited_post_goal_seconds": 8.0,
+      "complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_occlusion_impaired",
+      "audited_post_goal_seconds": 8.0,
+      "complete": true
+    },
+    {
+      "attempt": "N3_r08_d025_occlusion_nominal",
+      "audited_post_goal_seconds": 8.0,
+      "complete": true
+    },
+    {
+      "attempt": "N3_r08_d025_occlusion_impaired",
+      "audited_post_goal_seconds": 8.0,
+      "complete": true
+    },
+    {
+      "attempt": "N2_delta025_occlusion_nominal",
+      "audited_post_goal_seconds": 8.0,
+      "complete": true
+    },
+    {
+      "attempt": "N2_delta025_occlusion_impaired",
+      "audited_post_goal_seconds": 8.0,
+      "complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_occlusion_impaired_s4702",
+      "audited_post_goal_seconds": 8.0,
+      "complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_occlusion_impaired_s4703",
+      "audited_post_goal_seconds": 7.957999999999998,
+      "complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_occlusion_impaired_s4704",
+      "audited_post_goal_seconds": 8.0,
+      "complete": true
+    }
+  ],
+  "all_occlusion_holds_complete": true,
+  "trials": [
+    {
+      "attempt": "N0_AB1_anchor_crossing_nominal",
+      "active_rtf": 0.9996343172027936,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_crossing_impaired",
+      "active_rtf": 0.9992460386800016,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_dual_nominal",
+      "active_rtf": 0.9996359092526871,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N1_risk08_crossing_nominal",
+      "active_rtf": 0.9992079138786862,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N1_risk08_crossing_impaired",
+      "active_rtf": 0.9993758153953569,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N1_risk08_dual_nominal",
+      "active_rtf": 0.999769049175183,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N2_delta025_crossing_nominal",
+      "active_rtf": 0.9996406965670924,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N2_delta025_crossing_impaired",
+      "active_rtf": 0.9996133553394075,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N2_delta025_dual_nominal",
+      "active_rtf": 0.9992140950710209,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N3_r08_d025_crossing_nominal",
+      "active_rtf": 0.9996104057526389,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N3_r08_d025_crossing_impaired",
+      "active_rtf": 0.9996115534113784,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N3_r08_d025_dual_nominal",
+      "active_rtf": 0.9996160782622167,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N4_r08_mild_brake_crossing_nominal",
+      "active_rtf": 1.000026417467006,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N4_r08_mild_brake_crossing_impaired",
+      "active_rtf": 0.9996151029831853,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N4_r08_mild_brake_dual_nominal",
+      "active_rtf": 1.000030240127696,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N5_r08_d025_brake_crossing_nominal",
+      "active_rtf": 0.9995926861229835,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N5_r08_d025_brake_crossing_impaired",
+      "active_rtf": 0.999600826276995,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N5_r08_d025_brake_dual_nominal",
+      "active_rtf": 0.9996190573551781,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_dual_impaired",
+      "active_rtf": 0.9996480244522867,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_mixed_nominal",
+      "active_rtf": 0.9407094134270841,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_mixed_impaired",
+      "active_rtf": 0.9995906289915473,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_occlusion_nominal",
+      "active_rtf": 0.9997036464753125,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_occlusion_impaired",
+      "active_rtf": 0.9996993070790667,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N3_r08_d025_dual_impaired",
+      "active_rtf": 0.9994508192854774,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N3_r08_d025_mixed_nominal",
+      "active_rtf": 0.9995957922228303,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N3_r08_d025_mixed_impaired",
+      "active_rtf": 1.0000157359903228,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N3_r08_d025_occlusion_nominal",
+      "active_rtf": 0.9996971734087184,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N3_r08_d025_occlusion_impaired",
+      "active_rtf": 0.9996952877739195,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N2_delta025_dual_impaired",
+      "active_rtf": 0.9997024187448936,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N2_delta025_mixed_nominal",
+      "active_rtf": 0.9996131733569167,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N2_delta025_mixed_impaired",
+      "active_rtf": 0.9995988667535578,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N2_delta025_occlusion_nominal",
+      "active_rtf": 0.9990845489785354,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N2_delta025_occlusion_impaired",
+      "active_rtf": 0.9993857389651074,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_crossing_impaired_s4402",
+      "active_rtf": 0.9995814691857406,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_crossing_impaired_s4403",
+      "active_rtf": 0.999997342079732,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_crossing_impaired_s4404",
+      "active_rtf": 0.9995919837464992,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_dual_impaired_s4502",
+      "active_rtf": 0.9995928053724565,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_dual_impaired_s4503",
+      "active_rtf": 0.9996067213300637,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_dual_impaired_s4504",
+      "active_rtf": 0.9994950893571294,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_mixed_impaired_s4602",
+      "active_rtf": 0.9996789729992785,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_mixed_impaired_s4603",
+      "active_rtf": 0.9995913138106799,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_mixed_impaired_s4604",
+      "active_rtf": 0.9995964611422846,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_occlusion_impaired_s4702",
+      "active_rtf": 0.999736883346451,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_occlusion_impaired_s4703",
+      "active_rtf": 0.999716568481965,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    },
+    {
+      "attempt": "N0_AB1_anchor_occlusion_impaired_s4704",
+      "active_rtf": 0.9997354276752477,
+      "runner_exit": 0,
+      "logs_complete": true,
+      "trajectory_complete": true,
+      "truth_complete": true,
+      "risk_complete": true
+    }
+  ],
+  "tracked_diff_byte_identical": true,
+  "pre_diff_sha256": "9402d68e0df1b705643ef32a5c435c5d51d797825f4f16e6d03835fe31221708",
+  "post_diff_sha256": "9402d68e0df1b705643ef32a5c435c5d51d797825f4f16e6d03835fe31221708",
+  "zero_residual_matching_processes": true,
+  "residual_matching_processes": []
+}

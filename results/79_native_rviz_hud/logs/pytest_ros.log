@@ -1,0 +1,137 @@
+........................................................................ [ 21%]
+........................................................................ [ 42%]
+.......................................................EEE.............. [ 64%]
+........................................................................ [ 85%]
+...............................................                          [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_live_topics_classification_timeout_and_read_only_graph _
+
+    @pytest.fixture
+    def ros():
+>       rclpy.init()
+
+sa_srm_mpc_ros/test/test_perception_visualization.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py:88: in init
+    context.init(args, domain_id=domain_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rclpy.context.Context object at 0x73e3b3b72b00>, args = None
+
+    def init(self,
+             args: Optional[List[str]] = None,
+             *,
+             initialize_logging: bool = True,
+             domain_id: Optional[int] = None):
+        """
+        Initialize ROS communications for a given context.
+    
+        :param args: List of command line arguments.
+        """
+        # imported locally to avoid loading extensions on module import
+        from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+    
+        global g_logging_ref_count
+        with self._lock:
+            if domain_id is not None and domain_id < 0:
+                raise RuntimeError(
+                    'Domain id ({}) should not be lower than zero.'
+                    .format(domain_id))
+    
+            if self.__context is not None:
+                raise RuntimeError('Context.init() must only be called once')
+    
+            self.__context = _rclpy.Context(
+                args if args is not None else sys.argv,
+                domain_id if domain_id is not None else _rclpy.RCL_DEFAULT_DOMAIN_ID)
+            if initialize_logging and not self._logging_initialized:
+                with g_logging_configure_lock:
+                    g_logging_ref_count += 1
+                    if g_logging_ref_count == 1:
+>                       _rclpy.rclpy_logging_configure(self.__context)
+E                       RuntimeError: Failed opening file /home/changes/.ros/log/python3_29_1796723277303.log for writing: Read-only file system
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py:79: RuntimeError
+_ ERROR at setup of test_reused_map_palette_wall_height_and_transformed_driven_trail _
+
+    @pytest.fixture
+    def ros():
+>       rclpy.init()
+
+sa_srm_mpc_ros/test/test_perception_visualization.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py:88: in init
+    context.init(args, domain_id=domain_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rclpy.context.Context object at 0x73e3b3b72b00>, args = None
+
+    def init(self,
+             args: Optional[List[str]] = None,
+             *,
+             initialize_logging: bool = True,
+             domain_id: Optional[int] = None):
+        """
+        Initialize ROS communications for a given context.
+    
+        :param args: List of command line arguments.
+        """
+        # imported locally to avoid loading extensions on module import
+        from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+    
+        global g_logging_ref_count
+        with self._lock:
+            if domain_id is not None and domain_id < 0:
+                raise RuntimeError(
+                    'Domain id ({}) should not be lower than zero.'
+                    .format(domain_id))
+    
+            if self.__context is not None:
+>               raise RuntimeError('Context.init() must only be called once')
+E               RuntimeError: Context.init() must only be called once
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py:70: RuntimeError
+_ ERROR at setup of test_range_ring_tolerates_clock_tf_delivery_skew_but_not_stale_tf _
+
+    @pytest.fixture
+    def ros():
+>       rclpy.init()
+
+sa_srm_mpc_ros/test/test_perception_visualization.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py:88: in init
+    context.init(args, domain_id=domain_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rclpy.context.Context object at 0x73e3b3b72b00>, args = None
+
+    def init(self,
+             args: Optional[List[str]] = None,
+             *,
+             initialize_logging: bool = True,
+             domain_id: Optional[int] = None):
+        """
+        Initialize ROS communications for a given context.
+    
+        :param args: List of command line arguments.
+        """
+        # imported locally to avoid loading extensions on module import
+        from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+    
+        global g_logging_ref_count
+        with self._lock:
+            if domain_id is not None and domain_id < 0:
+                raise RuntimeError(
+                    'Domain id ({}) should not be lower than zero.'
+                    .format(domain_id))
+    
+            if self.__context is not None:
+>               raise RuntimeError('Context.init() must only be called once')
+E               RuntimeError: Context.init() must only be called once
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py:70: RuntimeError
+=========================== short test summary info ============================
+ERROR sa_srm_mpc_ros/test/test_perception_visualization.py::test_live_topics_classification_timeout_and_read_only_graph
+ERROR sa_srm_mpc_ros/test/test_perception_visualization.py::test_reused_map_palette_wall_height_and_transformed_driven_trail
+ERROR sa_srm_mpc_ros/test/test_perception_visualization.py::test_range_ring_tolerates_clock_tf_delivery_skew_but_not_stale_tf
+332 passed, 3 errors in 3.81s

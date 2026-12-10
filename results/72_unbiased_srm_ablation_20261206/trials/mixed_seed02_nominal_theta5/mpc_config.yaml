@@ -1,0 +1,53 @@
+# Task §5.2 initial debugging values (not final experimental parameters).
+model:
+  dt: 0.1
+  horizon: 20
+limits:
+  speed: [0.0, 1.0]
+  acceleration: [-1.0, 1.0]
+  yaw_rate: [-1.5, 1.5]
+# Unspecified by the task: all values below are initial trial choices.
+cost:
+  goal_weight: 1.0
+  control_diagonal: [0.1, 0.001] # R: acceleration, yaw rate
+  change_diagonal: [0.2, 0.002]  # D: acceleration, yaw rate
+solver:
+  max_iterations: 100
+  ftol: 0.000001
+  constraint_tolerance: 0.0000001
+  seed_heading_tolerance: 1.2  # rad; allow movement during a feasible turn
+  restart_acceleration_threshold: 0.0001 # retry cold seed if warm plan stalls
+simulation:
+  initial_state: [0.0, 0.0, 0.0, 0.0]
+  goal: [5.0, 3.0]
+  previous_control: [0.0, 0.0]
+  position_tolerance: 0.1       # m
+  speed_tolerance: 0.05         # m/s
+  max_steps: 400
+  # Initial trial acceptance data, angles in radians; not formal experiments.
+  validation_scenarios:
+    north:
+      initial_state: [0.0, 0.0, 1.5707963267948966, 0.0]
+      goal: [5.0, 3.0]
+    south:
+      initial_state: [0.0, 0.0, -1.5707963267948966, 0.0]
+      goal: [5.0, 3.0]
+    opposite:
+      initial_state: [0.0, 0.0, 3.141592653589793, 0.0]
+      goal: [5.0, 0.0]
+    moving_away:
+      initial_state: [0.0, 0.0, 3.141592653589793, 0.7]
+      goal: [5.0, 0.0]
+    near_goal_moving:
+      initial_state: [0.0, 0.0, 0.0, 0.5]
+      goal: [0.0, 0.0]
+    offset_goal:
+      initial_state: [2.0, -1.0, -1.5707963267948966, 0.0]
+      goal: [-1.0, 2.0]
+    already_reached:
+      initial_state: [5.0, 3.0, 1.0, 0.0]
+      goal: [5.0, 3.0]
+visualization:
+  arrow_length: 0.35           # m, display only
+  animation_stride: 2
+  dpi: 110

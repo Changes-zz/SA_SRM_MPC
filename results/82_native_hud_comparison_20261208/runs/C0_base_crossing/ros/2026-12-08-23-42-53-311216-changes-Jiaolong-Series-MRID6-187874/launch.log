@@ -1,0 +1,12 @@
+1796744573.3121567 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/82_native_hud_comparison_20261208/runs/C0_base_crossing/ros/2026-12-08-23-42-53-311216-changes-Jiaolong-Series-MRID6-187874
+1796744573.3122966 [INFO] [launch]: Default logging verbosity is set to INFO
+1796744573.3418865 [INFO] [static_map-1]: process started with pid [187893]
+1796744573.3420193 [INFO] [exploration_visualizer-2]: process started with pid [187895]
+1796744573.3420594 [INFO] [lidar_perception_visualizer-3]: process started with pid [187897]
+1796744622.5237486 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796744622.5258293 [INFO] [lidar_perception_visualizer-3]: sending signal 'SIGINT' to process[lidar_perception_visualizer-3]
+1796744622.5262084 [INFO] [exploration_visualizer-2]: sending signal 'SIGINT' to process[exploration_visualizer-2]
+1796744622.5264750 [INFO] [static_map-1]: sending signal 'SIGINT' to process[static_map-1]
+1796744622.6359494 [ERROR] [exploration_visualizer-2]: process has died [pid 187895, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/exploration_visualizer --ros-args -r __node:=exploration_visualizer --params-file /tmp/launch_params_tdeockrz -r /map:=/sa_srm_mpc/visualization/static_map -r /ground_truth/odom:=/ground_truth/odom'].
+1796744622.6362627 [ERROR] [static_map-1]: process has died [pid 187893, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/dynamic_obstacles_sim/static_map --ros-args -r __node:=visual_static_map --params-file /tmp/launch_params_b7_imirx -r /map:=/sa_srm_mpc/visualization/static_map -r /static_map/markers:=/sa_srm_mpc/visualization/static_cells'].
+1796744622.6442773 [ERROR] [lidar_perception_visualizer-3]: process has died [pid 187897, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_perception_visualizer --ros-args --params-file /tmp/launch_params_e_td6yjv'].

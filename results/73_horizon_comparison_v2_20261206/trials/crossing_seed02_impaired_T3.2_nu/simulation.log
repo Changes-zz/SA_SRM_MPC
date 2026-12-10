@@ -1,0 +1,103 @@
+[INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/trials/crossing_seed02_impaired_T3.2_nu/ros/2026-12-06-13-31-14-764821-changes-Jiaolong-Series-MRID6-1701272
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [1701329]
+[INFO] [robot_state_publisher-2]: process started with pid [1701331]
+[INFO] [spawn_entity.py-3]: process started with pid [1701333]
+[INFO] [odom_tf-4]: process started with pid [1701335]
+[INFO] [python3-5]: process started with pid [1701337]
+[INFO] [obstacle_extractor_node-6]: process started with pid [1701339]
+[INFO] [lidar_obstacle_bridge-7]: process started with pid [1701341]
+[INFO] [obstacle_tracker_node-8]: process started with pid [1701343]
+[obstacle_tracker_node-8] [INFO] [1796535075.090631077] [obstacle_tracker]: [Obstacle Tracker]: Initializing node
+[obstacle_extractor_node-6] [INFO] [1796535075.091105988] [obstacle_extractor]: [Obstacle Extractor]: Initializing node
+[robot_state_publisher-2] [WARN] [1796535075.092112714] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1796535075.092166635] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1796535075.092195069] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796535075.092199276] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1796535075.092202703] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1796535075.092206340] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1796535075.092209606] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1796535075.092212922] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1796535075.092216008] [robot_state_publisher]: got segment rear_right_wheel_link
+[obstacle_extractor_node-6] [INFO] [1796535075.093897910] [obstacle_extractor]: Using LaserScan topic
+[spawn_entity.py-3] [INFO] [1796535075.310437382] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1796535075.310661031] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1796535075.311772615] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1796535075.322668004] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1796535075.322861256] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] [INFO] [1796535075.884397566] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1796535075.884811051] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1796535076.076027715] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-3] [INFO] [1796535076.266009324] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1796535076.385644726] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1796535076.385680914] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1796535076.385691664] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1796535076.385699359] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1796535076.389576325] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+[gzserver-1] [INFO] [1796535076.389880855] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 1701333]
+[gzserver-1] [INFO] [1796535076.392647560] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1796535076.392661056] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [python3-9]: process started with pid [1701539]
+[python3-9] [INFO] [1796535077.316990696] [scene1_obstacle_driver]: Frozen scene spec SHA256: d147ddf1acca2cadb7ae98411c319120c2c268610ad1e42125f7231b3da2928c
+[INFO] [safe_mpc_controller-10]: process started with pid [1701639]
+[safe_mpc_controller-10] [INFO] [1796535079.303924358] [safe_mpc_controller]: Stage 1 root: /home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/configs/T3.2_nu; config SHA-256: f7021b32b0377527dcca6d98b5a027adefba61742d289ce2e7f56798c1064750
+[safe_mpc_controller-10] [INFO] [1796535079.815762647] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-10] [INFO] [1796535079.865635996] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-10] [INFO] [1796535086.415691431] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-10] [INFO] [1796535086.565590811] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-10] /usr/lib/python3/dist-packages/scipy/optimize/_optimize.py:284: RuntimeWarning: Values in x were outside bounds during a minimize step, clipping to bounds
+[safe_mpc_controller-10]   warnings.warn("Values in x were outside bounds during a "
+[safe_mpc_controller-10] [INFO] [1796535088.915675218] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-10] [INFO] [1796535089.065728145] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-10] [INFO] [1796535105.015547460] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-10] [INFO] [1796535105.065603491] [safe_mpc_controller]: controller: state stale
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[obstacle_tracker_node-8] [INFO] [1796535105.150657493] [rclcpp]: signal_handler(signum=2)
+[obstacle_extractor_node-6] [INFO] [1796535105.150664916] [rclcpp]: signal_handler(signum=2)
+[INFO] [safe_mpc_controller-10]: sending signal 'SIGINT' to process[safe_mpc_controller-10]
+[INFO] [python3-9]: sending signal 'SIGINT' to process[python3-9]
+[INFO] [obstacle_tracker_node-8]: sending signal 'SIGINT' to process[obstacle_tracker_node-8]
+[INFO] [lidar_obstacle_bridge-7]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-7]
+[INFO] [obstacle_extractor_node-6]: sending signal 'SIGINT' to process[obstacle_extractor_node-6]
+[INFO] [python3-5]: sending signal 'SIGINT' to process[python3-5]
+[INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[ERROR] [obstacle_tracker_node-8]: process has died [pid 1701343, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_tracker_node --ros-args -r __node:=obstacle_tracker --params-file /home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/tmp/launch_params_kw0bu1e2 -r raw_obstacles:=/sa_srm_mpc/perception/world_raw_obstacles'].
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[robot_state_publisher-2] [INFO] [1796535105.150668002] [rclcpp]: signal_handler(signum=2)
+[ERROR] [obstacle_extractor_node-6]: process has died [pid 1701339, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_extractor_node --ros-args -r __node:=obstacle_extractor --params-file /home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/tmp/launch_params_vn2sl7g7 -r scan:=/sa_srm_mpc/validation/scan'].
+[ERROR] [python3-9]: process has died [pid 1701539, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/configs/T3.2_nu/sa_srm_mpc_ros/tools/scene1_obstacles.py --scene crossing --trial-spec /home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/trials/crossing_seed02_impaired_T3.2_nu/trial_spec.json'].
+[safe_mpc_controller-10] Process SpawnProcess-1:
+[safe_mpc_controller-10] Traceback (most recent call last):
+[safe_mpc_controller-10]   File "/usr/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+[safe_mpc_controller-10]     self.run()
+[safe_mpc_controller-10]   File "/usr/lib/python3.10/multiprocessing/process.py", line 108, in run
+[safe_mpc_controller-10]     self._target(*self._args, **self._kwargs)
+[safe_mpc_controller-10]   File "/home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/configs/T3.2_nu/sa_srm_mpc_ros/worker.py", line 121, in _child
+[safe_mpc_controller-10]     request = conn.recv()
+[safe_mpc_controller-10]   File "/usr/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+[safe_mpc_controller-10]     buf = self._recv_bytes()
+[safe_mpc_controller-10]   File "/usr/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+[safe_mpc_controller-10]     buf = self._recv(4)
+[safe_mpc_controller-10]   File "/usr/lib/python3.10/multiprocessing/connection.py", line 379, in _recv
+[safe_mpc_controller-10]     chunk = read(handle, remaining)
+[safe_mpc_controller-10] KeyboardInterrupt
+[python3-5] SCAN_IMPAIRMENT {"input": "/jackal/velodyne/scan", "output": "/sa_srm_mpc/validation/scan", "noise_std": 0.01, "delay": 0.05, "seed": 316529278, "received": 288, "published": 287, "delivery_age_min_s": 0.0519999999999996, "delivery_age_max_s": 0.05300000000000438, "dropped": 0}
+[safe_mpc_controller-10] Traceback (most recent call last):
+[safe_mpc_controller-10]   File "/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller", line 33, in <module>
+[safe_mpc_controller-10]     sys.exit(load_entry_point('sa-srm-mpc-ros', 'console_scripts', 'safe_mpc_controller')())
+[safe_mpc_controller-10]   File "/home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/experiment_src/sa_srm_mpc_ros/node.py", line 1079, in main
+[safe_mpc_controller-10]     node.destroy_node()
+[safe_mpc_controller-10]   File "/home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/experiment_src/sa_srm_mpc_ros/node.py", line 1066, in destroy_node
+[safe_mpc_controller-10]     super().destroy_node()
+[safe_mpc_controller-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1697, in destroy_node
+[safe_mpc_controller-10]     self.__node.destroy_when_not_in_use()
+[safe_mpc_controller-10] KeyboardInterrupt
+[ERROR] [robot_state_publisher-2]: process has died [pid 1701331, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/tmp/launch_params_wyo3x9aj'].
+[ERROR] [python3-5]: process has died [pid 1701337, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/configs/T3.2_nu/sa_srm_mpc_ros/tools/scan_impairment.py --input /jackal/velodyne/scan --output /sa_srm_mpc/validation/scan --noise-std 0.01 --delay 0.05 --seed 316529278 --ros-args -p use_sim_time:=true'].
+[ERROR] [odom_tf-4]: process has died [pid 1701335, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/tmp/launch_params_7v87drye'].
+[ERROR] [lidar_obstacle_bridge-7]: process has died [pid 1701341, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/tmp/launch_params_knlja2wg'].
+[ERROR] [safe_mpc_controller-10]: process has died [pid 1701639, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/tmp/launch_params_cnwdyqcd'].
+[INFO] [gzserver-1]: process has finished cleanly [pid 1701329]
+[INFO] [launch]: process[gzserver-1] was required: shutting down launched system

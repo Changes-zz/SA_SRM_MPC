@@ -1,0 +1,12 @@
+1796744715.8138721 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/82_native_hud_comparison_20261208/runs/C0_base_dual/ros/2026-12-08-23-45-15-813115-changes-Jiaolong-Series-MRID6-196493
+1796744715.8139882 [INFO] [launch]: Default logging verbosity is set to INFO
+1796744715.8438368 [INFO] [static_map-1]: process started with pid [196523]
+1796744715.8440757 [INFO] [exploration_visualizer-2]: process started with pid [196525]
+1796744715.8441243 [INFO] [lidar_perception_visualizer-3]: process started with pid [196527]
+1796744799.8282535 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796744799.8296814 [INFO] [lidar_perception_visualizer-3]: sending signal 'SIGINT' to process[lidar_perception_visualizer-3]
+1796744799.8299789 [INFO] [exploration_visualizer-2]: sending signal 'SIGINT' to process[exploration_visualizer-2]
+1796744799.8302286 [INFO] [static_map-1]: sending signal 'SIGINT' to process[static_map-1]
+1796744799.8598394 [ERROR] [static_map-1]: process has died [pid 196523, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/dynamic_obstacles_sim/static_map --ros-args -r __node:=visual_static_map --params-file /tmp/launch_params_v6bjjtqk -r /map:=/sa_srm_mpc/visualization/static_map -r /static_map/markers:=/sa_srm_mpc/visualization/static_cells'].
+1796744799.8629732 [ERROR] [lidar_perception_visualizer-3]: process has died [pid 196527, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_perception_visualizer --ros-args --params-file /tmp/launch_params_7tvq4la9'].
+1796744799.8633738 [ERROR] [exploration_visualizer-2]: process has died [pid 196525, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/exploration_visualizer --ros-args -r __node:=exploration_visualizer --params-file /tmp/launch_params_un5mgg9z -r /map:=/sa_srm_mpc/visualization/static_map -r /ground_truth/odom:=/ground_truth/odom'].

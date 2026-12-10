@@ -1,0 +1,100 @@
+{
+  "scene": "occlusion",
+  "movie": "/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/media_runs/uniform_2.0s/videos/occlusion_rviz.mp4",
+  "goal_reached": {
+    "event": "goal_reached",
+    "ros": 25.436,
+    "steady": 1644.78266163
+  },
+  "parameters": {
+    "scene": "scene1",
+    "scenario": "occlusion",
+    "mode": "motion",
+    "spawn": [
+      0.0,
+      -1.0
+    ],
+    "goal": [
+      0.0,
+      4.0
+    ],
+    "yaw": 1.5707963267948966,
+    "speed_limit_mps": 0.28,
+    "robot_radius_m": 0.3,
+    "mpc_root": "/home/changes/Research/SA_SRM_MPC/results/65_stage4_nonuniform_validation_20261203/configs/uniform_2.0s",
+    "dt": 0.1,
+    "horizon": 20,
+    "horizon_s": 2.0,
+    "dt_schedule": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "visual_prediction_fine_steps": 20,
+    "acceleration_std": 0.4,
+    "ros_domain": 230,
+    "gazebo_port": 11473,
+    "scan_impairment": {
+      "noise_std_m": 0.0,
+      "delay_sim_s": 0.0,
+      "seed": 1
+    }
+  },
+  "recording_begin_steady": 1619.620869507,
+  "first_odom": [
+    0.309,
+    1.796025139769869e-05,
+    -0.999995793270778
+  ],
+  "last_odom": [
+    31.487,
+    0.0031521531075301918,
+    3.9971538113518856
+  ],
+  "odom_samples": 918,
+  "max_dynamic_tracks": 1,
+  "max_static_tracks": 0,
+  "max_occlusion_count": 1,
+  "media": {
+    "programs": [],
+    "streams": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "20/1",
+        "nb_frames": "623"
+      }
+    ],
+    "format": {
+      "duration": "31.150000"
+    }
+  },
+  "camera": {
+    "Class": "rviz_default_plugins/Orbit",
+    "Distance": 15.0,
+    "Pitch": 1.38,
+    "Yaw": 1.5707963267948966,
+    "Focal Point": {
+      "X": -4.0,
+      "Y": 1.5,
+      "Z": 0.0
+    }
+  }
+}

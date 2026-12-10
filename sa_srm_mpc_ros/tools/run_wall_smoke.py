@@ -13,6 +13,33 @@ import sys
 import time
 
 
+def stop_children(children):
+    """Ask each process to shut down once, escalating only if it hangs.
+
+    In particular, signal the ROS launch process itself: launch forwards SIGINT
+    to its managed children. Broadcasting SIGINT to the process group as well
+    sends those children two interrupts during teardown.
+    """
+    for child in children:
+        if child.poll() is None:
+            try:
+                child.send_signal(signal.SIGINT)
+            except ProcessLookupError:
+                pass
+    for sig, timeout in ((signal.SIGTERM, 15.), (signal.SIGKILL, 3.)):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline and any(c.poll() is None for c in children):
+            time.sleep(.1)
+        for child in children:
+            if child.poll() is None:
+                try:
+                    os.killpg(child.pid, sig)
+                except ProcessLookupError:
+                    pass
+    for child in children:
+        child.wait()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
@@ -148,15 +175,7 @@ def main():
                 if time.monotonic()-goal_received >= args.post_goal_seconds:break
             time.sleep(.25)
     finally:
-        # Signal only this trial's own process groups, never unrelated ROS nodes.
-        for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGKILL):
-            for child in children:
-                try: os.killpg(child.pid, sig)
-                except ProcessLookupError: pass
-            deadline = time.monotonic() + (5. if sig == signal.SIGINT else 2.)
-            while time.monotonic() < deadline and any(c.poll() is None for c in children):
-                time.sleep(.1)
-        for child in children: child.wait()
+        stop_children(children)
         for log in logs: log.close()
         (output / 'outcome.json').write_text(json.dumps({'outcome': outcome,
             'returncodes': [c.returncode for c in children]}, indent=2) + '\n')

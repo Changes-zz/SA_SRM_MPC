@@ -1,0 +1,19 @@
+{
+  "candidate_measurement_std_m": 0.02,
+  "candidate_acceleration_std_mps2": 0.1,
+  "global_recommendation": "REJECT: training target not passed; held-out coverage collapses",
+  "subgroups": {
+    "heldout_dual": {
+      "circle90_trial_macro_min": 0.9925737140849683,
+      "circle90_trial_macro_max": 0.998033090064221
+    },
+    "heldout_occlusion": {
+      "circle90_trial_macro_min": 0.13946617057255453,
+      "circle90_trial_macro_max": 0.2731544016571219
+    },
+    "heldout_impaired": {
+      "circle90_trial_macro_min": 0.7649620334415,
+      "circle90_trial_macro_max": 0.7829272939396752
+    }
+  }
+}

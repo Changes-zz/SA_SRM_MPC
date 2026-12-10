@@ -1,0 +1,35 @@
+{
+  "seed_id": 2,
+  "scenario": "mixed",
+  "spawn": [
+    -0.13059533532422918,
+    -0.9207051627497613
+  ],
+  "yaw": 1.3796259352115086,
+  "goal": [
+    0.0,
+    4.0
+  ],
+  "variation": {
+    "phase_stratum": 5,
+    "phase_offset_rad": 3.25018934926863,
+    "speed_multiplier": 0.8696400173667067,
+    "start_delay_s": 2.605398859441562
+  },
+  "gazebo_seed": 1797400858,
+  "scan_seed": 677637383,
+  "risk_sampling_seed": 20261032,
+  "geometry_check": {
+    "initial_wall_gap_m": 1.5694046646757707,
+    "initial_circle_gap_m": 1.2861747051255523,
+    "spatial_path_wall_gap_m": 0.7
+  },
+  "trial_id": "mixed_seed02_impaired_theta5",
+  "group": "impaired",
+  "scan_impairment": {
+    "noise_std_m": 0.01,
+    "delay_sim_s": 0.05,
+    "seed": 677637383
+  },
+  "variant": "theta5"
+}

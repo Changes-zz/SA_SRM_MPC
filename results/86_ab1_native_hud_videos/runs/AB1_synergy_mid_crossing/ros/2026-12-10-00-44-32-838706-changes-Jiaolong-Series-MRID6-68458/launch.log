@@ -1,0 +1,12 @@
+1796834672.8393600 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/86_ab1_native_hud_videos/runs/AB1_synergy_mid_crossing/ros/2026-12-10-00-44-32-838706-changes-Jiaolong-Series-MRID6-68458
+1796834672.8394611 [INFO] [launch]: Default logging verbosity is set to INFO
+1796834672.8767729 [INFO] [static_map-1]: process started with pid [68499]
+1796834672.8769271 [INFO] [exploration_visualizer-2]: process started with pid [68501]
+1796834672.8769822 [INFO] [lidar_perception_visualizer-3]: process started with pid [68503]
+1796834719.2799883 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796834719.2809794 [INFO] [lidar_perception_visualizer-3]: sending signal 'SIGINT' to process[lidar_perception_visualizer-3]
+1796834719.2811925 [INFO] [exploration_visualizer-2]: sending signal 'SIGINT' to process[exploration_visualizer-2]
+1796834719.2813630 [INFO] [static_map-1]: sending signal 'SIGINT' to process[static_map-1]
+1796834719.3232477 [ERROR] [static_map-1]: process has died [pid 68499, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/dynamic_obstacles_sim/static_map --ros-args -r __node:=visual_static_map --params-file /tmp/launch_params_ua5vot3m -r /map:=/sa_srm_mpc/visualization/static_map -r /static_map/markers:=/sa_srm_mpc/visualization/static_cells'].
+1796834719.3303621 [ERROR] [exploration_visualizer-2]: process has died [pid 68501, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/exploration_visualizer --ros-args -r __node:=exploration_visualizer --params-file /tmp/launch_params_xa97eab9 -r /map:=/sa_srm_mpc/visualization/static_map -r /ground_truth/odom:=/ground_truth/odom'].
+1796834719.3314464 [ERROR] [lidar_perception_visualizer-3]: process has died [pid 68503, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_perception_visualizer --ros-args --params-file /tmp/launch_params_fwib5v45'].

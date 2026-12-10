@@ -1,0 +1,12 @@
+1796721102.7606552 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/runs/crossing_seed01_impaired_T3.2_nu/ros/2026-12-08-17-11-42-759930-changes-Jiaolong-Series-MRID6-168404
+1796721102.7607574 [INFO] [launch]: Default logging verbosity is set to INFO
+1796721102.7949865 [INFO] [static_map-1]: process started with pid [168459]
+1796721102.7951362 [INFO] [exploration_visualizer-2]: process started with pid [168461]
+1796721102.7952008 [INFO] [lidar_perception_visualizer-3]: process started with pid [168463]
+1796721161.4807603 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796721161.4823396 [INFO] [lidar_perception_visualizer-3]: sending signal 'SIGINT' to process[lidar_perception_visualizer-3]
+1796721161.4827521 [INFO] [exploration_visualizer-2]: sending signal 'SIGINT' to process[exploration_visualizer-2]
+1796721161.4830453 [INFO] [static_map-1]: sending signal 'SIGINT' to process[static_map-1]
+1796721161.5327015 [ERROR] [static_map-1]: process has died [pid 168459, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/dynamic_obstacles_sim/static_map --ros-args -r __node:=visual_static_map --params-file /home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/tmp/launch_params_li7vg8u3 -r /map:=/sa_srm_mpc/visualization/static_map -r /static_map/markers:=/sa_srm_mpc/visualization/static_cells'].
+1796721161.5455327 [ERROR] [lidar_perception_visualizer-3]: process has died [pid 168463, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_perception_visualizer --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/tmp/launch_params_bvqyw1m9'].
+1796721161.5485232 [ERROR] [exploration_visualizer-2]: process has died [pid 168461, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/exploration_visualizer --ros-args -r __node:=exploration_visualizer --params-file /home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/tmp/launch_params_avng4h4n -r /map:=/sa_srm_mpc/visualization/static_map -r /ground_truth/odom:=/ground_truth/odom'].

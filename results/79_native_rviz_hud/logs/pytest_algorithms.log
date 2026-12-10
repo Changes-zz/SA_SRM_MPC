@@ -1,0 +1,103 @@
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+............................................................FFF........  [100%]
+=================================== FAILURES ===================================
+__________________ test_fixed_occupied_tcp_port_is_preserved ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-changes/pytest-0/test_fixed_occupied_tcp_port_i0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x747cda4b0880>
+
+    def test_fixed_occupied_tcp_port_is_preserved(tmp_path, monkeypatch):
+        monkeypatch.setattr(session, 'udp_domain_available', lambda domain: True)
+>       with socket.socket() as existing:
+
+tests/test_view_session.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=AddressFamily.AF_UNSPEC, type=0, proto=0>
+family = <AddressFamily.AF_INET: 2>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/usr/lib/python3.10/socket.py:232: PermissionError
+_______________ test_live_dds_participant_port_marks_domain_busy _______________
+
+    def test_live_dds_participant_port_marks_domain_busy():
+>       with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as participant:
+
+tests/test_view_session.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=AddressFamily.AF_UNSPEC, type=0, proto=0>
+family = <AddressFamily.AF_INET: 2>, type = <SocketKind.SOCK_DGRAM: 2>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/usr/lib/python3.10/socket.py:232: PermissionError
+______________________ test_locks_survive_exec_into_shell ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-changes/pytest-0/test_locks_survive_exec_into_s0')
+
+    def test_locks_survive_exec_into_shell(tmp_path):
+        tools = tmp_path / 'tools'
+        tools.mkdir()
+        (tools / 'view_gazebo_scene.sh').write_text(
+            '#!/bin/bash\necho "READY $ROS_DOMAIN_ID $GAZEBO_MASTER_URI"\nexec sleep 30\n')
+        env = dict(os.environ)
+        env.pop('SA_VIEW_ROS_DOMAIN', None)
+        env.pop('SA_VIEW_GAZEBO_PORT', None)
+        proc = subprocess.Popen(
+            [sys.executable, str(spec.origin), str(tmp_path), 'crossing'],
+            env=env, stdout=subprocess.PIPE, text=True)
+        try:
+            for line in proc.stdout:
+                if line.startswith('READY '):
+                    _, domain, uri = line.split()
+                    break
+            else:
+>               pytest.fail('allocator did not exec the shell entry point')
+E               Failed: allocator did not exec the shell entry point
+
+tests/test_view_session.py:93: Failed
+----------------------------- Captured stderr call -----------------------------
+无法创建独立查看会话：[Errno 1] Operation not permitted
+=============================== warnings summary ===============================
+tests/test_final_validation.py::test_short_pair_fairness_detects_changed_measurements_and_factory_restores
+tests/test_static_obstacles.py::test_static_constraint_enforced_even_without_dynamic_obstacles
+  Warning: Values in x were outside bounds during a minimize step, clipping to bounds
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_view_session.py::test_fixed_occupied_tcp_port_is_preserved
+FAILED tests/test_view_session.py::test_live_dds_participant_port_marks_domain_busy
+FAILED tests/test_view_session.py::test_locks_survive_exec_into_shell - Faile...
+3 failed, 284 passed, 2 warnings in 21.58s

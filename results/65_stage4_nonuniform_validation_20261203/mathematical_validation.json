@@ -1,0 +1,86 @@
+{
+  "gradient_checks": [
+    {
+      "profile": "nu_8x010_12x020",
+      "condensed": false,
+      "rollout_jac_max_abs": 1.3415490940360542e-10,
+      "objective_gradient_max_abs": 1.394439550495008e-07,
+      "constraint_jac_max_abs": 2.3998769855052005e-10
+    },
+    {
+      "profile": "nu_8x010_12x020",
+      "condensed": true,
+      "rollout_jac_max_abs": 1.3415490940360542e-10,
+      "objective_gradient_max_abs": 9.813970791583415e-07,
+      "constraint_jac_max_abs": 1.6564202440227938e-10
+    },
+    {
+      "profile": "nu_6x010_14x020",
+      "condensed": false,
+      "rollout_jac_max_abs": 1.4776907475422263e-10,
+      "objective_gradient_max_abs": 1.394439550495008e-07,
+      "constraint_jac_max_abs": 2.682243411752938e-10
+    },
+    {
+      "profile": "nu_6x010_14x020",
+      "condensed": true,
+      "rollout_jac_max_abs": 1.4776907475422263e-10,
+      "objective_gradient_max_abs": 1.2510921010289167e-06,
+      "constraint_jac_max_abs": 1.5767969699029272e-10
+    }
+  ],
+  "uniform_equivalence": [
+    {
+      "condensed": false,
+      "max_abs_errors": {
+        "objective": 0.0,
+        "gradient": 0.0,
+        "states": 0.0,
+        "controls": 0.0,
+        "slack": 0.0,
+        "static_slack": 0.0,
+        "losses": 0.0,
+        "risks": 0.0,
+        "constraint": 0.0,
+        "constraint_jac": 0.0
+      }
+    },
+    {
+      "condensed": true,
+      "max_abs_errors": {
+        "objective": 0.0,
+        "gradient": 0.0,
+        "states": 0.0,
+        "controls": 0.0,
+        "slack": 0.0,
+        "static_slack": 0.0,
+        "losses": 0.0,
+        "risks": 0.0,
+        "constraint": 0.0,
+        "constraint_jac": 0.0
+      }
+    }
+  ],
+  "cv_equivalence": [
+    {
+      "profile": "nu_8x010_12x020",
+      "max_abs_errors": {
+        "mean_states": 0.0,
+        "cov_states": 0.0
+      }
+    },
+    {
+      "profile": "nu_6x010_14x020",
+      "max_abs_errors": {
+        "mean_states": 0.0,
+        "cov_states": 0.0
+      }
+    }
+  ],
+  "prescribed_bounds": {
+    "gradient": 1e-05,
+    "uniform": 1e-12,
+    "cv": 1e-12
+  },
+  "passed": true
+}

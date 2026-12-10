@@ -1,0 +1,705 @@
+--- main/integration/evaluation.py
++++ experiment_src/integration/evaluation.py
+@@ -6,11 +6,11 @@
+ import numpy as np
+ from scipy.special import expit, logsumexp
+ from scipy.stats import chi2
+-from mpc.robot_dynamics import rollout
++from mpc.robot_dynamics import rollout, step_schedule
+ from mpc.mpc_objective import goal_cost, control_cost
+ 
+ 
+-def rollout_sensitivities(state, controls, dt):
++def _uniform_rollout_sensitivities(state, controls, dt):
+     state = np.asarray(state, dtype=float)
+     controls = np.asarray(controls, dtype=float)
+     n = len(controls)
+@@ -57,6 +57,37 @@
+         sensitivity[1:, 0, 1::2] = np.where(tril_strict, -(vs_cs[k_idx] - vs_cs[j1_idx]) * dt2, 0.)
+         sensitivity[1:, 1, 0::2] = np.where(tril_strict, (s_cs[k_idx] - s_cs[j1_idx]) * dt2, 0.)
+         sensitivity[1:, 1, 1::2] = np.where(tril_strict, (vc_cs[k_idx] - vc_cs[j1_idx]) * dt2, 0.)
++    return states, sensitivity
++
++
++def rollout_sensitivities(state, controls, dt):
++    """Exact chain rule, including each column's own control duration h_j."""
++    controls = np.asarray(controls, dtype=float)
++    n = len(controls)
++    h = np.full(n, float(dt)) if np.ndim(dt) == 0 else np.asarray(dt, dtype=float)
++    if h.shape != (n,) or not np.isfinite(h).all() or np.any(h <= 0):
++        raise ValueError('invalid time grid')
++    if not n or np.all(h == h[0]):
++        return _uniform_rollout_sensitivities(state, controls, float(h[0]) if n else .1)
++    state = np.asarray(state, dtype=float)
++    if state.shape != (4,) or controls.shape != (n, 2) or not np.isfinite(state).all() or not np.isfinite(controls).all():
++        raise ValueError('invalid state or controls')
++    psi = np.r_[state[2], state[2]+np.cumsum(controls[:, 1]*h)]
++    v = np.r_[state[3], state[3]+np.cumsum(controls[:, 0]*h)]
++    c, si = np.cos(psi[:-1]), np.sin(psi[:-1])
++    states = np.empty((n+1, 4));states[0] = state
++    states[1:, 0] = state[0]+np.cumsum(v[:-1]*c*h)
++    states[1:, 1] = state[1]+np.cumsum(v[:-1]*si*h)
++    states[1:, 2], states[1:, 3] = psi[1:], v[1:]
++    sensitivity = np.zeros((n+1, 4, 2*n))
++    incl = np.tril(np.ones((n,n), dtype=bool))
++    strict = np.tril(np.ones((n,n), dtype=bool), k=-1)
++    sensitivity[1:, 2, 1::2] = np.where(incl, h[None, :], 0.)
++    sensitivity[1:, 3, 0::2] = np.where(incl, h[None, :], 0.)
++    k = np.arange(1,n+1)[:,None];j = np.arange(1,n+1)[None,:]
++    for component, columns, values, sign in [(0,0,c,1),(0,1,v[:-1]*si,-1),(1,0,si,1),(1,1,v[:-1]*c,1)]:
++        cumulative = np.r_[0., np.cumsum(h*values)]
++        sensitivity[1:, component, columns::2] = np.where(strict, sign*(cumulative[k]-cumulative[j])*h[None,:],0.)
+     return states, sensitivity
+ 
+ 
+@@ -242,7 +273,7 @@
+         dynamic_end = 2*n + self.ndynamic_variables
+         if len(x) != dynamic_end+self.nstatic_variables:
+             raise ValueError('incorrect decision vector dimension')
+-        states, sensitivity = rollout_sensitivities(self.state, controls, base.model["dt"])
++        states, sensitivity = rollout_sensitivities(self.state, controls, step_schedule(base.model))
+         delta_dynamic = states[None, 1:, :2]-self.context.mean_states[..., :2] if self.no else np.empty((0,n,2))
+         distance_dynamic = np.linalg.norm(delta_dynamic, axis=-1)
+         slack = (np.maximum(self.clearance-distance_dynamic, 0.) if self.condense_dynamic else
+@@ -307,6 +338,9 @@
+             constraint_jac = np.vstack((constraint_jac, static_jac))
+         value = {"objective": float(jg+jc+cfg["risk"]["weight"]*jr+js), "gradient": objective_gradient,
+                  "goal_cost": jg, "control_cost": jc, "risk_cost": jr, "slack_cost": js,
++                 "dynamic_slack_cost": float(cfg["safety"]["slack_weight"] * np.sum(slack*slack)),
++                 "static_slack_cost": float(cfg["safety"]["slack_weight"] * np.sum(static_slack*static_slack)),
++                 "weighted_risk_cost": float(cfg["risk"]["weight"] * jr), "clearance": self.clearance,
+                  "states": states, "controls": controls, "slack": slack, "static_slack": static_slack,
+                  "losses": losses, "risks": risks,
+                  "constraint": constraint.ravel(), "constraint_jac": constraint_jac}
+--- main/integration/settings.py
++++ experiment_src/integration/settings.py
+@@ -4,6 +4,7 @@
+ import numpy as np
+ import yaml
+ from settings import Config
++from mpc.robot_dynamics import step_schedule
+ from prediction.kalman_filter import KalmanFilter, acceleration_process_covariance
+ from risk.random_loss import random_loss
+ from risk.adaptive_theta import adaptive_theta
+@@ -19,6 +20,7 @@
+     base.solver.update(cfg["solver"])
+     base.simulation.update({key: cfg["simulation"][key] for key in ("max_steps", "position_tolerance", "speed_tolerance")})
+     base.validate()
++    step_schedule(base.model)
+     cfg["base"] = base
+     static = np.asarray(cfg.get('static_obstacles', []), dtype=float)
+     if static.size and (static.ndim != 2 or static.shape[1] != 3 or
+--- main/integration/solver.py
++++ experiment_src/integration/solver.py
+@@ -6,7 +6,7 @@
+ from scipy.optimize import minimize, Bounds, LinearConstraint
+ from mpc.mpc_solver import MPCSolver
+ from mpc.constraints import input_bounds, velocity_constraint, project_controls, constraint_violation
+-from mpc.robot_dynamics import rollout, step
++from mpc.robot_dynamics import rollout, step, step_schedule, shift_indices, shift_warm_start
+ from risk.monte_carlo import prepare_risk_context
+ from .evaluation import CycleProblem, static_segment_clearance
+ 
+@@ -15,7 +15,7 @@
+     pass
+ 
+ 
+-def dynamic_escape_floors(first_gaps, nominal_gaps, hard_gap, horizon, dt=.1):
++def _uniform_dynamic_escape_floors(first_gaps, nominal_gaps, hard_gap, horizon, dt=.1):
+     """Cover every immutable-step nominal-margin intrusion above the hard floor.
+ 
+     Recover the full nominal reserve after a short escape window; the physical
+@@ -37,6 +37,20 @@
+     return floors, escaping
+ 
+ 
++def dynamic_escape_floors(first_gaps, nominal_gaps, hard_gap, horizon, dt=.1):
++    h = np.full(horizon, float(dt)) if np.ndim(dt) == 0 else np.asarray(dt, dtype=float)
++    if h.shape != (horizon,) or not np.isfinite(h).all() or np.any(h <= 0):
++        raise ValueError('invalid recovery time grid')
++    if np.all(h == h[0]):
++        return _uniform_dynamic_escape_floors(first_gaps, nominal_gaps, hard_gap, horizon, float(h[0]))
++    first, nominal = np.asarray(first_gaps), np.asarray(nominal_gaps)
++    escaping = (first >= hard_gap) & (first < nominal)
++    floors = np.repeat(nominal[:,None], horizon, axis=1)
++    fraction = np.clip((np.cumsum(h)-.5)/3.5, 0., 1.)
++    floors[escaping] = hard_gap+(nominal[escaping,None]-hard_gap)*fraction
++    return floors, escaping
++
++
+ def terminal_alignment_seed(state, goal, base):
+     """Forward-only brake, align at rest, then approach slowly and stop.
+ 
+@@ -45,10 +59,11 @@
+     """
+     state = np.array(state, dtype=float, copy=True)
+     dt, n = base.model['dt'], base.model['horizon']
++    h = step_schedule(base.model)
+     controls = np.zeros((n, 2))
+     position_tol = base.simulation['position_tolerance']
+     stopped, aligned = abs(state[3]) < 1e-8, False
+-    for k in range(n):
++    for k, dt in enumerate(h):
+         vector = goal-state[:2]
+         distance = float(np.linalg.norm(vector))
+         error = np.arctan2(np.sin(np.arctan2(vector[1], vector[0])-state[2]),
+@@ -61,7 +76,7 @@
+             aligned = True
+             desired = min(base.limits['speed'][1], .15, max(0., (distance-.5*position_tol)/.6))
+             u = [(desired-state[3])/dt, 0.]
+-        controls[k] = project_controls([u], state[3], base)[0]
++        controls[k] = project_controls([u], state[3], base, [dt])[0]
+         state = step(state, controls[k], dt)
+         stopped = stopped or abs(state[3]) < 1e-8
+     return controls
+@@ -187,6 +202,7 @@
+               static_escape=False):
+         state, goal, previous = (np.array(value, dtype=float, copy=True) for value in (robot_state, goal, previous_control))
+         base, cfg = self.config["base"], self.config
++        h = step_schedule(base.model)
+         if state.shape != (4,) or goal.shape != (2,) or previous.shape != (2,) or not all(np.isfinite(x).all() for x in (state, goal, previous)):
+             raise ValueError("invalid integrated solver input")
+         speed_min, speed_max = base.limits["speed"]
+@@ -211,9 +227,9 @@
+         active_static = all_static
+         if has_static:
+             dt_h, n_h = base.model["dt"], base.model["horizon"]
+-            v_upper = np.minimum(speed_max, np.maximum(0., state[3]) + np.arange(n_h) * base.limits["acceleration"][1] * dt_h)
++            v_upper = np.minimum(speed_max, np.maximum(0., state[3]) + np.r_[0., np.cumsum(h[:-1])] * base.limits["acceleration"][1])
+             v_upper[0] = abs(state[3])
+-            max_reach = float(np.sum(v_upper) * dt_h)
++            max_reach = float(np.sum(v_upper*h))
+             static_margin = cfg["safety"]["d_min"] + cfg["safety"].get("static_knot_margin", .005)
+             surface_all = np.linalg.norm(all_static[:, :2] - state[:2], axis=1) - cfg["loss"]["robot_radius"] - all_static[:, 2]
+             active_static = all_static[surface_all - static_margin <= max_reach + 1e-6]
+@@ -223,7 +239,7 @@
+         n, nd = problem.n, problem.no*problem.n
+         ns = problem.ndynamic_variables + problem.nstatic_variables
+         seed, warm = self.seed_solver._initial_guess(state, goal)
+-        seed_states = rollout(state, seed, base.model["dt"])
++        seed_states = rollout(state, seed, h)
+         static_seed_priority = False
+         if static_escape and problem.nstatic:
+             surface = np.linalg.norm(state[:2]-problem.static_obstacles[:, :2], axis=1)-cfg['loss']['robot_radius']-problem.static_obstacles[:, 2]
+@@ -237,7 +253,7 @@
+                 seed[:count, 0] = base.limits['acceleration'][0]
+                 seed[:count, 1] = base.limits['yaw_rate'][1] if diff >= 0 else base.limits['yaw_rate'][0]
+                 seed = project_controls(seed, state[3], base)
+-                seed_states = rollout(state, seed, base.model['dt'])
++                seed_states = rollout(state, seed, h)
+                 static_seed_priority = True
+         if static_escape and not static_seed_priority:
+             goal_vector = goal-state[:2]
+@@ -249,14 +265,17 @@
+                 dt = base.model['dt']
+                 yaw = base.limits['yaw_rate'][1] if goal_diff > 0 else base.limits['yaw_rate'][0]
+                 turn_steps = min(n, int(np.ceil(abs(goal_diff)/(abs(yaw)*dt))))
++                if not np.all(h == h[0]):
++                    turn_steps = min(n, int(np.searchsorted(np.cumsum(h), abs(goal_diff)/abs(yaw), side='left'))+1)
+                 seed = np.zeros((n, 2))
+                 seed[:turn_steps, 0] = base.limits['acceleration'][0]
+                 seed[:turn_steps, 1] = yaw
+                 if turn_steps < n:
+-                    seed[turn_steps-1, 1] = (goal_diff - yaw*dt*(turn_steps-1))/dt
++                    seed[turn_steps-1, 1] = ((goal_diff - yaw*dt*(turn_steps-1))/dt if np.all(h == h[0]) else
++                        (goal_diff-yaw*np.sum(h[:turn_steps-1]))/h[turn_steps-1])
+                     seed[turn_steps:, 0] = base.limits['acceleration'][1]
+                 seed = project_controls(seed, state[3], base)
+-                seed_states = rollout(state, seed, dt)
++                seed_states = rollout(state, seed, h)
+         # Opt-in for offline evaluation. The production configuration does
+         # not enable this until the complete asynchronous path is validated.
+         if not warm and problem.no and cfg['solver'].get('directional_seed', False):
+@@ -264,7 +283,7 @@
+             risk_distance = cfg['loss']['robot_radius'] + problem.obstacle_radii[:, None] + cfg['loss']['d_safe']
+             if np.any(distance < np.maximum(problem.clearance, risk_distance)):
+                 seed[:min(10, n), 1] = np.clip(.5, *base.limits['yaw_rate'])
+-                seed_states = rollout(state, seed, base.model['dt'])
++                seed_states = rollout(state, seed, h)
+         dynamic_upper = np.full((problem.no, n), np.inf)
+         dyn_escaping_any = False
+         if static_escape and problem.no:
+@@ -274,7 +293,7 @@
+             # Reserve the possible relative travel over the three executable
+             # control steps. A zero-speed fallback cannot undo entering a
+             # crossing path while a new asynchronous plan is in flight.
+-            hold = min(3, n)*base.model['dt']
++            hold = float(np.sum(h[:min(3,n)]))
+             relative_speed = base.limits['speed'][1]+np.linalg.norm(context.mean_states[:, 0, 2:], axis=1)
+             nominal_gap = max(cfg['safety']['d_min'],cfg['safety']['first_step_min_surface_gap'])+hold*relative_speed
+             problem.clearance = np.maximum(problem.clearance,cfg['loss']['robot_radius']+
+@@ -286,7 +305,7 @@
+             hard_gap = cfg['safety']['first_step_min_surface_gap']
+             pos1 = state[:2] + state[3] * np.array([np.cos(state[2]), np.sin(state[2])]) * base.model['dt']
+             dyn_gap1 = np.linalg.norm(pos1 - context.mean_states[:, 0, :2], axis=1) - cfg['loss']['robot_radius'] - problem.obstacle_radii
+-            floors, dyn_escaping = dynamic_escape_floors(dyn_gap1, nominal_gap, hard_gap, n, base.model['dt'])
++            floors, dyn_escaping = dynamic_escape_floors(dyn_gap1, nominal_gap, hard_gap, n, h)
+             dyn_escaping_any = bool(np.any(dyn_escaping))
+             if dyn_escaping_any:
+                 for j in np.flatnonzero(dyn_escaping):
+@@ -297,7 +316,7 @@
+             depth = problem.clearance-np.linalg.norm(seed_states[None, 1:, :2]-context.mean_states[..., :2], axis=-1)
+             seed_slack = np.maximum(depth, 0)
+             if warm and self.last_slack is not None and self.last_slack.shape == seed_slack.shape:
+-                seed_slack = np.maximum(seed_slack, np.column_stack([self.last_slack[:, 1:], self.last_slack[:, -1]]))
++                seed_slack = np.maximum(seed_slack, shift_warm_start(self.last_slack.T, base.model).T)
+         static_depth = (cfg['loss']['robot_radius'] + problem.static_obstacles[:, None, 2] + cfg['safety']['d_min'] + cfg['safety'].get('static_knot_margin', .005) -
+                         np.linalg.norm(seed_states[None, 1:, :2]-problem.static_obstacles[:, None, :2], axis=-1))
+         static_seed_slack = np.maximum(static_depth, 0.)
+@@ -352,7 +371,7 @@
+                     candidate[:, 0] = accel
+                     candidate[:turn_n, 1] = np.clip(yaw, *base.limits['yaw_rate'])
+                     candidate = project_controls(candidate, state[3], base)
+-                    path = rollout(state, candidate, base.model['dt'])
++                    path = rollout(state, candidate, h)
+                     clearance = static_segment_clearance(path, all_static,
+                                                           cfg['loss']['robot_radius'], 0.)
+                     if clearance.size and np.min(clearance) < cfg['safety']['first_step_min_surface_gap']:
+@@ -386,7 +405,7 @@
+         tolerance = cfg['solver']['constraint_tolerance']
+         brake = np.zeros((n, 2))
+         brake[:, 0] = base.limits['acceleration'][0]
+-        brake_states = rollout(state, project_controls(brake, state[3], base), base.model['dt'])
++        brake_states = rollout(state, project_controls(brake, state[3], base), h)
+ 
+         def guarded_candidate(x, value):
+             """Validate preset/iteration candidates against the entire scene."""
+@@ -422,7 +441,7 @@
+             can_stop = bool(np.any(inside & (np.abs(path[:, 3]) <= base.simulation['speed_tolerance'])))
+             if distance < .6 and (abs(error) > .45 or not can_stop):
+                 terminal_u = terminal_alignment_seed(state, goal, base)
+-                terminal_path = rollout(state, terminal_u, base.model['dt'])
++                terminal_path = rollout(state, terminal_u, h)
+                 terminal_slack = (np.maximum(problem.clearance-np.linalg.norm(
+                     terminal_path[None, 1:, :2]-context.mean_states[..., :2], axis=-1), 0.) if nd else np.empty((0, n)))
+                 terminal_x = problem.pack(terminal_u, terminal_slack, np.empty(0))
+@@ -447,7 +466,7 @@
+                         u = np.zeros((n, 2))
+                         u[:, 0], u[:count, 1] = accel, yaw
+                         u = project_controls(u, state[3], base)
+-                        path = rollout(state, u, base.model['dt'])
++                        path = rollout(state, u, h)
+                         dynamic_slack = (np.maximum(problem.clearance-np.linalg.norm(
+                             path[None, 1:, :2]-context.mean_states[..., :2], axis=-1), 0.) if nd else np.empty((0, n)))
+                         candidates.append(problem.pack(u, dynamic_slack, np.empty(0)))
+@@ -545,7 +564,7 @@
+                 accepted = raw_usable
+                 if accepted:
+                     controls = project_controls(raw_value["controls"], state[3], base)
+-                    repaired_states = rollout(state, controls, base.model["dt"])
++                    repaired_states = rollout(state, controls, h)
+                     slack = np.maximum(raw_value["slack"], 0)
+                     if nd:
+                         depth = problem.clearance-np.linalg.norm(repaired_states[None, 1:, :2]-context.mean_states[..., :2], axis=-1)
+@@ -582,7 +601,7 @@
+                         brake = np.zeros((n, 2))
+                         brake[:, 0] = base.limits['acceleration'][0]
+                         brake = project_controls(brake, state[3], base)
+-                        brake_states = rollout(state, brake, base.model['dt'])
++                        brake_states = rollout(state, brake, h)
+                         if not escape_better_than_braking(repaired_states, brake_states, context, problem.clearance,
+                                 cfg['loss']['robot_radius'] + problem.obstacle_radii,
+                                 cfg['safety']['first_step_min_surface_gap'], base.model['dt']):
+@@ -610,7 +629,7 @@
+             braking = np.zeros((n, 2))
+             braking[:, 0] = base.limits["acceleration"][0]
+             controls = project_controls(braking, state[3], base)
+-            states = rollout(state, controls, base.model["dt"])
++            states = rollout(state, controls, h)
+             slack = np.maximum(problem.clearance-np.linalg.norm(states[None, 1:, :2]-context.mean_states[..., :2], axis=-1), 0) if nd else np.empty((0, n))
+             static_depth = (cfg['loss']['robot_radius'] + problem.static_obstacles[:, None, 2] + cfg['safety']['d_min'] + cfg['safety'].get('static_knot_margin', .005) -
+                             np.linalg.norm(states[None, 1:, :2]-problem.static_obstacles[:, None, :2], axis=-1))
+--- main/mpc/analytic_solver.py
++++ experiment_src/mpc/analytic_solver.py
+@@ -12,7 +12,7 @@
+ from .constraints import constraint_violation, input_bounds, project_controls, velocity_constraint
+ from .mpc_objective import control_cost, goal_cost, objective
+ from .mpc_solver import MPCResult, MPCSolver
+-from .robot_dynamics import rollout
++from .robot_dynamics import rollout, step_schedule
+ 
+ 
+ class Stage1Evaluation:
+@@ -32,9 +32,10 @@
+         cfg = self.config
+         n, dt = cfg.model['horizon'], cfg.model['dt']
+         controls = flat.reshape(n, 2)
+-        states = rollout(self.state, controls, dt)
++        h = step_schedule(cfg.model)
++        states = rollout(self.state, controls, h)
+         sensitivity = np.zeros((n + 1, 4, 2 * n))
+-        for k in range(n):
++        for k, dt in enumerate(h):
+             psi, speed = states[k, 2:]
+             f = np.eye(4)
+             f[0, 2], f[0, 3] = -speed * np.sin(psi) * dt, np.cos(psi) * dt
+@@ -98,7 +99,7 @@
+                            bounds=input_bounds(cfg), constraints=[velocity_constraint(state, cfg)],
+                            options={'maxiter': cfg.solver['max_iterations'], 'ftol': cfg.solver['ftol']})
+             candidate = np.asarray(raw.x).reshape(cfg.model['horizon'], 2)
+-            violation = violation_of(rollout(state, candidate, cfg.model['dt']), candidate)
++            violation = violation_of(rollout(state, candidate, step_schedule(cfg.model)), candidate)
+             accepted = bool(raw.success and np.isfinite(raw.fun) and
+                             violation <= cfg.solver['constraint_tolerance'])
+             status, message, success, iterations = int(raw.status), str(raw.message), bool(raw.success), int(raw.nit)
+@@ -115,7 +116,7 @@
+             braking[:, 0] = cfg.limits['acceleration'][0]
+             controls = project_controls(braking, state[3], cfg)
+             self._last_controls = None
+-        predicted = rollout(state, controls, cfg.model['dt'])
++        predicted = rollout(state, controls, step_schedule(cfg.model))
+         jg = goal_cost(predicted, goal, cfg.cost['goal_weight'])
+         jc = control_cost(controls, previous, cfg.cost['control_diagonal'], cfg.cost['change_diagonal'])
+         return AnalyticMPCResult(controls, predicted, accepted, success, status, message, jg + jc, jg, jc,
+--- main/mpc/constraints.py
++++ experiment_src/mpc/constraints.py
+@@ -1,6 +1,7 @@
+ """Input bounds and exact cumulative-acceleration velocity constraints."""
+ import numpy as np
+ from scipy.optimize import Bounds, LinearConstraint
++from .robot_dynamics import step_schedule
+ 
+ 
+ def input_bounds(config):
+@@ -13,7 +14,7 @@
+ def velocity_constraint(state, config):
+     n, dt = config.model["horizon"], config.model["dt"]
+     matrix = np.zeros((n, 2 * n))
+-    matrix[:, ::2] = np.tril(np.ones((n, n))) * dt
++    matrix[:, ::2] = np.tril(np.ones((n, n))) * step_schedule(config.model)[None, :]
+     lo, hi = config.limits["speed"]
+     return LinearConstraint(matrix, lo - state[3], hi - state[3])
+ 
+@@ -27,11 +28,13 @@
+     return float(max([0.0] + [float(np.max(np.maximum(b[0] - v, v - b[1]))) for v, b in values]))
+ 
+ 
+-def project_controls(controls, speed, config):
++def project_controls(controls, speed, config, step_sizes=None):
+     """Feasible seed / roundoff repair only; dynamics themselves are unchanged."""
+     out = np.array(controls, dtype=float, copy=True)
+-    dt = config.model["dt"]
+-    for u in out:
++    h = step_schedule(config.model)[:len(out)] if step_sizes is None else np.asarray(step_sizes, dtype=float)
++    if h.shape != (len(out),) or not np.isfinite(h).all() or np.any(h <= 0):
++        raise ValueError('one finite positive duration per projected control is required')
++    for u, dt in zip(out, h):
+         lo = max(config.limits["acceleration"][0], (config.limits["speed"][0] - speed) / dt)
+         hi = min(config.limits["acceleration"][1], (config.limits["speed"][1] - speed) / dt)
+         u[0] = np.clip(u[0], lo, hi)
+--- main/mpc/mpc_objective.py
++++ experiment_src/mpc/mpc_objective.py
+@@ -1,6 +1,6 @@
+ """Exact task §5.4–5.5 costs; no terminal cost or velocity penalty."""
+ import numpy as np
+-from .robot_dynamics import rollout
++from .robot_dynamics import rollout, step_schedule
+ 
+ 
+ def goal_cost(predicted_states, goal, weight):
+@@ -17,7 +17,7 @@
+ 
+ def objective(flat_controls, state, goal, previous_control, config):
+     controls = np.asarray(flat_controls).reshape(config.model["horizon"], 2)
+-    states = rollout(state, controls, config.model["dt"])
++    states = rollout(state, controls, step_schedule(config.model))
+     return (goal_cost(states, goal, config.cost["goal_weight"])
+             + control_cost(controls, previous_control, config.cost["control_diagonal"],
+                            config.cost["change_diagonal"]))
+--- main/mpc/mpc_solver.py
++++ experiment_src/mpc/mpc_solver.py
+@@ -7,7 +7,7 @@
+ 
+ from .constraints import input_bounds, velocity_constraint, constraint_violation, project_controls
+ from .mpc_objective import objective, goal_cost, control_cost
+-from .robot_dynamics import rollout, step
++from .robot_dynamics import rollout, step, step_schedule, shift_indices, shift_warm_start
+ 
+ 
+ @dataclass
+@@ -48,24 +48,24 @@
+             # geometric seed while retaining the exact same objective.
+             self._last_controls = None
+         if self._last_controls is not None:
+-            shifted = np.vstack([self._last_controls[1:], self._last_controls[-1]])
++            shifted = shift_warm_start(self._last_controls, cfg.model)
+             return project_controls(shifted, state[3], cfg), True
+         # A deterministic feasible turn-then-move seed breaks the exact opposite
+         # heading stationary point. It changes only initialization, not the cost.
+         s = state.copy()
+         seed = []
+-        for _ in range(cfg.model["horizon"]):
++        for dt in step_schedule(cfg.model):
+             delta = goal - s[:2]
+             error = np.arctan2(np.sin(np.arctan2(delta[1], delta[0]) - s[2]),
+                                np.cos(np.arctan2(delta[1], delta[0]) - s[2]))
+-            omega = np.clip(error / cfg.model["dt"], *cfg.limits["yaw_rate"])
++            omega = np.clip(error / dt, *cfg.limits["yaw_rate"])
+             desired_v = (min(cfg.limits["speed"][1],
+                              np.sqrt(2 * abs(cfg.limits["acceleration"][0]) * np.linalg.norm(delta)))
+                          if abs(error) <= cfg.solver["seed_heading_tolerance"] else 0.)
+-            candidate = [[(desired_v - s[3]) / cfg.model["dt"], omega]]
+-            u = project_controls(candidate, s[3], cfg)[0]
++            candidate = [[(desired_v - s[3]) / dt, omega]]
++            u = project_controls(candidate, s[3], cfg, [dt])[0]
+             seed.append(u)
+-            s = step(s, u, cfg.model["dt"])
++            s = step(s, u, dt)
+         return np.asarray(seed), False
+ 
+     def solve(self, robot_state, goal, previous_control):
+@@ -86,7 +86,7 @@
+                            bounds=input_bounds(cfg), constraints=[velocity_constraint(state, cfg)],
+                            options={"maxiter": cfg.solver["max_iterations"], "ftol": cfg.solver["ftol"]})
+             candidate = np.asarray(raw.x).reshape(cfg.model["horizon"], 2)
+-            violation = constraint_violation(rollout(state, candidate, cfg.model["dt"]), candidate, cfg)
++            violation = constraint_violation(rollout(state, candidate, step_schedule(cfg.model)), candidate, cfg)
+             accepted = bool(raw.success and np.isfinite(raw.fun) and
+                             violation <= cfg.solver["constraint_tolerance"])
+             status, message, success, iterations = int(raw.status), str(raw.message), bool(raw.success), int(raw.nit)
+@@ -104,7 +104,7 @@
+             braking[:, 0] = cfg.limits["acceleration"][0]
+             controls = project_controls(braking, state[3], cfg)
+             self._last_controls = None
+-        predicted = rollout(state, controls, cfg.model["dt"])
++        predicted = rollout(state, controls, step_schedule(cfg.model))
+         jg = goal_cost(predicted, goal, cfg.cost["goal_weight"])
+         jc = control_cost(controls, previous, cfg.cost["control_diagonal"], cfg.cost["change_diagonal"])
+         return MPCResult(controls, predicted, accepted, success, status, message, jg + jc, jg, jc,
+--- main/mpc/robot_dynamics.py
++++ experiment_src/mpc/robot_dynamics.py
+@@ -1,5 +1,28 @@
+ """Task §5.2 explicit Euler unicycle dynamics. Never clip or wrap states."""
+ import numpy as np
++
++
++def step_schedule(model_cfg):
++    """Opt-in grid; the three executable controls remain exactly 0.10 s."""
++    n = model_cfg['horizon']
++    if 'dt_schedule' not in model_cfg:
++        return np.full(n, float(model_cfg['dt']))
++    h = np.asarray(model_cfg['dt_schedule'], dtype=float)
++    if (h.shape != (n,) or n < 3 or not np.isfinite(h).all() or np.any(h <= 0) or
++            np.any(np.abs(h[:3]-.1) > 1e-12) or
++            np.any(np.abs(h/.1-np.rint(h/.1)) > 1e-12)):
++        raise ValueError('dt_schedule must have N positive 0.10 s multiples and first three steps 0.10 s')
++    return h.copy()
++
++
++def shift_indices(model_cfg):
++    """Advance the original warm-start by 0.10 s on physical midpoint times."""
++    h = step_schedule(model_cfg)
++    if np.all(h == h[0]):
++        return np.minimum(np.arange(len(h))+1, len(h)-1)
++    edges = np.r_[0., np.cumsum(h)]
++    query = edges[:-1]+.5*h+.1
++    return np.minimum(np.searchsorted(edges, query+1e-12, side='right')-1, len(h)-1)
+ 
+ 
+ def step(state, control, dt):
+@@ -22,10 +45,32 @@
+         raise ValueError("expected controls (N, 2)")
+     states = np.empty((len(controls) + 1, 4))
+     states[0] = state
++    h = np.full(len(controls), float(dt)) if np.ndim(dt) == 0 else np.asarray(dt, dtype=float)
++    if h.shape != (len(controls),) or not np.isfinite(h).all() or np.any(h <= 0):
++        raise ValueError('expected one finite positive step per control')
+     for k, control in enumerate(controls):
+-        states[k + 1] = step(states[k], control, dt)
++        states[k + 1] = step(states[k], control, h[k])
+     return states
+ 
+ 
+ def velocity_vector(state):
+     return state[3] * np.array([np.cos(state[2]), np.sin(state[2])])
++
++
++def shift_warm_start(values, model_cfg):
++    """Interpolate the old plan at new physical midpoints after 0.10 s.
++
++    Uniform grids retain the original exact array shift, including its tail.
++    Interpolation is an initial guess only and is projected before solving.
++    """
++    h = step_schedule(model_cfg)
++    values = np.asarray(values, dtype=float)
++    if values.shape[0] != len(h):
++        raise ValueError('one warm-start value per knot is required')
++    if np.all(h == h[0]):
++        return values[np.minimum(np.arange(len(h))+1, len(h)-1)].copy()
++    mid = np.r_[0., np.cumsum(h[:-1])]+.5*h
++    query = mid+.1
++    flat = values.reshape(len(h), -1)
++    out = np.column_stack([np.interp(query, mid, flat[:,j]) for j in range(flat.shape[1])])
++    return out.reshape(values.shape)
+--- main/sa_srm_mpc_ros/sa_srm_mpc_ros/core.py
++++ experiment_src/sa_srm_mpc_ros/core.py
+@@ -73,6 +73,14 @@
+     first_step_slack: float = None
+     iterations: int = 0
+     warm_started: bool = None
++    decision_variables: int = None
++    solver_success: bool = None
++    solver_elapsed: float = None
++    cost_terms: tuple = ()
++    sigma_end: tuple = ()
++    clearance_end: tuple = ()
++    theta_end: tuple = ()
++    homotopy: dict = None
+     costs: tuple = ()
+ 
+ 
+--- main/sa_srm_mpc_ros/sa_srm_mpc_ros/lidar_obstacle_bridge.py
++++ experiment_src/sa_srm_mpc_ros/lidar_obstacle_bridge.py
+@@ -61,6 +61,7 @@
+ class LidarObstacleBridge(Node):
+     def __init__(self):
+         super().__init__('lidar_obstacle_bridge')
++        self.get_logger().info(f'Experiment lidar source: {__file__}')
+         defaults = {'fixed_frame': 'world', 'stage2_root': '', 'measurement_std': .15, 'acceleration_std': .05,
+                     'sample_period': .1, 'horizon': 20, 'max_observation_age': .3,
+                     'max_coast_age': .7, 'max_lost_age': 2.5, 'v_turn_allowance': .5, 'association_gate': .35, 'min_radius': .2,
+--- main/sa_srm_mpc_ros/sa_srm_mpc_ros/node.py
++++ experiment_src/sa_srm_mpc_ros/node.py
+@@ -103,9 +103,11 @@
+         config = yaml.safe_load(config_bytes)
+         model, limits = config['model'], config['limits']
+         self.hud_horizon, self.hud_dt = int(model['horizon']), float(model['dt'])
++        self.hud_nonuniform = any(abs(h-self.hud_dt)>1e-12 for h in model.get('dt_schedule', ()))
+         if abs(float(model['dt']) - 0.1) > 1e-9:
+             raise ValueError('R0 expects Stage 1 model dt=0.1')
+         config_digest = hashlib.sha256(config_bytes).hexdigest()
++        self.get_logger().info(f'Experiment controller source: {Path(__file__).resolve()}')
+         self.get_logger().info('Stage 1 root: %s; config SHA-256: %s' % (root, config_digest))
+         speed_cap = float(self.get_parameter('command_speed_limit').value)
+         if not math.isfinite(speed_cap) or not limits['speed'][0] < speed_cap <= limits['speed'][1]:
+@@ -703,7 +705,7 @@
+                                 solve_budget=request.solve_budget,
+                                 effective_speed_limit=request.speed_limit,
+                                 perception_mode=getattr(self, 'perception_mode', 'truth'), visibility_complete=visible,
+-                                dynamic_count=len(obstacles), static_count=len(static_obstacles) if static_obstacles is not None else None)
++                                static_obstacles=static_obstacles, dynamic_count=len(obstacles), static_count=len(static_obstacles) if static_obstacles is not None else None)
+                 self.last_request_stamp = state.stamp
+ 
+     def _prediction_recovery_needed(self, ros, steady):
+@@ -864,7 +866,7 @@
+     def _emit_result_trace(self, result, ros, steady, accepted, held_zero=False):
+         # Diagnostics only: one small, nonblocking message per completed result.
+         # Publish rejected results too, so the HUD cannot imply they are executing.
+-        if getattr(self, 'hud_publisher', None) is not None:
++        if getattr(self, 'hud_publisher', None) is not None and not getattr(self, 'hud_nonuniform', False):
+             state = self.supervisor.state
+             self.hud_publisher.publish(String(data=cost_hud_json(
+                 result.costs, stamp=ros, speed=state.v if state is not None else float('nan'),
+@@ -874,18 +876,22 @@
+                         state_stamp=result.request.state.stamp, submitted=result.request.submitted,
+                         elapsed=result.elapsed, end_to_end=steady-result.request.submitted,
+                         expires=self.supervisor.plan_end(result), controls=result.controls,
+-                        success=result.success, solver_accepted=result.accepted, accepted=accepted,
++                        success=result.success, solver_success=result.solver_success, decision_variables=result.decision_variables,
++                        solver_elapsed=result.solver_elapsed, solver_accepted=result.accepted, accepted=accepted,
+                         held_zero=held_zero, control_outcome='safe_hold' if held_zero else 'motion_plan' if accepted else 'rejected',
+                         worker_started=result.worker_started, worker_finished=result.worker_finished,
+                         parent_received=result.parent_received, state_received=result.request.state.received,
+                         status=result.status, nfev=result.nfev, njev=result.njev, message=result.message, reason=self.supervisor.reason,
+                         risk_cost=result.risk_cost, costs=dict(result.costs),
+                         theta=result.theta, fallback_reason=result.fallback_reason,
++                        sigma_end=result.sigma_end, clearance_end=result.clearance_end, theta_end=result.theta_end,
+                         raw_violation=result.raw_violation, first_step_slack=result.first_step_slack,
+                         iterations=result.iterations, warm_started=result.warm_started,
++                        homotopy=result.homotopy,
+                         a=result.a if math.isfinite(result.a) else None,
+                         omega=result.omega if math.isfinite(result.omega) else None,
+-                        predicted=result.predicted if all(all(math.isfinite(v) for v in row) for row in result.predicted) else ())
++                        predicted=result.predicted if all(all(math.isfinite(v) for v in row) for row in result.predicted) else (),
++                        **dict(result.cost_terms))
+ 
+     @timed_callback
+     def on_result(self):
+--- main/sa_srm_mpc_ros/sa_srm_mpc_ros/srm_shadow.py
++++ experiment_src/sa_srm_mpc_ros/srm_shadow.py
+@@ -6,7 +6,7 @@
+ from integration.solver import IntegratedSolver
+ from prediction.kalman_filter import transition_matrix, acceleration_process_covariance
+ from risk.monte_carlo import validate_prediction
+-from mpc.robot_dynamics import step
++from mpc.robot_dynamics import step, step_schedule
+ 
+ 
+ def align_prediction(distribution, robot_stamp, config, expected_acceleration_std=None, fixed_frame='world'):
+@@ -33,10 +33,15 @@
+     a = transition_matrix(dt)
+     process = acceleration_process_covariance(dt, q)
+     means, covariances = [], []
+-    for _ in range(config['model']['horizon']):
+-        mean = a @ mean
+-        cov = a @ cov @ a.T + process
+-        cov = (cov + cov.T) / 2
++    h = step_schedule(config['base'].model) if 'base' in config else step_schedule(config['model'])
++    for duration in h:
++        substeps = int(round(duration/dt))
++        if abs(substeps*dt-duration) > 1e-12 or substeps < 1:
++            raise ValueError('prediction grid is not an integer base-step multiple')
++        for _ in range(substeps):
++            mean = a @ mean
++            cov = a @ cov @ a.T + process
++            cov = (cov + cov.T) / 2
+         means.append(mean.copy())
+         covariances.append(cov.copy())
+     return {'mean_states': np.asarray(means), 'cov_states': np.asarray(covariances)}
+@@ -249,6 +254,18 @@
+                 'solve_seconds': result.solve_seconds, 'warm_started': result.warm_started,
+                 'controls': result.controls.tolist(), 'states': result.states.tolist(),
+                 'risk_cost': result.components['risk_cost'],
++                'total_cost': result.components['objective'],
++                'decision_variables': len(result.components['gradient']),
++                'goal_cost': result.components['goal_cost'],
++                'control_cost': result.components['control_cost'],
++                'weighted_risk_cost': result.components['weighted_risk_cost'],
++                'slack_cost': result.components['slack_cost'],
++                'dynamic_slack_cost': result.components['dynamic_slack_cost'],
++                'static_slack_cost': result.components['static_slack_cost'],
++                # Terminal values per dynamic obstacle, in request order.
++                'sigma_end': result.context.sigma[:, -1].tolist() if result.context is not None else [],
++                'theta_end': result.context.theta[:, -1].tolist() if result.context is not None else [],
++                'clearance_end': result.components['clearance'][:, -1].tolist(),
+                 # Diagnostic values from the final candidate, including any
+                 # repair/fallback. No extra rollout or risk sampling here.
+                 'costs': {'goal': float(result.components['goal_cost']),
+@@ -258,4 +275,5 @@
+                           'total': float(result.components['objective'])},
+                 'theta': result.context.theta.tolist() if result.context is not None else [],
+                 'sigma': result.context.sigma.tolist() if result.context is not None else [],
++                'homotopy': result.components.get('homotopy'),
+                 'violation': result.violation}
+--- main/sa_srm_mpc_ros/sa_srm_mpc_ros/worker.py
++++ experiment_src/sa_srm_mpc_ros/worker.py
+@@ -30,7 +30,7 @@
+                   nfev=result.nfev, njev=result.njev,
+                   costs=(('goal', float(result.goal_cost)), ('control', float(result.control_cost)),
+                          ('risk', 0.), ('slack', 0.), ('total', float(result.objective))),
+-                  controls=tuple(tuple(float(x) for x in row) for row in result.controls[:3]))
++                  controls=tuple(tuple(float(x) for x in row) for row in result.controls[:getattr(request, 'plan_steps', 3)]))
+ 
+ 
+ _srm_engine = None
+@@ -78,11 +78,19 @@
+         'solve_budget': budget, 'static_obstacles': request.static_obstacles,
+         'stamp_basis': request.stamp_basis, 'expected_acceleration_std': request.expected_acceleration_std,
+         'fixed_frame': request.fixed_frame, 'obstacles': request.obstacles, 'seed': engine.config['simulation']['sampling_seed'] + request.plan_id})
+-    controls = tuple(tuple(float(x) for x in row) for row in out['controls'][:3])
++    controls = tuple(tuple(float(x) for x in row) for row in out['controls'][:getattr(request, 'plan_steps', 3)])
+     usable = out['solver_success'] or (out['accepted'] and out['fallback_reason'] in ('budget_candidate', 'escape_candidate'))
+     return Result(request, out['accepted'], usable, controls[0][0], controls[0][1],
+         time.monotonic()-started, status=out['status'], message=out['message'],
+         predicted=tuple(tuple(float(x) for x in row) for row in out['states']), controls=controls,
++        solver_success=out['solver_success'], solver_elapsed=out.get('solve_seconds'),
++        decision_variables=out.get('decision_variables'),
++        cost_terms=tuple((key, float(out[key])) for key in (
++            'total_cost', 'goal_cost', 'control_cost', 'weighted_risk_cost', 'slack_cost',
++            'dynamic_slack_cost', 'static_slack_cost') if key in out),
++        sigma_end=tuple(out.get('sigma_end', ())), clearance_end=tuple(out.get('clearance_end', ())),
++        theta_end=tuple(out.get('theta_end', ())),
++        homotopy=out.get('homotopy'),
+         risk_cost=float(out['risk_cost']), theta=tuple(tuple(float(x) for x in row) for row in out['theta']),
+         fallback_reason=out['fallback_reason'], raw_violation=out['raw_violation'],
+         first_step_slack=out['first_step_slack'], iterations=out['iterations'], warm_started=out['warm_started'],

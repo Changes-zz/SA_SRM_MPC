@@ -29,7 +29,7 @@ private:
   void paint(const QJsonObject & data, bool fresh, bool received, int width);
   rviz_common::properties::RosTopicProperty * topic_;
   rviz_common::properties::IntProperty * width_;
-  rviz_common::properties::IntProperty * left_;
+  rviz_common::properties::IntProperty * right_;
   rviz_common::properties::IntProperty * top_;
   rviz_common::properties::FloatProperty * timeout_;
   rclcpp::Subscription<std_msgs::msg::String>::SharedPtr subscription_;

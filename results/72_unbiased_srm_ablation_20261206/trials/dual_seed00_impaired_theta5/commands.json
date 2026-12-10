@@ -1,0 +1,44 @@
+{
+  "commands": {
+    "recorder": [
+      "/usr/bin/python3",
+      "/home/changes/Research/SA_SRM_MPC/results/71_isolated_engineering_fixes_20261205/experiment_src/scene_tools/moving_lidar_record.py",
+      "--output",
+      "/home/changes/Research/SA_SRM_MPC/results/72_unbiased_srm_ablation_20261206/trials/dual_seed00_impaired_theta5/recording.jsonl",
+      "--names",
+      "r3_a",
+      "r3_b",
+      "--seconds",
+      "160"
+    ],
+    "simulation": [
+      "ros2",
+      "launch",
+      "sa_srm_mpc_gazebo",
+      "wall_dynamic.launch.py",
+      "stage1_root:=/home/changes/Research/SA_SRM_MPC/results/72_unbiased_srm_ablation_20261206/configs/theta5",
+      "world:=/home/changes/Research/SA_SRM_MPC/results/67_statistical_eval_framework_20261204/scene1_rtf10.world",
+      "lidar_config:=/home/changes/Research/SA_SRM_MPC/results/72_unbiased_srm_ablation_20261206/configs/theta5/lidar_config.yaml",
+      "scenario:=dual",
+      "trial_spec:=/home/changes/Research/SA_SRM_MPC/results/72_unbiased_srm_ablation_20261206/trials/dual_seed00_impaired_theta5/trial_spec.json",
+      "gazebo_seed:=266026850",
+      "spawn_x:=0.06882931832869893",
+      "spawn_y:=-1.1121555470661175",
+      "spawn_yaw:=1.439214988436363",
+      "goal_x:=0.0",
+      "goal_y:=4.0",
+      "scan_noise_std:=0.01",
+      "scan_delay:=0.05",
+      "scan_seed:=1907583426",
+      "solve_budget:=0.15",
+      "speed_limit:=0.28",
+      "dry_run:=false",
+      "shadow_mode:=false",
+      "gui:=false",
+      "trace_path:=/home/changes/Research/SA_SRM_MPC/results/72_unbiased_srm_ablation_20261206/trials/dual_seed00_impaired_theta5/controller.jsonl"
+    ]
+  },
+  "ros_domain": 230,
+  "gazebo_port": 11473,
+  "manifest_sha256": "72393bfd719798e070e6ea26b06038731c5cb2e4b1c13ddba8a56fcd8c705b8b"
+}

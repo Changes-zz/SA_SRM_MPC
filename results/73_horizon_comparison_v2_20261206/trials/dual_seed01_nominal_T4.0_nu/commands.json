@@ -1,0 +1,44 @@
+{
+  "commands": {
+    "recorder": [
+      "/usr/bin/python3",
+      "/home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/experiment_src/scene_tools/moving_lidar_record.py",
+      "--output",
+      "/home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/trials/dual_seed01_nominal_T4.0_nu/recording.jsonl",
+      "--names",
+      "r3_a",
+      "r3_b",
+      "--seconds",
+      "160"
+    ],
+    "simulation": [
+      "ros2",
+      "launch",
+      "sa_srm_mpc_gazebo",
+      "wall_dynamic.launch.py",
+      "stage1_root:=/home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/configs/T4.0_nu",
+      "world:=/home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/scene1_rtf10.world",
+      "lidar_config:=/home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/configs/T4.0_nu/lidar_config.yaml",
+      "scenario:=dual",
+      "trial_spec:=/home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/trials/dual_seed01_nominal_T4.0_nu/trial_spec.json",
+      "gazebo_seed:=949483122",
+      "spawn_x:=-0.19712699140899892",
+      "spawn_y:=-1.0482633354369735",
+      "spawn_yaw:=1.5160771545629683",
+      "goal_x:=0.0",
+      "goal_y:=4.0",
+      "scan_noise_std:=0.0",
+      "scan_delay:=0.0",
+      "scan_seed:=782911857",
+      "solve_budget:=0.15",
+      "speed_limit:=0.28",
+      "dry_run:=false",
+      "shadow_mode:=false",
+      "gui:=false",
+      "trace_path:=/home/changes/Research/SA_SRM_MPC/results/73_horizon_comparison_v2_20261206/trials/dual_seed01_nominal_T4.0_nu/controller.jsonl"
+    ]
+  },
+  "ros_domain": 230,
+  "gazebo_port": 11473,
+  "manifest_sha256": "019fb7c25e76f0ccb81ca24eab1d40c9ef1139f10905bb5f3cf993bbebc440ad"
+}

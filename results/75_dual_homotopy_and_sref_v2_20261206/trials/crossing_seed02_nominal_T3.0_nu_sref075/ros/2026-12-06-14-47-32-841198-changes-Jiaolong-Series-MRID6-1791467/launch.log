@@ -1,0 +1,40 @@
+1796539652.8420887 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/75_dual_homotopy_and_sref_v2_20261206/trials/crossing_seed02_nominal_T3.0_nu_sref075/ros/2026-12-06-14-47-32-841198-changes-Jiaolong-Series-MRID6-1791467
+1796539652.8422105 [INFO] [launch]: Default logging verbosity is set to INFO
+1796539653.1397176 [INFO] [gzserver-1]: process started with pid [1791524]
+1796539653.1402907 [INFO] [robot_state_publisher-2]: process started with pid [1791526]
+1796539653.1403737 [INFO] [spawn_entity.py-3]: process started with pid [1791528]
+1796539653.1404285 [INFO] [odom_tf-4]: process started with pid [1791530]
+1796539653.1404781 [INFO] [obstacle_extractor_node-5]: process started with pid [1791532]
+1796539653.1405268 [INFO] [lidar_obstacle_bridge-6]: process started with pid [1791534]
+1796539653.1405723 [INFO] [obstacle_tracker_node-7]: process started with pid [1791536]
+1796539653.9545202 [gzserver-1] [INFO] [1796539653.954251156] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1796539653.9547813 [gzserver-1] [INFO] [1796539653.954647927] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1796539654.4535601 [gzserver-1] [INFO] [1796539654.453333930] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1796539654.4536750 [gzserver-1] [INFO] [1796539654.453372361] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1796539654.4537044 [gzserver-1] [INFO] [1796539654.453381498] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1796539654.4537277 [gzserver-1] [INFO] [1796539654.453387059] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1796539654.4575162 [gzserver-1] [INFO] [1796539654.457411227] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1796539654.4577646 [gzserver-1] [INFO] [1796539654.457697171] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1796539654.4586108 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 1791528]
+1796539654.4604654 [gzserver-1] [INFO] [1796539654.460371711] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1796539654.4605269 [gzserver-1] [INFO] [1796539654.460384765] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1796539655.1415803 [INFO] [python3-8]: process started with pid [1791720]
+1796539657.1426499 [INFO] [safe_mpc_controller-9]: process started with pid [1791821]
+1796539678.7171102 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796539678.7217999 [INFO] [safe_mpc_controller-9]: sending signal 'SIGINT' to process[safe_mpc_controller-9]
+1796539678.7224536 [INFO] [python3-8]: sending signal 'SIGINT' to process[python3-8]
+1796539678.7230830 [INFO] [obstacle_tracker_node-7]: sending signal 'SIGINT' to process[obstacle_tracker_node-7]
+1796539678.7236214 [INFO] [lidar_obstacle_bridge-6]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-6]
+1796539678.7241297 [INFO] [obstacle_extractor_node-5]: sending signal 'SIGINT' to process[obstacle_extractor_node-5]
+1796539678.7246716 [INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+1796539678.7252245 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1796539678.7258849 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1796539678.7261643 [ERROR] [obstacle_tracker_node-7]: process has died [pid 1791536, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_tracker_node --ros-args -r __node:=obstacle_tracker --params-file /home/changes/Research/SA_SRM_MPC/results/75_dual_homotopy_and_sref_v2_20261206/tmp/launch_params_3rygmizd -r raw_obstacles:=/sa_srm_mpc/perception/world_raw_obstacles'].
+1796539678.7270155 [ERROR] [obstacle_extractor_node-5]: process has died [pid 1791532, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_extractor_node --ros-args -r __node:=obstacle_extractor --params-file /home/changes/Research/SA_SRM_MPC/results/75_dual_homotopy_and_sref_v2_20261206/tmp/launch_params_2ktlftye -r scan:=/jackal/velodyne/scan'].
+1796539678.7276053 [ERROR] [robot_state_publisher-2]: process has died [pid 1791526, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/75_dual_homotopy_and_sref_v2_20261206/tmp/launch_params_0al3gbj6'].
+1796539678.7300065 [ERROR] [odom_tf-4]: process has died [pid 1791530, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/75_dual_homotopy_and_sref_v2_20261206/tmp/launch_params_tdv7r48d'].
+1796539678.7536500 [ERROR] [python3-8]: process has died [pid 1791720, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/75_dual_homotopy_and_sref_v2_20261206/configs/T3.0_nu_sref075/sa_srm_mpc_ros/tools/scene1_obstacles.py --scene crossing --trial-spec /home/changes/Research/SA_SRM_MPC/results/75_dual_homotopy_and_sref_v2_20261206/trials/crossing_seed02_nominal_T3.0_nu_sref075/trial_spec.json'].
+1796539678.7670703 [ERROR] [lidar_obstacle_bridge-6]: process has died [pid 1791534, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /home/changes/Research/SA_SRM_MPC/results/75_dual_homotopy_and_sref_v2_20261206/tmp/launch_params_38h_igu9'].
+1796539678.7935321 [ERROR] [safe_mpc_controller-9]: process has died [pid 1791821, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/75_dual_homotopy_and_sref_v2_20261206/tmp/launch_params_7p9pvsu8'].
+1796539678.8991375 [INFO] [gzserver-1]: process has finished cleanly [pid 1791524]
+1796539678.8993995 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system

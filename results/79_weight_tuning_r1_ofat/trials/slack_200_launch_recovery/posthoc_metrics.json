@@ -1,0 +1,97 @@
+{
+  "config_name": "58_baseline",
+  "group": null,
+  "scenario": "crossing",
+  "seed_id": null,
+  "trial_directory": "/home/changes/Research/SA_SRM_MPC/results/79_weight_tuning_r1_ofat/trials/slack_200_launch_recovery",
+  "schema_version": 1,
+  "first_request_ros": 3.72,
+  "goal_stamp_ros": 40.06,
+  "arrived_event": true,
+  "successful_arrival": true,
+  "safe_arrival": true,
+  "arrival_s": 36.34,
+  "time_penalized_s": 36.34,
+  "timeout_penalty_s": 90.0,
+  "terminal_goal_error_m": 0.00550286451932864,
+  "min_circle_gap_m": 0.07951619742293525,
+  "min_wall_gap_m": 0.24516137186122072,
+  "path_length_m": 8.960693595272538,
+  "mean_speed_mps": 0.2461284251369406,
+  "low_speed_duration_s": 2.1511206837621746,
+  "acceleration_rms_mps2": 0.22262206863071793,
+  "angular_velocity_rms_radps": 0.5426524571457657,
+  "acceleration_jitter_rms_mps3": 2.0596315043666737,
+  "angular_acceleration_rms_radps2": 1.375025047157084,
+  "danger_duration_s": 5.767599978645751,
+  "danger_episode_durations_s": [
+    2.15252005216403,
+    3.615079926481721
+  ],
+  "posthoc_risk_mean": 0.2832974003865378,
+  "posthoc_risk_peak": 0.8916875226087675,
+  "posthoc_risk_integral": 10.283695634031284,
+  "validity": {
+    "errors": [],
+    "robot_source": "world-frame simulator odometry; not estimated localization",
+    "source_stamped_truth": true,
+    "sufficient_robot_samples": true,
+    "start_request_present": true,
+    "trajectory_complete": true,
+    "truth_complete": true,
+    "risk_complete": true,
+    "common_grid_coverage": 1.0,
+    "robot_grid_coverage": 1.0,
+    "expected_obstacle_ids": [
+      "r3_a"
+    ],
+    "observed_obstacle_ids": [
+      "r3_a"
+    ],
+    "truth_basis_by_id": {
+      "r3_a": "source_stamp_plugin"
+    },
+    "receipt_truth_audit": {},
+    "wall_geometry_available": true
+  },
+  "methodology": {
+    "grid_dt_s": 0.05,
+    "maximum_interpolation_gap_s": 0.25,
+    "risk_parameters": {
+      "robot_radius": 0.3,
+      "obstacle_radius": 0.2,
+      "d_safe": 0.5,
+      "h": 0.2,
+      "kappa": 1.0,
+      "v_ref": 1.0,
+      "direction_epsilon": 1e-09
+    },
+    "risk": "sum per-target original risk.random_loss, same fixed parameters for every run; truth only, never prediction cost",
+    "static_truth_fallback": "only r3_static receipt-time truth with >=2 points and position spread<=1e-9m; actual timestamp support only; dynamic receipt truth rejected",
+    "velocity_filter": "positions interpolated to 0.05s; Gaussian sigma=1 sample (0.05s), nearest boundary; numerical gradient; no truth extrapolation",
+    "smoothness": "a=d(speed)/dt; omega=d(unwrapped yaw)/dt; jerk=da/dt; angular acceleration=domega/dt; distinct RMS fields",
+    "danger": "min(circle,wall) gap<0.30; linear crossing fractions on .05s grid; contiguous episodes; missing support splits episodes",
+    "safety": "goal event plus terminal truth distance<=0.10; continuous piecewise-linear disc/box gap>=.02; complete support required",
+    "arrival": "first controller goal_reached ROS minus first request ROS; other time metrics restricted to first request through first goal or recording end",
+    "penalty": "arrival if safe_arrival else fixed timeout horizon; secondary descriptive metric, not survival analysis",
+    "geometry": "existing evaluate_wall_smoke occupied 1m AABBs and exact segment-box; piecewise-linear relative disc clearance"
+  },
+  "worker_p50_ms": 29.23831049997716,
+  "worker_p95_ms": 44.779130249935406,
+  "worker_max_ms": 80.47747799992067,
+  "result_count": 366,
+  "acceptance_fraction": 0.9863387978142076,
+  "raw_slsqp_success_fraction": 0.9836065573770492,
+  "raw_slsqp_success_basis": "explicit_solver_success",
+  "raw_slsqp_sample_count": 366,
+  "budget_candidate_fraction": 0.0,
+  "rtf": 0.9997357916824117,
+  "execution_start_ros": 3.72,
+  "execution_end_ros": 40.06,
+  "execution_duration_s": 36.34,
+  "circle_gaps_by_id_m": {
+    "r3_a": 0.07951619742293525
+  },
+  "danger_supported_duration_s": 36.29999999999987,
+  "risk_supported_duration_s": 36.29999999999987
+}

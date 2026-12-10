@@ -1,0 +1,55 @@
+1796835682.2134774 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/88_ab1_neighborhood_and_multiseed/trials/N2_delta025_crossing_impaired/ros_logs/2026-12-10-01-01-22-212813-changes-Jiaolong-Series-MRID6-113227
+1796835682.2135696 [INFO] [launch]: Default logging verbosity is set to INFO
+1796835682.4993911 [INFO] [gzserver-1]: process started with pid [113238]
+1796835682.4995975 [INFO] [robot_state_publisher-2]: process started with pid [113240]
+1796835682.4996569 [INFO] [spawn_entity.py-3]: process started with pid [113242]
+1796835682.4997053 [INFO] [odom_tf-4]: process started with pid [113244]
+1796835682.4997499 [INFO] [python3-5]: process started with pid [113246]
+1796835682.4997916 [INFO] [obstacle_extractor_node-6]: process started with pid [113248]
+1796835682.4998336 [INFO] [lidar_obstacle_bridge-7]: process started with pid [113250]
+1796835682.4998722 [INFO] [obstacle_tracker_node-8]: process started with pid [113252]
+1796835683.4022853 [gzserver-1] [INFO] [1796835683.401909545] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1796835683.4026537 [gzserver-1] [INFO] [1796835683.402443752] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1796835683.8943059 [gzserver-1] [INFO] [1796835683.893951512] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1796835683.8944612 [gzserver-1] [INFO] [1796835683.894002176] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1796835683.8944952 [gzserver-1] [INFO] [1796835683.894012725] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1796835683.8945172 [gzserver-1] [INFO] [1796835683.894018806] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1796835683.8988223 [gzserver-1] [INFO] [1796835683.898649764] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1796835683.8991485 [gzserver-1] [INFO] [1796835683.899002025] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1796835683.9026458 [gzserver-1] [INFO] [1796835683.902526708] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1796835683.9027154 [gzserver-1] [INFO] [1796835683.902544290] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1796835683.9067404 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 113242]
+1796835684.5006897 [INFO] [python3-9]: process started with pid [113622]
+1796835686.5022278 [INFO] [safe_mpc_controller-10]: process started with pid [113719]
+1796835706.3768413 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796835711.3860631 [ERROR] [safe_mpc_controller-10]: process[safe_mpc_controller-10] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796835711.3864450 [ERROR] [python3-9]: process[python3-9] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796835711.3867493 [ERROR] [obstacle_tracker_node-8]: process[obstacle_tracker_node-8] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796835711.3869634 [ERROR] [lidar_obstacle_bridge-7]: process[lidar_obstacle_bridge-7] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796835711.3871646 [ERROR] [obstacle_extractor_node-6]: process[obstacle_extractor_node-6] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796835711.3873706 [ERROR] [python3-5]: process[python3-5] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796835711.3876219 [ERROR] [odom_tf-4]: process[odom_tf-4] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796835711.3878372 [ERROR] [robot_state_publisher-2]: process[robot_state_publisher-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796835711.3880315 [ERROR] [gzserver-1]: process[gzserver-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796835711.3881986 [INFO] [safe_mpc_controller-10]: sending signal 'SIGTERM' to process[safe_mpc_controller-10]
+1796835711.3888125 [INFO] [python3-9]: sending signal 'SIGTERM' to process[python3-9]
+1796835711.3895984 [INFO] [obstacle_tracker_node-8]: sending signal 'SIGTERM' to process[obstacle_tracker_node-8]
+1796835711.3903277 [INFO] [lidar_obstacle_bridge-7]: sending signal 'SIGTERM' to process[lidar_obstacle_bridge-7]
+1796835711.3911188 [INFO] [obstacle_extractor_node-6]: sending signal 'SIGTERM' to process[obstacle_extractor_node-6]
+1796835711.3919225 [INFO] [python3-5]: sending signal 'SIGTERM' to process[python3-5]
+1796835711.3928099 [INFO] [odom_tf-4]: sending signal 'SIGTERM' to process[odom_tf-4]
+1796835711.3937044 [INFO] [robot_state_publisher-2]: sending signal 'SIGTERM' to process[robot_state_publisher-2]
+1796835711.3945050 [INFO] [gzserver-1]: sending signal 'SIGTERM' to process[gzserver-1]
+1796835711.3953118 [gzserver-1] [INFO] [1796835711.394683434] [rclcpp]: signal_handler(signum=15)
+1796835711.4093275 [gzserver-1] terminate called after throwing an instance of 'std::runtime_error'
+1796835711.4094942 [gzserver-1]   what():  could not count subscribers: rcl node's context is invalid, at ./src/rcl/node.c:428
+1796835711.4987748 [INFO] [obstacle_tracker_node-8]: process has finished cleanly [pid 113252]
+1796835711.5025628 [INFO] [obstacle_extractor_node-6]: process has finished cleanly [pid 113248]
+1796835711.5029328 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 113240]
+1796835711.5475850 [INFO] [odom_tf-4]: process has finished cleanly [pid 113244]
+1796835711.5704246 [ERROR] [python3-5]: process has died [pid 113246, exit code 1, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/88_ab1_neighborhood_and_multiseed/mpc_roots/N2_delta025/sa_srm_mpc_ros/tools/scan_impairment.py --input /jackal/velodyne/scan --output /sa_srm_mpc/validation/scan --noise-std 0.01 --delay 0.05 --seed 4401 --ros-args -p use_sim_time:=true'].
+1796835711.5764413 [ERROR] [python3-9]: process has died [pid 113622, exit code 1, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/88_ab1_neighborhood_and_multiseed/mpc_roots/N2_delta025/sa_srm_mpc_ros/tools/scene1_obstacles.py --scene crossing'].
+1796835711.6088676 [ERROR] [lidar_obstacle_bridge-7]: process has died [pid 113250, exit code 1, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /tmp/launch_params_urirwpow'].
+1796835711.6395476 [ERROR] [safe_mpc_controller-10]: process has died [pid 113719, exit code 1, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_mpi2rq7x'].
+1796835712.5268331 [ERROR] [gzserver-1]: process has died [pid 113238, exit code -6, cmd 'gzserver /tmp/sa_r1_isolated_jp2b8iwv/stamped.world -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so --ros-args --params-file /home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/config/gazebo_clock.yaml --'].
+1796835712.5271239 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system

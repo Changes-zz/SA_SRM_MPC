@@ -1,0 +1,12 @@
+1796720843.8120227 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/runs/crossing_seed01_impaired_T2.0_u010/ros/2026-12-08-17-07-23-810940-changes-Jiaolong-Series-MRID6-157231
+1796720843.8122249 [INFO] [launch]: Default logging verbosity is set to INFO
+1796720843.8614676 [INFO] [static_map-1]: process started with pid [157281]
+1796720843.8616257 [INFO] [exploration_visualizer-2]: process started with pid [157283]
+1796720843.8617036 [INFO] [lidar_perception_visualizer-3]: process started with pid [157285]
+1796720846.9124224 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796720846.9148002 [INFO] [lidar_perception_visualizer-3]: sending signal 'SIGINT' to process[lidar_perception_visualizer-3]
+1796720846.9151933 [INFO] [exploration_visualizer-2]: sending signal 'SIGINT' to process[exploration_visualizer-2]
+1796720846.9155717 [INFO] [static_map-1]: sending signal 'SIGINT' to process[static_map-1]
+1796720846.9665344 [ERROR] [static_map-1]: process has died [pid 157281, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/dynamic_obstacles_sim/static_map --ros-args -r __node:=visual_static_map --params-file /home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/tmp/launch_params_egtnsfqm -r /map:=/sa_srm_mpc/visualization/static_map -r /static_map/markers:=/sa_srm_mpc/visualization/static_cells'].
+1796720846.9777293 [ERROR] [exploration_visualizer-2]: process has died [pid 157283, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/exploration_visualizer --ros-args -r __node:=exploration_visualizer --params-file /home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/tmp/launch_params_kakapdkv -r /map:=/sa_srm_mpc/visualization/static_map -r /ground_truth/odom:=/ground_truth/odom'].
+1796720846.9887183 [ERROR] [lidar_perception_visualizer-3]: process has died [pid 157285, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_perception_visualizer --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/tmp/launch_params_ofz5rvrq'].

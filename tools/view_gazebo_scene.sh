@@ -94,8 +94,10 @@ esac
 children=()
 cleanup() {
   trap - EXIT INT TERM
-  for pid in "${children[@]}"; do kill -INT -- "-$pid" 2>/dev/null || true; done
-  for (( i=0; i<50; i++ )); do
+  # Each ROS launch forwards SIGINT to its children.  Signalling the whole
+  # group here as well would interrupt Gazebo and other nodes twice.
+  for pid in "${children[@]}"; do kill -INT "$pid" 2>/dev/null || true; done
+  for (( i=0; i<150; i++ )); do
     alive=0
     for pid in "${children[@]}"; do
       if kill -0 -- "-$pid" 2>/dev/null; then alive=1; fi
@@ -119,9 +121,9 @@ echo "ROS 域：$ROS_DOMAIN_ID；Gazebo 端口：$view_port；日志：$log_dir"
 echo "MPC 配置根目录：$mpc_root；速度上限：${SA_VIEW_SPEED_LIMIT:-场景默认值}"
 echo 'RViz 显示 3D 静态地图、淡蓝地面、已行驶轨迹及纯雷达感知圆柱/速度/预测/墙段。'
 echo '小车默认在到达目标后停车；Ctrl+C 或关闭 RViz 结束本轮。'
-setsid ros2 launch sa_srm_mpc_gazebo "$launch" "${args[@]}" >"$log_dir/gazebo_launch.log" 2>&1 &
+setsid env --default-signal=INT ros2 launch sa_srm_mpc_gazebo "$launch" "${args[@]}" >"$log_dir/gazebo_launch.log" 2>&1 &
 children+=("$!")
-setsid ros2 launch sa_srm_mpc_gazebo lidar_visualization.launch.py "${visual_args[@]}" >"$log_dir/rviz.log" 2>&1 &
+setsid env --default-signal=INT ros2 launch sa_srm_mpc_gazebo lidar_visualization.launch.py "${visual_args[@]}" >"$log_dir/rviz.log" 2>&1 &
 children+=("$!")
 # Closing RViz ends the visualization launch and this viewer's process groups.
 wait -n "${children[@]}"

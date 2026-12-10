@@ -1,0 +1,35 @@
+{
+  "seed_id": 0,
+  "scenario": "crossing",
+  "spawn": [
+    -0.11534810161196898,
+    -1.0477959413474127
+  ],
+  "yaw": 1.7035875950617498,
+  "goal": [
+    0.0,
+    4.0
+  ],
+  "variation": {
+    "phase_stratum": 1,
+    "phase_offset_rad": 0.8525752280778274,
+    "speed_multiplier": 1.1447991364126078,
+    "start_delay_s": 0.5976792875570837
+  },
+  "gazebo_seed": 1364588614,
+  "scan_seed": 1862154356,
+  "risk_sampling_seed": 20261032,
+  "geometry_check": {
+    "initial_wall_gap_m": 1.5846518983880309,
+    "initial_circle_gap_m": 1.8361406106463583,
+    "spatial_path_wall_gap_m": 0.7
+  },
+  "trial_id": "crossing_seed00_impaired_no_srm",
+  "group": "impaired",
+  "scan_impairment": {
+    "noise_std_m": 0.01,
+    "delay_sim_s": 0.05,
+    "seed": 1862154356
+  },
+  "variant": "no_srm"
+}

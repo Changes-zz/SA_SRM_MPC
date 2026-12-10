@@ -1,0 +1,1 @@
+Display startup failure retained. No controller results: missing CASTOR_EXP_GAZEBO_PLUGIN_PATH caused launch to exit before Gazebo/control began. Not part of formal16 matrix. Corrected media recorder restarted in media_runs, no selection by outcome.

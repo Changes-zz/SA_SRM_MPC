@@ -1,0 +1,77 @@
+[INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/87_gazebo_shutdown_fix_20261210/crossing_1/ros_logs/2026-12-10-00-49-16-141309-changes-Jiaolong-Series-MRID6-81650
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [81661]
+[INFO] [robot_state_publisher-2]: process started with pid [81663]
+[INFO] [spawn_entity.py-3]: process started with pid [81665]
+[INFO] [odom_tf-4]: process started with pid [81667]
+[INFO] [python3-5]: process started with pid [81669]
+[INFO] [obstacle_extractor_node-6]: process started with pid [81671]
+[INFO] [lidar_obstacle_bridge-7]: process started with pid [81673]
+[INFO] [obstacle_tracker_node-8]: process started with pid [81675]
+[obstacle_tracker_node-8] [INFO] [1796834956.450886580] [obstacle_tracker]: [Obstacle Tracker]: Initializing node
+[obstacle_extractor_node-6] [INFO] [1796834956.451758949] [obstacle_extractor]: [Obstacle Extractor]: Initializing node
+[robot_state_publisher-2] [WARN] [1796834956.452674900] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1796834956.452746434] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1796834956.452783654] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796834956.452789706] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1796834956.452794985] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1796834956.452800135] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1796834956.452804994] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1796834956.452809703] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1796834956.452814402] [robot_state_publisher]: got segment rear_right_wheel_link
+[obstacle_extractor_node-6] [INFO] [1796834956.455419806] [obstacle_extractor]: Using LaserScan topic
+[spawn_entity.py-3] [INFO] [1796834956.680992742] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1796834956.681295571] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1796834956.682593780] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1796834956.693400932] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1796834956.693672322] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] [INFO] [1796834957.479941112] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1796834957.480417698] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1796834957.698532363] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-3] [INFO] [1796834957.997754828] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1796834958.123825206] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1796834958.123874920] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1796834958.123893434] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1796834958.123899596] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1796834958.129847410] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+[gzserver-1] [INFO] [1796834958.130262620] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 81665]
+[gzserver-1] [INFO] [1796834958.133642910] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1796834958.133660853] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [python3-9]: process started with pid [82047]
+[INFO] [safe_mpc_controller-10]: process started with pid [82188]
+[safe_mpc_controller-10] [INFO] [1796834960.673574236] [safe_mpc_controller]: Stage 1 root: /home/changes/Research/SA_SRM_MPC/results/85_triple_ratio_and_bubble_tuning/mpc_roots/AB1_synergy_mid; config SHA-256: 71c0149383dbbf45129c338b44970c2a00b8ff735beb037be7e416f994b6ce15
+[safe_mpc_controller-10] [INFO] [1796834961.141341102] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-10] [INFO] [1796834961.192255090] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-10] /usr/lib/python3/dist-packages/scipy/optimize/_optimize.py:284: RuntimeWarning: Values in x were outside bounds during a minimize step, clipping to bounds
+[safe_mpc_controller-10]   warnings.warn("Values in x were outside bounds during a "
+[safe_mpc_controller-10] [INFO] [1796834969.241358761] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-10] [INFO] [1796834969.291554840] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-10] [INFO] [1796834969.341319138] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-10] [INFO] [1796834976.741311588] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-10] [INFO] [1796834976.791250524] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-10] [INFO] [1796834980.591352255] [safe_mpc_controller]: controller: state stale
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [safe_mpc_controller-10]: sending signal 'SIGINT' to process[safe_mpc_controller-10]
+[INFO] [python3-9]: sending signal 'SIGINT' to process[python3-9]
+[INFO] [obstacle_tracker_node-8]: sending signal 'SIGINT' to process[obstacle_tracker_node-8]
+[INFO] [lidar_obstacle_bridge-7]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-7]
+[INFO] [obstacle_extractor_node-6]: sending signal 'SIGINT' to process[obstacle_extractor_node-6]
+[INFO] [python3-5]: sending signal 'SIGINT' to process[python3-5]
+[INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[obstacle_tracker_node-8] [INFO] [1796834980.811728238] [rclcpp]: signal_handler(signum=2)
+[python3-5] SCAN_IMPAIRMENT {"input": "/jackal/velodyne/scan", "output": "/sa_srm_mpc/validation/scan", "noise_std": 0.01, "delay": 0.05, "seed": 4401, "received": 227, "published": 227, "delivery_age_min_s": 0.04899999999999949, "delivery_age_max_s": 0.060000000000002274, "dropped": 0}
+[obstacle_extractor_node-6] [INFO] [1796834980.814446374] [rclcpp]: signal_handler(signum=2)
+[robot_state_publisher-2] [INFO] [1796834980.815956832] [rclcpp]: signal_handler(signum=2)
+[INFO] [obstacle_tracker_node-8]: process has finished cleanly [pid 81675]
+[INFO] [obstacle_extractor_node-6]: process has finished cleanly [pid 81671]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 81663]
+[INFO] [python3-9]: process has finished cleanly [pid 82047]
+[INFO] [python3-5]: process has finished cleanly [pid 81669]
+[INFO] [odom_tf-4]: process has finished cleanly [pid 81667]
+[INFO] [lidar_obstacle_bridge-7]: process has finished cleanly [pid 81673]
+[INFO] [gzserver-1]: process has finished cleanly [pid 81661]
+[INFO] [launch]: process[gzserver-1] was required: shutting down launched system
+[INFO] [safe_mpc_controller-10]: process has finished cleanly [pid 82188]

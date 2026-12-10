@@ -1,0 +1,78 @@
+{
+  "status": "complete",
+  "scope": "Offline calibration66 plus statistics framework67 and40 nominal58 baseline trials",
+  "trials_expected": 40,
+  "trials_completed": 40,
+  "safe_arrivals": 36,
+  "safe_rate": 0.9,
+  "success_wilson_95_ci": [
+    0.7694822477247771,
+    0.9604204713173936
+  ],
+  "runtime_target_counts": {
+    "worker_p95_below85ms": {
+      "passed": 40,
+      "total": 40,
+      "failed_or_missing_keys": []
+    },
+    "worker_max_below100ms": {
+      "passed": 40,
+      "total": 40,
+      "failed_or_missing_keys": []
+    },
+    "acceptance_at_least99pct": {
+      "passed": 33,
+      "total": 40,
+      "failed_or_missing_keys": [
+        [
+          "dual",
+          2
+        ],
+        [
+          "crossing",
+          3
+        ],
+        [
+          "crossing",
+          4
+        ],
+        [
+          "crossing",
+          6
+        ],
+        [
+          "dual",
+          6
+        ],
+        [
+          "crossing",
+          7
+        ],
+        [
+          "mixed",
+          8
+        ]
+      ]
+    },
+    "RTF_at_least0.99": {
+      "passed": 40,
+      "total": 40,
+      "failed_or_missing_keys": []
+    }
+  },
+  "experimental_acceptance_all_passed": false,
+  "calibration_parameters_deployed": false,
+  "mainline_unchanged": true,
+  "execution_integrity_passed": true,
+  "cleanup_clean": true,
+  "result_frames": 12830,
+  "tests": {
+    "complete_regression_before_final_static_fallback": 578,
+    "final_framework_tests": 18,
+    "calibration_math_tests": 6
+  },
+  "reports": [
+    "../66_uncertainty_calibration_20261204/calibration_report.md",
+    "baseline_report.md"
+  ]
+}

@@ -1,0 +1,649 @@
+{
+  "status": "passed",
+  "trials": 40,
+  "result_frames": 12830,
+  "mainline_unchanged": true,
+  "runtime_unchanged": true,
+  "audit": [
+    {
+      "trial_id": "crossing_seed00_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.7155974061410026e-05,
+      "first_odom_yaw_error_rad": 1.590138800366958e-05,
+      "result_frames": 199,
+      "request_count": 199,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "dual_seed00_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.847602433326149e-05,
+      "first_odom_yaw_error_rad": 1.0793314544343957e-05,
+      "result_frames": 206,
+      "request_count": 207,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "mixed_seed00_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8209747176253727e-05,
+      "first_odom_yaw_error_rad": 1.4869808385054029e-05,
+      "result_frames": 322,
+      "request_count": 323,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "occlusion_seed00_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.9712015900457902e-05,
+      "first_odom_yaw_error_rad": 1.070959348226097e-05,
+      "result_frames": 315,
+      "request_count": 315,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "crossing_seed01_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.9357125734408505e-05,
+      "first_odom_yaw_error_rad": 1.5961418712739928e-05,
+      "result_frames": 216,
+      "request_count": 216,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "dual_seed01_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.9702195568673444e-05,
+      "first_odom_yaw_error_rad": 1.8539882670642882e-05,
+      "result_frames": 385,
+      "request_count": 385,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "mixed_seed01_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.7901386032464475e-05,
+      "first_odom_yaw_error_rad": 1.4103818639643608e-05,
+      "result_frames": 222,
+      "request_count": 222,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "occlusion_seed01_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.821235065524395e-05,
+      "first_odom_yaw_error_rad": 1.7393658932940426e-05,
+      "result_frames": 203,
+      "request_count": 203,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "crossing_seed02_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.9095524481615666e-05,
+      "first_odom_yaw_error_rad": 2.0126029247835575e-05,
+      "result_frames": 200,
+      "request_count": 200,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "dual_seed02_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.9300388919726842e-05,
+      "first_odom_yaw_error_rad": 1.3701303799518172e-05,
+      "result_frames": 773,
+      "request_count": 790,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": false
+    },
+    {
+      "trial_id": "mixed_seed02_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.9436339616845898e-05,
+      "first_odom_yaw_error_rad": 2.0744329402688777e-05,
+      "result_frames": 284,
+      "request_count": 284,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "occlusion_seed02_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.885651609901078e-05,
+      "first_odom_yaw_error_rad": 1.573582140501628e-05,
+      "result_frames": 192,
+      "request_count": 193,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "crossing_seed03_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.7775115726398836e-05,
+      "first_odom_yaw_error_rad": 1.0329104034090264e-05,
+      "result_frames": 1045,
+      "request_count": 1061,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": false
+    },
+    {
+      "trial_id": "dual_seed03_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.7848434103891728e-05,
+      "first_odom_yaw_error_rad": 1.3666618116303651e-05,
+      "result_frames": 488,
+      "request_count": 492,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "mixed_seed03_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8858672323395122e-05,
+      "first_odom_yaw_error_rad": 1.7740580984026977e-05,
+      "result_frames": 217,
+      "request_count": 218,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "occlusion_seed03_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8376772265367674e-05,
+      "first_odom_yaw_error_rad": 1.0211849619468083e-05,
+      "result_frames": 189,
+      "request_count": 189,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "crossing_seed04_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8098503630851333e-05,
+      "first_odom_yaw_error_rad": 1.3192802425399108e-05,
+      "result_frames": 355,
+      "request_count": 360,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "dual_seed04_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.917701920109569e-05,
+      "first_odom_yaw_error_rad": 1.6518878569460327e-05,
+      "result_frames": 311,
+      "request_count": 311,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "mixed_seed04_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.7246987562495445e-05,
+      "first_odom_yaw_error_rad": 1.4324777191099258e-05,
+      "result_frames": 204,
+      "request_count": 205,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "occlusion_seed04_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8356126242475717e-05,
+      "first_odom_yaw_error_rad": 1.2941384443410087e-05,
+      "result_frames": 191,
+      "request_count": 191,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "crossing_seed05_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8725216369282033e-05,
+      "first_odom_yaw_error_rad": 1.4026187630911124e-05,
+      "result_frames": 315,
+      "request_count": 316,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "dual_seed05_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8778523220715427e-05,
+      "first_odom_yaw_error_rad": 1.560881010487236e-05,
+      "result_frames": 463,
+      "request_count": 463,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "mixed_seed05_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.906979373581729e-05,
+      "first_odom_yaw_error_rad": 1.1435385921076957e-05,
+      "result_frames": 234,
+      "request_count": 234,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "occlusion_seed05_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8217352064474506e-05,
+      "first_odom_yaw_error_rad": 1.3281818686206037e-05,
+      "result_frames": 204,
+      "request_count": 204,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "crossing_seed06_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.778551920489418e-05,
+      "first_odom_yaw_error_rad": 1.6408959044866833e-05,
+      "result_frames": 319,
+      "request_count": 319,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "dual_seed06_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.9394547777870546e-05,
+      "first_odom_yaw_error_rad": 1.970077436652673e-05,
+      "result_frames": 877,
+      "request_count": 885,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": false
+    },
+    {
+      "trial_id": "mixed_seed06_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.824583141162448e-05,
+      "first_odom_yaw_error_rad": 1.0216200315493751e-05,
+      "result_frames": 212,
+      "request_count": 212,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "occlusion_seed06_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8987503066955494e-05,
+      "first_odom_yaw_error_rad": 1.6379633468455168e-05,
+      "result_frames": 194,
+      "request_count": 195,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "crossing_seed07_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.7914856361226087e-05,
+      "first_odom_yaw_error_rad": 1.0533124703782095e-05,
+      "result_frames": 416,
+      "request_count": 416,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "dual_seed07_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8415290137954287e-05,
+      "first_odom_yaw_error_rad": 1.959288616149024e-05,
+      "result_frames": 387,
+      "request_count": 388,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "mixed_seed07_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.964358687398887e-05,
+      "first_odom_yaw_error_rad": 1.5518474766995638e-05,
+      "result_frames": 200,
+      "request_count": 200,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "occlusion_seed07_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.6607249326559353e-05,
+      "first_odom_yaw_error_rad": 1.1854280215439772e-05,
+      "result_frames": 202,
+      "request_count": 202,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "crossing_seed08_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.935744586830643e-05,
+      "first_odom_yaw_error_rad": 1.255263250765637e-05,
+      "result_frames": 212,
+      "request_count": 212,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "dual_seed08_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8838382177629853e-05,
+      "first_odom_yaw_error_rad": 1.7640592018253187e-05,
+      "result_frames": 415,
+      "request_count": 417,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "mixed_seed08_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8281605953111408e-05,
+      "first_odom_yaw_error_rad": 1.7160670422455837e-05,
+      "result_frames": 368,
+      "request_count": 379,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": false
+    },
+    {
+      "trial_id": "occlusion_seed08_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8608184914988516e-05,
+      "first_odom_yaw_error_rad": 1.5135938190358187e-05,
+      "result_frames": 210,
+      "request_count": 210,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "crossing_seed09_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.79445073267906e-05,
+      "first_odom_yaw_error_rad": 9.51884190181218e-06,
+      "result_frames": 202,
+      "request_count": 203,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "dual_seed09_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.851222242492205e-05,
+      "first_odom_yaw_error_rad": 1.3819467828746212e-05,
+      "result_frames": 219,
+      "request_count": 219,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "mixed_seed09_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.824732431253856e-05,
+      "first_odom_yaw_error_rad": 1.757189956830274e-05,
+      "result_frames": 472,
+      "request_count": 473,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    },
+    {
+      "trial_id": "occlusion_seed09_nominal",
+      "manifest_driver_hash_verified": true,
+      "isolated_controller_verified": true,
+      "gazebo_seed_command_verified": true,
+      "first_odom_spawn_error_m": 1.8237767537632303e-05,
+      "first_odom_yaw_error_rad": 1.650763910499009e-05,
+      "result_frames": 192,
+      "request_count": 192,
+      "observed_cv_acceleration_std": [
+        0.4
+      ],
+      "all_decision_variables": 40,
+      "trace_dropped": 0,
+      "safe_arrival": true
+    }
+  ]
+}

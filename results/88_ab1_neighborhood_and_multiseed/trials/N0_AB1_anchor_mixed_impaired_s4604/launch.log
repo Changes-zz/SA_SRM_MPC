@@ -1,0 +1,167 @@
+[INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/88_ab1_neighborhood_and_multiseed/trials/N0_AB1_anchor_mixed_impaired_s4604/ros_logs/2026-12-10-11-39-00-537676-changes-Jiaolong-Series-MRID6-28548
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [28559]
+[INFO] [robot_state_publisher-2]: process started with pid [28561]
+[INFO] [spawn_entity.py-3]: process started with pid [28563]
+[INFO] [odom_tf-4]: process started with pid [28565]
+[INFO] [python3-5]: process started with pid [28567]
+[INFO] [obstacle_extractor_node-6]: process started with pid [28569]
+[INFO] [lidar_obstacle_bridge-7]: process started with pid [28571]
+[INFO] [obstacle_tracker_node-8]: process started with pid [28573]
+[obstacle_tracker_node-8] [INFO] [1796873940.857867541] [obstacle_tracker]: [Obstacle Tracker]: Initializing node
+[obstacle_extractor_node-6] [INFO] [1796873940.858422393] [obstacle_extractor]: [Obstacle Extractor]: Initializing node
+[obstacle_extractor_node-6] [INFO] [1796873940.860821892] [obstacle_extractor]: Using LaserScan topic
+[robot_state_publisher-2] [WARN] [1796873940.861267589] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1796873940.861343351] [robot_state_publisher]: got segment VLP_16
+[robot_state_publisher-2] [INFO] [1796873940.861375462] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796873940.861381924] [robot_state_publisher]: got segment front_fender_link
+[robot_state_publisher-2] [INFO] [1796873940.861387294] [robot_state_publisher]: got segment front_left_wheel_link
+[robot_state_publisher-2] [INFO] [1796873940.861391211] [robot_state_publisher]: got segment front_right_wheel_link
+[robot_state_publisher-2] [INFO] [1796873940.861394447] [robot_state_publisher]: got segment rear_fender_link
+[robot_state_publisher-2] [INFO] [1796873940.861398465] [robot_state_publisher]: got segment rear_left_wheel_link
+[robot_state_publisher-2] [INFO] [1796873940.861402002] [robot_state_publisher]: got segment rear_right_wheel_link
+[spawn_entity.py-3] [INFO] [1796873941.096364649] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1796873941.096627744] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1796873941.098092295] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1796873941.108786659] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1796873941.108997415] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] [INFO] [1796873941.769308191] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1796873941.769716298] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1796873941.862568647] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-3] [INFO] [1796873942.123329425] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fael_jackal]
+[gzserver-1] [INFO] [1796873942.244540526] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+[gzserver-1] [INFO] [1796873942.244582415] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+[gzserver-1] [INFO] [1796873942.244591452] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+[gzserver-1] [INFO] [1796873942.244597653] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 28563]
+[gzserver-1] [INFO] [1796873942.249334914] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+[gzserver-1] [INFO] [1796873942.249708015] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+[gzserver-1] [INFO] [1796873942.252746113] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+[gzserver-1] [INFO] [1796873942.252759939] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+[INFO] [python3-9]: process started with pid [28945]
+[INFO] [safe_mpc_controller-10]: process started with pid [29088]
+[safe_mpc_controller-10] [INFO] [1796873945.068798666] [safe_mpc_controller]: Stage 1 root: /home/changes/Research/SA_SRM_MPC/results/88_ab1_neighborhood_and_multiseed/mpc_roots/N0_AB1_anchor; config SHA-256: de0b0d550de33c9b2bb141b7ea6aa6bb0d2628e97a105520fe2c4b05a6fcfe63
+[safe_mpc_controller-10] [INFO] [1796873945.520743853] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-10] [INFO] [1796873945.620540578] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-10] [INFO] [1796873954.070512087] [safe_mpc_controller]: controller: state stale
+[safe_mpc_controller-10] [INFO] [1796873954.120515837] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-10] [INFO] [1796873954.170520307] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-10] [INFO] [1796873961.870853033] [safe_mpc_controller]: controller: no valid plan
+[safe_mpc_controller-10] [INFO] [1796873961.920769728] [safe_mpc_controller]: controller: active
+[safe_mpc_controller-10] [INFO] [1796873965.220735686] [safe_mpc_controller]: controller: state stale
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[ERROR] [safe_mpc_controller-10]: process[safe_mpc_controller-10] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [python3-9]: process[python3-9] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [obstacle_tracker_node-8]: process[obstacle_tracker_node-8] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [lidar_obstacle_bridge-7]: process[lidar_obstacle_bridge-7] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [obstacle_extractor_node-6]: process[obstacle_extractor_node-6] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [python3-5]: process[python3-5] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [odom_tf-4]: process[odom_tf-4] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [robot_state_publisher-2]: process[robot_state_publisher-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [gzserver-1]: process[gzserver-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [safe_mpc_controller-10]: sending signal 'SIGTERM' to process[safe_mpc_controller-10]
+[INFO] [python3-9]: sending signal 'SIGTERM' to process[python3-9]
+[INFO] [obstacle_tracker_node-8]: sending signal 'SIGTERM' to process[obstacle_tracker_node-8]
+[INFO] [lidar_obstacle_bridge-7]: sending signal 'SIGTERM' to process[lidar_obstacle_bridge-7]
+[INFO] [obstacle_extractor_node-6]: sending signal 'SIGTERM' to process[obstacle_extractor_node-6]
+[INFO] [python3-5]: sending signal 'SIGTERM' to process[python3-5]
+[INFO] [odom_tf-4]: sending signal 'SIGTERM' to process[odom_tf-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGTERM' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGTERM' to process[gzserver-1]
+[obstacle_tracker_node-8] [INFO] [1796873970.455705768] [rclcpp]: signal_handler(signum=15)
+[obstacle_extractor_node-6] [INFO] [1796873970.457171331] [rclcpp]: signal_handler(signum=15)
+[python3-5] SCAN_IMPAIRMENT {"input": "/jackal/velodyne/scan", "output": "/sa_srm_mpc/validation/scan", "noise_std": 0.01, "delay": 0.05, "seed": 4604, "received": 282, "published": 282, "delivery_age_min_s": 0.04499999999999993, "delivery_age_max_s": 0.05500000000000327, "dropped": 0}
+[robot_state_publisher-2] [INFO] [1796873970.459745477] [rclcpp]: signal_handler(signum=15)
+[gzserver-1] [INFO] [1796873970.460658162] [rclcpp]: signal_handler(signum=15)
+[gzserver-1] terminate called after throwing an instance of 'std::runtime_error'
+[gzserver-1]   what():  could not count subscribers: rcl node's context is invalid, at ./src/rcl/node.c:428
+[lidar_obstacle_bridge-7] Traceback (most recent call last):
+[lidar_obstacle_bridge-7]   File "/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge", line 33, in <module>
+[lidar_obstacle_bridge-7]     sys.exit(load_entry_point('sa-srm-mpc-ros', 'console_scripts', 'lidar_obstacle_bridge')())
+[lidar_obstacle_bridge-7]   File "/home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/sa_srm_mpc_ros/lidar_obstacle_bridge.py", line 252, in main
+[lidar_obstacle_bridge-7]     node = LidarObstacleBridge(); rclpy.spin(node)
+[lidar_obstacle_bridge-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[lidar_obstacle_bridge-7]     executor.spin_once()
+[lidar_obstacle_bridge-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+[lidar_obstacle_bridge-7]     self._spin_once_impl(timeout_sec)
+[lidar_obstacle_bridge-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 740, in _spin_once_impl
+[lidar_obstacle_bridge-7]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[lidar_obstacle_bridge-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 723, in wait_for_ready_callbacks
+[lidar_obstacle_bridge-7]     return next(self._cb_iter)
+[lidar_obstacle_bridge-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 624, in _wait_for_ready_callbacks
+[lidar_obstacle_bridge-7]     raise ExternalShutdownException()
+[lidar_obstacle_bridge-7] rclpy.executors.ExternalShutdownException
+[python3-9] Traceback (most recent call last):
+[python3-9]   File "/home/changes/Research/SA_SRM_MPC/results/88_ab1_neighborhood_and_multiseed/mpc_roots/N0_AB1_anchor/sa_srm_mpc_ros/tools/scene1_obstacles.py", line 62, in <module>
+[odom_tf-4] Traceback (most recent call last):
+[odom_tf-4]   File "/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf", line 33, in <module>
+[odom_tf-4]     sys.exit(load_entry_point('sa-srm-mpc-ros', 'console_scripts', 'odom_tf')())
+[odom_tf-4]   File "/home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/sa_srm_mpc_ros/odom_tf.py", line 33, in main
+[odom_tf-4]     rclpy.spin(node)
+[odom_tf-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[odom_tf-4]     executor.spin_once()
+[odom_tf-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+[python3-9]     if __name__=='__main__':main()
+[python3-9]   File "/home/changes/Research/SA_SRM_MPC/results/88_ab1_neighborhood_and_multiseed/mpc_roots/N0_AB1_anchor/sa_srm_mpc_ros/tools/scene1_obstacles.py", line 56, in main
+[python3-9]     while rclpy.ok() and not node.failed:rclpy.spin_once(node,timeout_sec=.1)
+[python3-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+[python3-9]     executor.spin_once(timeout_sec=timeout_sec)
+[python3-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+[python3-9]     self._spin_once_impl(timeout_sec)
+[python3-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 740, in _spin_once_impl
+[odom_tf-4]     self._spin_once_impl(timeout_sec)
+[odom_tf-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 740, in _spin_once_impl
+[odom_tf-4]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[odom_tf-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 723, in wait_for_ready_callbacks
+[odom_tf-4]     return next(self._cb_iter)
+[odom_tf-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 624, in _wait_for_ready_callbacks
+[odom_tf-4]     raise ExternalShutdownException()
+[odom_tf-4] rclpy.executors.ExternalShutdownException
+[python3-9]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[python3-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 723, in wait_for_ready_callbacks
+[python3-9]     return next(self._cb_iter)
+[python3-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 596, in _wait_for_ready_callbacks
+[python3-9]     wait_set = _rclpy.WaitSet(
+[python3-9] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[safe_mpc_controller-10] Traceback (most recent call last):
+[safe_mpc_controller-10]   File "/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller", line 33, in <module>
+[safe_mpc_controller-10]     sys.exit(load_entry_point('sa-srm-mpc-ros', 'console_scripts', 'safe_mpc_controller')())
+[safe_mpc_controller-10]   File "/home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/sa_srm_mpc_ros/node.py", line 1081, in main
+[safe_mpc_controller-10]     rclpy.spin(node)
+[safe_mpc_controller-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[safe_mpc_controller-10]     executor.spin_once()
+[safe_mpc_controller-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+[safe_mpc_controller-10]     self._spin_once_impl(timeout_sec)
+[safe_mpc_controller-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 740, in _spin_once_impl
+[safe_mpc_controller-10]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[safe_mpc_controller-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 723, in wait_for_ready_callbacks
+[safe_mpc_controller-10]     return next(self._cb_iter)
+[safe_mpc_controller-10]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 624, in _wait_for_ready_callbacks
+[safe_mpc_controller-10]     raise ExternalShutdownException()
+[safe_mpc_controller-10] rclpy.executors.ExternalShutdownException
+[python3-5] Traceback (most recent call last):
+[python3-5]   File "/home/changes/Research/SA_SRM_MPC/results/88_ab1_neighborhood_and_multiseed/mpc_roots/N0_AB1_anchor/sa_srm_mpc_ros/tools/scan_impairment.py", line 49, in <module>
+[python3-5]     if __name__ == '__main__': main()
+[python3-5]   File "/home/changes/Research/SA_SRM_MPC/results/88_ab1_neighborhood_and_multiseed/mpc_roots/N0_AB1_anchor/sa_srm_mpc_ros/tools/scan_impairment.py", line 42, in main
+[python3-5]     try: rclpy.spin(node)
+[python3-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[python3-5]     executor.spin_once()
+[python3-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 751, in spin_once
+[python3-5]     self._spin_once_impl(timeout_sec)
+[python3-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 740, in _spin_once_impl
+[python3-5]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[python3-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 723, in wait_for_ready_callbacks
+[python3-5]     return next(self._cb_iter)
+[python3-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 624, in _wait_for_ready_callbacks
+[python3-5]     raise ExternalShutdownException()
+[python3-5] rclpy.executors.ExternalShutdownException
+[INFO] [obstacle_tracker_node-8]: process has finished cleanly [pid 28573]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 28561]
+[INFO] [obstacle_extractor_node-6]: process has finished cleanly [pid 28569]
+[ERROR] [python3-9]: process has died [pid 28945, exit code 1, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/88_ab1_neighborhood_and_multiseed/mpc_roots/N0_AB1_anchor/sa_srm_mpc_ros/tools/scene1_obstacles.py --scene mixed'].
+[ERROR] [odom_tf-4]: process has died [pid 28565, exit code 1, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_qmnk3x_s'].
+[ERROR] [python3-5]: process has died [pid 28567, exit code 1, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/88_ab1_neighborhood_and_multiseed/mpc_roots/N0_AB1_anchor/sa_srm_mpc_ros/tools/scan_impairment.py --input /jackal/velodyne/scan --output /sa_srm_mpc/validation/scan --noise-std 0.01 --delay 0.05 --seed 4604 --ros-args -p use_sim_time:=true'].
+[ERROR] [lidar_obstacle_bridge-7]: process has died [pid 28571, exit code 1, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /tmp/launch_params_tkvl1daz'].
+[ERROR] [safe_mpc_controller-10]: process has died [pid 29088, exit code 1, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_uaw0wv9i'].
+[ERROR] [gzserver-1]: process has died [pid 28559, exit code -6, cmd 'gzserver /tmp/sa_r1_isolated_rr8yh4vk/stamped.world -slibgazebo_ros_init.so -slibgazebo_ros_factory.so -slibgazebo_ros_force_system.so --ros-args --params-file /home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/share/sa_srm_mpc_ros/config/gazebo_clock.yaml --'].
+[INFO] [launch]: process[gzserver-1] was required: shutting down launched system

@@ -1,0 +1,242 @@
+[
+  {
+    "variant": "A1_ratio_base",
+    "parameters": {
+      "goal": 8,
+      "R": [
+        0.05,
+        0.05
+      ],
+      "D": [
+        0.1,
+        0.1
+      ],
+      "risk": 0.6,
+      "slack": 5000,
+      "delta": 0.1,
+      "d_min": 0.1,
+      "d_safe": 0.5,
+      "v_ref": 1,
+      "kappa": 1,
+      "mode": "status8_retry",
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  },
+  {
+    "variant": "A2_ratio_strong_yaw",
+    "parameters": {
+      "goal": 12,
+      "R": [
+        0.05,
+        0.1
+      ],
+      "D": [
+        0.1,
+        0.2
+      ],
+      "risk": 0.6,
+      "slack": 5000,
+      "delta": 0.1,
+      "d_min": 0.1,
+      "d_safe": 0.5,
+      "v_ref": 1,
+      "kappa": 1,
+      "mode": "auto",
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  },
+  {
+    "variant": "A3_ratio_s2k",
+    "parameters": {
+      "goal": 8,
+      "R": [
+        0.05,
+        0.06
+      ],
+      "D": [
+        0.1,
+        0.12
+      ],
+      "risk": 0.6,
+      "slack": 2000,
+      "delta": 0.1,
+      "d_min": 0.1,
+      "d_safe": 0.5,
+      "v_ref": 1,
+      "kappa": 1,
+      "mode": "auto",
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  },
+  {
+    "variant": "B1_bubble_only",
+    "parameters": {
+      "goal": 6,
+      "R": [
+        0.05,
+        0.04
+      ],
+      "D": [
+        0.1,
+        0.08
+      ],
+      "risk": 1.5,
+      "slack": 2000,
+      "delta": 0.3,
+      "d_min": 0.06,
+      "d_safe": 0.65,
+      "v_ref": 0.35,
+      "kappa": 2,
+      "mode": "auto",
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  },
+  {
+    "variant": "AB1_synergy_mid",
+    "parameters": {
+      "goal": 8,
+      "R": [
+        0.05,
+        0.06
+      ],
+      "D": [
+        0.1,
+        0.12
+      ],
+      "risk": 0.6,
+      "slack": 2000,
+      "delta": 0.3,
+      "d_min": 0.06,
+      "d_safe": 0.65,
+      "v_ref": 1,
+      "kappa": 1,
+      "mode": "auto",
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  },
+  {
+    "variant": "AB2_synergy_deep",
+    "parameters": {
+      "goal": 12,
+      "R": [
+        0.05,
+        0.1
+      ],
+      "D": [
+        0.1,
+        0.2
+      ],
+      "risk": 0.6,
+      "slack": 2000,
+      "delta": 0.35,
+      "d_min": 0.06,
+      "d_safe": 0.65,
+      "v_ref": 0.35,
+      "kappa": 2,
+      "mode": "auto",
+      "yaw_rate": [
+        -1.5,
+        1.5
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  },
+  {
+    "variant": "ABC1_full_yaw2",
+    "parameters": {
+      "goal": 8,
+      "R": [
+        0.05,
+        0.06
+      ],
+      "D": [
+        0.1,
+        0.12
+      ],
+      "risk": 0.6,
+      "slack": 2000,
+      "delta": 0.3,
+      "d_min": 0.06,
+      "d_safe": 0.65,
+      "v_ref": 1,
+      "kappa": 1,
+      "mode": "auto",
+      "yaw_rate": [
+        -2,
+        2
+      ],
+      "seed_heading_tolerance": 1.2
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  },
+  {
+    "variant": "ABC2_full_strong",
+    "parameters": {
+      "goal": 12,
+      "R": [
+        0.05,
+        0.1
+      ],
+      "D": [
+        0.1,
+        0.2
+      ],
+      "risk": 0.8,
+      "slack": 2000,
+      "delta": 0.3,
+      "d_min": 0.06,
+      "d_safe": 0.65,
+      "v_ref": 0.35,
+      "kappa": 2,
+      "mode": "auto",
+      "yaw_rate": [
+        -2,
+        2
+      ],
+      "seed_heading_tolerance": 0.8
+    },
+    "solver_success": true,
+    "accepted": true,
+    "status": 0
+  }
+]

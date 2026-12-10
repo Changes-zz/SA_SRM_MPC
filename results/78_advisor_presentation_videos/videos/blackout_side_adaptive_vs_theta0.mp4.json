@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    "crossing_seed05_impaired_adaptive",
+    "crossing_seed05_impaired_theta0"
+  ],
+  "duration_s": 47.883,
+  "alignment": "First control request = t_sim 0; native frames resampled by measured /clock and per-frame monotonic timestamps; 20 fps; 1x simulation time",
+  "command": [
+    "ffmpeg",
+    "-y",
+    "-hide_banner",
+    "-loglevel",
+    "warning",
+    "-i",
+    "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/panels/crossing_seed05_impaired_adaptive.mp4",
+    "-i",
+    "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/panels/crossing_seed05_impaired_theta0.mp4",
+    "-filter_complex_threads",
+    "2",
+    "-filter_complex",
+    "[0:v]tpad=stop_mode=clone:stop_duration=10.2260,trim=duration=47.8830,setsar=1[v0];[1:v]tpad=stop_mode=clone:stop_duration=1.0000,trim=duration=47.8830,setsar=1[v1];[v0][v1]hstack=inputs=2[out]",
+    "-map",
+    "[out]",
+    "-an",
+    "-c:v",
+    "libx264",
+    "-threads",
+    "4",
+    "-preset",
+    "veryfast",
+    "-crf",
+    "18",
+    "-pix_fmt",
+    "yuv420p",
+    "-movflags",
+    "+faststart",
+    "-t",
+    "47.883",
+    "/home/changes/Research/SA_SRM_MPC/results/78_advisor_presentation_videos/videos/blackout_side_adaptive_vs_theta0.mp4"
+  ]
+}

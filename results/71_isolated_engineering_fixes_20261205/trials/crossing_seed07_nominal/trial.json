@@ -1,0 +1,53 @@
+{
+  "seed_id": 7,
+  "scenario": "crossing",
+  "spawn": [
+    0.05440509124189202,
+    -0.9511832308865299
+  ],
+  "yaw": 1.7458727121712196,
+  "goal": [
+    0.0,
+    4.0
+  ],
+  "variation": {
+    "phase_stratum": 4,
+    "phase_offset_rad": 2.5613201699501746,
+    "speed_multiplier": 1.0506945014206708,
+    "start_delay_s": 2.518747406479194
+  },
+  "gazebo_seed": 717964682,
+  "scan_seed": 1747471499,
+  "risk_sampling_seed": 20261032,
+  "geometry_check": {
+    "initial_wall_gap_m": 1.7544050912418918,
+    "initial_circle_gap_m": 1.9412269606298618,
+    "spatial_path_wall_gap_m": 0.7
+  },
+  "trial_id": "crossing_seed07_nominal",
+  "group": "nominal",
+  "scan_impairment": {
+    "noise_std_m": 0.0,
+    "delay_sim_s": 0.0,
+    "seed": 1747471499
+  },
+  "config_name": "71_fixed",
+  "scene": "scene1",
+  "mode": "motion",
+  "robot_radius_m": 0.3,
+  "speed_limit_mps": 0.28,
+  "dt": 0.1,
+  "horizon": 20,
+  "horizon_s": 2.0,
+  "rtf": 1.0,
+  "plan_steps": 3,
+  "executable_prefix_s": 0.3,
+  "lease_s": 0.1,
+  "solve_budget_s": 0.15,
+  "escape_budget_s": 0.085,
+  "max_observation_age_s": 0.3,
+  "max_wall_seconds": 90,
+  "seconds_limit_wall": 90,
+  "post_goal_seconds": 0,
+  "control_scheduler": "Original58 scalar grid, supervisor,85ms solve cap,100ms lease; diagnostics extension only"
+}

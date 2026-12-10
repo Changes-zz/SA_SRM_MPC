@@ -1,0 +1,50 @@
+[INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/79_native_rviz_hud/live_refined/ros_live/2026-12-08-17-52-47-043671-changes-Jiaolong-Series-MRID6-235524
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [static_map-1]: process started with pid [235601]
+[INFO] [exploration_visualizer-2]: process started with pid [235603]
+[INFO] [lidar_perception_visualizer-3]: process started with pid [235605]
+[static_map-1] [INFO] [1796723567.371405313] [visual_static_map]: Publishing 30x30 grid at 1.0 m/cell on /map
+[exploration_visualizer-2] [INFO] [1796723567.383755198] [exploration_visualizer]: 3-D explored map and driven trail visualization ready
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [lidar_perception_visualizer-3]: sending signal 'SIGINT' to process[lidar_perception_visualizer-3]
+[INFO] [exploration_visualizer-2]: sending signal 'SIGINT' to process[exploration_visualizer-2]
+[INFO] [static_map-1]: sending signal 'SIGINT' to process[static_map-1]
+[lidar_perception_visualizer-3] Traceback (most recent call last):
+[lidar_perception_visualizer-3]   File "/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_perception_visualizer", line 33, in <module>
+[lidar_perception_visualizer-3]     sys.exit(load_entry_point('sa-srm-mpc-ros', 'console_scripts', 'lidar_perception_visualizer')())
+[lidar_perception_visualizer-3]   File "/home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/sa_srm_mpc_ros/lidar_perception_visualizer.py", line 136, in main
+[lidar_perception_visualizer-3]     node.destroy_node()
+[lidar_perception_visualizer-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1692, in destroy_node
+[lidar_perception_visualizer-3]     self.destroy_service(self._services[0])
+[lidar_perception_visualizer-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1619, in destroy_service
+[lidar_perception_visualizer-3]     self._wake_executor()
+[lidar_perception_visualizer-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 289, in _wake_executor
+[lidar_perception_visualizer-3]     executor.wake()
+[lidar_perception_visualizer-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 284, in wake
+[lidar_perception_visualizer-3]     self._guard.trigger()
+[lidar_perception_visualizer-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/guard_condition.py", line 34, in trigger
+[lidar_perception_visualizer-3]     self.__gc.trigger_guard_condition()
+[lidar_perception_visualizer-3] KeyboardInterrupt
+[exploration_visualizer-2] Traceback (most recent call last):
+[exploration_visualizer-2]   File "/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/exploration_visualizer", line 33, in <module>
+[exploration_visualizer-2]     sys.exit(load_entry_point('sa-srm-mpc-ros', 'console_scripts', 'exploration_visualizer')())
+[exploration_visualizer-2]   File "/home/changes/Research/SA_SRM_MPC/sa_srm_mpc_ros/sa_srm_mpc_ros/exploration_visualizer.py", line 97, in main
+[exploration_visualizer-2]     node.destroy_node()
+[exploration_visualizer-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1692, in destroy_node
+[exploration_visualizer-2]     self.destroy_service(self._services[0])
+[exploration_visualizer-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1616, in destroy_service
+[exploration_visualizer-2]     service.destroy()
+[exploration_visualizer-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[exploration_visualizer-2]     self.__service.destroy_when_not_in_use()
+[exploration_visualizer-2] KeyboardInterrupt
+[static_map-1] Traceback (most recent call last):
+[static_map-1]   File "/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/dynamic_obstacles_sim/static_map", line 33, in <module>
+[static_map-1]     sys.exit(load_entry_point('dynamic-obstacles-sim==0.1.0', 'console_scripts', 'static_map')())
+[static_map-1]   File "/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/python3.10/site-packages/dynamic_obstacles_sim/static_map.py", line 87, in main
+[static_map-1]     node.destroy_node()
+[static_map-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1697, in destroy_node
+[static_map-1]     self.__node.destroy_when_not_in_use()
+[static_map-1] KeyboardInterrupt
+[ERROR] [exploration_visualizer-2]: process has died [pid 235603, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/exploration_visualizer --ros-args -r __node:=exploration_visualizer --params-file /home/changes/Research/SA_SRM_MPC/results/79_native_rviz_hud/tmp/launch_params_two5s75s -r /map:=/sa_srm_mpc/visualization/static_map -r /ground_truth/odom:=/ground_truth/odom'].
+[ERROR] [static_map-1]: process has died [pid 235601, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/dynamic_obstacles_sim/lib/dynamic_obstacles_sim/static_map --ros-args -r __node:=visual_static_map --params-file /home/changes/Research/SA_SRM_MPC/results/79_native_rviz_hud/tmp/launch_params_sb8l5azw -r /map:=/sa_srm_mpc/visualization/static_map -r /static_map/markers:=/sa_srm_mpc/visualization/static_cells'].
+[ERROR] [lidar_perception_visualizer-3]: process has died [pid 235605, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_perception_visualizer --ros-args --params-file /home/changes/Research/SA_SRM_MPC/results/79_native_rviz_hud/tmp/launch_params_k_dwjh1_'].

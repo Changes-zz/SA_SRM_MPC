@@ -1,0 +1,1 @@
+Native HUD visual preflight retained: original top-left panel overlapped the route. Display queue was intentionally interrupted after image inspection, then restarted with scene shifted left and HUD fixed right. No trial-selection criterion and no modification of formal16 data.

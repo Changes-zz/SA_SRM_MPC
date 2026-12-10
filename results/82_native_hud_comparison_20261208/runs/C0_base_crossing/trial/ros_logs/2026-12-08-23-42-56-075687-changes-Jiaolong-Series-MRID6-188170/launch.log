@@ -1,0 +1,43 @@
+1796744576.0766637 [INFO] [launch]: All log files can be found below /home/changes/Research/SA_SRM_MPC/results/82_native_hud_comparison_20261208/runs/C0_base_crossing/trial/ros_logs/2026-12-08-23-42-56-075687-changes-Jiaolong-Series-MRID6-188170
+1796744576.0767593 [INFO] [launch]: Default logging verbosity is set to INFO
+1796744576.3940048 [INFO] [gzserver-1]: process started with pid [188181]
+1796744576.3942504 [INFO] [robot_state_publisher-2]: process started with pid [188183]
+1796744576.3943486 [INFO] [spawn_entity.py-3]: process started with pid [188185]
+1796744576.3944066 [INFO] [odom_tf-4]: process started with pid [188187]
+1796744576.3944576 [INFO] [python3-5]: process started with pid [188189]
+1796744576.3945067 [INFO] [obstacle_extractor_node-6]: process started with pid [188191]
+1796744576.3945534 [INFO] [lidar_obstacle_bridge-7]: process started with pid [188193]
+1796744576.3945999 [INFO] [obstacle_tracker_node-8]: process started with pid [188195]
+1796744577.5506086 [gzserver-1] [INFO] [1796744577.549772967] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+1796744577.5513508 [gzserver-1] [INFO] [1796744577.550740978] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+1796744578.2403874 [gzserver-1] [INFO] [1796744578.239986265] [jackal.fael_jackal_drive]: Wheel pair 1 separation set to [0.375590m]
+1796744578.2405419 [gzserver-1] [INFO] [1796744578.240035657] [jackal.fael_jackal_drive]: Wheel pair 2 separation set to [0.375590m]
+1796744578.2405722 [gzserver-1] [INFO] [1796744578.240044634] [jackal.fael_jackal_drive]: Wheel pair 1 diameter set to [0.196000m]
+1796744578.2405958 [gzserver-1] [INFO] [1796744578.240049994] [jackal.fael_jackal_drive]: Wheel pair 2 diameter set to [0.196000m]
+1796744578.2452769 [gzserver-1] [INFO] [1796744578.245064707] [jackal.fael_jackal_drive]: Lease boundary loaded, dry_run=false
+1796744578.2456124 [gzserver-1] [INFO] [1796744578.245530288] [jackal.fael_jackal_drive]: Advertise odometry on [/jackal/odom]
+1796744578.2495501 [gzserver-1] [INFO] [1796744578.249284563] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [front_left_wheel_joint] and [front_right_wheel_joint]
+1796744578.2497139 [gzserver-1] [INFO] [1796744578.249317214] [jackal.fael_jackal_drive]: Publishing wheel transforms between [base_link], [rear_left_wheel_joint] and [rear_right_wheel_joint]
+1796744578.2562807 [INFO] [spawn_entity.py-3]: process has finished cleanly [pid 188185]
+1796744578.3960485 [INFO] [python3-9]: process started with pid [188568]
+1796744580.3980541 [INFO] [safe_mpc_controller-10]: process started with pid [188732]
+1796744608.0594289 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796744608.0654523 [INFO] [safe_mpc_controller-10]: sending signal 'SIGINT' to process[safe_mpc_controller-10]
+1796744608.0664108 [INFO] [python3-9]: sending signal 'SIGINT' to process[python3-9]
+1796744608.0674913 [INFO] [obstacle_tracker_node-8]: sending signal 'SIGINT' to process[obstacle_tracker_node-8]
+1796744608.0684779 [INFO] [lidar_obstacle_bridge-7]: sending signal 'SIGINT' to process[lidar_obstacle_bridge-7]
+1796744608.0694692 [INFO] [obstacle_extractor_node-6]: sending signal 'SIGINT' to process[obstacle_extractor_node-6]
+1796744608.0703106 [INFO] [python3-5]: sending signal 'SIGINT' to process[python3-5]
+1796744608.0710988 [INFO] [odom_tf-4]: sending signal 'SIGINT' to process[odom_tf-4]
+1796744608.0720043 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1796744608.0728884 [INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+1796744608.0758379 [ERROR] [obstacle_extractor_node-6]: process has died [pid 188191, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_extractor_node --ros-args -r __node:=obstacle_extractor --params-file /tmp/launch_params_i0amnlr3 -r scan:=/sa_srm_mpc/validation/scan'].
+1796744608.0773220 [ERROR] [obstacle_tracker_node-8]: process has died [pid 188195, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/obstacle_detector/lib/obstacle_detector/obstacle_tracker_node --ros-args -r __node:=obstacle_tracker --params-file /tmp/launch_params_id4nvjwc -r raw_obstacles:=/sa_srm_mpc/perception/world_raw_obstacles'].
+1796744608.1503072 [ERROR] [python3-5]: process has died [pid 188189, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/81_weight_tuning_r3_cross_scene/mpc_roots/C0_base/sa_srm_mpc_ros/tools/scan_impairment.py --input /jackal/velodyne/scan --output /sa_srm_mpc/validation/scan --noise-std 0.01 --delay 0.05 --seed 4401 --ros-args -p use_sim_time:=true'].
+1796744608.1631618 [ERROR] [python3-9]: process has died [pid 188568, exit code -2, cmd '/usr/bin/python3 /home/changes/Research/SA_SRM_MPC/results/81_weight_tuning_r3_cross_scene/mpc_roots/C0_base/sa_srm_mpc_ros/tools/scene1_obstacles.py --scene crossing'].
+1796744608.1727693 [ERROR] [odom_tf-4]: process has died [pid 188187, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/odom_tf --ros-args --params-file /tmp/launch_params_90zxy12l'].
+1796744608.1846421 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 188183]
+1796744608.2033002 [ERROR] [lidar_obstacle_bridge-7]: process has died [pid 188193, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/lidar_obstacle_bridge --ros-args -r __node:=lidar_obstacle_bridge --params-file /tmp/launch_params_8ewg57q4'].
+1796744608.2265375 [ERROR] [safe_mpc_controller-10]: process has died [pid 188732, exit code -2, cmd '/home/changes/Research/SA_SRM_MPC/runtime_ros/install/sa_srm_mpc_ros/lib/sa_srm_mpc_ros/safe_mpc_controller --ros-args --params-file /tmp/launch_params_wnjh_791'].
+1796744608.3182049 [INFO] [gzserver-1]: process has finished cleanly [pid 188181]
+1796744608.3185534 [INFO] [launch]: process[gzserver-1] was required: shutting down launched system

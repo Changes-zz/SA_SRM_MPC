@@ -28,7 +28,7 @@ from .trace import Trace
 from .lease_protocol import ShadowLeaseEncoder
 from .deployment import require_deployment
 from .cost_markers import cost_marker
-from .cost_hud import cost_hud_json
+from .cost_hud import cost_hud_json, terminal_telemetry, scene_status
 
 
 def seconds(stamp):
@@ -103,6 +103,7 @@ class SafeMPC(Node):
         config = yaml.safe_load(config_bytes)
         model, limits = config['model'], config['limits']
         self.hud_horizon, self.hud_dt = int(model['horizon']), float(model['dt'])
+        self.hud_dt_schedule = model.get('dt_schedule')
         if abs(float(model['dt']) - 0.1) > 1e-9:
             raise ValueError('R0 expects Stage 1 model dt=0.1')
         config_digest = hashlib.sha256(config_bytes).hexdigest()
@@ -876,10 +877,16 @@ class SafeMPC(Node):
         # Publish rejected results too, so the HUD cannot imply they are executing.
         if getattr(self, 'hud_publisher', None) is not None:
             state = self.supervisor.state
+            sigma, theta = terminal_telemetry(result, getattr(self, 'r3_config', None))
+            scene, received = getattr(self, 'lidar_scene', None) or ({}, 0.)
+            status = (scene_status(scene) if 0 <= steady-received <= .3 and
+                      scene.get('stamp', 0.) <= ros < scene.get('valid_until', 0.) else None)
             self.hud_publisher.publish(String(data=cost_hud_json(
                 result.costs, stamp=ros, speed=state.v if state is not None else float('nan'),
                 elapsed=result.elapsed, accepted=accepted, horizon=self.hud_horizon,
-                dt=self.hud_dt, plan_id=result.request.plan_id)))
+                dt=self.hud_dt, plan_id=result.request.plan_id,
+                dt_schedule=getattr(self, 'hud_dt_schedule', None), sigma_end=sigma,
+                theta_end=theta, status_label=status)))
         self.trace.emit('result', ros=ros, steady=steady, plan_id=result.request.plan_id,
                         state_stamp=result.request.state.stamp, submitted=result.request.submitted,
                         elapsed=result.elapsed, end_to_end=steady-result.request.submitted,

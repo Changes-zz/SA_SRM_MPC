@@ -1,0 +1,98 @@
+{
+  "config_name": "T2.0_dual_homotopy",
+  "group": "nominal",
+  "scenario": "crossing",
+  "seed_id": 0,
+  "trial_directory": "/home/changes/Research/SA_SRM_MPC/results/75_dual_homotopy_and_sref_v2_20261206/smoke_trials/crossing_seed00_nominal_T2.0_dual_homotopy",
+  "schema_version": 1,
+  "first_request_ros": 3.68,
+  "goal_stamp_ros": 60.453,
+  "arrived_event": true,
+  "successful_arrival": true,
+  "safe_arrival": false,
+  "arrival_s": 56.773,
+  "time_penalized_s": 90.0,
+  "timeout_penalty_s": 90.0,
+  "terminal_goal_error_m": 0.00846711530445165,
+  "min_circle_gap_m": -0.09399489422102136,
+  "min_wall_gap_m": 0.7409005677686931,
+  "path_length_m": 11.116424223759207,
+  "mean_speed_mps": 0.19521979431281958,
+  "low_speed_duration_s": 12.49737125567298,
+  "acceleration_rms_mps2": 0.300396106155873,
+  "angular_velocity_rms_radps": 0.4686885320998709,
+  "acceleration_jitter_rms_mps3": 2.724634286029935,
+  "angular_acceleration_rms_radps2": 1.3673692144671514,
+  "danger_duration_s": 8.542625485542972,
+  "danger_episode_durations_s": [
+    6.870143325133059,
+    0.6555609486195852,
+    1.016921211790329
+  ],
+  "posthoc_risk_mean": 0.4188257071268539,
+  "posthoc_risk_peak": 1.0045896992463033,
+  "posthoc_risk_integral": 23.768358879448876,
+  "validity": {
+    "errors": [],
+    "robot_source": "world-frame simulator odometry; not estimated localization",
+    "source_stamped_truth": true,
+    "sufficient_robot_samples": true,
+    "start_request_present": true,
+    "trajectory_complete": true,
+    "truth_complete": true,
+    "risk_complete": true,
+    "common_grid_coverage": 1.0,
+    "robot_grid_coverage": 1.0,
+    "expected_obstacle_ids": [
+      "r3_a"
+    ],
+    "observed_obstacle_ids": [
+      "r3_a"
+    ],
+    "truth_basis_by_id": {
+      "r3_a": "source_stamp_plugin"
+    },
+    "receipt_truth_audit": {},
+    "wall_geometry_available": true
+  },
+  "methodology": {
+    "grid_dt_s": 0.05,
+    "maximum_interpolation_gap_s": 0.25,
+    "risk_parameters": {
+      "robot_radius": 0.3,
+      "obstacle_radius": 0.2,
+      "d_safe": 0.5,
+      "h": 0.2,
+      "kappa": 1.0,
+      "v_ref": 1.0,
+      "direction_epsilon": 1e-09
+    },
+    "risk": "sum per-target original risk.random_loss, same fixed parameters for every run; truth only, never prediction cost",
+    "static_truth_fallback": "only r3_static receipt-time truth with >=2 points and position spread<=1e-9m; actual timestamp support only; dynamic receipt truth rejected",
+    "velocity_filter": "positions interpolated to 0.05s; Gaussian sigma=1 sample (0.05s), nearest boundary; numerical gradient; no truth extrapolation",
+    "smoothness": "a=d(speed)/dt; omega=d(unwrapped yaw)/dt; jerk=da/dt; angular acceleration=domega/dt; distinct RMS fields",
+    "danger": "min(circle,wall) gap<0.30; linear crossing fractions on .05s grid; contiguous episodes; missing support splits episodes",
+    "safety": "goal event plus terminal truth distance<=0.10; continuous piecewise-linear disc/box gap>=.02; complete support required",
+    "arrival": "first controller goal_reached ROS minus first request ROS; other time metrics restricted to first request through first goal or recording end",
+    "penalty": "arrival if safe_arrival else fixed timeout horizon; secondary descriptive metric, not survival analysis",
+    "geometry": "existing evaluate_wall_smoke occupied 1m AABBs and exact segment-box; piecewise-linear relative disc clearance"
+  },
+  "worker_p50_ms": 58.51834500208497,
+  "worker_p95_ms": 78.50821039173752,
+  "worker_max_ms": 81.8034409894608,
+  "result_count": 517,
+  "acceptance_fraction": 0.8220502901353965,
+  "raw_slsqp_success_fraction": 0.6808510638297872,
+  "raw_slsqp_success_basis": "explicit_solver_success",
+  "raw_slsqp_sample_count": 517,
+  "budget_candidate_fraction": 0.061895551257253385,
+  "rtf": 0.9995258237587896,
+  "execution_start_ros": 3.68,
+  "execution_end_ros": 60.453,
+  "execution_duration_s": 56.773,
+  "circle_gaps_by_id_m": {
+    "r3_a": -0.09399489422102136
+  },
+  "danger_supported_duration_s": 56.7499999999998,
+  "risk_supported_duration_s": 56.7499999999998
+}
