@@ -1,9 +1,0 @@
-{
-  "dt_s": 0.1,
-  "executable_steps": 3,
-  "nominal_gap_formula": "max(d_min, first_step_min_surface_gap) + min(3,N)*dt*(speed_cap + norm(obstacle_mean_velocity))",
-  "d_min_m": 0.1,
-  "first_step_min_surface_gap_m": 0.02,
-  "requested_speed_cap_mps": 0.4,
-  "scope": "lidar/static_escape mode; mean-model margin, not a stochastic or actuation-error guarantee"
-}

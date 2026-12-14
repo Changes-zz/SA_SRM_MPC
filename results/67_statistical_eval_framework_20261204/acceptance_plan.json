@@ -1,8 +1,0 @@
-{
-  "first_batch": "58_baseline nominal four scenes x ten frozen paired seeds = 40 trials",
-  "baseline": {"N":20,"dt_s":0.1,"T_s":2.0,"measurement_std_m":0.1,"acceleration_std_mps2":0.4,"speed_limit_mps":0.28,"RTF":1.0,"solve_budget_s":0.15,"prediction_solve_cap_s":0.085,"observation_age_s":0.30},
-  "execution": {"serial":true,"timeout_wall_s":90,"post_goal_occlusion_s":8,"post_goal_others_s":0,"selective_retry":false,"all_failures_retained":true,"impaired_cells_run_now":false},
-  "evaluation": {"safe_arrival":"goal event + truth terminal error <= 0.10 m + complete truth support + continuous cylinder/wall gaps >= 0.02 m", "real_time_descriptive_targets":"worker P95 < 85 ms, max < 100 ms, acceptance >= 99%, RTF >= 0.99; failures stay in statistics", "statistics":"Wilson 95% success CI, per-trial bootstrap means, mean/std/median/IQR/worst, future exact-key paired tests", "unit_of_inference":"trial; frames never treated as independent trials"},
-  "calibration":"66 must finish before Gazebo. No candidate R/q applied to this baseline.",
-  "merge":"No mainline merge or parameter deployment authorized by this experiment."
-}
