@@ -1,6 +1,7 @@
 """Stage 4 shadow computation; this module never publishes control commands."""
 import math
 import numpy as np
+from scipy.special import ndtri
 
 from integration.settings import load_config
 from integration.solver import IntegratedSolver
@@ -145,10 +146,36 @@ def recheck_remaining_plan(plan, state, now, end, obstacles, config, speed_limit
             denom = float(direction @ direction)
             fraction = float(np.clip(-r0 @ direction/denom, 0., 1.)) if denom > 0 else 0.
             distance = float(np.linalg.norm(r0+fraction*direction))
-            sigma = math.sqrt(max(0., float(np.linalg.eigvalsh(c0[:2, :2])[-1]),
-                                  float(np.linalg.eigvalsh(c1[:2, :2])[-1])))
-            required = max(radius+safety['first_step_min_surface_gap'],
-                           radius+safety['d_min']+quantile*sigma)
+            opt = config.get('baseline')
+            if not opt:
+                sigma = math.sqrt(max(0., float(np.linalg.eigvalsh(c0[:2, :2])[-1]),
+                                      float(np.linalg.eigvalsh(c1[:2, :2])[-1])))
+                required = max(radius+safety['first_step_min_surface_gap'],
+                               radius+safety['d_min']+quantile*sigma)
+            else:
+                relative = r0 + fraction * direction
+                if distance > 1e-12:
+                    unit = relative / distance
+                    variance = max(float(unit @ c0[:2, :2] @ unit), float(unit @ c1[:2, :2] @ unit))
+                else:
+                    variance = max(float(np.linalg.eigvalsh(c0[:2, :2])[-1]),
+                                   float(np.linalg.eigvalsh(c1[:2, :2])[-1]))
+                sigma = math.sqrt(max(0., variance))
+                method = opt['method']
+                if method == 'zhu2019':
+                    margin = ndtri(1. - opt['delta']) * sigma + opt.get('d_min', 0.)
+                elif method == 'groot2021':
+                    margin = math.sqrt(-2. * math.log(opt['epsilon'])) * sigma + opt.get('d_min', 0.)
+                elif method == 'hakobyan2019':
+                    alpha = opt['alpha']
+                    z = ndtri(alpha)
+                    margin = math.exp(-.5*z*z) / math.sqrt(2.*math.pi) / (1.-alpha) * sigma + opt.get('d_min', 0.)
+                elif method == 'hakobyan2023':
+                    alpha = opt['alpha']
+                    margin = math.sqrt(alpha/(1.-alpha))*sigma + opt['theta']/(1.-alpha) + opt['r_s']
+                else:
+                    raise ValueError('unknown baseline method: ' + str(method))
+                required = max(radius+safety['first_step_min_surface_gap'], radius+margin)
             minimum_margin = min(minimum_margin, distance-required)
         robot, t = next_robot, next_t
         static_states.append(robot.copy())

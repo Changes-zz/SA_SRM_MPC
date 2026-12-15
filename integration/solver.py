@@ -408,6 +408,30 @@ class IntegratedSolver:
                     if (gap_violation < seed_gap_violation-1e-9 or
                             (gap_violation <= seed_gap_violation+1e-9 and candidate_value['objective'] < seed_value['objective'])):
                         x0, seed_value, seed_gap_violation = candidate_x, candidate_value, gap_violation
+                if seed_gap_violation > 1e-6:
+                    best_dist = np.linalg.norm(seed_value['states'][None, 1:, :2]-context.mean_states[..., :2], axis=-1)
+                    brake_u = np.zeros((n, 2)); brake_u[:, 0] = base.limits['acceleration'][0]
+                    brake_path = rollout(state, project_controls(brake_u, state[3], base), base.model['dt'])
+                    brake_gap = np.min(np.linalg.norm(brake_path[None, 1:, :2]-context.mean_states[..., :2], axis=-1), axis=1)-cfg['loss']['robot_radius']-problem.obstacle_radii
+                    best_gap = np.min(best_dist, axis=1)-cfg['loss']['robot_radius']-problem.obstacle_radii
+                    blocked = ((np.max(problem.clearance-best_dist-dynamic_upper, axis=1) > 1e-6) &
+                               (dyn_gap1 >= hard_gap) &
+                               (brake_gap < cfg['safety']['d_min']) &
+                               (best_gap >= np.maximum(hard_gap, brake_gap + .05)))
+                    if np.any(blocked):
+                        # When an oncoming obstacle would hit a braking robot and no
+                        # preset escape can hold the 3-step travel reserve across the
+                        # whole horizon, relax the reserve floor to d_min/hard_gap
+                        # while keeping full nominal clearance in the slack penalty.
+                        fallback_floor = np.minimum(nominal_gap[:, None], max(hard_gap, cfg['safety']['d_min']))
+                        for j in np.flatnonzero(blocked):
+                            escape_cap = np.maximum(problem.clearance[j]-cfg['loss']['robot_radius']-problem.obstacle_radii[j]-fallback_floor[j], 0.)
+                            dynamic_upper[j] = np.maximum(dynamic_upper[j], escape_cap)
+                        dyn_escaping_any = True
+                        if problem.condense_dynamic:
+                            problem.configure_dynamic_floor(dynamic_upper)
+                        x0 = problem.pack(seed_value['controls'], np.minimum(seed_value['slack'], dynamic_upper), seed_value['static_slack'])
+                        seed_value = problem.evaluate(x0)
         bounds = Bounds(np.r_[bounds.lb, np.zeros(ns)],
                         np.r_[bounds.ub, [] if problem.condense_dynamic else dynamic_upper.ravel(),
                               [] if problem.condense_static else static_upper.ravel()])
@@ -500,11 +524,14 @@ class IntegratedSolver:
         if online_budget is not None:
             budget = min(budget, online_budget) if budget is not None else online_budget
 
+        seed_is_guarded = bool(static_escape and np.all(x0 >= bounds.lb-1e-9) and
+                               np.all(x0 <= bounds.ub+1e-9) and guarded_candidate(x0, seed_value))
+
         def evaluate_for_solver(x):
             nonlocal best
             value = problem.evaluate(x)
             if (static_escape and np.isfinite(x).all() and np.isfinite(value['objective']) and
-                    value['objective'] <= seed_value['objective'] and
+                    (not seed_is_guarded or value['objective'] <= seed_value['objective']) and
                     (best is None or value['objective'] < best[1]) and
                     np.all(x >= bounds.lb-1e-9) and np.all(x <= bounds.ub+1e-9) and
                     self._violation(value, base, future_only) <= max(cfg['solver']['constraint_tolerance'], 1e-4) and

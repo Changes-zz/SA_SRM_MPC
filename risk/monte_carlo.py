@@ -64,7 +64,11 @@ def prepare_risk_context(predictions, sample_count, rng, theta_min=0., theta_max
     means = np.stack([p[0] for p in validated])
     covariances = np.stack([p[1] for p in validated])
     sigma = compute_prediction_uncertainty(covariances[:, :, :2, :2])
-    theta = adaptive_theta(sigma, theta_min, theta_max, sigma_ref)
+    if theta_min == theta_max:
+        adaptive_theta(sigma, theta_min, theta_min + 1., sigma_ref)
+        theta = np.full_like(sigma, theta_min)
+    else:
+        theta = adaptive_theta(sigma, theta_min, theta_max, sigma_ref)
     if fixed_theta is not None:
         fixed_theta = float(fixed_theta)
         if not np.isfinite(fixed_theta) or fixed_theta < 0:

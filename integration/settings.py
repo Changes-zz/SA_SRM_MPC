@@ -26,7 +26,10 @@ def load_config(path=None):
         raise ValueError('static_obstacles must be [x, y, radius] rows with positive radii')
     if not isinstance(cfg["model"]["sample_count"], int) or cfg["model"]["sample_count"] < 1:
         raise ValueError("sample_count must be a positive integer")
-    adaptive_theta([0], **{key: cfg["risk"][key] for key in ("theta_min", "theta_max", "sigma_ref")})
+    params = {key: cfg["risk"][key] for key in ("theta_min", "theta_max", "sigma_ref")}
+    if params['theta_min'] == params['theta_max']:
+        params['theta_max'] = params['theta_min'] + 1.
+    adaptive_theta([0], **params)
     random_loss([0, 0], [0, 0], [[1, 0]], [[0, 0]], **cfg["loss"])
     f = cfg["filter"]
     KalmanFilter(f["initial_mean"], np.diag(f["initial_covariance_diagonal"]),
